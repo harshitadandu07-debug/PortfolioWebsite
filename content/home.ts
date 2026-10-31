@@ -1,5 +1,5 @@
 export const hero = {
-  title: "Hi, I'm Harshita",
+  title: "Hi, I’m Harshita",
   tagline: "I turn data into meaning, tell stories through interfaces, and build systems that scale.",
   talkLink: "Talk to me",
   talkRest: " about anything design, vibe-coding or my go-to coffee order <3",
@@ -22,10 +22,11 @@ export type Project = {
 
 export const projects: Project[] = [
   {
-    slug: "saciva",
-    href: "/saciva",
-    title: "Improving feature discoverability & result relevance to increase user acquisition & conversion",
-    tags: ["B2C", "Growth", "Designing for AI"],
+    // Placeholder for the Discovery Education case study (replaces the UpForm card).
+    slug: "doodlelearning",
+    href: "/doodlelearning",
+    title: "Discovery Education",
+    tags: ["Product Design Intern, Growth"],
     tagFont: "apfel",
   },
   {
@@ -36,19 +37,18 @@ export const projects: Project[] = [
     tagFont: "apfel",
   },
   {
+    slug: "saciva",
+    href: "/saciva",
+    title: "Improving feature discoverability & result relevance to increase user acquisition & conversion",
+    tags: ["B2C", "Growth", "Designing for AI"],
+    tagFont: "apfel",
+  },
+  {
     slug: "soakmaster",
     href: "/soakmaster",
     title: "SoakMaster - Boosting team productivity with a dashboard that reduced manual effort by 96%",
     tags: ["B2B Enterprise Dashboard", "Data Visualization", "End-to-End"],
     tagFont: "raleway",
-  },
-  {
-    // Placeholder for the Discovery Education case study (replaces the UpForm card).
-    slug: "doodlelearning",
-    href: "/doodlelearning",
-    title: "Discovery Education",
-    tags: ["Product Design Intern, Growth"],
-    tagFont: "apfel",
   },
 ];
 

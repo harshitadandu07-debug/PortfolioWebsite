@@ -5,9 +5,9 @@ import { contact, hero } from "@/content/home";
 export default function ContactFooter() {
   return (
     <>
-      <section id="v2contact" className="relative z-10 mt-[121px] flex flex-col items-center text-center">
-        <h2 className="font-display text-[80px] font-medium leading-[96px] text-brand">{contact.title}</h2>
-        <p className="mt-[12px] font-display text-[32px] leading-[38.4px]">{contact.subtitle}</p>
+      <section id="v2contact" className="relative z-10 mt-[72px] flex flex-col items-center px-5 text-center md:mt-[121px]">
+        <h2 className="font-display text-[48px] font-medium leading-[1.2] text-brand md:text-[80px]">{contact.title}</h2>
+        <p className="mt-[12px] font-display text-[22px] leading-[1.2] md:text-[32px]">{contact.subtitle}</p>
         <div className="mt-[12px] flex gap-[24px]">
           <a href={hero.linkedin} aria-label="LinkedIn">
             <Image src="/images/shared/icon-linkedin.png" alt="" width={58} height={58} />

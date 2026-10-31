@@ -3,7 +3,7 @@ import type { TextStyle } from "@/content/case-studies/types";
 
 const FAMILY: Record<TextStyle["font"], string> = {
   raleway: "var(--font-raleway), sans-serif",
-  instrument: "var(--font-instrument), sans-serif",
+  instrument: "var(--font-raleway), sans-serif",
   display: "var(--font-reckless), serif",
 };
 

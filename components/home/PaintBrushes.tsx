@@ -1,21 +1,16 @@
 "use client";
 
 import Image from "next/image";
-import { useCallback, useEffect, useRef, useState } from "react";
+import Link from "next/link";
+import { useCallback, useEffect, useRef, useState, type CSSProperties } from "react";
 import { createPortal } from "react-dom";
 
-const COLORS = [
-  { name: "Coral", value: "#FB5233" },
-  { name: "Ink", value: "#1f1f1f" },
-  { name: "Sky", value: "#2f7bff" },
-  { name: "Sun", value: "#ffb800" },
-  { name: "Leaf", value: "#2fae6b" },
-] as const;
-const SIZES = [
-  { name: "Fine", value: 6 },
-  { name: "Medium", value: 14 },
-  { name: "Broad", value: 28 },
-] as const;
+const BLACK = "#000000";
+const SIZE = 6; // one fine brush, no size options
+const MIXED = "conic-gradient(#FB5233, #ffb800, #2fae6b, #2f7bff, #b04bff, #FB5233)";
+
+const iconButton =
+  "flex h-[30px] w-[30px] shrink-0 items-center justify-center rounded-full text-[#1f1f1f] transition-colors hover:bg-black/5 disabled:pointer-events-none disabled:opacity-30";
 
 type Pt = { x: number; y: number; w: number };
 type Stroke = { color: string; pts: Pt[] };
@@ -46,23 +41,20 @@ function paint(ctx: CanvasRenderingContext2D, stroke: Stroke, from = 0) {
   }
 }
 
-function BrushCursor({ color, pos }: { color: string; pos: { x: number; y: number } | null }) {
+function PlusCursor({ pos }: { pos: { x: number; y: number } | null }) {
   if (!pos) return null;
-  // The tip of the brush sits exactly on the pointer.
+  // The centre of the plus sits exactly on the pointer. A white outline keeps it visible over any colour.
   return (
     <svg
       aria-hidden
-      width="64"
-      height="64"
-      viewBox="0 0 64 64"
+      width="24"
+      height="24"
+      viewBox="-12 -12 24 24"
       className="pointer-events-none fixed left-0 top-0 z-[71]"
-      style={{ transform: `translate(${pos.x - 6}px, ${pos.y - 58}px)`, filter: "drop-shadow(0 4px 6px rgba(0,0,0,0.25))" }}
+      style={{ transform: `translate(${pos.x - 12}px, ${pos.y - 12}px)` }}
     >
-      <g transform="rotate(35 6 58)">
-        <rect x="3" y="2" width="6" height="34" rx="3" fill="#caa46a" />
-        <rect x="2.5" y="30" width="7" height="10" rx="1.5" fill="#c9ccd1" />
-        <path d="M2.5 40 L9.5 40 C9.5 50 7.5 56 6 60 C4.5 56 2.5 50 2.5 40 Z" fill={color} />
-      </g>
+      <path d="M0 -8 V8 M-8 0 H8" stroke="#fff" strokeWidth="5" strokeLinecap="round" />
+      <path d="M0 -8 V8 M-8 0 H8" stroke="#000" strokeWidth="2" strokeLinecap="round" />
     </svg>
   );
 }
@@ -73,8 +65,10 @@ function DrawingLayer({ onDone }: { onDone: () => void }) {
   const strokes = useRef<Stroke[]>([]);
   const current = useRef<Stroke | null>(null);
   const last = useRef<{ x: number; y: number; t: number; w: number } | null>(null);
-  const [color, setColor] = useState<string>(COLORS[0].value);
-  const [size, setSize] = useState<number>(SIZES[1].value);
+  const [color, setColor] = useState<string>(BLACK);
+  const [mixed, setMixed] = useState("#2f7bff"); // the last colour picked from the mixed swatch
+  const [usingMixed, setUsingMixed] = useState(false);
+  const size = SIZE;
   const [pos, setPos] = useState<{ x: number; y: number } | null>(null);
   const [hint, setHint] = useState(true);
   const [count, setCount] = useState(0); // number of strokes, so Undo/Clear know when they are available
@@ -104,7 +98,7 @@ function DrawingLayer({ onDone }: { onDone: () => void }) {
     return () => window.removeEventListener("resize", fit);
   }, [fit]);
 
-  // The page behind must not scroll or run its own wheel/touch gestures while someone is painting.
+  // Touch gestures draw instead of scrolling the page behind. A wheel scroll leaves drawing mode (see below).
   useEffect(() => {
     const el = root.current;
     if (!el) return;
@@ -113,7 +107,7 @@ function DrawingLayer({ onDone }: { onDone: () => void }) {
       if (e.cancelable) e.preventDefault();
     };
     const opts = { passive: false } as const;
-    const events = ["wheel", "touchstart", "touchmove", "touchend"] as const;
+    const events = ["touchstart", "touchmove", "touchend"] as const;
     events.forEach((n) => el.addEventListener(n, stop, opts));
     return () => events.forEach((n) => el.removeEventListener(n, stop));
   }, []);
@@ -133,6 +127,12 @@ function DrawingLayer({ onDone }: { onDone: () => void }) {
     setLeaving(true);
     window.setTimeout(onDone, 380);
   }, [onDone]);
+
+  useEffect(() => {
+    const el = root.current;
+    el?.addEventListener("wheel", finish, { passive: true });
+    return () => el?.removeEventListener("wheel", finish);
+  }, [finish]);
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -200,7 +200,7 @@ function DrawingLayer({ onDone }: { onDone: () => void }) {
         onPointerCancel={up}
         onPointerLeave={() => setPos(null)}
       />
-      <BrushCursor color={color} pos={pos} />
+      <PlusCursor pos={pos} />
 
       <p
         className="pointer-events-none absolute left-1/2 top-[88px] -translate-x-1/2 rounded-full bg-[#1f1f1f] px-[18px] py-[9px] font-body text-[15px] text-white transition-opacity duration-500"
@@ -209,45 +209,62 @@ function DrawingLayer({ onDone }: { onDone: () => void }) {
         Go on, draw something. Esc when you&rsquo;re done.
       </p>
 
-      <div className="absolute bottom-[28px] left-1/2 flex max-w-[calc(100vw-24px)] -translate-x-1/2 items-center gap-[14px] overflow-x-auto rounded-full bg-white px-[16px] py-[10px] shadow-[0_10px_40px_rgba(0,0,0,0.18)]">
+      <div className="absolute bottom-[28px] left-1/2 flex max-w-[calc(100vw-24px)] -translate-x-1/2 items-center gap-[14px] overflow-x-auto rounded-full bg-cream px-[16px] py-[10px] shadow-[0_10px_40px_rgba(0,0,0,0.18)]">
         <div className="flex items-center gap-[8px]" role="radiogroup" aria-label="Paint colour">
-          {COLORS.map((c) => (
-            <button
-              key={c.value}
-              type="button"
-              role="radio"
-              aria-checked={color === c.value}
-              aria-label={c.name}
-              onClick={() => setColor(c.value)}
-              className="h-[26px] w-[26px] shrink-0 rounded-full transition-transform hover:scale-110"
-              style={{ background: c.value, boxShadow: color === c.value ? `0 0 0 3px #fff, 0 0 0 5px ${c.value}` : "inset 0 0 0 1px rgba(0,0,0,0.08)" }}
+          <button
+            type="button"
+            role="radio"
+            aria-checked={!usingMixed}
+            aria-label="Black"
+            onClick={() => {
+              setUsingMixed(false);
+              setColor(BLACK);
+            }}
+            className="h-[26px] w-[26px] shrink-0 rounded-full transition-transform hover:scale-110"
+            style={{ background: BLACK, boxShadow: !usingMixed ? `0 0 0 3px var(--cream), 0 0 0 5px ${BLACK}` : "none" }}
+          />
+          <label
+            role="radio"
+            aria-checked={usingMixed}
+            aria-label="Pick a colour"
+            title="Pick a colour"
+            className="relative h-[26px] w-[26px] shrink-0 cursor-pointer rounded-full transition-transform hover:scale-110"
+            style={{ background: MIXED, boxShadow: usingMixed ? `0 0 0 3px var(--cream), 0 0 0 5px ${mixed}` : "inset 0 0 0 1px rgba(0,0,0,0.08)" }}
+          >
+            <input
+              type="color"
+              value={mixed}
+              onChange={(e) => {
+                setMixed(e.target.value);
+                setColor(e.target.value);
+                setUsingMixed(true);
+              }}
+              onClick={() => {
+                setUsingMixed(true);
+                setColor(mixed);
+              }}
+              className="absolute inset-0 h-full w-full cursor-pointer opacity-0"
             />
-          ))}
+          </label>
         </div>
         <span className="h-[22px] w-px shrink-0 bg-black/10" />
-        <div className="flex items-center gap-[6px]" role="radiogroup" aria-label="Brush size">
-          {SIZES.map((s) => (
-            <button
-              key={s.value}
-              type="button"
-              role="radio"
-              aria-checked={size === s.value}
-              aria-label={s.name}
-              onClick={() => setSize(s.value)}
-              className="flex h-[30px] w-[30px] shrink-0 items-center justify-center rounded-full transition-colors hover:bg-black/5"
-              style={{ background: size === s.value ? "rgba(0,0,0,0.08)" : undefined }}
-            >
-              <span className="rounded-full bg-[#1f1f1f]" style={{ width: 4 + s.value / 2.4, height: 4 + s.value / 2.4 }} />
-            </button>
-          ))}
-        </div>
-        <span className="h-[22px] w-px shrink-0 bg-black/10" />
-        <button type="button" onClick={undo} disabled={!count} className="shrink-0 font-body text-[15px] font-medium text-[#1f1f1f] disabled:opacity-30">
-          Undo
+        <button type="button" onClick={undo} disabled={!count} aria-label="Undo" title="Undo" className={iconButton}>
+          <svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+            <path d="M6.5 3.5 3 7l3.5 3.5" />
+            <path d="M3 7h6.5a4.5 4.5 0 0 1 0 9H7" />
+          </svg>
         </button>
-        <button type="button" onClick={clear} disabled={!count} className="shrink-0 font-body text-[15px] font-medium text-[#1f1f1f] disabled:opacity-30">
-          Clear
+        <button type="button" onClick={clear} disabled={!count} aria-label="Clear" title="Clear" className={iconButton}>
+          <svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+            <path d="M3 5h12" />
+            <path d="M7 5V3.5h4V5" />
+            <path d="M4.5 5l.7 9.5a1 1 0 0 0 1 .9h5.6a1 1 0 0 0 1-.9L13.5 5" />
+            <path d="M7.5 8v4.5M10.5 8v4.5" />
+          </svg>
         </button>
+        <Link href="/play" className="shrink-0 whitespace-nowrap rounded-full border border-[#1f1f1f] px-[16px] py-[6px] font-body text-[15px] font-medium text-[#1f1f1f] transition-colors hover:bg-black/5">
+          Explore my garden
+        </Link>
         <button type="button" onClick={finish} className="shrink-0 rounded-full bg-brand px-[16px] py-[7px] font-body text-[15px] font-medium text-white">
           Done
         </button>
@@ -257,7 +274,7 @@ function DrawingLayer({ onDone }: { onDone: () => void }) {
 }
 
 // The pot of brushes in the hero. Picking it up turns the whole screen into a canvas that visitors can paint on.
-export default function PaintBrushes({ className = "" }: { className?: string }) {
+export default function PaintBrushes({ className = "", style }: { className?: string; style?: CSSProperties }) {
   const [drawing, setDrawing] = useState(false);
   const done = useCallback(() => setDrawing(false), []);
   return (
@@ -267,7 +284,7 @@ export default function PaintBrushes({ className = "" }: { className?: string })
         aria-label="Pick up a paintbrush and draw on the page"
         onClick={() => setDrawing(true)}
         className={`${className} group block h-[160px] w-[100px] cursor-pointer transition-transform duration-300 hover:scale-[1.05]`}
-        style={{ opacity: drawing ? 0.35 : 1 }}
+        style={style}
       >
         <Image src="/images/home/hero/paintbrush.png" alt="" width={456} height={731} priority draggable={false} className="h-full w-full drop-shadow-[0_4px_4px_rgba(0,0,0,0.25)]" />
       </button>

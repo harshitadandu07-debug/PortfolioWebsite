@@ -190,7 +190,7 @@ export default function ThemeCord() {
       aria-hidden={false}
       width={OX * 2}
       height={REST + MAX_PULL + 24}
-      className="ht-cord pointer-events-none fixed top-0 z-40 select-none"
+      className="ht-cord pointer-events-none fixed top-0 z-40 select-none overflow-visible"
       style={{ left: "calc(max(20px, 50% - 600px) + 19px)", color: "var(--cord)" }}
     >
       <path ref={line} d={INITIAL_PATH} fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />

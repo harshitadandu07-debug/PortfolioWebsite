@@ -2,6 +2,8 @@ import Link from "next/link";
 import type { Block } from "@/content/case-studies/types";
 import RichText from "./RichText";
 import Carousel from "./Carousel";
+import Fit from "@/components/ui/Fit";
+import ResponsiveCanvas from "./ResponsiveCanvas";
 import BeforeAfter from "./BeforeAfter";
 import { Child } from "./CanvasChildView";
 import { toCss } from "./textStyle";
@@ -15,16 +17,51 @@ const Anchors = ({ ids }: { ids?: string[] }) => (
   </>
 );
 
+const hasSide = (b?: Block) => b?.kind === "canvas" && b.children.some((c) => c.type === "text" && c.x >= 720 && c.w <= 320);
+
+// Some overviews are drawn as several short canvases with a text column down the right. Merging a run of them into one
+// canvas (same positions, y stacked) lets the phone layout read the left column first and then the right.
+function mergeRuns(blocks: Block[], anchors: Record<number, string[]>) {
+  const out: { b: Block; ids?: string[]; key: number }[] = [];
+  for (let i = 0; i < blocks.length; i++) {
+    const b = blocks[i];
+    if (hasSide(b) && hasSide(blocks[i + 1])) {
+      let j = i;
+      let top = 0;
+      const children: Extract<Block, { kind: "canvas" }>["children"] = [];
+      const ids: string[] = [];
+      while (hasSide(blocks[j])) {
+        const c = blocks[j] as Extract<Block, { kind: "canvas" }>;
+        top += j === i ? 0 : c.gap;
+        children.push(...c.children.map((k) => ({ ...k, y: k.y + top })));
+        top += c.h;
+        ids.push(...(anchors[j] ?? []));
+        j++;
+      }
+      out.push({ b: { kind: "canvas", gap: (b as { gap: number }).gap, h: top, children }, ids, key: i });
+      i = j - 1;
+    } else out.push({ b, ids: anchors[i], key: i });
+  }
+  return out;
+}
+
 export default function Blocks({ blocks, anchors = {} }: { blocks: Block[]; anchors?: Record<number, string[]> }) {
   return (
     <>
-      {blocks.map((b, i) => {
+      {mergeRuns(blocks, anchors).map(({ b, ids, key: i }) => {
         const mt = { marginTop: b.gap };
-        const a = <Anchors ids={anchors[i]} />;
+        const a = <Anchors ids={ids} />;
         switch (b.kind) {
           case "text": {
             const oneLine = b.h <= (b.style.lineHeight ?? b.style.fontSize * 1.2) * 1.5;
-            const p = <RichText html={b.html} style={b.style} extra={{ marginLeft: b.x, width: b.w, whiteSpace: oneLine ? "nowrap" : undefined }} className="m-0" />;
+            const p = (
+              <RichText
+                html={b.html}
+                style={b.style}
+                extra={{ ["--ml" as string]: `${b.x}px`, width: `min(${b.w}px, 100%)` }}
+                className={`m-0 md:ml-[var(--ml)] ${oneLine ? "md:whitespace-nowrap" : ""}`}
+              />
+            );
             return (
               <div key={i} className="relative" style={mt}>
                 {a}
@@ -37,10 +74,10 @@ export default function Blocks({ blocks, anchors = {} }: { blocks: Block[]; anch
             return (
               <Tag
                 key={i}
-                className={`relative m-0 p-0 ${b.ordered ? "list-decimal" : "list-disc"}`}
-                style={{ ...mt, ...toCss(b.style), marginLeft: b.x, width: b.w, paddingLeft: b.indent ?? 0, listStylePosition: "outside" }}
+                className={`relative m-0 p-0 md:ml-[var(--ml)] ${b.ordered ? "list-decimal" : "list-disc"}`}
+                style={{ ...mt, ...toCss(b.style), ["--ml" as string]: `${b.x}px`, width: `min(${b.w}px, 100%)`, paddingLeft: Math.max(b.indent ?? 0, 20), listStylePosition: "outside" }}
               >
-                {anchors[i] && a}
+                {ids && a}
                 {b.items.map((h, j) => (
                   <li key={j} className="pl-0" dangerouslySetInnerHTML={{ __html: h }} />
                 ))}
@@ -49,25 +86,29 @@ export default function Blocks({ blocks, anchors = {} }: { blocks: Block[]; anch
           }
           case "canvas":
             return (
-              <div key={i} id={b.id} className="relative" style={{ ...mt, height: b.h }}>
+              <div key={i} className="relative" style={mt}>
                 {a}
-                {b.children.map((c, j) => (
-                  <Child key={j} c={c} />
-                ))}
+                <ResponsiveCanvas id={b.id} h={b.h}>
+                  {b.children}
+                </ResponsiveCanvas>
               </div>
             );
           case "toggle":
             return (
               <div key={i} className="relative" style={mt}>
                 {a}
-                <BeforeAfter block={b} />
+                <Fit w={1008} h={b.h}>
+                  <BeforeAfter block={b} />
+                </Fit>
               </div>
             );
           case "carousel":
             return (
               <div key={i} className="relative" style={mt}>
                 {a}
-                <Carousel slides={b.slides} pill={b.pill} />
+                <Fit w={b.slides[0].w} h={b.h}>
+                  <Carousel slides={b.slides} pill={b.pill} />
+                </Fit>
               </div>
             );
         }

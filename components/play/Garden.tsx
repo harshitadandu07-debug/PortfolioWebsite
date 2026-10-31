@@ -7,9 +7,12 @@ import { gallery, garden, ring, type Media } from "@/content/play";
 
 const TURN = 70; // degrees the ring turns while it scrolls out of view
 const DRIFT = 13; // degrees per second the ring keeps turning on its own, clockwise
-const ARRIVAL_SPIN = -210; // degrees each piece sweeps clockwise round the ring while it unfurls from the centre
+const ARRIVAL_SPIN = -150; // degrees each piece sweeps clockwise round the ring while it unfurls from the centre
 const REST = -88; // where the first piece sits, measured from the +x axis (top of the ring)
-const HOLD = 0.55; // seconds the pile sits in the middle before it opens
+const HOLD = 1; // seconds the pile sits in the middle before it opens
+const UNFURL = 0.85; // seconds each piece takes to fly out to its place
+const STAGGER = 0.03; // seconds between one piece leaving the pile and the next
+const PILE_TILT = -12; // degrees every piece is rotated while stacked, so the pile looks like one neat card
 
 // Rounded so the server and the browser write identical transforms.
 const round = (v: number) => Math.round(v * 10) / 10;
@@ -28,7 +31,7 @@ function Orbiter({ media, index, progress, drift, radius, reduced }: { media: Me
   const entry = useMotionValue(reduced ? 1 : 0);
   useEffect(() => {
     if (reduced) return;
-    const controls = animate(entry, 1, { duration: 1.7, delay: HOLD + index * 0.07, ease: [0.16, 0.9, 0.28, 1] });
+    const controls = animate(entry, 1, { duration: UNFURL, delay: HOLD + index * STAGGER, ease: [0.22, 1, 0.36, 1] });
     return () => controls.stop();
   }, [entry, index, reduced]);
 
@@ -36,8 +39,12 @@ function Orbiter({ media, index, progress, drift, radius, reduced }: { media: Me
   const swung = useTransform([angle, entry], ([a, e]: number[]) => a + (1 - e) * ARRIVAL_SPIN);
   const x = useTransform([swung, entry], ([a, e]: number[]) => round(Math.cos((a * Math.PI) / 180) * radius * e));
   const y = useTransform([swung, entry], ([a, e]: number[]) => round(Math.sin((a * Math.PI) / 180) * radius * 0.92 * e));
-  const rotate = useTransform(swung, (a) => round(a + 90));
-  const scale = useTransform(entry, [0, 1], [0.55, 1]);
+  // Pieces start stacked at the same tilt and turn clockwise into their place on the ring.
+  const rotate = useTransform([angle, entry], ([a, e]: number[]) => {
+    const turn = (((a + 90 - PILE_TILT) % 360) + 360) % 360;
+    return round(PILE_TILT + turn * e);
+  });
+  const scale = useTransform(entry, [0, 1], [0.92, 1]);
   const size = radius * 0.62; // longest side of a piece
   const ratio = media.width / media.height;
   const w = ratio >= 1 ? size : size * ratio;
@@ -78,7 +85,7 @@ function Stage({ reduced }: { reduced: boolean }) {
       </div>
       <div className="absolute inset-x-0 top-1/2 z-10 -translate-y-1/2 text-center">
         <h1 className="font-display text-[36px] font-normal leading-[1.1]">{garden.title}</h1>
-        <motion.p className="mt-[2px] font-graphik text-[10px] text-muted" style={{ opacity: hint }}>
+        <motion.p className="mt-[2px] font-body text-[10px] text-muted" style={{ opacity: hint }}>
           {garden.hint}
         </motion.p>
       </div>
@@ -105,7 +112,7 @@ export default function Garden() {
               transition={{ duration: 0.65, ease: [0.2, 0.7, 0.2, 1], delay: (i % 3) * 0.08 }}
             >
               <Picture media={g.media} className="block h-auto w-full transition-transform duration-500 group-hover:scale-[1.03]" />
-              {g.caption && <figcaption className="absolute bottom-[10px] left-[10px] max-w-[calc(100%-20px)] rounded-full bg-white/90 px-[10px] py-[5px] font-graphik text-[11px] leading-[1.25] text-[#222] shadow-[0_2px_8px_rgba(0,0,0,0.12)] backdrop-blur">{g.caption}</figcaption>}
+              {g.caption && <figcaption className="absolute bottom-[10px] left-[10px] max-w-[calc(100%-20px)] rounded-full bg-white/90 px-[10px] py-[5px] font-body text-[11px] leading-[1.25] text-[#222] shadow-[0_2px_8px_rgba(0,0,0,0.12)] backdrop-blur">{g.caption}</figcaption>}
             </motion.figure>
           ))}
         </div>

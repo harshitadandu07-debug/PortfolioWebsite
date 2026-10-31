@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import type { Project } from "@/content/home";
+import Fit from "@/components/ui/Fit";
 
 const H = "/images/home/";
 
@@ -20,7 +21,7 @@ function Art({ slug }: { slug: string }) {
         <>
           <Image src={`${H}NIorWfMng9wdE4hageXfXG3VM.png`} alt="" width={789} height={455} className="absolute -left-[4px] -top-[22px] h-[455px] w-[789px] max-w-none object-cover" />
           <Image src={`${H}XsDuMOXcAx3p6BRW58yFljob4Q.png`} alt="" width={25} height={34} className="absolute left-[167px] top-[46px] h-[34px] w-[25px] object-contain" />
-          <span className="absolute left-[204px] top-[46px] font-urbanist text-[28px] font-bold leading-[33.6px] text-white">Saciva</span>
+          <span className="absolute left-[204px] top-[46px] font-body text-[28px] font-bold leading-[33.6px] text-white">Saciva</span>
           <Image src={`${H}OqFArB6HiFpcly8eWQXSZmFbKyc.png`} alt="" width={200} height={319} className="absolute left-[39.5px] top-[273px] h-[319px] w-[200px] max-w-none object-contain [transform:matrix3d(0.957604,-0.274588,-0.0871557,0,0.275637,0.961262,0,0,0.0837795,-0.0240234,0.996195,0,0,0,0,1)]" />
           <Image src={`${H}YeiYRkFPyqmwg9AW1ZFhPTsjEU0.png`} alt="" width={200} height={319} className="absolute left-[220.5px] top-[274.5px] h-[319px] w-[200px] max-w-none object-contain [transform:matrix3d(0.957604,0.274588,0.0871557,0,-0.275637,0.961262,0,0,-0.0837795,-0.0240234,0.996195,0,0,0,0,1)]" />
           <Image src={`${H}5EPe9Ymz7kFmLxR1euecxexaIyU.png`} alt="" width={148} height={304} className="absolute left-[154px] top-[230px] max-w-none object-cover" />
@@ -55,14 +56,18 @@ function Art({ slug }: { slug: string }) {
 export default function ProjectCard({ project }: { project: Project }) {
   const placeholder = project.slug === "doodlelearning";
   return (
-    <Link href={project.href} className="block w-[456px] max-w-full">
-      <div className="relative h-[433px] overflow-hidden rounded-[8px]">
-        <Art slug={project.slug} />
-        {!placeholder && <ArrowCircle />}
+    <Link href={project.href} className="mx-auto block w-full max-w-[456px]">
+      <div className="overflow-hidden rounded-[8px]">
+        <Fit w={456} h={433}>
+          <div className="relative h-[433px] w-[456px] overflow-hidden rounded-[8px]">
+            <Art slug={project.slug} />
+            {!placeholder && <ArrowCircle />}
+          </div>
+        </Fit>
       </div>
-      <p className="mt-[24px] font-body text-[20px] font-semibold leading-[24px]">{project.title}</p>
+      <p className="mt-4 font-body text-[18px] font-semibold leading-[1.3] md:mt-[24px] md:text-[20px] md:leading-[24px]">{project.title}</p>
       <p
-        className={`mt-[24px] overflow-hidden whitespace-nowrap text-[18px] leading-[21.6px] text-muted ${project.tagFont === "apfel" ? "font-apfel" : "font-body"}`}
+        className="mt-3 overflow-hidden font-body text-[15px] leading-[1.4] text-muted md:mt-[24px] md:whitespace-nowrap md:text-[18px] md:leading-[21.6px]"
       >
         {project.tags.map((t, i) => (
           <span key={t}>

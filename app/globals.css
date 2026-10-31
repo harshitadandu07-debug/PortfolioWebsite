@@ -12,10 +12,6 @@
   --color-muted: var(--gray);
   --font-display: var(--font-reckless);
   --font-body: var(--font-raleway);
-  --font-graphik: var(--font-graphik);
-  --font-apfel: var(--font-apfel);
-  --font-urbanist: var(--font-urbanist);
-  --font-figtree: var(--font-figtree);
   --font-script: var(--font-grape-nuts);
 }
 
@@ -28,4 +24,5 @@ body {
   color: #000;
   font-family: var(--font-raleway), sans-serif;
   overflow-x: hidden;
+  cursor: default; /* no I-beam over text; links and buttons still set their own pointer */
 }

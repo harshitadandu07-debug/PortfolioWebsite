@@ -46,9 +46,9 @@ export default function Nav() {
         <Link href="/" aria-label="Home">
           <Image src="/icons/logo.svg" alt="" width={31} height={33} priority />
         </Link>
-        <nav className="flex gap-6 pt-[5px] font-display text-[20px] leading-6 min-[600px]:gap-12">
+        <nav className="flex gap-4 pt-[5px] font-display text-[16px] leading-6 min-[600px]:gap-12 min-[600px]:text-[20px]">
           {links.map((l) => (
-            <Link key={l.label} href={l.href}>
+            <Link key={l.label} href={l.href} className={pathname === l.href ? "text-brand" : undefined}>
               {l.label}
             </Link>
           ))}

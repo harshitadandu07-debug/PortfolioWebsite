@@ -1,44 +1,68 @@
 import Image from "next/image";
+import type { CSSProperties } from "react";
 import { hero } from "@/content/home";
 import Camera from "./Camera";
 import PaintBrushes from "./PaintBrushes";
 
-const infoRow = "flex items-center gap-[4px] font-graphik text-[15px] leading-[normal] text-muted";
+const infoRow = "flex items-center gap-[4px] font-body text-[color:var(--gray)] md:gap-[calc(4_*_var(--u))]";
 
-// Laid out from the Figma hero: a centred column of text with the desk objects scattered to its right.
+// From md up the hero is the Figma frame (1536 wide): every number below is a pixel from that frame, and `--u` is one
+// frame pixel. The frame stops growing at 1440px so it doesn't balloon on big monitors, and shrinks with the viewport
+// below that. On phones the same pieces stack in a single column and the desk objects sit under the text.
+const u = (px: number) => `calc(${px} * var(--u))`;
+
+// The desk (brushes, camera, mixtape) is its own box so it can be dropped into the flow on mobile.
+const DESK = { x: 880, y: 500, w: 360, h: 330 };
+const at = (left: number, top: number, extra: CSSProperties = {}): CSSProperties => ({ left: u(left - DESK.x), top: u(top - DESK.y), ...extra });
+
 export default function Hero() {
   return (
-    <section className="relative mx-auto h-[max(620px,calc(100svh-125px))] w-full max-w-[1200px]">
-      <div className="absolute left-[200px] top-[210px] w-[580px]">
-        <h1 className="font-display text-[86px] font-medium leading-[1.1] text-brand">{hero.title}</h1>
-        <p className="mt-[2px] font-display text-[33px] font-normal leading-[1.14]">{hero.tagline}</p>
-        <p className="mt-[18px] font-graphik text-[17px] leading-[normal]">
-          <a href={hero.linkedin} className="text-muted underline">{hero.talkLink}</a>
-          {hero.talkRest}
+    <section className="relative mx-auto w-full max-w-[1440px] px-5 pb-12 pt-[112px] [--u:calc(min(100vw,1440px)/1536)] md:h-[calc(875_*_var(--u))] md:p-0">
+      <div className="md:absolute md:left-[calc(324_*_var(--u))] md:top-[calc(208_*_var(--u))] md:w-[calc(900_*_var(--u))]">
+        <h1 className="whitespace-nowrap font-display text-[min(calc((100vw_-_40px)_/_6),72px)] font-medium leading-[normal] text-brand md:text-[calc(123_*_var(--u))]">
+          {hero.title}
+        </h1>
+        <p className="mt-2 max-w-[560px] font-display text-[clamp(24px,6.6vw,34px)] font-normal leading-[1.15] md:mt-[calc(11_*_var(--u))] md:w-[calc(752_*_var(--u))] md:max-w-none md:text-[calc(46.1_*_var(--u))] md:leading-[normal]">
+          {hero.tagline}
+        </p>
+        <p className="mt-5 font-body text-[16px] leading-[1.4] md:mt-[calc(25_*_var(--u))] md:text-[calc(20.5_*_var(--u))] md:leading-[normal]">
+          <a href={hero.linkedin} className="text-[color:var(--gray)] underline">{hero.talkLink} </a>
+          {hero.talkRest.trimStart()}
         </p>
       </div>
 
-      <div className="absolute left-[200px] top-[480px] flex flex-col gap-[12px]">
+      <div className="mt-9 flex flex-col gap-[10px] text-[14px] md:absolute md:left-[calc(324_*_var(--u))] md:top-[calc(600_*_var(--u))] md:mt-0 md:gap-[calc(13_*_var(--u))] md:text-[calc(16_*_var(--u))]">
         <div className={infoRow}>
-          <Image src="/icons/icon-grad.svg" alt="" width={16} height={13} className="h-auto w-[14px]" />
+          <Image src="/icons/icon-grad.svg" alt="" width={16} height={13} className="h-auto w-[16px] md:w-[calc(16_*_var(--u))]" />
           <span>{hero.school}</span>
         </div>
         <div className={infoRow}>
-          <Image src="/icons/icon-laptop.svg" alt="" width={16} height={13} className="h-auto w-[14px]" />
-          <span>{hero.current}</span>
-          <Image src="/images/home/hero/de-logo.png" alt="Discovery Education" width={95} height={22} className="ht-invert ml-[4px] h-auto w-[80px]" />
+          <Image src="/icons/icon-pencil.svg" alt="" width={16} height={13} className="h-auto w-[14px] md:w-[calc(14_*_var(--u))]" />
+          <span>{hero.prev}</span>
         </div>
         <div className={infoRow}>
-          <Image src="/icons/icon-pencil.svg" alt="" width={16} height={13} className="h-auto w-[14px]" />
-          <span>{hero.prev}</span>
+          <Image src="/icons/icon-grad.svg" alt="" width={16} height={13} className="h-auto w-[16px] md:w-[calc(16_*_var(--u))]" />
+          <span>{hero.school}</span>
         </div>
       </div>
 
-      <div className="absolute left-[850px] top-[410px] rotate-[12deg]">
-        <PaintBrushes />
+      {/* Desk objects: brushes, camera, mixtape */}
+      <div
+        className="relative mx-auto mt-10 [--u:calc(min(100vw_-_40px,360px)/360)] md:absolute md:left-[calc(880_*_var(--u))] md:top-[calc(500_*_var(--u))] md:mx-0 md:mt-0 md:[--u:calc(min(100vw,1440px)/1536)]"
+        style={{ width: u(DESK.w), height: u(DESK.h) }}
+      >
+        <PaintBrushes className="absolute rotate-[14deg]" style={at(910, 557, { width: u(99), height: u(160) })} />
+        <Camera className="absolute z-10" style={at(1040, 513, { fontSize: u(194 / 165) })} />
+        <Image
+          src="/images/home/hero/mixtape.png"
+          alt=""
+          width={432}
+          height={324}
+          className="absolute rotate-[6.5deg] drop-shadow-[0_4px_4px_rgba(0,0,0,0.25)]"
+          style={at(1027, 662, { width: u(201) })}
+          draggable={false}
+        />
       </div>
-      <Camera className="absolute left-[965px] top-[312px] z-10" />
-      <Image src="/images/home/hero/mixtape.png" alt="" width={432} height={324} className="absolute left-[950px] top-[455px] w-[150px] drop-shadow-[0_4px_4px_rgba(0,0,0,0.25)]" draggable={false} />
     </section>
   );
 }
