@@ -56,9 +56,9 @@ Content sits in a 1056 px column (as on the other case studies) with 20 px (24 p
 
 ## Icons
 
-24 hand-drawn icons on a 32 px grid with a 1.75 stroke, round caps, a soft off-centre blob behind
+26 sticker-style icons (after the thought-bubble reference): a 32 px grid, bold 2.25 outlines around white-filled shapes, round caps, a soft off-centre blob behind
 (`--icon-tint`) and small "spark" marks in the accent (`--icon-accent`). Use `<BloomIcon name="pause" />`;
 pass `title` only when the icon carries meaning without nearby text.
 
 `pause` `breath` `observe` `paths` `heartMend` `phoneUrge` `chat` `memory` `pin` `flame` `leaf` `moon` `lattice`
-`shieldHeart` `mic` `charm` `tap` `people` `bulb` `checkIn` `bloom` `drift` `sparkle` `grid` `film`
+`shieldHeart` `mic` `charm` `tap` `people` `bulb` `checkIn` `bloom` `thought` `drift` `sparkle` `grid` `film`

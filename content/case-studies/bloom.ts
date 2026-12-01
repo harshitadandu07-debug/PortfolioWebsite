@@ -124,7 +124,7 @@ export const screenRules: { icon: BloomIconName; rule: string }[] = [
 
 export const paths: { icon: BloomIconName; label: string; title: string; body: string; image: BloomImg; tall?: boolean }[] = [
   {
-    icon: "phoneUrge",
+    icon: "thought",
     label: "Path A",
     title: "Having second thoughts",
     body: "Bloom helps people see what set the urge off and what they're hoping for, mirrors it back without judging, then lets them decide. If they still reach out, Bloom checks in later to ask how it felt.",

@@ -38,7 +38,7 @@ function Section({ id, eyebrow, icon, title, children, className = "" }: { id: s
     <section id={`cs-${id}`} aria-labelledby={headingId} className={`scroll-mt-[80px] ${space.section} ${className}`}>
       <div className={layout.prose}>
         <p className={`${type.eyebrow} flex items-center gap-2 text-[#0d6b76]`}>
-          {icon && <BloomIcon name={icon} size={22} />}
+          {icon && <BloomIcon name={icon} size={22} className="text-[#111111]" />}
           {eyebrow}
         </p>
         <h2 id={headingId} className={`${type.title} ${space.eyebrowToTitle}`}>
@@ -68,7 +68,7 @@ function Figure({ i, caption, sizes = "(min-width: 1056px) 1008px, 100vw", class
 function IconCard({ icon, title, children, tone = "warm" }: { icon: BloomIconName; title: string; children: ReactNode; tone?: "warm" | "teal" }) {
   return (
     <div className={`${layout.radius} ${space.cardPad} ${tone === "teal" ? "bg-[#e6f4f5]" : "bg-[#f6f4ef]"}`}>
-      <BloomIcon name={icon} size={48} className="text-[#0d6b76]" tint={tone === "teal" ? "#ffffff" : "#c4ecf1"} />
+      <BloomIcon name={icon} size={48} className="text-[#111111]" tint={tone === "teal" ? "#ffffff" : "#cdeef3"} />
       <h3 className={`${type.subtitle} mt-4`}>{title}</h3>
       <div className={`${type.small} mt-2`}>{children}</div>
     </div>
@@ -99,7 +99,7 @@ export default function BloomCaseStudy() {
               key={c.text}
               className={`absolute hidden items-center gap-2 rounded-full bg-white/85 py-2 pl-2 pr-4 font-body text-[15px] font-medium text-[#111111] shadow-[0_8px_24px_rgba(7,26,31,0.12)] backdrop-blur md:flex ${c.pos}`}
             >
-              <BloomIcon name={c.icon} size={26} className="text-[#0d6b76]" />
+              <BloomIcon name={c.icon} size={26} className="text-[#111111]" />
               {c.text}
             </span>
           ))}
@@ -123,7 +123,7 @@ export default function BloomCaseStudy() {
           <div className="grid gap-12 md:grid-cols-[minmax(0,1fr)_280px] md:gap-16">
             <div>
               <p className={`${type.eyebrow} flex items-center gap-2 text-[#0d6b76]`}>
-                <BloomIcon name="bloom" size={22} />
+                <BloomIcon name="bloom" size={22} className="text-[#111111]" />
                 Bloom · Concept product
               </p>
               <h1 id="cs-overview-title" className={`${type.display} ${space.eyebrowToTitle} text-[#111111]`}>
@@ -155,7 +155,7 @@ export default function BloomCaseStudy() {
             <dl className="grid content-start gap-6 sm:grid-cols-2 md:grid-cols-1 md:pt-10">
               {meta.map((m) => (
                 <div key={m.label} className="flex gap-3">
-                  <BloomIcon name={m.icon} size={28} className="mt-[2px] text-[#0d6b76]" />
+                  <BloomIcon name={m.icon} size={28} className="mt-[2px] text-[#111111]" />
                   <div>
                     <dt className={`${type.eyebrow} text-[#5c5c5c]`}>{m.label}</dt>
                     <dd className={`${type.small} mt-1`}>
@@ -218,7 +218,7 @@ export default function BloomCaseStudy() {
           <ul className={`${space.textToMedia} flex flex-wrap gap-3`} aria-label="Coping behaviours shared across personas">
             {behaviours.map((b) => (
               <li key={b.label} className="flex items-center gap-2 rounded-full bg-[#f6f4ef] py-2 pl-2 pr-4 font-body text-[15px] font-medium text-[#111111]">
-                <BloomIcon name={b.icon} size={26} className="text-[#0d6b76]" />
+                <BloomIcon name={b.icon} size={26} className="text-[#111111]" />
                 {b.label}
               </li>
             ))}
@@ -249,7 +249,7 @@ export default function BloomCaseStudy() {
                   <Image src={a.image.src} alt={a.image.alt} width={a.image.w} height={a.image.h} sizes="220px" className="h-auto w-full" />
                 </div>
                 <h3 className={`${type.subtitle} mt-6 flex items-center gap-2`}>
-                  <BloomIcon name={a.icon} size={30} className="text-[#0d6b76]" />
+                  <BloomIcon name={a.icon} size={30} className="text-[#111111]" />
                   {a.title}
                 </h3>
                 <p className={`${type.small} mt-2`}>{a.problem}</p>
@@ -310,7 +310,7 @@ export default function BloomCaseStudy() {
                 <span aria-hidden className="pointer-events-none absolute -right-2 -top-6 font-display text-[120px] leading-none text-[#9be7f1]/10">
                   {s.letter}
                 </span>
-                <BloomIcon name={s.icon} size={48} className="text-[#9be7f1]" tint="#123740" accent="#f37aa6" />
+                <BloomIcon name={s.icon} size={48} className="text-[#9be7f1]" tint="#123740" accent="#f37aa6" fill="#0b252b" />
                 <h3 className="mt-4 font-body text-[19px] font-semibold leading-[1.35] text-white md:text-[22px]">
                   <span className="text-[#9be7f1]">{s.letter}</span> · {s.title}
                 </h3>
@@ -336,7 +336,7 @@ export default function BloomCaseStudy() {
             <ul className="space-y-4">
               {screenRules.map((r) => (
                 <li key={r.rule} className={`flex items-start gap-4 ${layout.radius} bg-[#f6f4ef] p-4 md:p-5`}>
-                  <BloomIcon name={r.icon} size={32} className="text-[#0d6b76]" />
+                  <BloomIcon name={r.icon} size={32} className="text-[#111111]" />
                   <span className={`${type.small} pt-1`}>{r.rule}</span>
                 </li>
               ))}
@@ -364,7 +364,7 @@ export default function BloomCaseStudy() {
 
           <div className="mt-16 md:mt-20">
             <h3 className={`${type.subtitle} flex items-center gap-2`}>
-              <BloomIcon name="breath" size={30} className="text-[#0d6b76]" />
+              <BloomIcon name="breath" size={30} className="text-[#111111]" />
               First, a pause
             </h3>
             <p className={`${type.body} mt-2 ${layout.prose}`}>Bloom wakes with two equal options. Breathing grows and shrinks with Bloom, and can be skipped with one tap.</p>
@@ -379,7 +379,7 @@ export default function BloomCaseStudy() {
               <div className={p.tall ? "md:sticky md:top-24 md:self-start" : ""}>
                 <p className={`${type.eyebrow} text-[#5c5c5c]`}>{p.label}</p>
                 <h3 className={`${type.subtitle} mt-2 flex items-center gap-2`}>
-                  <BloomIcon name={p.icon} size={30} className="text-[#0d6b76]" />
+                  <BloomIcon name={p.icon} size={30} className="text-[#111111]" />
                   {p.title}
                 </h3>
                 <p className={`${type.body} mt-2 ${layout.prose}`}>{p.body}</p>
@@ -427,7 +427,7 @@ export default function BloomCaseStudy() {
           <ul className={`mt-8 grid md:grid-cols-3 ${space.gutter}`}>
             {iterations.map((it) => (
               <li key={it.before} className={`${layout.radius} ${space.cardPad} bg-[#f6f4ef]`}>
-                <BloomIcon name={it.icon} size={48} className="text-[#0d6b76]" />
+                <BloomIcon name={it.icon} size={48} className="text-[#111111]" />
                 <p className={`${type.eyebrow} mt-4 text-[#5c5c5c]`}>What I saw</p>
                 <p className={`${type.small} mt-1`}>{it.before}</p>
                 <p className={`${type.eyebrow} mt-4 text-[#0d6b76]`}>What changed</p>
@@ -438,14 +438,14 @@ export default function BloomCaseStudy() {
           <div className={`mt-16 grid items-start md:mt-20 md:grid-cols-2 ${space.gutter}`}>
             <div>
               <h3 className={`${type.subtitle} flex items-center gap-2`}>
-                <BloomIcon name="tap" size={30} className="text-[#0d6b76]" />
+                <BloomIcon name="tap" size={30} className="text-[#111111]" />
                 A hello, a tap, a little space
               </h3>
               <p className={`${type.body} mt-2`}>
                 The first meeting now teaches Bloom by doing: a small hello, one tap, a first guided pause, and a gentle goodbye. It takes about a minute, plus as long as the person wants to reflect.
               </p>
               <h3 className={`${type.subtitle} mt-10 flex items-center gap-2`}>
-                <BloomIcon name="sparkle" size={30} className="text-[#0d6b76]" />
+                <BloomIcon name="sparkle" size={30} className="text-[#111111]" />
                 Testing personality, not just usability
               </h3>
               <p className={`${type.body} mt-2`}>
@@ -499,7 +499,7 @@ export default function BloomCaseStudy() {
             <ul className={`${type.body} mt-4 space-y-3`}>
               {nextSteps.map((n) => (
                 <li key={n} className="flex gap-3">
-                  <BloomIcon name="leaf" size={24} className="mt-[3px] text-[#0d6b76]" />
+                  <BloomIcon name="leaf" size={24} className="mt-[3px] text-[#111111]" />
                   <span>{n}</span>
                 </li>
               ))}
