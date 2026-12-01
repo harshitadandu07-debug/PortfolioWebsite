@@ -12,7 +12,7 @@ const links = [
   { label: "Contact", href: "/#v2contact" },
 ];
 
-const CASE_STUDIES = ["/saciva", "/soldesignsystem", "/soakmaster", "/doodlelearning"];
+const CASE_STUDIES = ["/saciva", "/soldesignsystem", "/soakmaster", "/doodlelearning", "/bloom"];
 
 export default function Nav() {
   const pathname = usePathname();

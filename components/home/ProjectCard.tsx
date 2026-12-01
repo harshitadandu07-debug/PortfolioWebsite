@@ -43,6 +43,17 @@ function Art({ slug }: { slug: string }) {
           <Image src={`${H}Bnq25M2f7Fv0Js5QSa2IoHOQ.png`} alt="" width={380} height={403} className="absolute left-[37px] top-[214px] h-[403px] w-[380px] max-w-none rounded-[8px] object-cover shadow-[0_1.42px_50px_rgba(97,74,68,0.06)] [transform:matrix3d(0.98095,0,0,0,0,0.980408,0.0332422,-0.0000332422,0,-0.0326089,0.999447,-0.000999447,0,-7.62,0,1)]" />
         </>
       );
+    case "bloom":
+      return (
+        <>
+          <div className="absolute inset-0 bg-[linear-gradient(160deg,#eef8f8_0%,#cfeef1_45%,#9fd9e0_100%)]" />
+          <Image src="/images/case-studies/bloom/lilies.jpg" alt="" fill sizes="456px" className="object-cover opacity-20 mix-blend-multiply" />
+          <span className="absolute left-0 right-0 top-[40px] text-center font-display text-[36px] font-medium leading-none text-[#071a1f]">bloom.</span>
+          <div className="absolute left-[78px] top-[108px] h-[300px] w-[300px] drop-shadow-[0_20px_30px_rgba(7,26,31,0.35)]">
+            <Image src="/images/case-studies/bloom/charm-prompt.png" alt="" width={1016} height={1016} sizes="320px" className="h-full w-full [clip-path:circle(43.2%_at_50%_47.4%)]" />
+          </div>
+        </>
+      );
     default:
       // Placeholder for the Discovery Education case study.
       return (

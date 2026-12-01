@@ -50,6 +50,13 @@ export const projects: Project[] = [
     tags: ["B2B Enterprise Dashboard", "Data Visualization", "End-to-End"],
     tagFont: "raleway",
   },
+  {
+    slug: "bloom",
+    href: "/bloom",
+    title: "Bloom - A tiny companion that creates a little space between heartbreak and the urge to reach out",
+    tags: ["Emotional Wellbeing", "Character Design", "Concept"],
+    tagFont: "apfel",
+  },
 ];
 
 export const testimonials = [
