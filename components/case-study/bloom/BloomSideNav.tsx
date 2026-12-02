@@ -64,7 +64,7 @@ export default function BloomSideNav({ sections }: { sections: Item[] }) {
           {/* Current-section pill. */}
           <span
             aria-hidden
-            className="absolute left-[7px] h-[30px] w-[8px] -translate-y-1/2 rounded-full bg-[#e3a23b] shadow-[0_0_0_3px_#fff] transition-[top] duration-300 motion-reduce:transition-none"
+            className="absolute left-[7px] h-[30px] w-[8px] -translate-y-1/2 rounded-full bg-brand shadow-[0_0_0_3px_#fff] transition-[top] duration-300 motion-reduce:transition-none"
             style={{ top: 12 + pillTop }}
           />
           <ol className="relative m-0 list-none p-0">
@@ -83,7 +83,7 @@ export default function BloomSideNav({ sections }: { sections: Item[] }) {
                     type="button"
                     onClick={() => go(s.id)}
                     aria-current={current ? "true" : undefined}
-                    className={`pointer-events-none ml-[46px] cursor-pointer group-hover/nav:pointer-events-auto group-focus-within/nav:pointer-events-auto whitespace-nowrap rounded-[6px] text-left font-body text-[17px] font-medium leading-none opacity-0 transition-[opacity,color] duration-200 group-hover/nav:opacity-100 group-focus-within/nav:opacity-100 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#e3a23b] motion-reduce:transition-none ${
+                    className={`pointer-events-none ml-[46px] cursor-pointer group-hover/nav:pointer-events-auto group-focus-within/nav:pointer-events-auto whitespace-nowrap rounded-[6px] text-left font-body text-[17px] font-medium leading-none opacity-0 transition-[opacity,color] duration-200 group-hover/nav:opacity-100 group-focus-within/nav:opacity-100 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand motion-reduce:transition-none ${
                       read || current ? "text-[#2b2520]" : "text-[#6b7773] hover:text-[#2b2520]"
                     }`}
                   >

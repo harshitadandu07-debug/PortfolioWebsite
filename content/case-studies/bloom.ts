@@ -12,9 +12,7 @@ export const nav = [
   { id: "tldr", label: "TL;DR" },
   { id: "research", label: "Research" },
   { id: "missing", label: "What was missing" },
-  { id: "good-friction", label: "Introducing good friction" },
-  { id: "check-in-fatigue", label: "Reducing check-in fatigue" },
-  { id: "ai-dependence", label: "Reducing dependence on AI" },
+  { id: "iterations", label: "Iterations" },
   { id: "reflections", label: "Reflections" },
 ];
 
