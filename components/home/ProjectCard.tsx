@@ -17,15 +17,6 @@ function ArrowCircle() {
 // place when the card scrolls into view and lift slightly on hover.
 const lift = "origin-bottom transition-transform duration-200 ease-out group-hover:-translate-y-2 group-hover:scale-[1.03] motion-reduce:transition-none";
 
-const BLOOM_TILES: { file: string; x: number; y: number }[] = [
-  { file: "what-happened", x: 92, y: 66 },
-  { file: "passing-clouds", x: 236, y: 66 },
-  { file: "lattice", x: 20, y: 190 },
-  { file: "hi-im-bloom", x: 164, y: 190 },
-  { file: "what-would-you-like", x: 308, y: 190 },
-  { file: "moments", x: 92, y: 314 },
-  { file: "how-it-felt", x: 236, y: 314 },
-];
 
 function Art({ slug }: { slug: string }) {
   switch (slug) {
@@ -66,24 +57,17 @@ function Art({ slug }: { slug: string }) {
         </>
       );
     case "bloom":
+      // Harshita's product card from the Bloom Figma file ("Hero · Bloom floating"), with its hover state crossfading in.
       return (
         <>
-          <div className="absolute inset-0 bg-[linear-gradient(180deg,#f8f5f0_0%,#e2ace6_45%,#2f0710_100%)]" />
-          {BLOOM_TILES.map((t, i) => (
-            <Reveal key={t.file} className="absolute" style={{ left: t.x, top: t.y, width: 128, height: 128 }} delay={i * 70}>
-              <div className={`h-full w-full overflow-hidden rounded-full border-[3px] border-white shadow-[0_6px_14px_rgba(0,0,0,0.25)] ${lift}`}>
-                <Image
-                  src={`/images/case-studies/bloom/hero/${t.file}.png`}
-                  alt=""
-                  width={356}
-                  height={356}
-                  sizes="160px"
-                  className="relative max-w-none"
-                  style={{ left: -14, top: -11, width: 152, height: 152 }}
-                />
-              </div>
-            </Reveal>
-          ))}
+          <Image src="/images/home/projects/bloom-card.png" alt="" fill sizes="456px" className="object-cover object-bottom" />
+          <Image
+            src="/images/home/projects/bloom-card-hover.png"
+            alt=""
+            fill
+            sizes="456px"
+            className="object-cover object-bottom opacity-0 transition-opacity duration-200 ease-out group-hover:opacity-100 motion-reduce:transition-none"
+          />
         </>
       );
     default:
