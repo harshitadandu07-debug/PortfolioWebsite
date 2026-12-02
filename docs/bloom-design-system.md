@@ -1,64 +1,60 @@
 # Bloom case study: design system
 
-The Bloom page (`/bloom`) is built from one set of tokens so every section looks the same. Tokens live in
-`components/case-study/bloom/tokens.ts`; icons in `components/icons/BloomIcons.tsx`; copy in
-`content/case-studies/bloom.ts`.
+The Bloom page (`/bloom`) follows Harshita's "Case Study - Emotional Design" frame in the Portfolio Final Revamp
+Figma file. Tokens live in `components/case-study/bloom/tokens.ts`, icons in `components/icons/BloomIcons.tsx`,
+round-screen mockups in `components/case-study/bloom/CharmScreen.tsx`, and copy in `content/case-studies/bloom.ts`.
 
-## Type
+## Type (Raleway)
 
-| Token | Use | Mobile → desktop |
+| Token | Use | Desktop (mobile) |
 | --- | --- | --- |
-| `display` | Page title (the only `h1`) | Reckless 44 → 72 px, line height 1.02 |
-| `lead` | Line under the title | Raleway Medium 18 → 22 px, 1.5 |
-| `eyebrow` | Label above each section title | Raleway SemiBold 13 → 14 px, caps, +0.12em |
-| `title` | Section title (`h2`) | Raleway SemiBold 26 → 34 px, 1.2 |
-| `subtitle` | Sub-section and card titles (`h3`) | Raleway SemiBold 19 → 22 px, 1.35 |
-| `body` | Running text | Raleway 16 → 18 px, 1.65, max 680 px wide (~68 characters) |
-| `small` | Text inside cards and lists | Raleway 15 → 16 px, 1.55 |
-| `caption` | `figcaption` under every image and video | Raleway 14 px, 1.5 |
-| `stat` / `quote` | Big numbers, the "How might we" line | Reckless |
-
-Sizes only step up at the `md` breakpoint (768 px) so the rhythm stays predictable.
+| `title` | Page title, the only `h1` | Bold 36 (30) |
+| `eyebrow` | All-caps label above a section | Light 14, +0.1px |
+| `heading` | Section statement (`h2`) | SemiBold 24 (20), line height 1.5 |
+| `subheading` | Card and sticky-note titles (`h3`) | Bold 24 (20) |
+| `body` | Running text | Regular 18 (16), 1.5 |
+| `small` | Text inside cards | Regular 16 (15), 1.5 |
+| `caption` | Caption under every image and diagram | Medium 18 (16), #393f5e |
+| `quote` | Thought callouts and user quotes | Italic 18 (16) |
+| `stat` | Big numbers | SemiBold 72 (56), -3px |
+| `note` | Before/after notes | Regular 14 / 19.5 |
 
 ## Spacing (4 px base, 8 px rhythm)
 
 | Relationship | Space |
 | --- | --- |
-| Eyebrow → title | 12 |
-| Title → body, paragraph → paragraph | 16 |
-| Text → image or grid | 40 (48 on desktop) |
+| Section → section | 80 (64 on mobile) |
+| Eyebrow → heading | 16 |
+| Heading → image | 24 |
 | Image → caption | 12 |
-| Card padding | 24 (32 on desktop) |
-| Grid gutter | 16 (24 on desktop) |
-| Section → section | 96 (144 on desktop) |
+| Card padding, grid gutter | 24 |
+| Callout padding | 24 × 32 |
 
-Content sits in a 1056 px column (as on the other case studies) with 20 px (24 px desktop) side padding; text is held to 680 px.
+Content sits in Figma's 1046 px column. Between 1380 and 1620 px wide the column shifts right so the side-nav card
+never covers text.
 
 ## Colour and contrast (WCAG 2.2 AA)
 
 | Pair | Ratio |
 | --- | --- |
-| Body `#3d3d3d` on white | 10.9:1 |
-| Caption / eyebrow `#5c5c5c` on white | 6.7:1 (6.1:1 on `#f6f4ef`) |
-| Accent `#0d6b76` on white | 6.2:1 (5.5:1 on `#e6f4f5`) |
-| Pink `#c2255c` on white | 5.7:1 |
-| Glow `#9be7f1` on night `#071a1f` | 12.8:1 |
-| Mist `#c9dde0` on night | 12.7:1 |
+| Captions `#393f5e` on white | 10.3:1 |
+| Eyebrows `#6e6e6e` on white (was `#898989`, 3.5:1) | 5.1:1 |
+| Red gaps `#d61f1f` on `#f8f8f8` (was `#ff2e2e`, 3.5:1) | 4.9:1 |
+| Green changes `#327a27` on `#fafafa` | 5.1:1 |
+| White on the blue pill `#3a60fe` | 4.9:1 |
+| Sticky-note text `#292a27` on `#ffeb9c` | 12.1:1 |
 
 ## Accessibility checklist
 
-- One `h1`, then `h2` per section and `h3` inside, in order; sections are labelled by their headings.
-- Every content image has descriptive alt text; decorative images and icons are hidden from screen readers.
-- Every figure has a visible caption.
-- The concept film has sound, so it never autoplays: it uses native controls with a poster and `preload="none"`.
-- Buttons and links have visible focus rings and are at least 44 px tall.
-- Smooth scrolling and hover zooms respect `prefers-reduced-motion`.
+- One `h1`; every section has an `h2` (visually hidden where the design only shows an eyebrow).
+- Content images have descriptive alt text; round-screen mockups are drawn in code with a text description.
+- The hero film is muted, never autoplays with reduced motion, and has a visible pause/play button.
+- Tester quotes on the Breathe → Reflect → Choose banner open on hover and on keyboard focus.
+- Links and buttons have visible focus rings; the citation link says it opens a new tab.
 
 ## Icons
 
-26 sticker-style icons (after the thought-bubble reference): a 32 px grid, bold 2.25 outlines around white-filled shapes, round caps, a soft off-centre blob behind
-(`--icon-tint`) and small "spark" marks in the accent (`--icon-accent`). Use `<BloomIcon name="pause" />`;
-pass `title` only when the icon carries meaning without nearby text.
-
-`pause` `breath` `observe` `paths` `heartMend` `phoneUrge` `chat` `memory` `pin` `flame` `leaf` `moon` `lattice`
-`shieldHeart` `mic` `charm` `tap` `people` `bulb` `checkIn` `bloom` `thought` `drift` `sparkle` `grid` `film`
+26 sticker-style icons after the thought-bubble reference: a 32 px grid, bold 2.25 outlines around white-filled
+shapes, round caps, a soft blob behind (`--icon-tint`) and pink sparks (`--icon-accent`). The thought bubble marks
+every callout; the recovery-apps card uses the set as app icons. Use `<BloomIcon name="thought" />`; pass `title` only
+when the icon carries meaning without nearby text.

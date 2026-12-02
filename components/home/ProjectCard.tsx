@@ -46,8 +46,8 @@ function Art({ slug }: { slug: string }) {
     case "bloom":
       return (
         <>
-          <div className="absolute inset-0 bg-[linear-gradient(160deg,#eef8f8_0%,#cfeef1_45%,#9fd9e0_100%)]" />
-          <Image src="/images/case-studies/bloom/lilies.jpg" alt="" fill sizes="456px" className="object-cover opacity-20 mix-blend-multiply" />
+          {/* Placeholder art in the Bloom hero gradient until final card art is ready. */}
+          <div className="absolute inset-0 bg-[linear-gradient(180deg,#f8f5f0_0%,#e2ace6_45%,#2f0710_100%)]" />
           <span className="absolute left-0 right-0 top-[40px] text-center font-display text-[36px] font-medium leading-none text-[#071a1f]">bloom.</span>
           <div className="absolute left-[78px] top-[108px] h-[300px] w-[300px] drop-shadow-[0_20px_30px_rgba(7,26,31,0.35)]">
             <Image src="/images/case-studies/bloom/charm-prompt.png" alt="" width={1016} height={1016} sizes="320px" className="h-full w-full [clip-path:circle(43.2%_at_50%_47.4%)]" />

@@ -1,73 +1,64 @@
 // Bloom case study design system.
 //
-// One place for every type style, spacing step and colour the Bloom page uses, so headings, body copy and captions
-// look the same in every section. Components import these strings instead of writing their own sizes.
-// Full rationale (sizes, contrast ratios, spacing rules) lives in docs/bloom-design-system.md.
+// Taken from Harshita's "Case Study - Emotional Design" Figma frame (Portfolio Final Revamp file), so every title,
+// heading, paragraph and caption on the page uses one of these styles and one of these gaps. Components import these
+// strings instead of writing their own sizes. Rationale, contrast ratios and spacing rules: docs/bloom-design-system.md.
 
 /* ── Colour ─────────────────────────────────────────────────────────────────────────────────────────────────────
-   Every text/background pair below meets WCAG 2.2 AA (4.5:1 for body text). Ratios measured on the pairs noted. */
+   Every text/background pair meets WCAG 2.2 AA (4.5:1). Where a Figma colour fell short it was darkened slightly:
+   eyebrows #898989 → #6e6e6e (5.1:1) and the red "what was missing" lines #ff2e2e → #d61f1f (4.9:1 on #f8f8f8). */
 export const color = {
-  ink: "#111111", //            titles on white                 18.9:1
-  body: "#3d3d3d", //           body copy on white              10.9:1
-  muted: "#5c5c5c", //          eyebrows + captions on white     6.7:1 (6.1:1 on the warm tint)
-  teal: "#0d6b76", //           Bloom accent text on white       6.2:1 (5.5:1 on the teal tint)
-  pink: "#c2255c", //           Bloom's limbs, used for emphasis 5.7:1
-  night: "#071a1f", //          dark "charm" surfaces
-  glow: "#9be7f1", //           accent text on night            12.8:1
-  mist: "#c9dde0", //           body text on night              12.7:1
-  tealTint: "#e6f4f5", //       light panels
-  warmTint: "#f6f4ef", //       quiet panels (cards, figures)
+  ink: "#1e1e1e", //        titles                                  16.7:1
+  body: "#3d3d3d", //       paragraphs                              10.9:1
+  caption: "#393f5e", //    captions under media                    10.3:1
+  muted: "#6e6e6e", //      eyebrows, stat descriptions              5.1:1
+  blue: "#3a60fe", //       "Jump to Solution" pill (white text)     4.9:1
+  pastel: "#e8f0ff", //     callout background (replaces the black-bordered boxes)
+  panel: "#f8f8f8", //      grey panels and cards
+  sticky: "#ffeb9c", //     research sticky notes
+  red: "#d61f1f", //        gaps in current solutions                4.9:1
+  green: "#327a27", //      "what I changed" text                    5.1:1
 } as const;
 
-/* ── Type scale ─────────────────────────────────────────────────────────────────────────────────────────────────
-   Display uses the site's display face (Reckless); everything else uses the body face (Raleway), as on the other
-   case studies. Sizes step up at the md breakpoint only, so the rhythm stays predictable. Body copy is held to a
-   ~68 character measure (max-w-[680px]). */
+/* ── Type scale (Raleway, the site's body face) ──────────────────────────────────────────────────────────────────
+   Sizes step down on small screens only, so desktop matches Figma. */
 export const type = {
-  /** Page title in the hero. One per page (h1). */
-  display: "font-display text-[44px] font-medium leading-[1.02] tracking-[-0.01em] md:text-[56px] lg:text-[72px]",
-  /** Short line under the display title. */
-  lead: "font-body text-[18px] font-medium leading-[1.5] md:text-[22px]",
-  /** Small all-caps label above every section title. */
-  eyebrow: "font-body text-[13px] font-semibold uppercase leading-[1.2] tracking-[0.12em] md:text-[14px]",
-  /** Section title (h2). */
-  title: "font-body text-[26px] font-semibold leading-[1.2] tracking-[-0.005em] text-[#111111] md:text-[34px]",
-  /** Sub-section or card title (h3). */
-  subtitle: "font-body text-[19px] font-semibold leading-[1.35] text-[#111111] md:text-[22px]",
-  /** Running text. */
-  body: "font-body text-[16px] leading-[1.65] text-[#3d3d3d] md:text-[18px] [&_b]:font-semibold [&_b]:text-[#111111]",
-  /** Smaller text inside cards and lists. */
-  small: "font-body text-[15px] leading-[1.55] text-[#3d3d3d] md:text-[16px]",
-  /** Image and video captions (figcaption). */
-  caption: "font-body text-[14px] leading-[1.5] text-[#5c5c5c] [&_b]:font-semibold [&_b]:text-[#3d3d3d]",
-  /** Big numbers in the stat row. */
-  stat: "font-display text-[56px] font-medium leading-none md:text-[72px]",
-  /** Pull quote. */
-  quote: "font-display text-[28px] font-medium leading-[1.2] md:text-[40px]",
+  /** Page title (h1). Figma: Bold 36. */
+  title: "font-body text-[30px] font-bold leading-[1.2] text-black md:text-[36px]",
+  /** Small all-caps label above a section. Figma: Light 14, +0.1px. */
+  eyebrow: "font-body text-[14px] font-light uppercase leading-[14px] tracking-[0.1px] text-[#6e6e6e]",
+  /** Section statement (h2). Figma: SemiBold 24, 1.5. */
+  heading: "font-body text-[20px] font-semibold leading-[1.5] tracking-[-0.011em] text-[#1e1e1e] md:text-[24px]",
+  /** Card and sticky-note titles (h3). Figma: Bold 24. */
+  subheading: "font-body text-[20px] font-bold leading-[1.25] tracking-[-0.011em] text-[#1e1e1e] md:text-[24px]",
+  /** Running text. Figma: Regular 18. */
+  body: "font-body text-[16px] leading-[1.5] text-[#3d3d3d] md:text-[18px]",
+  /** Text inside cards. Figma: Regular 16, 1.5. */
+  small: "font-body text-[15px] leading-[1.5] text-[#1e1e1e] md:text-[16px]",
+  /** Captions under every image, video and diagram. Figma: Medium 18 / 24, #393f5e. */
+  caption: "font-body text-[16px] font-medium leading-[1.5] text-[#393f5e] md:text-[18px] md:leading-[24px]",
+  /** Italic quotes and callouts. Figma: Italic 18, 1.5. */
+  quote: "font-body text-[16px] italic leading-[1.5] text-[rgba(0,0,0,0.8)] md:text-[18px]",
+  /** Big numbers. Figma: SemiBold 72, -3px. */
+  stat: "font-body text-[56px] font-semibold leading-none tracking-[-0.04em] text-black md:text-[72px]",
+  /** Notes in the before/after cards. Figma: Regular 14 / 19.5. */
+  note: "font-body text-[14px] leading-[19.5px]",
 } as const;
 
-/* ── Spacing ────────────────────────────────────────────────────────────────────────────────────────────────────
-   4px base, 8px rhythm. Each gap has one job, so the same relationship always gets the same space:
-     eyebrow → title 12 · title → body 16 · paragraph → paragraph 16 · text → media 40 (48 on md)
-     media → caption 12 · card padding 24 (32 on md) · grid gutter 16 (24 on md)
-     section → section 96 (144 on md) · hero → first section 64 (96 on md) */
+/* ── Spacing (4 px base, 8 px rhythm) ───────────────────────────────────────────────────────────────────────────
+     section → section 80 (64 on mobile) · eyebrow → heading 16 · heading → media 24
+     media → caption 12 · card padding 24 · grid gutter 24 · callout padding 24 × 32 */
 export const space = {
-  eyebrowToTitle: "mt-3",
-  titleToBody: "mt-4",
-  stack: "space-y-4",
-  textToMedia: "mt-10 md:mt-12",
+  section: "mt-16 md:mt-20",
+  eyebrowToHeading: "mt-4",
+  headingToMedia: "mt-6",
   mediaToCaption: "mt-3",
-  cardPad: "p-6 md:p-8",
-  gutter: "gap-4 md:gap-6",
-  section: "mt-24 md:mt-36",
+  gutter: "gap-6",
 } as const;
 
 /* ── Layout ─────────────────────────────────────────────────────────────────────────────────────────────────────── */
 export const layout = {
-  /** Outer page column for media and grids (matches the other case studies, leaving room for the side nav). */
-  page: "mx-auto w-full max-w-[1056px] px-5 md:px-6",
-  /** Reading column for text. */
-  prose: "max-w-[680px]",
-  /** Rounded corner used by every card and figure. */
-  radius: "rounded-[16px]",
+  /** The Figma content column is 1046 px; 24 px padding either side. */
+  // Between 1380 and 1620 px the side-nav card sits in the left margin, so the column shifts right to clear it.
+  page: "mx-auto w-full max-w-[1094px] px-5 md:px-6 min-[1380px]:max-[1620px]:ml-[232px] min-[1380px]:max-[1620px]:max-w-[min(1094px,calc(100vw-264px))]",
 } as const;

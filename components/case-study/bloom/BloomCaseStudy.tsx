@@ -5,83 +5,106 @@ import BloomIcon, { type BloomIconName } from "@/components/icons/BloomIcons";
 import ContactFooter from "@/components/layout/ContactFooter";
 import SideNav from "@/components/case-study/SideNav";
 import {
-  audit,
-  behaviours,
   D,
-  img,
+  F,
+  difference,
   iterations,
-  meta,
+  missing,
   nav,
-  nextSteps,
-  paths,
-  personas,
-  principles,
+  next,
+  opportunity,
+  overview,
+  problem,
   reflections,
-  screenRules,
-  stats,
-  stop,
+  research,
+  solutionCaptions,
+  stepQuotes,
   tldr,
-  type BloomImg,
 } from "@/content/case-studies/bloom";
+import CharmScreen from "./CharmScreen";
+import HeroVideo from "./HeroVideo";
 import { layout, space, type } from "./tokens";
 
-/* ── Primitives ─────────────────────────────────────────────────────────────────────────────────────────────────
-   Every section is built from these, so type and spacing come from tokens.ts and never drift. */
+// Bloom case study, built from Harshita's "Case Study - Emotional Design" Figma frame and the comments on it.
+// Type, spacing and colour come from ./tokens.ts; icons from components/icons/BloomIcons.tsx.
 
-const Html = ({ html, className = "" }: { html: string; className?: string }) => (
-  <p className={className} dangerouslySetInnerHTML={{ __html: html }} />
-);
+/* ── Primitives ─────────────────────────────────────────────────────────────────────────────────────────────────── */
 
-function Section({ id, eyebrow, icon, title, children, className = "" }: { id: string; eyebrow: string; icon?: BloomIconName; title: string; children?: ReactNode; className?: string }) {
-  const headingId = `cs-${id}-title`;
+function Section({ id, eyebrow, center = false, children, className = "" }: { id: string; eyebrow?: string; center?: boolean; children: ReactNode; className?: string }) {
   return (
-    <section id={`cs-${id}`} aria-labelledby={headingId} className={`scroll-mt-[80px] ${space.section} ${className}`}>
-      <div className={layout.prose}>
-        <p className={`${type.eyebrow} flex items-center gap-2 text-[#0d6b76]`}>
-          {icon && <BloomIcon name={icon} size={22} className="text-[#111111]" />}
+    <section id={`cs-${id}`} aria-labelledby={eyebrow ? `cs-${id}-label` : undefined} className={`scroll-mt-[80px] ${space.section} ${className}`}>
+      {eyebrow && (
+        <p id={`cs-${id}-label`} className={`${type.eyebrow} ${center ? "text-center" : ""}`}>
           {eyebrow}
         </p>
-        <h2 id={headingId} className={`${type.title} ${space.eyebrowToTitle}`}>
-          {title}
-        </h2>
-      </div>
+      )}
       {children}
     </section>
   );
 }
 
-function Prose({ children }: { children: ReactNode }) {
-  return <div className={`${layout.prose} ${space.titleToBody} ${space.stack}`}>{children}</div>;
-}
-
-function Figure({ i, caption, sizes = "(min-width: 1056px) 1008px, 100vw", className = "", panel = true, priority = false }: { i: BloomImg; caption?: string; sizes?: string; className?: string; panel?: boolean; priority?: boolean }) {
+/** Pastel callout with a thought bubble, replacing Figma's black-bordered boxes. */
+function Thought({ children }: { children: ReactNode }) {
   return (
-    <figure className={className}>
-      <div className={`overflow-hidden ${layout.radius} ${panel ? "bg-[#f6f4ef]" : ""}`}>
-        <Image src={i.src} alt={i.alt} width={i.w} height={i.h} sizes={sizes} priority={priority} className="h-auto w-full" draggable={false} />
-      </div>
-      {caption && <figcaption className={`${type.caption} ${space.mediaToCaption}`} dangerouslySetInnerHTML={{ __html: caption }} />}
-    </figure>
-  );
-}
-
-function IconCard({ icon, title, children, tone = "warm" }: { icon: BloomIconName; title: string; children: ReactNode; tone?: "warm" | "teal" }) {
-  return (
-    <div className={`${layout.radius} ${space.cardPad} ${tone === "teal" ? "bg-[#e6f4f5]" : "bg-[#f6f4ef]"}`}>
-      <BloomIcon name={icon} size={48} className="text-[#111111]" tint={tone === "teal" ? "#ffffff" : "#cdeef3"} />
-      <h3 className={`${type.subtitle} mt-4`}>{title}</h3>
-      <div className={`${type.small} mt-2`}>{children}</div>
+    <div className="flex items-center gap-4 rounded-[12px] bg-[#e8f0ff] px-5 py-5 md:gap-6 md:px-8 md:py-6">
+      <BloomIcon name="thought" size={44} tint="#ffffff" className="text-[#1e1e1e]" />
+      <p className={type.quote}>{children}</p>
     </div>
   );
 }
 
-/* Decorative chips floating around the charm in the hero, echoing the overlays in the concept film. */
-const heroChips: { text: string; icon: BloomIconName; pos: string }[] = [
-  { text: "Can we talk?", icon: "chat", pos: "left-[6%] top-[22%]" },
-  { text: "Seen 2:14 AM", icon: "moon", pos: "right-[7%] top-[16%]" },
-  { text: "Memory from a year ago", icon: "memory", pos: "left-[9%] bottom-[18%]" },
-  { text: "Online now", icon: "pin", pos: "right-[10%] bottom-[24%]" },
-];
+function Caption({ children, className = "" }: { children: ReactNode; className?: string }) {
+  return <figcaption className={`${type.caption} ${space.mediaToCaption} ${className}`}>{children}</figcaption>;
+}
+
+/** The two cards under each iteration: what was wrong → what I changed. */
+function BeforeAfterNotes({ problem, change }: { problem: string; change: string }) {
+  return (
+    <div className="mx-auto mt-8 flex max-w-[560px] flex-col items-center gap-3 sm:flex-row sm:items-stretch sm:gap-4">
+      <div className="w-full rounded-[9px] border border-[#ddd] bg-[#fafafa] px-5 py-4 sm:w-[242px]">
+        <p className={`${type.eyebrow} !text-[12px]`}>What I saw</p>
+        <p className={`${type.note} mt-2 text-black`}>{problem}</p>
+      </div>
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img src={`${F}/right-arrow.svg`} alt="" width={14} height={14} className="rotate-90 self-center sm:rotate-0" />
+      <div className="w-full rounded-[9px] border border-[#00ba25] bg-[#fafafa] px-5 py-4 sm:w-[242px]">
+        <p className={`${type.eyebrow} !text-[12px] !text-[#327a27]`}>What I changed</p>
+        <p className={`${type.note} mt-2 text-[#327a27]`}>{change}</p>
+      </div>
+    </div>
+  );
+}
+
+/** "Structured breakup recovery apps": app icons orbiting the category, after Harshita's reference. */
+function RecoveryApps() {
+  const apps: { icon: BloomIconName; bg: string; x: number; y: number }[] = [
+    { icon: "heartMend", bg: "#f6c7d8", x: 12, y: 30 },
+    { icon: "moon", bg: "#d7ccff", x: 34, y: 8 },
+    { icon: "leaf", bg: "#c8eecf", x: 64, y: 8 },
+    { icon: "chat", bg: "#c4ecf1", x: 86, y: 30 },
+    { icon: "checkIn", bg: "#ffe3a8", x: 84, y: 72 },
+    { icon: "sparkle", bg: "#f6c7d8", x: 56, y: 90 },
+    { icon: "breath", bg: "#d7ccff", x: 22, y: 78 },
+  ];
+  return (
+    <div className="relative h-full w-full overflow-hidden bg-[linear-gradient(160deg,#eaf3ff,#cfe3ff)]">
+      <svg aria-hidden className="absolute inset-0 h-full w-full" viewBox="0 0 100 100" preserveAspectRatio="none">
+        <ellipse cx="50" cy="50" rx="37" ry="38" fill="none" stroke="#1e1e1e" strokeOpacity="0.35" strokeWidth="0.6" vectorEffect="non-scaling-stroke" />
+      </svg>
+      <p className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 whitespace-nowrap font-body text-[14px] font-semibold text-[#1e1e1e]">Recovery apps</p>
+      {apps.map((a) => (
+        <span
+          key={a.icon + a.x}
+          aria-hidden
+          className="absolute flex size-[38px] -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-[10px] border-2 border-[#1e1e1e] shadow-[2px_2px_0_#1e1e1e]"
+          style={{ left: `${a.x}%`, top: `${a.y}%`, background: a.bg }}
+        >
+          <BloomIcon name={a.icon} size={26} tint="transparent" className="text-[#1e1e1e]" />
+        </span>
+      ))}
+    </div>
+  );
+}
 
 /* ── Page ───────────────────────────────────────────────────────────────────────────────────────────────────── */
 
@@ -90,435 +113,294 @@ export default function BloomCaseStudy() {
     <main className="bg-white">
       <SideNav sections={nav.map((n) => ({ ...n, block: 0 }))} />
 
-      {/* Hero: purely visual; the title and summary follow in the overview, as on the other case studies. */}
-      <section aria-label="Bloom" className="relative h-[clamp(420px,52vw,700px)] w-full overflow-hidden bg-[linear-gradient(160deg,#eef8f8_0%,#cfeef1_45%,#9fd9e0_100%)]">
-        <Image src={`${D}/lilies.jpg`} alt="" fill sizes="100vw" priority className="object-cover opacity-20 mix-blend-multiply" />
-        <div aria-hidden className="absolute inset-0">
-          {heroChips.map((c) => (
-            <span
-              key={c.text}
-              className={`absolute hidden items-center gap-2 rounded-full bg-white/85 py-2 pl-2 pr-4 font-body text-[15px] font-medium text-[#111111] shadow-[0_8px_24px_rgba(7,26,31,0.12)] backdrop-blur md:flex ${c.pos}`}
-            >
-              <BloomIcon name={c.icon} size={26} className="text-[#111111]" />
-              {c.text}
-            </span>
-          ))}
-        </div>
-        <div className="absolute left-1/2 top-1/2 w-[clamp(240px,34vw,440px)] -translate-x-1/2 -translate-y-1/2 drop-shadow-[0_30px_50px_rgba(7,26,31,0.35)]">
-          <Image
-            src={`${D}/charm-prompt.png`}
-            alt="Bloom's round screen asking “What made you reach out?”, with the Bloom character peeking over a Pick What Fits button"
-            width={1016}
-            height={1016}
-            sizes="440px"
-            priority
-            className="h-auto w-full [clip-path:circle(43.2%_at_50%_47.4%)]"
-          />
-        </div>
+      {/* Hero: the Bloom film over Figma's cream → lilac → plum gradient. */}
+      <section aria-label="Bloom concept film" className="relative h-[clamp(320px,44.5vw,641px)] w-full overflow-hidden bg-[linear-gradient(180deg,#f8f5f0_0%,#e2ace6_45%,#2f0710_100%)]">
+        <HeroVideo src="/videos/case-studies/bloom/bloom-film.mp4" poster={`${D}/film-poster.jpg`} />
       </section>
 
       <div className={layout.page}>
         {/* Overview */}
-        <section id="cs-overview" aria-labelledby="cs-overview-title" className="scroll-mt-[80px] pt-16 md:pt-24">
-          <div className="grid gap-12 md:grid-cols-[minmax(0,1fr)_280px] md:gap-16">
-            <div>
-              <p className={`${type.eyebrow} flex items-center gap-2 text-[#0d6b76]`}>
-                <BloomIcon name="bloom" size={22} className="text-[#111111]" />
-                Bloom · Concept product
-              </p>
-              <h1 id="cs-overview-title" className={`${type.display} ${space.eyebrowToTitle} text-[#111111]`}>
-                A little space. <span className="text-[#0d6b76]">A little more you.</span>
-              </h1>
-              <p className={`${type.lead} mt-6 max-w-[640px] text-[#3d3d3d]`}>
-                A tiny companion that steps in when heartbreak makes you reach for your phone, and helps you pause, breathe and choose for yourself.
-              </p>
-              <Prose>
-                <Html
-                  className={type.body}
-                  html="After a breakup, the person you're trying to move on from is still one tap away. Old photos resurface, streaks ask to be kept alive, and a pin shows where they are tonight. <b>The urge to reach out is rarely a decision. It's a reflex.</b>"
-                />
-                <Html
-                  className={type.body}
-                  html="I designed Bloom, a round-screen charm with a character inside, to turn that reflex into a moment of choice. Built on the STOP mindfulness practice, it helps people <b>pause, notice what they're really reaching for, and pick what fits</b>, without ever telling them what to do."
-                />
-              </Prose>
-              <a
-                href="#cs-meet-bloom"
-                className="mt-8 inline-flex min-h-[44px] items-center gap-2 rounded-full bg-[#0d6b76] px-5 font-body text-[16px] font-semibold text-white transition-colors hover:bg-[#0a5560] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#0d6b76]"
-              >
-                Jump to the solution
-                <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden>
-                  <path d="M8 3v10M3.5 8.5L8 13l4.5-4.5" />
-                </svg>
-              </a>
-            </div>
-            <dl className="grid content-start gap-6 sm:grid-cols-2 md:grid-cols-1 md:pt-10">
-              {meta.map((m) => (
-                <div key={m.label} className="flex gap-3">
-                  <BloomIcon name={m.icon} size={28} className="mt-[2px] text-[#111111]" />
-                  <div>
-                    <dt className={`${type.eyebrow} text-[#5c5c5c]`}>{m.label}</dt>
-                    <dd className={`${type.small} mt-1`}>
-                      {m.lines.map((l) => (
-                        <span key={l} className="block">
-                          {l}
-                        </span>
-                      ))}
-                    </dd>
-                  </div>
+        <section id="cs-overview" aria-labelledby="cs-overview-title" className="scroll-mt-[80px] grid gap-10 pt-16 md:grid-cols-[minmax(0,565px)_279px] md:justify-between md:gap-12 md:pt-[140px]">
+          <div>
+            <h1 id="cs-overview-title" className={type.title}>
+              {overview.title}
+            </h1>
+            <p className={`${type.body} mt-4 max-w-[463px]`}>{overview.description}</p>
+            <a
+              href="#cs-tldr"
+              className="mt-8 inline-flex min-h-[28px] items-center rounded-[14px] bg-[#3a60fe] px-[17.5px] py-1 font-body text-[16px] font-medium leading-[19.2px] text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#3a60fe]"
+            >
+              Jump to Solution
+            </a>
+          </div>
+          <div className="font-body text-[18px] leading-[25.2px] text-black md:pt-[7px]">
+            <p className="font-bold">{overview.status}</p>
+            <dl className="mt-[14px] space-y-[14px]">
+              {overview.meta.map((m) => (
+                <div key={m.label}>
+                  <dt className="font-bold">{m.label}</dt>
+                  <dd className="mt-[2px]">{m.value}</dd>
                 </div>
               ))}
             </dl>
           </div>
-
-          {/* TL;DR */}
-          <h2 className="sr-only">Summary</h2>
-          <div className={`mt-16 grid md:mt-20 md:grid-cols-3 ${space.gutter}`}>
-            {tldr.map((t) => (
-              <IconCard key={t.label} icon={t.icon} title={t.label} tone="teal">
-                {t.body}
-              </IconCard>
-            ))}
-          </div>
         </section>
 
         {/* Problem */}
-        <Section id="problem" eyebrow="The problem" icon="heartMend" title="Technology makes staying connected easier, but letting go harder">
-          <Prose>
-            <p className={type.body}>
-              Heartbreak is common, and it hurts more than we tend to admit. But the moments that set people back are small and digital: a message read at 2 a.m., a streak about to expire, a memory that pops up uninvited.
-            </p>
-          </Prose>
-          <div className={`${space.textToMedia} grid md:grid-cols-[minmax(0,1fr)_minmax(0,1.25fr)] ${space.gutter}`}>
-            <div className={`grid ${space.gutter}`}>
-              {stats.map((s) => (
-                <div key={s.n} className={`${layout.radius} ${space.cardPad} bg-[#e6f4f5]`}>
-                  <p className={`${type.stat} text-[#0d6b76]`}>{s.n}</p>
-                  <p className={`${type.small} mt-3`}>{s.label}</p>
-                </div>
-              ))}
-            </div>
-            <Figure
-              i={img("letting-go.jpg", 2000, 1333, "A woman holding a small yellow flower while another person's hand reaches across the frame")}
-              caption="Letting go is rarely one moment. It's hundreds of small ones."
-              sizes="(min-width: 768px) 580px, 100vw"
-              panel={false}
+        <Section id="problem" eyebrow="Problem">
+          <h2 className={`${type.heading} ${space.eyebrowToHeading}`}>{problem.heading}</h2>
+          <div className={`relative ${space.headingToMedia} aspect-[1166/427] w-full overflow-hidden rounded-[24px] border border-black`}>
+            <Image
+              src={`${D}/letting-go.jpg`}
+              alt="A woman holds a small yellow flower while another person's hand reaches across the frame"
+              fill
+              sizes="(min-width: 1094px) 1046px, 100vw"
+              className="object-cover"
             />
           </div>
-        </Section>
-
-        {/* People */}
-        <Section id="people" eyebrow="Research" icon="people" title="Five affective personas, one shared moment">
-          <Prose>
-            <Html
-              className={type.body}
-              html="I built affective personas around how people <i>feel</i> after a relationship ends, not just who they are: Maya, Alex, Jordan, Sam and Taylor. Their stories differ, but they share one fragile moment, <b>the late-night urge to check, scroll or text, when emotion moves faster than judgment.</b>"
-            />
-          </Prose>
-          <ul className={`${space.textToMedia} flex flex-wrap gap-3`} aria-label="Coping behaviours shared across personas">
-            {behaviours.map((b) => (
-              <li key={b.label} className="flex items-center gap-2 rounded-full bg-[#f6f4ef] py-2 pl-2 pr-4 font-body text-[15px] font-medium text-[#111111]">
-                <BloomIcon name={b.icon} size={26} className="text-[#111111]" />
-                {b.label}
-              </li>
-            ))}
-          </ul>
-          <div className={`mt-8 grid md:grid-cols-2 ${space.gutter}`}>
-            {personas.map((p) => (
-              <Figure
-                key={p.name}
-                i={p.image}
-                caption={`<b>${p.name}</b> · ${p.context} · “${p.quote}”`}
-                sizes="(min-width: 768px) 520px, 100vw"
-              />
-            ))}
-          </div>
-        </Section>
-
-        {/* Audit */}
-        <Section id="audit" eyebrow="Audit" icon="observe" title="The apps we use every day weren't designed for goodbyes">
-          <Prose>
-            <p className={type.body}>
-              I audited Snapchat, where many of these moments happen, and found three features that assume every connection is a happy one. For each, I sketched a small change that gives people distance without forcing a final decision.
-            </p>
-          </Prose>
-          <ol className={`${space.textToMedia} grid md:grid-cols-3 ${space.gutter}`}>
-            {audit.map((a) => (
-              <li key={a.title} className={`${layout.radius} flex flex-col bg-[#f6f4ef] p-6 md:p-8`}>
-                <div className="mx-auto w-[min(220px,70%)] overflow-hidden rounded-[22px] shadow-[0_12px_30px_rgba(0,0,0,0.12)]">
-                  <Image src={a.image.src} alt={a.image.alt} width={a.image.w} height={a.image.h} sizes="220px" className="h-auto w-full" />
-                </div>
-                <h3 className={`${type.subtitle} mt-6 flex items-center gap-2`}>
-                  <BloomIcon name={a.icon} size={30} className="text-[#111111]" />
-                  {a.title}
-                </h3>
-                <p className={`${type.small} mt-2`}>{a.problem}</p>
-                <p className={`${type.small} mt-4 border-t border-[#dcd8cc] pt-4`}>
-                  <span className="font-semibold text-[#0d6b76]">Idea: </span>
-                  {a.idea}
-                </p>
-              </li>
-            ))}
-          </ol>
-
-          <div className={`mt-16 grid items-start md:mt-20 md:grid-cols-2 ${space.gutter}`}>
-            <div className={layout.prose}>
-              <h3 className={type.subtitle}>And the alternatives miss the moment</h3>
-              <p className={`${type.body} mt-4`}>
-                An AI chat can listen, but it waits to be opened and asks you to find the words. Blocker apps stop the action, but not the feeling underneath it.{" "}
-                <b className="font-semibold text-[#111111]">Nothing met people in the moment of the urge, with warmth, and then got out of the way.</b>
-              </p>
-            </div>
-            <div className={`grid grid-cols-2 ${space.gutter}`}>
-              <Figure i={img("ai-chat.jpg", 1200, 1200, "A blank AI chat input that says Message ChatGPT")} caption="AI chat waits to be opened." sizes="260px" panel={false} />
-              <Figure i={img("blocker-app.jpg", 735, 833, "A screen-time app with cartoon blob characters and the line It's not a blocker")} caption="Blockers stop the action, not the feeling." sizes="260px" panel={false} />
-            </div>
-          </div>
-        </Section>
-
-        {/* Principles */}
-        <section id="cs-principles" aria-labelledby="cs-principles-title" className={`scroll-mt-[80px] ${space.section}`}>
-          <div className={`${layout.radius} bg-[#e6f4f5] px-6 py-12 text-center md:px-16 md:py-20`}>
-            <p className={`${type.eyebrow} text-[#0d6b76]`}>How might we</p>
-            <p className={`${type.quote} mx-auto mt-4 max-w-[820px] text-[#111111]`}>
-              …create a little space between the urge and the decision, so people can choose for themselves?
-            </p>
-          </div>
-          <h2 id="cs-principles-title" className={`${type.title} mt-16 md:mt-20`}>
-            Four principles guided every screen
-          </h2>
-          <div className={`mt-8 grid sm:grid-cols-2 lg:grid-cols-4 ${space.gutter}`}>
-            {principles.map((p) => (
-              <IconCard key={p.title} icon={p.icon} title={p.title}>
-                {p.body}
-              </IconCard>
-            ))}
-          </div>
-        </section>
-
-        {/* Meet Bloom */}
-        <Section id="meet-bloom" eyebrow="The solution" icon="bloom" title="Meet Bloom, a small friend for big feelings">
-          <Prose>
-            <Html
-              className={type.body}
-              html="Bloom lives on a small round screen you keep close. When the urge hits, <b>you tap Bloom</b>. It wakes up, takes you through a short pause based on STOP, a mindfulness practice for difficult moments, and then hands the decision back to you."
-            />
-          </Prose>
-          <ol className={`${space.textToMedia} grid sm:grid-cols-2 lg:grid-cols-4 ${space.gutter}`} aria-label="The STOP practice">
-            {stop.map((s) => (
-              <li key={s.letter} className={`${layout.radius} relative overflow-hidden bg-[#071a1f] p-6 md:p-8`}>
-                <span aria-hidden className="pointer-events-none absolute -right-2 -top-6 font-display text-[120px] leading-none text-[#9be7f1]/10">
-                  {s.letter}
-                </span>
-                <BloomIcon name={s.icon} size={48} className="text-[#9be7f1]" tint="#123740" accent="#f37aa6" fill="#0b252b" />
-                <h3 className="mt-4 font-body text-[19px] font-semibold leading-[1.35] text-white md:text-[22px]">
-                  <span className="text-[#9be7f1]">{s.letter}</span> · {s.title}
-                </h3>
-                <p className="mt-2 font-body text-[15px] leading-[1.55] text-[#c9dde0] md:text-[16px]">{s.body}</p>
-              </li>
-            ))}
-          </ol>
-          <Figure
-            className="mt-8"
-            i={img("stop-journey.png", 1819, 2000, "A grid of 25 round screens showing Bloom, a fuzzy cyan character with pink limbs, across the STOP journey: greeting, idle, hopping, winking, pausing, breathing in and out, listening to questions, offering choices and resting")}
-            caption="Bloom across the STOP journey: 25 states, from a sleepy hello to “I'll be here.”"
-          />
-        </Section>
-
-        {/* Round screen */}
-        <Section id="round-screen" eyebrow="Interaction design" icon="grid" title="Designing for a 412 px circle">
-          <Prose>
-            <p className={type.body}>
-              A round screen loses its corners, and a person in a hard moment loses patience. I set strict layout rules, borrowing from watchOS and Wear OS, so every screen asks one thing and is easy to answer.
-            </p>
-          </Prose>
-          <div className={`${space.textToMedia} grid items-center md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] ${space.gutter}`}>
-            <ul className="space-y-4">
-              {screenRules.map((r) => (
-                <li key={r.rule} className={`flex items-start gap-4 ${layout.radius} bg-[#f6f4ef] p-4 md:p-5`}>
-                  <BloomIcon name={r.icon} size={32} className="text-[#111111]" />
-                  <span className={`${type.small} pt-1`}>{r.rule}</span>
-                </li>
-              ))}
-            </ul>
-            <Figure
-              i={img("three-paths.png", 1172, 858, "Round screen asking What would you like to do? with three equal buttons: Having second thoughts, Need to clear my head, Looking for a distraction")}
-              caption="Three paths, one button style, so Bloom never nudges toward one."
-              sizes="(min-width: 768px) 520px, 100vw"
-            />
-          </div>
-        </Section>
-
-        {/* Flows */}
-        <Section id="flows" eyebrow="The flows" icon="paths" title="From the urge to a choice that's yours">
-          <Prose>
-            <p className={type.body}>
-              Tap Bloom, breathe if you want to, answer up to two gentle prompts, then choose. Each path ends with an optional check-in, so Bloom can learn what helps without keeping score.
-            </p>
-          </Prose>
-          <Figure
-            className={space.textToMedia}
-            i={img("user-flow.png", 1230, 637, "User flow map. Urge to text leads to Tap Bloom, optional Breathe, two Talk prompts, then You choose. From there: Reach out leads to a check-in; Wait a little leads to What did you do instead; Do something else leads to activity suggestions. Double-tapping Bloom opens Patterns, and kept insights shape the next urge.")}
-            caption="The full map: three choices after the pause, plus patterns Bloom can share when asked."
-          />
-
-          <div className="mt-16 md:mt-20">
-            <h3 className={`${type.subtitle} flex items-center gap-2`}>
-              <BloomIcon name="breath" size={30} className="text-[#111111]" />
-              First, a pause
-            </h3>
-            <p className={`${type.body} mt-2 ${layout.prose}`}>Bloom wakes with two equal options. Breathing grows and shrinks with Bloom, and can be skipped with one tap.</p>
-            <Figure
-              className="mt-6"
-              i={img("flow-pause.png", 2400, 493, "Five round screens: How would you like to start? with Breathe and Talk, Let's take a moment to settle in, Breathe in, And out, and Take your time")}
-            />
-          </div>
-
-          {paths.map((p) => (
-            <div key={p.title} className={`mt-16 md:mt-20 ${p.tall ? "grid gap-8 md:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] md:gap-12" : ""}`}>
-              <div className={p.tall ? "md:sticky md:top-24 md:self-start" : ""}>
-                <p className={`${type.eyebrow} text-[#5c5c5c]`}>{p.label}</p>
-                <h3 className={`${type.subtitle} mt-2 flex items-center gap-2`}>
-                  <BloomIcon name={p.icon} size={30} className="text-[#111111]" />
-                  {p.title}
-                </h3>
-                <p className={`${type.body} mt-2 ${layout.prose}`}>{p.body}</p>
+          <div className="mt-12 grid items-end gap-10 md:grid-cols-[299px_1fr_1fr] md:gap-12 md:pl-4">
+            <p className="font-body text-[30px] font-semibold leading-[1.2] tracking-[-0.011em] text-black md:text-[36px]">{problem.lead}</p>
+            {problem.stats.map((s) => (
+              <div key={s.n}>
+                <p className={type.stat}>{s.n}</p>
+                <p className="mt-[6px] max-w-[288px] font-body text-[16px] leading-[22px] text-[#6a6a6a]">{s.label}</p>
               </div>
-              <Figure className={p.tall ? "" : "mt-6"} i={p.image} sizes={p.tall ? "(min-width: 768px) 620px, 100vw" : undefined} />
-            </div>
-          ))}
-        </Section>
-
-        {/* Patterns */}
-        <Section id="patterns" eyebrow="Awareness over time" icon="lattice" title="Noticing patterns, only with permission">
-          <Prose>
-            <Html
-              className={type.body}
-              html="After a few reflections, Bloom can show what has come up: a lattice of light settles into one circle per trigger, like <i>Old photos, came up 3 times, mostly late at night</i>. Nothing is kept without a yes."
-            />
-            <Html
-              className={type.body}
-              html="When the same trigger returns, <b>Bloom offers what helped last time</b>, and if someone still wants to reach out, gently reminds them how that felt before. It never suggests hiding or deleting anything."
-            />
-          </Prose>
-          <Figure
-            className={space.textToMedia}
-            i={img("flow-awareness.png", 2400, 558, "Five round screens: a lattice of dots, pastel circles for each trigger, a circle swelling when tapped, an orange circle reading Old photos, came up 3 times mostly late at night, and a purple circle reading Quiet evenings")}
-            caption="Patterns: one circle per thing, tap to open, swipe to move between them."
-          />
-          <Figure
-            className="mt-8"
-            i={img("flow-next-urge.png", 2400, 1068, "Eleven round screens for the next urge: picking what reminded you, Bloom recognising old photos, suggesting a short walk that helped last time, and recalling that reaching out felt unsettling, with Reach Out and Wait a Little as equal choices")}
-            caption="The next urge: Bloom remembers what helped, and lets the person decide again."
-          />
-        </Section>
-
-        {/* Iterations */}
-        <Section id="iterations" eyebrow="Iterations" icon="bulb" title="What changed along the way">
-          <Prose>
-            <p className={type.body}>Watching people try early versions showed where Bloom was asking for too much effort, or not explaining itself.</p>
-          </Prose>
-          <Figure
-            className={space.textToMedia}
-            i={img("iteration-early-prompts.png", 940, 480, "Two early round screens: What's on your mind? with a Pick What Fits button, and What made you reach out? with an arc picker, mic and Select")}
-            caption="Early prompts: a button stood between the question and its answers."
-            sizes="(min-width: 768px) 760px, 100vw"
-          />
-          <ul className={`mt-8 grid md:grid-cols-3 ${space.gutter}`}>
-            {iterations.map((it) => (
-              <li key={it.before} className={`${layout.radius} ${space.cardPad} bg-[#f6f4ef]`}>
-                <BloomIcon name={it.icon} size={48} className="text-[#111111]" />
-                <p className={`${type.eyebrow} mt-4 text-[#5c5c5c]`}>What I saw</p>
-                <p className={`${type.small} mt-1`}>{it.before}</p>
-                <p className={`${type.eyebrow} mt-4 text-[#0d6b76]`}>What changed</p>
-                <p className={`${type.small} mt-1`}>{it.after}</p>
-              </li>
             ))}
-          </ul>
-          <div className={`mt-16 grid items-start md:mt-20 md:grid-cols-2 ${space.gutter}`}>
-            <div>
-              <h3 className={`${type.subtitle} flex items-center gap-2`}>
-                <BloomIcon name="tap" size={30} className="text-[#111111]" />
-                A hello, a tap, a little space
-              </h3>
-              <p className={`${type.body} mt-2`}>
-                The first meeting now teaches Bloom by doing: a small hello, one tap, a first guided pause, and a gentle goodbye. It takes about a minute, plus as long as the person wants to reflect.
-              </p>
-              <h3 className={`${type.subtitle} mt-10 flex items-center gap-2`}>
-                <BloomIcon name="sparkle" size={30} className="text-[#111111]" />
-                Testing personality, not just usability
-              </h3>
-              <p className={`${type.body} mt-2`}>
-                Bloom only works if it feels like a friend. I built a web prototype people could try remotely, then asked them to rate whether Bloom had a distinct personality and which moment felt most like Bloom.
-              </p>
-            </div>
-            <div className={`grid grid-cols-2 ${space.gutter}`}>
-              <Figure
-                i={img("intro-storyboard.png", 1350, 2000, "Storyboard for Bloom's first meeting in twelve frames: a small hello, who Bloom is, what Bloom does, your first tap, then stop, breathe in, breathe out, observe, choose, a small next step, a gentle close, and back to your day")}
-                caption="Onboarding storyboard."
-                sizes="(min-width: 768px) 260px, 50vw"
-              />
-              <Figure
-                i={img("personality-tester.png", 1432, 2400, "Grid of web prototype screens on a cream background, with Bloom on a dark card and headings like Hi, I'm Bloom, Breathe with me, What would help now? and How did Bloom feel?")}
-                caption="Web personality prototype."
-                sizes="(min-width: 768px) 260px, 50vw"
-              />
-            </div>
           </div>
         </Section>
 
-        {/* Film */}
-        <Section id="film" eyebrow="Concept film" icon="film" title="Introducing Bloom">
-          <Prose>
-            <p className={type.body}>A one-minute film that moves from the scale of heartbreak to Bloom’s first hello, and shows the product doing what it does best: making a little space.</p>
-          </Prose>
-          <figure className={space.textToMedia}>
-            <div className={`overflow-hidden ${layout.radius} bg-[#071a1f]`}>
-              {/* Controls instead of autoplay: the film has sound, and people should choose when motion starts. */}
-              <video src="/videos/case-studies/bloom/bloom-film.mp4" poster={`${D}/film-poster.jpg`} controls preload="none" playsInline className="block aspect-video h-auto w-full" aria-describedby="cs-film-caption">
-                Your browser can’t play this video.
-              </video>
+        {/* What difference did we make? */}
+        <Section id="difference" eyebrow="What difference did we make?">
+          <ul className={`mt-6 grid md:grid-cols-3 ${space.gutter}`}>
+            {difference.map((d) => (
+              <li key={d.title} className="flex items-end justify-center gap-4 rounded-[8px] border border-[rgba(0,0,0,0.12)] bg-[#f8f8f8] px-4 py-10">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src={`${F}/arrow-down-1.svg`}
+                  alt={d.arrow === "up" ? "Increase:" : "Decrease:"}
+                  width={27}
+                  height={88}
+                  className="h-[88px] w-[27px] shrink-0"
+                  style={{ transform: `${d.arrow === "up" ? "scaleY(-1) " : ""}rotate(${d.tilt}deg)` }}
+                />
+                <div className="font-body font-medium">
+                  <h3 className="text-[22px] leading-[24px] text-[#393f5e] md:text-[24px]">{d.title}</h3>
+                  <p className="mt-1 w-[234px] max-w-full text-[16px] leading-[1.5] tracking-[-0.022em] text-[#1e1e1e]">{d.body}</p>
+                </div>
+              </li>
+            ))}
+          </ul>
+        </Section>
+
+        {/* Opportunity */}
+        <Section id="opportunity" eyebrow="Opportunity" className="md:!mt-[120px]">
+          <h2 className={`${type.heading} ${space.eyebrowToHeading} !text-[rgba(0,0,0,0.8)]`}>{opportunity}</h2>
+        </Section>
+
+        {/* TL;DR + solution */}
+        <Section id="tldr" eyebrow="TL;DR">
+          <div className="mt-4">
+            <Thought>{tldr.thought}</Thought>
+          </div>
+          <h2 className={`${type.heading} mt-6 !text-[rgba(0,0,0,0.8)]`}>{tldr.intro}</h2>
+          <p className={`${type.body} mt-2 !text-[rgba(0,0,0,0.8)]`}>{tldr.grounding}</p>
+
+          {/* Breathe → Reflect → Choose, with tester quotes on hover or focus. */}
+          <figure className={space.headingToMedia}>
+            <div className="relative overflow-hidden rounded-[8px]">
+              <Image
+                src={`${F}/breathe-reflect-choose.png`}
+                alt="Three round Bloom screens on a dark background: Breathe in, What was happening when you started having second thoughts?, and What would you like to do?, labelled Breathe, Reflect and Choose"
+                width={2092}
+                height={790}
+                sizes="(min-width: 1094px) 1046px, 100vw"
+                className="h-auto w-full"
+              />
+              {stepQuotes.map((q, i) => (
+                <div key={q.step} className="group absolute top-[22%] h-[62%] w-[17%] -translate-x-1/2" style={{ left: q.left }}>
+                  <button
+                    type="button"
+                    aria-describedby={`cs-quote-${i}`}
+                    className="h-full w-full cursor-help rounded-full focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#8fe6f3]"
+                  >
+                    <span className="sr-only">{q.step}: what testers said</span>
+                  </button>
+                  <span
+                    id={`cs-quote-${i}`}
+                    role="tooltip"
+                    className="pointer-events-none absolute bottom-[calc(100%-8px)] left-1/2 z-10 w-[220px] -translate-x-1/2 rounded-[12px] bg-white px-4 py-3 font-body text-[14px] italic leading-[1.45] text-[#1e1e1e] opacity-0 shadow-[0_10px_30px_rgba(0,0,0,0.3)] transition-opacity group-focus-within:opacity-100 group-hover:opacity-100 motion-reduce:transition-none max-md:hidden"
+                  >
+                    {q.quote}
+                  </span>
+                </div>
+              ))}
             </div>
-            <figcaption id="cs-film-caption" className={`${type.caption} ${space.mediaToCaption}`}>
-              Concept film, 1 min: the scale of heartbreak → introducing Bloom → the product → reflection. Contains sound.
-            </figcaption>
+            <Caption>{solutionCaptions.banner}</Caption>
+          </figure>
+
+          <div className="mt-10 grid gap-10 md:grid-cols-2 md:gap-[136px]">
+            <figure>
+              <Image
+                src={`${F}/two-ways.png`}
+                alt="Bloom's round screen asking What would you like to do?, with Having second thoughts, Need to clear my head and Looking for a distraction, over a soft blurred flower"
+                width={910}
+                height={934}
+                sizes="(min-width: 768px) 455px, 100vw"
+                className="mx-auto h-auto w-full max-w-[455px]"
+              />
+              <Caption className="max-w-[430px]">{solutionCaptions.twoWays}</Caption>
+            </figure>
+            <figure>
+              {/* Subtle gradient blur behind the screen, as asked in Figma. */}
+              <div className="relative mx-auto flex aspect-[455/467] w-full max-w-[455px] items-center justify-center overflow-hidden rounded-[16px] bg-[#f7f9ff]">
+                <div aria-hidden className="absolute left-[8%] top-[12%] size-[55%] rounded-full bg-[#c4ecf1] opacity-70 blur-[60px]" />
+                <div aria-hidden className="absolute bottom-[8%] right-[6%] size-[50%] rounded-full bg-[#e2ace6] opacity-60 blur-[60px]" />
+                <div aria-hidden className="absolute bottom-[20%] left-[20%] size-[35%] rounded-full bg-[#ffe3a8] opacity-50 blur-[50px]" />
+                <Image
+                  src={`${F}/call-a-friend.png`}
+                  alt="Bloom's round screen asking What would feel supportive tonight?, suggesting Call a friend, with position dots, a mic button and Select"
+                  width={572}
+                  height={518}
+                  sizes="(min-width: 768px) 286px, 63vw"
+                  className="relative h-auto w-[63%] mix-blend-multiply"
+                />
+              </div>
+              <Caption className="max-w-[430px]">{solutionCaptions.activities}</Caption>
+            </figure>
+          </div>
+
+          {/* TODO(Harshita): swap these stills for the recording of how reflection looks (Figma comment). */}
+          <figure className="mt-10">
+            <div
+              className="flex flex-col items-center justify-center gap-4 rounded-[8px] px-6 py-10 sm:flex-row md:min-h-[425px] md:gap-8"
+              style={{ background: "radial-gradient(ellipse at 50% 50%, #0d2e33 0%, #081d21 30%, #000 100%)" }}
+            >
+              {[
+                { src: "awareness-lattice.png", alt: "A lattice of dots of light on the round screen" },
+                { src: "awareness-resting.png", alt: "The lattice settles into pastel circles, one for each trigger, around Bloom" },
+                { src: "awareness-open.png", alt: "An orange circle opened to read: Old photos, came up 3 times, mostly late at night" },
+              ].map((s, i) => (
+                <div key={s.src} className="flex items-center gap-4 md:gap-8">
+                  {i > 0 && (
+                    <svg aria-hidden width="28" height="14" viewBox="0 0 28 14" fill="none" stroke="#8fe6f3" strokeWidth="1.6" strokeLinecap="round" className="max-sm:rotate-90">
+                      <path d="M1 7h25M20 1l6 6-6 6" />
+                    </svg>
+                  )}
+                  <Image src={`${F}/${s.src}`} alt={s.alt} width={436} height={436} sizes="240px" className="h-auto w-[200px] [clip-path:circle(47.5%_at_50%_50%)] md:w-[240px]" />
+                </div>
+              ))}
+            </div>
+            <Caption>{solutionCaptions.checkIns}</Caption>
           </figure>
         </Section>
 
-        {/* Reflections */}
-        <Section id="reflections" eyebrow="Reflections" icon="heartMend" title="What Bloom taught me">
-          <div className={`${space.textToMedia} grid md:grid-cols-3 ${space.gutter}`}>
-            {reflections.map((r) => (
-              <IconCard key={r.title} icon={r.icon} title={r.title}>
-                {r.body}
-              </IconCard>
+        {/* Research */}
+        <Section id="research" eyebrow="Research">
+          <h2 className="sr-only">Research findings</h2>
+          <ul className="mt-8 flex flex-col gap-4 md:relative md:mt-[38px] md:block md:h-[423px]">
+            {research.notes.map((n, i) => (
+              <li
+                key={n.title}
+                className={`rounded-[8px] border border-[rgba(0,0,0,0.12)] bg-[#ffeb9c] px-6 py-3 text-[#1e1e1e] md:absolute ${
+                  ["md:left-[214px] md:top-[32px] md:w-[342px]", "md:left-[582px] md:top-[123px] md:w-[348px]", "md:left-[116px] md:top-[228px] md:w-[430px]"][i]
+                }`}
+              >
+                <h3 className="font-body text-[22px] font-bold leading-[1.15] tracking-[-0.022em] md:text-[24px]">{n.title}</h3>
+                <p className="mt-1 font-body text-[16px] leading-[1.6] tracking-[-0.02em] text-[#292a27]">{n.body}</p>
+              </li>
             ))}
-          </div>
-          <div className={`mt-12 ${layout.prose}`}>
-            <h3 className={type.subtitle}>What’s next</h3>
-            <ul className={`${type.body} mt-4 space-y-3`}>
-              {nextSteps.map((n) => (
-                <li key={n} className="flex gap-3">
-                  <BloomIcon name="leaf" size={24} className="mt-[3px] text-[#111111]" />
-                  <span>{n}</span>
-                </li>
+          </ul>
+          <p className={`${type.caption} mt-6`}>{research.methods}</p>
+        </Section>
+
+        {/* What was missing */}
+        <Section id="missing" eyebrow="What was missing in the current solutions?" center>
+          <h2 className="sr-only">What was missing in the current solutions</h2>
+          <ul className={`mx-auto mt-6 grid max-w-[960px] sm:grid-cols-2 md:grid-cols-3 ${space.gutter}`}>
+            {missing.map((m) => (
+              <li key={m.title} className="flex flex-col rounded-[8px] border border-[rgba(0,0,0,0.12)] bg-[#f8f8f8] p-5 md:p-6">
+                <div className="relative aspect-[239/198] w-full overflow-hidden">
+                  {m.visual === "apps" ? (
+                    <RecoveryApps />
+                  ) : (
+                    <Image
+                      src={m.visual === "blocker" ? `${D}/blocker-app.jpg` : `${D}/ai-chat.jpg`}
+                      alt={m.visual === "blocker" ? "A screen-time app with cartoon blob characters and the line It's not a blocker" : "A blank AI chat box reading Message ChatGPT"}
+                      fill
+                      sizes="(min-width: 768px) 280px, 100vw"
+                      className="object-cover"
+                    />
+                  )}
+                </div>
+                <h3 className={`${type.subheading} mt-4`}>{m.title}</h3>
+                <p className="mt-1 font-body text-[14px] leading-[20px] tracking-[-0.011em] text-[#d61f1f]">{m.gap}</p>
+              </li>
+            ))}
+          </ul>
+        </Section>
+
+        {/* Iterations */}
+        {iterations.map((it) => (
+          <section key={it.id} id={`cs-${it.id}`} aria-labelledby={`cs-${it.id}-title`} className={`scroll-mt-[80px] ${space.section}`}>
+            <h2 id={`cs-${it.id}-title`} className="font-body text-[22px] font-semibold leading-[32px] text-black md:text-[24px]">
+              {it.title}
+            </h2>
+            {it.callout && (
+              <div className="mt-6">
+                <Thought>
+                  {it.callout.text}
+                  {"cite" in it.callout && it.callout.cite && (
+                    <>
+                      {" "}
+                      <a href={it.callout.cite.href} target="_blank" rel="noopener noreferrer" className="underline underline-offset-2 hover:text-[#3a60fe] focus-visible:outline-2 focus-visible:outline-[#3a60fe]">
+                        {it.callout.cite.label}
+                        <span className="sr-only"> (opens in a new tab)</span>
+                      </a>
+                    </>
+                  )}
+                </Thought>
+              </div>
+            )}
+            <div className="mt-6 grid gap-10 bg-[#f8f8f8] px-6 py-10 sm:grid-cols-2 md:px-16">
+              {[
+                { key: "before", label: "Before", screen: it.before, quote: it.quotes?.[0] },
+                { key: "after", label: "After", screen: it.after, quote: it.quotes?.[1] },
+              ].map((s) => (
+                <div key={s.key} className="flex flex-col items-center text-center">
+                  {s.quote && <p className="mb-6 max-w-[300px] font-body text-[14px] font-medium italic leading-[19.5px] text-black">{s.quote}</p>}
+                  <p className={`${type.eyebrow} mb-4 ${s.key === "after" ? "!text-[#327a27]" : ""}`}>{s.label}</p>
+                  <CharmScreen screen={s.screen} label={s.label} />
+                </div>
               ))}
-            </ul>
+            </div>
+            <BeforeAfterNotes problem={it.problem} change={it.change} />
+          </section>
+        ))}
+
+        {/* Reflections */}
+        <Section id="reflections" eyebrow="Reflections">
+          <h2 className="sr-only">Reflections</h2>
+          <div className="mt-[30px] space-y-2">
+            {reflections.map((r) => (
+              <p key={r.lead} className="font-body text-[16px] leading-[1.5] tracking-[-0.022em] text-[#1e1e1e] md:text-[18px]">
+                <b className="font-bold">{r.lead}</b> <span className="font-medium">{r.rest}</span>
+              </p>
+            ))}
           </div>
         </Section>
       </div>
 
       {/* Next story */}
-      <section aria-labelledby="cs-next-title" className="mx-auto mt-24 flex flex-col items-center px-5 md:mt-36">
-        <h2 id="cs-next-title" className={`${type.subtitle} text-center`}>
-          Psst, you&apos;ve reached the end…how about another story?
+      <section aria-labelledby="cs-next-title" className="mx-auto mt-20 flex flex-col items-center px-5 md:mt-[80px]">
+        <h2 id="cs-next-title" className="text-center font-body text-[20px] font-semibold leading-[28.8px] text-black md:text-[24px]">
+          {next.heading}
         </h2>
-        <Link href="/soakmaster" className="group mt-8 block w-full max-w-[555px] rounded-[16px] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#0d6b76] md:mt-9">
-          <div className="overflow-hidden rounded-[16px]">
-            <Image src="/images/case-studies/saciva/next-story.png" alt="" width={1600} height={821} sizes="555px" className="h-auto w-full transition-transform duration-500 group-hover:scale-[1.02] motion-reduce:transition-none" />
+        <Link href={next.href} className="group mt-9 block w-full max-w-[555px] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#3a60fe]">
+          <div className="overflow-hidden rounded-[8px]">
+            <Image src={next.image.src} alt="" width={next.image.w} height={next.image.h} sizes="555px" className="h-auto w-full transition-transform duration-500 group-hover:scale-[1.02] motion-reduce:transition-none" />
           </div>
-          <p className="mt-3 font-body text-[16px] font-semibold leading-[1.4] text-[#111111]">Driving team productivity with a dashboard that cut soak test time by 81%</p>
-          <p className={`${type.caption} mt-1`}>Product Strategy · Enterprise Product</p>
+          <p className="mt-2 font-body text-[16px] font-semibold leading-[1.4] text-black">{next.title}</p>
+          <p className="mt-2 font-body text-[14px] text-[#6e6e6e]">{next.tags}</p>
         </Link>
       </section>
       <ContactFooter />

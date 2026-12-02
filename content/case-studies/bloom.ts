@@ -1,190 +1,152 @@
-import type { BloomIconName } from "@/components/icons/BloomIcons";
-
-// Content for the Bloom case study (app/bloom). Layout lives in components/case-study/bloom/BloomCaseStudy.tsx.
-// Text fields accept simple inline HTML (<b>, <i>).
+// Content for the Bloom case study (app/bloom), from Harshita's "Case Study - Emotional Design" Figma frame.
+// Layout lives in components/case-study/bloom/BloomCaseStudy.tsx.
 
 export const D = "/images/case-studies/bloom";
-export const img = (file: string, w: number, h: number, alt: string) => ({ src: `${D}/${file}`, w, h, alt });
-export type BloomImg = ReturnType<typeof img>;
+export const F = `${D}/figma`;
 
 export const nav = [
   { id: "overview", label: "Overview" },
-  { id: "problem", label: "The problem" },
-  { id: "people", label: "Who it's for" },
-  { id: "audit", label: "Where apps fall short" },
-  { id: "principles", label: "Design principles" },
-  { id: "meet-bloom", label: "Meet Bloom" },
-  { id: "round-screen", label: "Designing for a circle" },
-  { id: "flows", label: "The flows" },
-  { id: "patterns", label: "Noticing patterns" },
-  { id: "iterations", label: "Iterations" },
-  { id: "film", label: "Concept film" },
+  { id: "problem", label: "Problem" },
+  { id: "difference", label: "What difference did we make?" },
+  { id: "opportunity", label: "Opportunity" },
+  { id: "tldr", label: "TL;DR" },
+  { id: "research", label: "Research" },
+  { id: "missing", label: "What was missing" },
+  { id: "good-friction", label: "Introducing good friction" },
+  { id: "check-in-fatigue", label: "Reducing check-in fatigue" },
+  { id: "ai-dependence", label: "Reducing dependence on AI" },
   { id: "reflections", label: "Reflections" },
 ];
 
-// TODO(Harshita): confirm role, timeline and team; these were inferred from the Figma file.
-export const meta: { label: string; icon: BloomIconName; lines: string[] }[] = [
-  { label: "Role", icon: "sparkle", lines: ["Product designer: research, interaction design, character, motion and prototyping"] },
-  { label: "Platform", icon: "charm", lines: ["412 px round-screen charm", "Web prototype for testing"] },
-  { label: "Timeline", icon: "checkIn", lines: ["Fall 2026"] },
-  { label: "Focus", icon: "heartMend", lines: ["Emotional wellbeing", "Character-led interaction"] },
+export const overview = {
+  title: "Bloom",
+  description:
+    "A physical-digital charm with a small, playful character that supports reflection and rediscovery after heartbreak. Guided pauses encourage intentional choices, and suggested activities help people explore interests and build a life beyond the relationship.",
+  status: "Working Prototype",
+  meta: [
+    { label: "Role", value: "Product Designer" },
+    { label: "Timeline", value: "3 Months" },
+    { label: "Team", value: "Self-directed" },
+  ],
+};
+
+export const problem = {
+  heading: "Have you ever felt torn between wanting someone back & knowing you needed to move on?",
+  lead: "Turns out you’re not alone...",
+  stats: [
+    { n: "64M", label: "Americans have experienced intimate partner violence or stalking." },
+    { n: "$5.6T", label: "Estimated lifetime costs of intimate partner violence in the US." },
+  ],
+};
+
+// `arrow` matches the hand-drawn arrows in Figma: down for less, up for more.
+export const difference = [
+  { title: "Mental Health Stigma", body: "Fewer work and school days disrupted by emotional distress.", arrow: "down" as const, tilt: -3.55 },
+  { title: "Social Participation", body: "Engagement in social activities and meaningful connections.", arrow: "up" as const, tilt: 5.12 },
+  { title: "Productivity Loss", body: "Fewer work and school days disrupted by emotional distress.", arrow: "down" as const, tilt: -4.27 },
 ];
 
-export const tldr: { label: string; icon: BloomIconName; body: string }[] = [
-  {
-    label: "Problem",
-    icon: "phoneUrge",
-    body: "After a breakup, the person you're moving on from is still one tap away, and the urge to reach out usually wins before you've had a chance to think.",
-  },
-  {
-    label: "Solution",
-    icon: "charm",
-    body: "Bloom, a round-screen companion you tap when the urge hits. It guides a short STOP pause, then offers three equally weighted paths so the choice stays yours.",
-  },
-  {
-    label: "Delivered",
-    icon: "sparkle",
-    body: "10 end-to-end flows, 25 character states across the STOP journey, an onboarding storyboard, a web prototype to test Bloom's personality, and a concept film.",
-  },
+export const opportunity = "How can we help people navigate heartbreak & build healthier, independent coping habits?";
+
+export const tldr = {
+  thought: "It's late at night, you're scrolling through old messages, and you find yourself wondering if leaving them was the right decision.",
+  intro: "Introducing Bloom: A physical-digital companion that encourages mindful pauses, intentional choices, and self-discovery.",
+  grounding: "Grounded in DBT (dialectical behaviour therapy), support is just a tap away.",
+};
+
+// Hover / focus a step on the Breathe → Reflect → Choose banner to read what testers said about it.
+// TODO(Harshita): replace with real quotes from user testing.
+export const stepQuotes = [
+  { step: "Breathe", left: "18%", quote: "Quote from user testing about breathing with Bloom." },
+  { step: "Reflect", left: "50%", quote: "Quote from user testing about reflecting." },
+  { step: "Choose", left: "82%", quote: "Quote from user testing about choosing what to do." },
 ];
 
-// TODO(Harshita): add the source for these figures (they come from the research behind the concept film).
-export const stats = [
-  { n: "3 in 4", label: "American adults have experienced being broken up with" },
-  { n: "43%+", label: "of breakups studied led to a significant decline in well-being" },
+export const solutionCaptions = {
+  banner: "Guided breathing and reflection help users pause and make intentional choices.",
+  twoWays: "Offers two ways to clear the mind: processing feelings or shifting focus.",
+  activities: "Personalized activities help users rediscover interests and rebuild their identity.",
+  checkIns: "Emotional check-ins are visualised to help users recognize triggers and understand their emotional patterns.",
+};
+
+export const research = {
+  notes: [
+    { title: "Digital platforms make it harder to move on", body: "Old conversations, shared memories and social updates can trigger emotions that pull people back into the past." },
+    { title: "Recovery is not linear", body: "People experience shifting emotions of relief, loneliness, uncertainty and longing, even months after a breakup." },
+    { title: "People hesitate to seek support repeatedly", body: "Over time, reaching out to friends or therapists can feel burdensome, especially when people fear being judged or overwhelming others." },
+  ],
+  methods: "Interviews / Surveys / Secondary research via articles, other media",
+};
+
+export const missing = [
+  { title: "Digital boundaries (blocking, muting, no-contact tools)", gap: "Removing access doesn’t remove temptation.", visual: "blocker" as const },
+  { title: "Structured breakup recovery apps", gap: "Limited support for changing emotional needs.", visual: "apps" as const },
+  { title: "AI-based emotional support", gap: "Reassurance without fostering emotional independence.", visual: "ai" as const },
 ];
 
-export const personas = [
-  {
-    name: "Maya",
-    context: "Recovering from an emotionally abusive relationship",
-    quote: "I know leaving was the right decision, but I still miss them.",
-    image: img("persona-maya.png", 1480, 840, "Persona card for Maya, 25: recently left an emotionally abusive relationship. Pain points: urge to reconnect, re-reading old messages, self-doubt, loneliness. Core need: emotional clarity and validation without judgment."),
-  },
-  {
-    name: "Alex",
-    context: "Ending a live-in relationship",
-    quote: "We broke up, but everything around me still reminds me of us.",
-    image: img("persona-alex.png", 1600, 800, "Persona card for Alex, 28: separated after four years but still sharing an apartment until the lease ends. Pain points: constant reminders, lack of privacy, feeling stuck. Core need: personal space and emotional boundaries."),
-  },
-];
+// A round-screen mockup, rendered in code (components/case-study/bloom/CharmScreen.tsx).
+export type Screen = {
+  question: string;
+  accent?: string;
+  buttons: { label: string; icon?: "send" | "wind" | "leaf"; kind: "primary" | "secondary" | "tertiary" }[];
+};
 
-export const behaviours: { icon: BloomIconName; label: string }[] = [
-  { icon: "chat", label: "Re-reading old messages" },
-  { icon: "phoneUrge", label: "Checking their social media" },
-  { icon: "heartMend", label: "Seeking reassurance" },
-  { icon: "moon", label: "Spiralling late at night" },
-];
+const threePaths: Screen = {
+  question: "What would you like to do?",
+  buttons: [
+    { label: "Having second thoughts", icon: "send", kind: "secondary" },
+    { label: "Need to clear my head", icon: "wind", kind: "secondary" },
+    { label: "Looking for a distraction", icon: "leaf", kind: "secondary" },
+  ],
+};
 
-export const audit: { icon: BloomIconName; title: string; problem: string; idea: string; image: BloomImg }[] = [
+// TODO(Harshita): the "before" screens are reconstructions from the iteration notes; swap in the real early screens.
+export const iterations = [
   {
-    icon: "flame",
-    title: "Streaks",
-    problem: "Streak reminders create urgency, so people feel pressure to keep interacting even when they want distance.",
-    idea: "Let people pause streak reminders without ending the streak.",
-    image: img("snap-streak.png", 436, 926, "Snapchat chat list with a streak about to expire and a Restore button highlighted"),
+    id: "good-friction",
+    title: "Introducing good friction",
+    callout: null,
+    quotes: ["“Sometimes I don't even know what I want to say. I just want to feel less lonely.”", "“Whenever I miss them, I usually put on a show or make plans with friends. It helps me get out of my own head.”"],
+    before: { question: "What would you like to do?", buttons: [{ label: "Reach Out", icon: "send", kind: "primary" }, { label: "Wait a Little", kind: "secondary" }, { label: "Something Else", kind: "tertiary" }] } as Screen,
+    after: threePaths,
+    problem: "Reaching out was the first and most prominent option, making it the easiest action to take.",
+    change: "I reversed the interaction hierarchy, making alternative activities easier to discover and reaching out a more deliberate choice without limiting user agency.",
   },
   {
-    icon: "pin",
-    title: "Location",
-    problem: "Having someone's location a tap away makes it easy to keep checking, even when it only creates more anxiety.",
-    idea: "Instead of hiding someone indefinitely, take a break from their location for 7 or 30 days.",
-    image: img("snap-location.png", 440, 924, "Snapchat map showing a friend's live location highlighted"),
+    id: "check-in-fatigue",
+    title: "Reducing check-in fatigue",
+    callout: { text: "5/6 users skipped every check-in after the first one." },
+    quotes: null,
+    before: { question: "How are you feeling now? Where do you notice it?", buttons: [{ label: "Pick What Fits", kind: "primary" }, { label: "Skip", kind: "tertiary" }] } as Screen,
+    after: { question: "Feeling a little lighter?", buttons: [{ label: "A Little", kind: "secondary" }, { label: "Not Really", kind: "secondary" }] } as Screen,
+    problem: "Users were presented with the same emotional check-in after each interaction, making reflection feel repetitive.",
+    change: "I introduced micro check-ins and gentle variability, reducing the effort required to reflect and varying prompts to accommodate different emotional states.",
   },
   {
-    icon: "memory",
-    title: "Memories",
-    problem: "Flashbacks assume memories are happy. After a breakup, an unexpected reminder can bring up feelings people weren't ready for.",
-    idea: "After dismissing one memory, hide others from the same period without deleting them.",
-    image: img("snap-memories.png", 436, 928, "Snapchat Memories showing two Friend Flashback cards"),
-  },
-];
-
-export const principles: { icon: BloomIconName; title: string; body: string }[] = [
-  { icon: "paths", title: "Offer, never nudge", body: "Every choice shares one button style, so staying with today is just as valid as reaching out." },
-  { icon: "breath", title: "Breathing is offered, not required", body: "Two equal ways in: breathe first, or go straight to talking about what's going on." },
-  { icon: "shieldHeart", title: "Remember only with a yes", body: "Bloom keeps an insight only when asked, and can forget it just as easily." },
-  { icon: "sparkle", title: "A friend, not a therapist", body: "Warmth and a little humour make a check-in feel like an invitation rather than a form." },
-];
-
-export const stop: { letter: string; icon: BloomIconName; title: string; body: string }[] = [
-  { letter: "S", icon: "pause", title: "Stop", body: "One tap wakes Bloom. \"Let's pause for a bit.\"" },
-  { letter: "T", icon: "breath", title: "Take a breath", body: "Bloom grows as you breathe in and shrinks as you breathe out." },
-  { letter: "O", icon: "observe", title: "Observe", body: "One gentle question at a time: what happened, and what you're feeling." },
-  { letter: "P", icon: "paths", title: "Proceed mindfully", body: "Pick what would help now. Every option is equally welcome." },
-];
-
-export const screenRules: { icon: BloomIconName; rule: string }[] = [
-  { icon: "grid", rule: "Everything sits inside a 5.2% safe margin of the circle" },
-  { icon: "sparkle", rule: "8 px rhythm: 8 between related lines, 20 from text to actions" },
-  { icon: "tap", rule: "62 px tap targets (above the 44 pt minimum)" },
-  { icon: "paths", rule: "At most two actions on any screen" },
-  { icon: "mic", rule: "Questions open on their choices, with voice, Select and Skip below" },
-];
-
-export const paths: { icon: BloomIconName; label: string; title: string; body: string; image: BloomImg; tall?: boolean }[] = [
-  {
-    icon: "thought",
-    label: "Path A",
-    title: "Having second thoughts",
-    body: "Bloom helps people see what set the urge off and what they're hoping for, mirrors it back without judging, then lets them decide. If they still reach out, Bloom checks in later to ask how it felt.",
-    image: img("flow-reach-out.png", 1762, 2400, "Reach Out flow on the round screen in four stages: observe what set it off, understand the intention, proceed mindfully with Do Something Else or Reach Out Anyway, and a later check-in asking how it felt"),
-    tall: true,
-  },
-  {
-    icon: "drift",
-    label: "Path B",
-    title: "Need to clear my head",
-    body: "A short noticing exercise: thoughts drift past as dots on a slow wave. Getting caught up is normal, so Bloom says so and invites you back to noticing.",
-    image: img("flow-notice-thoughts.png", 1404, 603, "Three round screens: Notice a thought, Watch thoughts drift by with dots on a wave, and Got caught up? That's okay"),
-  },
-  {
-    icon: "leaf",
-    label: "Path C",
-    title: "Looking for a distraction",
-    body: "Bloom suggests small things drawn from what the person enjoys and what helped before, like making tea or stepping outside, and offers to check in later.",
-    image: img("flow-activities.png", 1888, 603, "Four round screens: I've got a few ideas, Make Some Tea, Something Else, and Off you go with Check In Later or No Thanks"),
+    id: "ai-dependence",
+    title: "Reducing dependence on AI",
+    callout: {
+      text: "A study of 981 participants found that higher AI chatbot usage was associated with greater emotional dependence.",
+      cite: { label: "(Fang et al., 2025)", href: "https://arxiv.org/abs/2503.17473" },
+    },
+    quotes: null,
+    before: { question: "I think you should talk to them. Want help with what to say?", buttons: [{ label: "Show Me", kind: "primary" }, { label: "Not Now", kind: "tertiary" }] } as Screen,
+    after: { question: "Old photos came up 3 times, mostly late at night.", accent: "Notice a pattern?", buttons: [{ label: "Explore More", kind: "secondary" }, { label: "Leave It Here", kind: "secondary" }] } as Screen,
+    problem: "Explored Bloom as an AI companion that provided personalized emotional support, reassurance, and advice.",
+    change: "Designed Bloom to build self-awareness by helping users identify emotional triggers, recognize patterns, and understand what helps them feel better.",
   },
 ];
 
-export const iterations: { icon: BloomIconName; before: string; after: string }[] = [
-  {
-    icon: "tap",
-    before: "In early sessions people needed me to explain how to use Bloom; the screens alone didn't give enough context.",
-    after: "A guided first meeting: Bloom introduces itself, teaches the tap, and walks through one gentle pause before anything else.",
-  },
-  {
-    icon: "paths",
-    before: "A \"Pick What Fits\" button before every question added a step that didn't need to be there.",
-    after: "Questions now open straight on their choices, with voice, Select and Skip underneath.",
-  },
-  {
-    icon: "observe",
-    before: "It wasn't evident that people could swipe through the options.",
-    after: "Position dots under each choice, Bloom reading the option aloud, and a visible row of controls.",
-  },
+export const reflections = [
+  { lead: "The 412-pixel canvas forced decisions a desktop screen lets you defer.", rest: "I had to choose what mattered in each moment and let the rest wait." },
+  { lead: "Good design doesn’t always mean making every action effortless.", rest: "Sometimes, it means encouraging someone to consider a different path while keeping the choice theirs." },
+  { lead: "Affective personas reminded me that everyone feels differently.", rest: "I learned that the same experience can feel different for everyone, so the design needed to leave room for different emotions and needs." },
 ];
 
-export const reflections: { icon: BloomIconName; title: string; body: string }[] = [
-  {
-    icon: "heartMend",
-    title: "Restraint is a feature",
-    body: "Designing for vulnerable moments meant removing the streaks, scores and nudges I'd normally reach for to drive engagement. Success is someone putting Bloom down and getting on with their evening.",
-  },
-  {
-    icon: "charm",
-    title: "Small screens force honest priorities",
-    body: "One question, two actions and one character per screen made every word earn its place, and made the copy as important as the layout.",
-  },
-  {
-    icon: "sparkle",
-    title: "Personality earns permission",
-    body: "A tool asking how you feel can feel clinical. A small friend asking is an invitation. Getting Bloom's tone right mattered as much as the flows.",
-  },
-];
-
-export const nextSteps = [
-  "Test the full journey with people who are going through a breakup, not only with the personality prototype",
-  "Decide the hardware form: a wearable pendant, a desk object, or both",
-  "Finalise Bloom's illustration and motion set, including reduced-motion versions",
-];
+export const next = {
+  href: "/soakmaster",
+  heading: "Psst, you've reached the end…how about another story?",
+  image: { src: "/images/case-studies/saciva/next-story.png", w: 1600, h: 821 },
+  title: "Driving team productivity with a dashboard that cut soak test time by 81%",
+  tags: "Product Strategy/Enterprise Product",
+};
