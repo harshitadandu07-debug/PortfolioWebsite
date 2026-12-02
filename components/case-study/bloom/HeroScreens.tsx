@@ -1,10 +1,9 @@
 import Image from "next/image";
 import Fit from "@/components/ui/Fit";
 
-// Bloom hero, from the "Hero · Coping flows" Figma frame (Portfolio Final Revamp, node 338:2798): a honeycomb of
-// round Bloom screens fading into faint placeholder circles, with three cursor labels naming what Bloom does.
-// Laid out on Figma's 2800 × 1600 canvas and scaled to fit; on phones it crops the sides and the three labels are
-// repeated as text below.
+// Bloom hero: the honeycomb of round Bloom screens from the "Hero · Coping flows" Figma frame (Portfolio Final
+// Revamp, node 338:2798), shown smaller on top of the pink hero gradient, with three cursor labels naming what
+// Bloom does. Screens are placed on Figma's 2800 × 1600 canvas and scaled to fit.
 
 const H = "/images/case-studies/bloom/hero";
 const TILE = 300;
@@ -41,57 +40,76 @@ const labels = [
   { text: "Build emotional awareness.", x: 1609, y: 1295, cursor: { file: "cursor-right.svg", x: 1597, y: 1267 } },
 ];
 
+// Only the honeycomb itself is shown: a 2000 × 1200 window of the Figma canvas starting at (400, 200).
+const WIN = { x: 400, y: 200, w: 2000, h: 1200 };
+const pct = (v: number, start: number, size: number) => `${((v - start) / size) * 100}%`;
+
 export default function HeroScreens() {
   return (
-    <section aria-labelledby="cs-hero-summary" className="w-full overflow-hidden bg-white pt-14">
+    <section
+      aria-labelledby="cs-hero-summary"
+      className="w-full overflow-hidden bg-[linear-gradient(180deg,#f8f5f0_0%,#e2ace6_45%,#2f0710_100%)] px-5 pb-12 pt-20 md:pb-16 md:pt-24"
+    >
       <p id="cs-hero-summary" className="sr-only">
         Thirteen of Bloom&apos;s round screens, including “Hi, I’m Bloom”, “What would you like to do?”, a breathing pause and an
         awareness view, with three notes: {labels.map((l) => l.text).join(" ")}
       </p>
-      <Fit w={2800} h={1600} minScale={0.34}>
-        <div className="relative h-[1600px] w-[2800px]" aria-hidden>
-          {placeholders.map(([x, y, blur]) => (
-            <div
-              key={`${x}-${y}`}
-              className="absolute rounded-full border-2 border-dashed border-[#ccc] bg-[#f9f9f9]"
-              style={{ left: x, top: y, width: TILE, height: TILE, filter: `blur(${blur}px)` }}
-            />
-          ))}
-          {/* Edge fade into the page. */}
-          <div
-            className="absolute inset-0"
-            style={{ background: "radial-gradient(ellipse 50% 50% at 50% 50%, rgba(255,255,255,0) 55%, rgba(255,255,255,0.6) 75%, rgba(255,255,255,0.95) 90%, #fff 100%)" }}
-          />
-          {tiles.map((t) => (
-            // Exports include the drop shadow, so they sit 28 px left and 20 px above the tile box.
-            <Image
-              key={t.file}
-              src={`${H}/${t.file}.png`}
-              alt=""
-              width={356}
-              height={356}
-              sizes="13vw"
-              priority={t.file === "hi-im-bloom"}
-              className="absolute max-w-none"
-              style={{ left: t.x - 28, top: t.y - 20, width: 356, height: 356 }}
-            />
-          ))}
+      <div className="relative mx-auto w-full max-w-[880px]">
+        <Fit w={WIN.w} h={WIN.h} minScale={0.3} className="[mask-image:radial-gradient(ellipse_closest-side_at_center,#000_75%,transparent_100%)]">
+          <div className="relative h-[1600px] w-[2800px]" style={{ transform: `translate(${-WIN.x}px, ${-WIN.y}px)` }} aria-hidden>
+            {placeholders.map(([x, y, blur]) => (
+              <div
+                key={`${x}-${y}`}
+                className="absolute rounded-full border-2 border-dashed border-white/60 bg-white/15"
+                style={{ left: x, top: y, width: TILE, height: TILE, filter: `blur(${blur}px)` }}
+              />
+            ))}
+            {tiles.map((t) => (
+              // The exports carry a white backdrop and shadow, so each sits in a round, shadowed tile window.
+              <div
+                key={t.file}
+                className="absolute overflow-hidden rounded-full shadow-[0_8px_12px_rgba(0,0,0,0.18)]"
+                style={{ left: t.x, top: t.y, width: TILE, height: TILE }}
+              >
+                <Image
+                  src={`${H}/${t.file}.png`}
+                  alt=""
+                  width={356}
+                  height={356}
+                  sizes="(min-width: 880px) 160px, 18vw"
+                  priority={t.file === "hi-im-bloom"}
+                  className="absolute max-w-none"
+                  style={{ left: -28, top: -20, width: 356, height: 356 }}
+                />
+              </div>
+            ))}
+          </div>
+        </Fit>
+        {/* Labels stay at a readable size instead of scaling with the screens. */}
+        <div aria-hidden className="pointer-events-none absolute inset-0 hidden lg:block">
           {labels.map((l) => (
-            <div key={l.text} className="max-md:hidden">
+            <div key={l.text}>
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={`${H}/${l.cursor.file}`} alt="" width={26} height={26} className="absolute" style={{ left: l.cursor.x, top: l.cursor.y }} />
+              <img
+                src={`${H}/${l.cursor.file}`}
+                alt=""
+                width={16}
+                height={16}
+                className="absolute"
+                style={{ left: pct(l.cursor.x, WIN.x, WIN.w), top: pct(l.cursor.y, WIN.y, WIN.h) }}
+              />
               <p
-                className="absolute whitespace-nowrap rounded-full bg-[#3b3b3b] px-[26px] py-[14px] font-body text-[26px] font-semibold text-white"
-                style={{ left: l.x, top: l.y }}
+                className="absolute whitespace-nowrap rounded-full bg-[#3b3b3b] px-4 py-2 font-body text-[14px] font-semibold text-white shadow-[0_6px_16px_rgba(0,0,0,0.18)]"
+                style={{ left: pct(l.x, WIN.x, WIN.w), top: pct(l.y, WIN.y, WIN.h) }}
               >
                 {l.text}
               </p>
             </div>
           ))}
         </div>
-      </Fit>
-      {/* On phones the labels at the edges get cropped, so repeat them here. */}
-      <ul aria-hidden className="mx-auto mt-2 flex max-w-[360px] flex-col items-center gap-2 px-5 md:hidden">
+      </div>
+      {/* Below 1024 px the labels would collide with the screens, so they sit underneath instead. */}
+      <ul aria-hidden className="mx-auto mt-6 flex max-w-[360px] flex-col items-center gap-2 lg:hidden">
         {labels.map((l) => (
           <li key={l.text} className="rounded-full bg-[#3b3b3b] px-4 py-2 text-center font-body text-[13px] font-semibold text-white">
             {l.text}
