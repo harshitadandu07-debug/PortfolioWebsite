@@ -34,9 +34,9 @@ function Art({ slug }: { slug: string }) {
         <>
           <div className="absolute inset-0 bg-[linear-gradient(rgb(156,204,255)_0%,rgb(0,117,242)_100%)]" />
           <Image src="/images/home/hero/de-logo.png" alt="Discovery Education" width={330} height={77} className="absolute left-1/2 top-[40px] h-[38px] w-auto -translate-x-1/2" />
-          <Reveal className="absolute left-[48px] top-[236px] w-[360px]">
+          <Reveal className="absolute left-[38px] top-[214px] w-[380px]">
             <div className={lift}>
-              <Image src="/images/case-studies/doodlelearning/hero/hero-ui-01.png" alt="" width={16292} height={8916} sizes="360px" className="h-auto w-full max-w-none" />
+              <Image src="/images/case-studies/doodlelearning/hero/hero-ui-01.png" alt="" width={16292} height={8916} sizes="380px" className="h-auto w-full max-w-none" />
             </div>
           </Reveal>
         </>
@@ -46,9 +46,9 @@ function Art({ slug }: { slug: string }) {
         <>
           <Image src="/images/case-studies/soldesignsystem/hero/hero-bg.jpeg" alt="" fill sizes="456px" className="object-cover" />
           <Image src="/images/home/projects/sol-logo.png" alt="SoL" width={389} height={120} className="absolute left-1/2 top-[28px] h-[40px] w-auto -translate-x-1/2" />
-          <Reveal className="absolute left-[48px] top-[180px] w-[360px]">
+          <Reveal className="absolute left-[38px] top-[176px] w-[380px]">
             <div className={lift}>
-              <Image src="/images/case-studies/soldesignsystem/hero/hero-ui.png" alt="" width={3380} height={2046} sizes="360px" className="h-auto w-full max-w-none" />
+              <Image src="/images/case-studies/soldesignsystem/hero/hero-ui.png" alt="" width={3380} height={2046} sizes="380px" className="h-auto w-full max-w-none" />
             </div>
           </Reveal>
         </>
