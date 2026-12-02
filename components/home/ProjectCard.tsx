@@ -17,25 +17,14 @@ function ArrowCircle() {
 // place when the card scrolls into view and lift slightly on hover.
 const lift = "transition-transform duration-500 ease-out group-hover:-translate-y-2 group-hover:scale-[1.03] motion-reduce:transition-none";
 
-// The Bloom hero honeycomb (Figma "Hero · Coping flows"), scaled down: same 13 screens, same 24 px gaps on the
-// 300 px grid. Positions are Figma canvas coordinates; BLOOM_SCALE maps them onto the 456 × 433 card.
-const BLOOM_SCALE = 0.26;
-const BLOOM_ORIGIN = { x: 602, y: 326 }; // top-left screen in the Figma frame
-const BLOOM_OFFSET = { x: 20, y: 96 }; // where that screen lands on the card
 const BLOOM_TILES: { file: string; x: number; y: number }[] = [
-  { file: "small-idea", x: 764, y: 326 },
-  { file: "what-happened", x: 1088, y: 326 },
-  { file: "passing-clouds", x: 1412, y: 326 },
-  { file: "how-did-it-feel", x: 1736, y: 326 },
-  { file: "lattice", x: 602, y: 650 },
-  { file: "do-something-else", x: 926, y: 650 },
-  { file: "hi-im-bloom", x: 1250, y: 650 },
-  { file: "what-would-you-like", x: 1574, y: 650 },
-  { file: "tea-helped", x: 1898, y: 650 },
-  { file: "was-that-helpful", x: 764, y: 974 },
-  { file: "count-back", x: 1088, y: 974 },
-  { file: "moments", x: 1412, y: 974 },
-  { file: "how-it-felt", x: 1736, y: 974 },
+  { file: "what-happened", x: 92, y: 66 },
+  { file: "passing-clouds", x: 236, y: 66 },
+  { file: "lattice", x: 20, y: 190 },
+  { file: "hi-im-bloom", x: 164, y: 190 },
+  { file: "what-would-you-like", x: 308, y: 190 },
+  { file: "moments", x: 92, y: 314 },
+  { file: "how-it-felt", x: 236, y: 314 },
 ];
 
 function Art({ slug }: { slug: string }) {
@@ -76,30 +65,21 @@ function Art({ slug }: { slug: string }) {
       return (
         <>
           <div className="absolute inset-0 bg-[linear-gradient(180deg,#f8f5f0_0%,#e2ace6_45%,#2f0710_100%)]" />
-          {BLOOM_TILES.map((t, i) => {
-            const size = 300 * BLOOM_SCALE;
-            const k = size / 300; // export pixels → card pixels (exports are 356 px with a 28/20 px shadow margin)
-            return (
-              <Reveal
-                key={t.file}
-                className="absolute"
-                style={{ left: BLOOM_OFFSET.x + (t.x - BLOOM_ORIGIN.x) * BLOOM_SCALE, top: BLOOM_OFFSET.y + (t.y - BLOOM_ORIGIN.y) * BLOOM_SCALE, width: size, height: size }}
-                delay={i * 50}
-              >
-                <div className={`h-full w-full overflow-hidden rounded-full border-2 border-white shadow-[0_4px_10px_rgba(0,0,0,0.25)] ${lift}`}>
-                  <Image
-                    src={`/images/case-studies/bloom/hero/${t.file}.png`}
-                    alt=""
-                    width={356}
-                    height={356}
-                    sizes="100px"
-                    className="relative max-w-none"
-                    style={{ left: -32 * k, top: -24 * k, width: 356 * k, height: 356 * k }}
-                  />
-                </div>
-              </Reveal>
-            );
-          })}
+          {BLOOM_TILES.map((t, i) => (
+            <Reveal key={t.file} className="absolute" style={{ left: t.x, top: t.y, width: 128, height: 128 }} delay={i * 70}>
+              <div className={`h-full w-full overflow-hidden rounded-full border-[3px] border-white shadow-[0_6px_14px_rgba(0,0,0,0.25)] ${lift}`}>
+                <Image
+                  src={`/images/case-studies/bloom/hero/${t.file}.png`}
+                  alt=""
+                  width={356}
+                  height={356}
+                  sizes="160px"
+                  className="relative max-w-none"
+                  style={{ left: -14, top: -11, width: 152, height: 152 }}
+                />
+              </div>
+            </Reveal>
+          ))}
         </>
       );
     default:
