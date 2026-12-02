@@ -34,11 +34,12 @@ const placeholders: [number, number, number][] = [
   [278, 1298, 5.5], [602, 1298, 4], [926, 1298, 3], [1250, 1298, 2.5], [1574, 1298, 3], [1898, 1298, 4], [2222, 1298, 5.5],
 ];
 
-// Each label hangs off its cursor (cursor tip at x, y on the Figma canvas), so every bubble starts where its arrow ends.
+// Each label hangs off its cursor (cursor tip at x, y on the Figma canvas). The left label sits to the left of a
+// mirrored cursor, so its bubble ends where the arrow begins; the other two start where theirs end.
 const labels = [
-  { text: "Rediscover yourself beyond the relationship", x: 617, y: 877, delay: 0 },
-  { text: "Create space for intentional choices.", x: 2027, y: 557, delay: 1.3 },
-  { text: "Build emotional awareness.", x: 1597, y: 1267, delay: 2.6 },
+  { text: "Rediscover yourself beyond the relationship", x: 643, y: 877, delay: 0, side: "left" as const },
+  { text: "Create space for intentional choices.", x: 2027, y: 557, delay: 1.3, side: "right" as const },
+  { text: "Build emotional awareness.", x: 1597, y: 1267, delay: 2.6, side: "right" as const },
 ];
 
 // The whole Figma canvas, so the faint circles spread around the screens as in the design.
@@ -95,8 +96,16 @@ export default function HeroScreens() {
               style={{ left: pct(l.x, WIN.x, WIN.w), top: pct(l.y, WIN.y, WIN.h), animationDelay: `${l.delay}s` }}
             >
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={`${H}/cursor-right.svg`} alt="" width={16} height={16} className="absolute left-0 top-0 size-4 max-w-none" />
-              <p className="absolute left-[12px] top-[17px] whitespace-nowrap rounded-full bg-[#3b3b3b] px-3.5 py-1.5 font-body text-[14px] font-semibold text-white shadow-[0_6px_16px_rgba(0,0,0,0.18)]">
+              <img
+                src={`${H}/cursor-right.svg`}
+                alt=""
+                width={16}
+                height={16}
+                className={`absolute top-0 size-4 max-w-none ${l.side === "left" ? "-left-4 -scale-x-100" : "left-0"}`}
+              />
+              <p
+                className={`absolute top-[17px] whitespace-nowrap ${l.side === "left" ? "right-[12px]" : "left-[12px]"} rounded-full bg-[#3b3b3b] px-3.5 py-1.5 font-body text-[14px] font-semibold text-white shadow-[0_6px_16px_rgba(0,0,0,0.18)]`}
+              >
                 {l.text}
               </p>
             </div>
