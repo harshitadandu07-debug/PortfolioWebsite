@@ -3,16 +3,16 @@
 import { useEffect, useState } from "react";
 import SideNav from "@/components/case-study/SideNav";
 
-// Rail-style section nav for the Bloom case study (after ritikarramesh.com/soma). On wide screens a thin rail sits
+// Rail-style section nav shared by the case studies (after ritikarramesh.com/soma). On wide screens a thin rail sits
 // in the left margin with one tick per section: sections you've read are drawn dark and joined to the rail, the
-// current one gets an amber pill, upcoming ones stay light. Labels slide out on hover or keyboard focus. Smaller
-// screens keep the site's usual floating section pill.
+// current one gets a pill in the site blue, upcoming ones stay light. Labels slide out on hover or keyboard focus.
+// Smaller screens keep the site's usual floating section pill. Each section needs an element with id `cs-<id>`.
 
 type Item = { id: string; label: string };
 
 const ROW = 44; // px per section
 
-export default function BloomSideNav({ sections }: { sections: Item[] }) {
+export default function RailSideNav({ sections }: { sections: Item[] }) {
   const [active, setActive] = useState(0);
 
   useEffect(() => {

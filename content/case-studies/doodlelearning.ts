@@ -39,7 +39,8 @@ const data: CaseStudyData = {
             "lineHeight": 43.2,
             "textAlign": "center",
             "font": "raleway"
-          }
+          },
+          "tag": "h1"
         },
         {
           "type": "text",
@@ -82,7 +83,8 @@ const data: CaseStudyData = {
           "radius": "14px",
           "border": null,
           "shadow": null,
-          "href": "#sol-comp"
+          "href": "#cs-solution-ideation",
+          "label": "Jump to Solution"
         },
         {
           "type": "text",
@@ -262,7 +264,7 @@ const data: CaseStudyData = {
           "y": 3,
           "w": 52,
           "h": 14,
-          "html": "AT A GLANCE",
+          "html": "At a glance",
           "style": {
             "fontSize": 14,
             "fontWeight": 300,
@@ -271,7 +273,8 @@ const data: CaseStudyData = {
             "letterSpacing": 0.1,
             "textTransform": "uppercase",
             "font": "raleway"
-          }
+          },
+          "tag": "h2"
         },
         {
           "type": "box",
@@ -445,7 +448,7 @@ const data: CaseStudyData = {
     },
     {
       "kind": "canvas",
-      "gap": 64,
+      "gap": 80,
       "h": 90,
       "children": [
         {
@@ -454,7 +457,7 @@ const data: CaseStudyData = {
           "y": 0,
           "w": 111,
           "h": 14,
-          "html": "BUSIness goal",
+          "html": "Business goal",
           "style": {
             "fontSize": 14,
             "fontWeight": 300,
@@ -463,7 +466,8 @@ const data: CaseStudyData = {
             "letterSpacing": 0.1,
             "textTransform": "uppercase",
             "font": "raleway"
-          }
+          },
+          "tag": "h2"
         },
         {
           "type": "text",
@@ -475,7 +479,7 @@ const data: CaseStudyData = {
           "style": {
             "fontSize": 24,
             "fontWeight": 600,
-            "color": "rgb(0, 0, 0)",
+            "color": "rgb(30, 30, 30)",
             "lineHeight": 32,
             "font": "raleway"
           }
@@ -484,7 +488,7 @@ const data: CaseStudyData = {
     },
     {
       "kind": "canvas",
-      "gap": 64,
+      "gap": 80,
       "h": 76.2,
       "children": [
         {
@@ -497,12 +501,13 @@ const data: CaseStudyData = {
           "style": {
             "fontSize": 14,
             "fontWeight": 300,
-            "color": "rgb(137, 137, 137)",
+            "color": "rgb(110, 110, 110)",
             "lineHeight": 14,
             "letterSpacing": 0.1,
             "textTransform": "uppercase",
             "font": "raleway"
-          }
+          },
+          "tag": "h2"
         },
         {
           "type": "text",
@@ -514,7 +519,7 @@ const data: CaseStudyData = {
           "style": {
             "fontSize": 18,
             "fontWeight": 400,
-            "color": "rgb(0, 0, 0)",
+            "color": "rgb(61, 61, 61)",
             "lineHeight": 25.2,
             "font": "raleway"
           }
@@ -524,7 +529,7 @@ const data: CaseStudyData = {
     {
       "kind": "toggle",
       "gap": 26.6,
-      "h": 603.4,
+      "h": 704.4,
       "labels": [
         {
           "x": 409,
@@ -577,149 +582,24 @@ const data: CaseStudyData = {
           ],
           "children": [
             {
-              "type": "box",
+              "type": "component",
               "x": 0,
               "y": 42.4,
               "w": 1008,
-              "h": 473,
-              "bg": "rgb(248, 248, 248)",
-              "gradient": null,
-              "radius": "8px",
-              "border": null,
-              "shadow": null
-            },
-            {
-              "type": "group",
-              "x": 0,
-              "y": 42.4,
-              "w": 1008,
-              "h": 473,
-              "radius": "8px",
-              "transform": null,
-              "clip": true,
-              "children": [
-                {
-                  "type": "img",
-                  "x": 126,
-                  "y": 64.1,
-                  "w": 180,
-                  "h": 1090,
-                  "src": "/images/case-studies/doodlelearning/sections/sections-01.png",
-                  "alt": "",
-                  "fit": "cover",
-                  "pos": "50% 0%",
-                  "radius": "16px",
-                  "transform": null
-                },
-                {
-                  "type": "box",
-                  "x": 126,
-                  "y": 64.1,
-                  "w": 180,
-                  "h": 1090,
-                  "bg": null,
-                  "gradient": null,
-                  "radius": "16px",
-                  "border": "2px solid rgb(198, 198, 198)",
-                  "shadow": null
-                },
-                {
-                  "type": "img",
-                  "x": 318,
-                  "y": 64.2,
-                  "w": 180,
-                  "h": 700,
-                  "src": "/images/case-studies/doodlelearning/sections/sections-02.png",
-                  "alt": "",
-                  "fit": "cover",
-                  "radius": "16px",
-                  "transform": null
-                },
-                {
-                  "type": "box",
-                  "x": 318,
-                  "y": 64.2,
-                  "w": 180,
-                  "h": 700,
-                  "bg": null,
-                  "gradient": null,
-                  "radius": "16px",
-                  "border": "2px solid rgb(198, 198, 198)",
-                  "shadow": null
-                },
-                {
-                  "type": "img",
-                  "x": 510,
-                  "y": 64.1,
-                  "w": 180,
-                  "h": 362,
-                  "src": "/images/case-studies/doodlelearning/sections/sections-03.png",
-                  "alt": "",
-                  "fit": "cover",
-                  "radius": "16px",
-                  "transform": null
-                },
-                {
-                  "type": "box",
-                  "x": 510,
-                  "y": 64.1,
-                  "w": 180,
-                  "h": 362,
-                  "bg": null,
-                  "gradient": null,
-                  "radius": "16px",
-                  "border": "2px solid rgb(198, 198, 198)",
-                  "shadow": null
-                },
-                {
-                  "type": "img",
-                  "x": 702,
-                  "y": 64,
-                  "w": 180,
-                  "h": 360,
-                  "src": "/images/case-studies/doodlelearning/sections/sections-04.png",
-                  "alt": "",
-                  "fit": "cover",
-                  "radius": "16px",
-                  "transform": null
-                },
-                {
-                  "type": "box",
-                  "x": 702,
-                  "y": 64,
-                  "w": 180,
-                  "h": 360,
-                  "bg": null,
-                  "gradient": null,
-                  "radius": "16px",
-                  "border": "2px solid rgb(198, 198, 198)",
-                  "shadow": null
-                }
-              ]
-            },
-            {
-              "type": "box",
-              "x": 0,
-              "y": 42.4,
-              "w": 1008,
-              "h": 473,
-              "bg": null,
-              "gradient": null,
-              "radius": "8px",
-              "border": "1px solid rgba(0, 0, 0, 0.12)",
-              "shadow": null
+              "h": 574,
+              "name": "signup-funnel"
             },
             {
               "type": "text",
               "x": 0,
-              "y": 539.4,
+              "y": 640.4,
               "w": 1008,
               "h": 64,
               "html": "But the data revealed a bigger problem: <span style=\"color:rgb(50, 76, 213)\">86.3% of interested visitors never started a free trial.</span>",
               "style": {
                 "fontSize": 24,
                 "fontWeight": 600,
-                "color": "rgb(0, 0, 0)",
+                "color": "rgb(30, 30, 30)",
                 "lineHeight": 32,
                 "font": "raleway"
               }
@@ -751,7 +631,7 @@ const data: CaseStudyData = {
               "x": 0,
               "y": 42.4,
               "w": 1008,
-              "h": 473,
+              "h": 574,
               "src": "/images/case-studies/doodlelearning/sections/sections-05.png",
               "alt": "",
               "fit": "cover",
@@ -761,11 +641,11 @@ const data: CaseStudyData = {
             {
               "type": "img",
               "x": 264,
-              "y": 87.9,
+              "y": 138.4,
               "w": 480,
               "h": 382,
               "src": "/images/case-studies/doodlelearning/sections/sections-06.png",
-              "alt": "",
+              "alt": "Three redesigned sign-up screens: Create Parent Account, Select Plan, and an Order summary with a free-trial timeline showing £0.00 due today.",
               "fit": "cover",
               "radius": "0px",
               "transform": null
@@ -775,7 +655,7 @@ const data: CaseStudyData = {
               "x": 0,
               "y": 42.4,
               "w": 1008,
-              "h": 473,
+              "h": 574,
               "bg": null,
               "gradient": null,
               "radius": "8px",
@@ -785,14 +665,14 @@ const data: CaseStudyData = {
             {
               "type": "text",
               "x": 0,
-              "y": 539.4,
+              "y": 640.4,
               "w": 1008,
               "h": 64,
               "html": "<span style=\"font-weight:400\">I led the redesign of the free trial signup around:</span> reduce sign-up friction, build trust through transparency &amp; communicate value before commitment.",
               "style": {
                 "fontSize": 24,
                 "fontWeight": 600,
-                "color": "rgb(0, 0, 0)",
+                "color": "rgb(30, 30, 30)",
                 "lineHeight": 32,
                 "font": "raleway"
               }
@@ -816,7 +696,7 @@ const data: CaseStudyData = {
           "style": {
             "fontSize": 24,
             "fontWeight": 600,
-            "color": "rgb(0, 0, 0)",
+            "color": "rgb(30, 30, 30)",
             "lineHeight": 32,
             "font": "raleway"
           }
@@ -852,7 +732,7 @@ const data: CaseStudyData = {
           "w": 806,
           "h": 269,
           "src": "/images/case-studies/doodlelearning/sections/sections-07.png",
-          "alt": "",
+          "alt": "Bar chart: 3.6K parents started a trial (100%) and about 514 (14.3%) cancelled afterwards.",
           "fit": "cover",
           "radius": "16px",
           "transform": null
@@ -861,7 +741,7 @@ const data: CaseStudyData = {
     },
     {
       "kind": "canvas",
-      "gap": 64,
+      "gap": 80,
       "h": 230.8,
       "children": [
         {
@@ -870,16 +750,17 @@ const data: CaseStudyData = {
           "y": 0,
           "w": 161,
           "h": 14,
-          "html": "bUSINESS iMPLICATION",
+          "html": "Business implication",
           "style": {
             "fontSize": 14,
             "fontWeight": 300,
-            "color": "rgb(137, 137, 137)",
+            "color": "rgb(110, 110, 110)",
             "lineHeight": 14,
             "letterSpacing": 0.1,
             "textTransform": "uppercase",
             "font": "raleway"
-          }
+          },
+          "tag": "h2"
         },
         {
           "type": "text",
@@ -891,7 +772,7 @@ const data: CaseStudyData = {
           "style": {
             "fontSize": 18,
             "fontWeight": 400,
-            "color": "rgb(0, 0, 0)",
+            "color": "rgb(61, 61, 61)",
             "lineHeight": 25.2,
             "font": "raleway"
           }
@@ -906,7 +787,7 @@ const data: CaseStudyData = {
           "style": {
             "fontSize": 24,
             "fontWeight": 600,
-            "color": "rgb(0, 0, 0)",
+            "color": "rgb(30, 30, 30)",
             "lineHeight": 32,
             "font": "raleway"
           }
@@ -921,7 +802,7 @@ const data: CaseStudyData = {
           "style": {
             "fontSize": 18,
             "fontWeight": 400,
-            "color": "rgb(0, 0, 0)",
+            "color": "rgb(61, 61, 61)",
             "lineHeight": 25.2,
             "font": "raleway"
           }
@@ -930,7 +811,7 @@ const data: CaseStudyData = {
     },
     {
       "kind": "canvas",
-      "gap": 64,
+      "gap": 80,
       "h": 306,
       "children": [
         {
@@ -939,16 +820,17 @@ const data: CaseStudyData = {
           "y": 0,
           "w": 121,
           "h": 14,
-          "html": "our HYPOTHESIS",
+          "html": "Our hypothesis",
           "style": {
             "fontSize": 14,
             "fontWeight": 300,
-            "color": "rgb(137, 137, 137)",
+            "color": "rgb(110, 110, 110)",
             "lineHeight": 14,
             "letterSpacing": 0.1,
             "textTransform": "uppercase",
             "font": "raleway"
-          }
+          },
+          "tag": "h2"
         },
         {
           "type": "text",
@@ -1125,7 +1007,7 @@ const data: CaseStudyData = {
     },
     {
       "kind": "canvas",
-      "gap": 64,
+      "gap": 80,
       "h": 1144.8,
       "children": [
         {
@@ -1134,16 +1016,17 @@ const data: CaseStudyData = {
           "y": 0,
           "w": 141,
           "h": 14,
-          "html": "SPEAKING TO USERS",
+          "html": "Speaking to users",
           "style": {
             "fontSize": 14,
             "fontWeight": 300,
-            "color": "rgb(137, 137, 137)",
+            "color": "rgb(110, 110, 110)",
             "lineHeight": 14,
             "letterSpacing": 0.1,
             "textTransform": "uppercase",
             "font": "raleway"
-          }
+          },
+          "tag": "h2"
         },
         {
           "type": "text",
@@ -1155,7 +1038,7 @@ const data: CaseStudyData = {
           "style": {
             "fontSize": 18,
             "fontWeight": 400,
-            "color": "rgb(0, 0, 0)",
+            "color": "rgb(61, 61, 61)",
             "lineHeight": 25.2,
             "font": "raleway"
           }
@@ -1324,7 +1207,7 @@ const data: CaseStudyData = {
           "style": {
             "fontSize": 24,
             "fontWeight": 600,
-            "color": "rgb(0, 0, 0)",
+            "color": "rgb(30, 30, 30)",
             "lineHeight": 32,
             "font": "raleway"
           }
@@ -1334,7 +1217,7 @@ const data: CaseStudyData = {
     {
       "kind": "canvas",
       "id": "sol-comp",
-      "gap": 64,
+      "gap": 80,
       "h": 1689.3,
       "children": [
         {
@@ -1343,16 +1226,17 @@ const data: CaseStudyData = {
           "y": 0,
           "w": 140,
           "h": 14,
-          "html": "SOLUTION IDEATION",
+          "html": "Solution ideation",
           "style": {
             "fontSize": 14,
             "fontWeight": 300,
-            "color": "rgb(137, 137, 137)",
+            "color": "rgb(110, 110, 110)",
             "lineHeight": 14,
             "letterSpacing": 0.1,
             "textTransform": "uppercase",
             "font": "raleway"
-          }
+          },
+          "tag": "h2"
         },
         {
           "type": "box",
@@ -1373,7 +1257,7 @@ const data: CaseStudyData = {
           "w": 837,
           "h": 574,
           "src": "/images/case-studies/doodlelearning/sections/sections-08.png",
-          "alt": "",
+          "alt": "Affinity map of opportunities and brainstormed solutions for the sign-up journey.",
           "fit": "cover",
           "radius": "0px",
           "transform": null
@@ -1404,7 +1288,7 @@ const data: CaseStudyData = {
           "style": {
             "fontSize": 18,
             "fontWeight": 400,
-            "color": "rgb(0, 0, 0)",
+            "color": "rgb(61, 61, 61)",
             "lineHeight": 25.2,
             "font": "raleway"
           }
@@ -1419,7 +1303,7 @@ const data: CaseStudyData = {
           "style": {
             "fontSize": 24,
             "fontWeight": 600,
-            "color": "rgb(0, 0, 0)",
+            "color": "rgb(30, 30, 30)",
             "lineHeight": 32,
             "font": "raleway"
           }
@@ -1434,7 +1318,7 @@ const data: CaseStudyData = {
           "style": {
             "fontSize": 18,
             "fontWeight": 400,
-            "color": "rgb(0, 0, 0)",
+            "color": "rgb(61, 61, 61)",
             "lineHeight": 25.2,
             "font": "raleway"
           }
@@ -1468,7 +1352,7 @@ const data: CaseStudyData = {
               "w": 756,
               "h": 783,
               "src": "/images/case-studies/doodlelearning/sections/sections-09.png",
-              "alt": "",
+              "alt": "Impact–effort matrix from the prioritisation workshop, with solution sticky notes sorted into quadrants.",
               "fit": "cover",
               "radius": "0px",
               "transform": null

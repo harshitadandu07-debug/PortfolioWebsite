@@ -8,11 +8,13 @@ export default function RichText({
   style,
   className,
   extra,
+  as: Tag = "p",
 }: {
   html: string;
   style: TextStyle;
   className?: string;
   extra?: CSSProperties;
+  as?: "p" | "h1" | "h2" | "h3";
 }) {
-  return <p className={className} style={{ ...toCss(style), ...extra }} dangerouslySetInnerHTML={{ __html: html }} />;
+  return <Tag className={className} style={{ ...toCss(style), ...extra }} dangerouslySetInnerHTML={{ __html: html }} />;
 }

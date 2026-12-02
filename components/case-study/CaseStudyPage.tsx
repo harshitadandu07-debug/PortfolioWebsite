@@ -6,16 +6,18 @@ import Fit from "@/components/ui/Fit";
 import { caseStudySections } from "@/content/case-studies/sections";
 import Blocks from "./Blocks";
 import SideNav from "./SideNav";
+import RailSideNav from "./RailSideNav";
 import RichText from "./RichText";
 
-export default function CaseStudyPage({ data, nextHref }: { data: CaseStudyData; nextHref: string }) {
+// `nav="rail"` swaps the floating contents card for the slim section rail first built for Bloom.
+export default function CaseStudyPage({ data, nextHref, nav = "card" }: { data: CaseStudyData; nextHref: string; nav?: "card" | "rail" }) {
   const { hero, next } = data;
   const sections = caseStudySections[data.slug] ?? [];
   const anchors: Record<number, string[]> = {};
   sections.forEach((s) => (anchors[s.block] ??= []).push(s.id));
   return (
     <main className="bg-white">
-      {sections.length > 0 && <SideNav sections={sections} />}
+      {sections.length > 0 && (nav === "rail" ? <RailSideNav sections={sections} /> : <SideNav sections={sections} />)}
       {hero && (
         <section className="relative w-full overflow-hidden" style={{ background: hero.gradient ?? undefined }}>
           {hero.layers

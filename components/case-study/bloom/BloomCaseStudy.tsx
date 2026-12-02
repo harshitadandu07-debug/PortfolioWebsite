@@ -19,7 +19,7 @@ import {
   solutionCaptions,
   tldr,
 } from "@/content/case-studies/bloom";
-import BloomSideNav from "./BloomSideNav";
+import RailSideNav from "@/components/case-study/RailSideNav";
 import CharmScreen from "./CharmScreen";
 import HeroVideo from "./HeroVideo";
 import { layout, space, type } from "./tokens";
@@ -110,7 +110,7 @@ function RecoveryApps() {
 export default function BloomCaseStudy() {
   return (
     <main className="bg-white">
-      <BloomSideNav sections={nav} />
+      <RailSideNav sections={nav} />
 
       {/* Hero: Figma's cream → lilac → plum gradient. */}
       <div aria-hidden className="h-[clamp(280px,44.5vw,641px)] w-full bg-[linear-gradient(180deg,#f8f5f0_0%,#e2ace6_45%,#2f0710_100%)]" />
