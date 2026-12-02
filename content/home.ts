@@ -37,10 +37,10 @@ export const projects: Project[] = [
     tagFont: "apfel",
   },
   {
-    slug: "saciva",
-    href: "/saciva",
-    title: "Improving feature discoverability & result relevance to increase user acquisition & conversion",
-    tags: ["B2C", "Growth", "Designing for AI"],
+    slug: "bloom",
+    href: "/bloom",
+    title: "Bloom - A tiny companion that creates a little space between heartbreak and the urge to reach out",
+    tags: ["Emotional Wellbeing", "Character Design", "Concept"],
     tagFont: "apfel",
   },
   {
@@ -49,13 +49,6 @@ export const projects: Project[] = [
     title: "SoakMaster - Boosting team productivity with a dashboard that reduced manual effort by 96%",
     tags: ["B2B Enterprise Dashboard", "Data Visualization", "End-to-End"],
     tagFont: "raleway",
-  },
-  {
-    slug: "bloom",
-    href: "/bloom",
-    title: "Bloom - A tiny companion that creates a little space between heartbreak and the urge to reach out",
-    tags: ["Emotional Wellbeing", "Character Design", "Concept"],
-    tagFont: "apfel",
   },
 ];
 
