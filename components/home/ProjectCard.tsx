@@ -15,7 +15,7 @@ function ArrowCircle() {
 
 // Each card uses the artwork from its case study's hero. Every card slides its UI up into
 // place when the card scrolls into view and lift slightly on hover.
-const lift = "origin-bottom transition-transform duration-500 ease-out group-hover:-translate-y-2 group-hover:scale-[1.03] motion-reduce:transition-none";
+const lift = "origin-bottom transition-transform duration-200 ease-out group-hover:-translate-y-2 group-hover:scale-[1.03] motion-reduce:transition-none";
 
 const BLOOM_TILES: { file: string; x: number; y: number }[] = [
   { file: "what-happened", x: 92, y: 66 },

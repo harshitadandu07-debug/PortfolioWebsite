@@ -27,12 +27,13 @@ const tiles: { file: string; x: number; y: number }[] = [
 ];
 
 // Faint dashed circles around the real screens; blur grows toward the edges.
+// One ring of faint, dotted circles hugging the screens (blur grows toward the outside of the ring).
 const placeholders: [number, number, number][] = [
-  [278, 2, 5.5], [602, 2, 4], [926, 2, 3], [1250, 2, 2.5], [1574, 2, 3], [1898, 2, 4], [2222, 2, 5.5],
-  [116, 326, 3.5], [440, 326, 1.5], [2060, 326, 1.5], [2384, 326, 3.5],
-  [-46, 650, 4], [278, 650, 1.5], [2222, 650, 1.5], [2546, 650, 4],
-  [116, 974, 3.5], [440, 974, 1.5], [2060, 974, 1.5], [2384, 974, 3.5],
-  [278, 1298, 5.5], [602, 1298, 4], [926, 1298, 3], [1250, 1298, 2.5], [1574, 1298, 3], [1898, 1298, 4], [2222, 1298, 5.5],
+  [602, 2, 3], [926, 2, 2.5], [1250, 2, 2], [1574, 2, 2.5], [1898, 2, 3],
+  [440, 326, 1.5], [2060, 326, 1.5],
+  [278, 650, 2], [2222, 650, 2],
+  [440, 974, 1.5], [2060, 974, 1.5],
+  [602, 1298, 3], [926, 1298, 2.5], [1250, 1298, 2], [1574, 1298, 2.5], [1898, 1298, 3],
 ];
 
 // Each label hangs off its cursor (cursor tip at x, y on the Figma canvas). The left label sits to the left of a
@@ -43,27 +44,28 @@ const labels = [
   { text: "Build emotional awareness.", x: 1597, y: 1267, delay: 0.9, path: null, side: "right" as const, from: [40, 60] },
 ];
 
-// The whole Figma canvas, so the faint circles spread around the screens as in the design.
-const WIN = { x: 0, y: 0, w: 2800, h: 1600 };
+// The ring of screens plus its circles, cut off part-way through the bottom row so the cluster sits on the hero's
+// bottom edge with only a little of the faint circles showing.
+const WIN = { x: 200, y: 0, w: 2400, h: 1440 };
 const pct = (v: number, start: number, size: number) => `${((v - start) / size) * 100}%`;
 
 export default function HeroScreens() {
   return (
     <section
       aria-labelledby="cs-hero-summary"
-      className="w-full overflow-hidden bg-[linear-gradient(180deg,#f8f5f0_0%,#e2ace6_45%,#2f0710_100%)] px-5 pb-12 pt-20 md:pb-16 md:pt-24"
+      className="w-full overflow-hidden bg-[linear-gradient(180deg,#f8f5f0_0%,#e2ace6_45%,#2f0710_100%)] px-5 pb-0 pt-24 md:pt-28"
     >
       <p id="cs-hero-summary" className="sr-only">
         Thirteen of Bloom&apos;s round screens, including “Hi, I’m Bloom”, “What would you like to do?”, a breathing pause and an
         awareness view, with three notes: {labels.map((l) => l.text).join(" ")}
       </p>
-      <div className="relative mx-auto w-full max-w-[1000px] lg:max-w-[1240px]">
-        <Fit w={WIN.w} h={WIN.h} minScale={0.3} className="[mask-image:radial-gradient(ellipse_closest-side_at_center,#000_70%,transparent_100%)]">
+      <div className="relative mx-auto w-full max-w-[860px] lg:max-w-[1000px]">
+        <Fit w={WIN.w} h={WIN.h} minScale={0.3} className="[mask-image:linear-gradient(to_right,transparent,#000_10%,#000_90%,transparent)]">
           <div className="relative h-[1600px] w-[2800px]" style={{ transform: `translate(${-WIN.x}px, ${-WIN.y}px)` }} aria-hidden>
             {placeholders.map(([x, y, blur]) => (
               <div
                 key={`${x}-${y}`}
-                className="absolute rounded-full border-2 border-dashed border-white/60 bg-white/15"
+                className="absolute rounded-full border-[3px] border-dotted border-white/70 bg-white/15"
                 style={{ left: x, top: y, width: TILE, height: TILE, filter: `blur(${blur}px)` }}
               />
             ))}
@@ -79,7 +81,7 @@ export default function HeroScreens() {
                   alt=""
                   width={356}
                   height={356}
-                  sizes="(min-width: 1240px) 140px, 12vw"
+                  sizes="(min-width: 1000px) 130px, 14vw"
                   priority={t.file === "hi-im-bloom"}
                   className="absolute max-w-none"
                   style={{ left: -32, top: -24, width: 356, height: 356 }}
@@ -129,7 +131,7 @@ export default function HeroScreens() {
         </div>
       </div>
       {/* Below 1024 px the labels would collide with the screens, so they sit underneath instead. */}
-      <ul aria-hidden className="mx-auto mt-6 flex max-w-[360px] flex-col items-center gap-2 lg:hidden">
+      <ul aria-hidden className="mx-auto my-6 flex max-w-[360px] flex-col items-center gap-2 lg:hidden">
         {labels.map((l) => (
           <li key={l.text} className="rounded-full bg-[#3b3b3b] px-4 py-2 text-center font-body text-[13px] font-semibold text-white">
             {l.text}
