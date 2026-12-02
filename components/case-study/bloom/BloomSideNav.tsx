@@ -14,6 +14,7 @@ const ROW = 44; // px per section
 
 export default function BloomSideNav({ sections }: { sections: Item[] }) {
   const [active, setActive] = useState(0);
+  const [shown, setShown] = useState(false); // hidden over the hero so it never covers the hero labels
 
   useEffect(() => {
     let raf = 0;
@@ -26,6 +27,7 @@ export default function BloomSideNav({ sections }: { sections: Item[] }) {
         if (el && el.getBoundingClientRect().top <= line) current = i;
       });
       setActive(current);
+      setShown(window.scrollY > window.innerHeight * 0.6);
     };
     const onScroll = () => {
       if (!raf) raf = requestAnimationFrame(update);
@@ -54,7 +56,7 @@ export default function BloomSideNav({ sections }: { sections: Item[] }) {
         <SideNav sections={sections.map((s) => ({ ...s, block: 0 }))} />
       </div>
 
-      <nav aria-label="Case study sections" className="group/nav pointer-events-none fixed left-6 top-1/2 z-40 hidden -translate-y-1/2 xl:block">
+      <nav aria-label="Case study sections" className={`group/nav pointer-events-none fixed left-6 top-1/2 z-40 hidden -translate-y-1/2 transition-opacity duration-300 motion-reduce:transition-none xl:block ${shown ? "opacity-100" : "invisible opacity-0"}`}>
         <div className="relative rounded-r-[16px] py-3 pr-6 transition-colors duration-300 group-hover/nav:bg-white/90 group-hover/nav:shadow-[0_10px_30px_rgba(0,0,0,0.08)] group-hover/nav:backdrop-blur group-focus-within/nav:bg-white/90 group-focus-within/nav:shadow-[0_10px_30px_rgba(0,0,0,0.08)] motion-reduce:transition-none">
           {/* Hover target while collapsed, so the hidden labels never block clicks on the page. */}
           <span aria-hidden className="pointer-events-auto absolute inset-y-0 left-0 w-[44px]" />

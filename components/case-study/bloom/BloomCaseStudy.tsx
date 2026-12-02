@@ -21,6 +21,7 @@ import {
 } from "@/content/case-studies/bloom";
 import BloomSideNav from "./BloomSideNav";
 import CharmScreen from "./CharmScreen";
+import HeroScreens from "./HeroScreens";
 import HeroVideo from "./HeroVideo";
 import { layout, space, type } from "./tokens";
 
@@ -112,12 +113,12 @@ export default function BloomCaseStudy() {
     <main className="bg-white">
       <BloomSideNav sections={nav} />
 
-      {/* Hero: Figma's cream → lilac → plum gradient. */}
-      <div aria-hidden className="h-[clamp(280px,44.5vw,641px)] w-full bg-[linear-gradient(180deg,#f8f5f0_0%,#e2ace6_45%,#2f0710_100%)]" />
+      {/* Hero: the "Hero · Coping flows" honeycomb of Bloom screens from Figma. */}
+      <HeroScreens />
 
       <div className={layout.page}>
         {/* Overview */}
-        <section id="cs-overview" aria-labelledby="cs-overview-title" className="scroll-mt-[80px] grid gap-10 pt-16 md:grid-cols-[minmax(0,565px)_279px] md:justify-between md:gap-12 md:pt-[140px]">
+        <section id="cs-overview" aria-labelledby="cs-overview-title" className="scroll-mt-[80px] grid gap-10 pt-16 md:grid-cols-[minmax(0,565px)_279px] md:justify-between md:gap-12 md:pt-[72px]">
           <div>
             <h1 id="cs-overview-title" className={type.title}>
               {overview.title}
