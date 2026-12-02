@@ -1,5 +1,4 @@
 import Image from "next/image";
-import Link from "next/link";
 import type { ReactNode } from "react";
 import BloomIcon, { type BloomIconName } from "@/components/icons/BloomIcons";
 import ContactFooter from "@/components/layout/ContactFooter";
@@ -10,7 +9,6 @@ import {
   iterations,
   missing,
   nav,
-  next,
   opportunity,
   overview,
   problem,
@@ -19,6 +17,7 @@ import {
   solutionCaptions,
   tldr,
 } from "@/content/case-studies/bloom";
+import NextStory from "@/components/case-study/NextStory";
 import RailSideNav from "@/components/case-study/RailSideNav";
 import CharmScreen from "./CharmScreen";
 import HeroScreens from "./HeroScreens";
@@ -310,19 +309,7 @@ export default function BloomCaseStudy() {
         </Section>
       </div>
 
-      {/* Next story */}
-      <section aria-labelledby="cs-next-title" className="mx-auto mt-20 flex flex-col items-center px-5 md:mt-[80px]">
-        <h2 id="cs-next-title" className="text-center font-body text-[20px] font-semibold leading-[28.8px] text-black md:text-[24px]">
-          {next.heading}
-        </h2>
-        <Link href={next.href} className="group mt-9 block w-full max-w-[555px] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#3a60fe]">
-          <div className="overflow-hidden rounded-[8px]">
-            <Image src={next.image.src} alt="" width={next.image.w} height={next.image.h} sizes="555px" className="h-auto w-full transition-transform duration-500 group-hover:scale-[1.02] motion-reduce:transition-none" />
-          </div>
-          <p className="mt-2 font-body text-[16px] font-semibold leading-[1.4] text-black">{next.title}</p>
-          <p className="mt-2 font-body text-[14px] text-[#6e6e6e]">{next.tags}</p>
-        </Link>
-      </section>
+      <NextStory current="bloom" />
       <ContactFooter />
     </main>
   );

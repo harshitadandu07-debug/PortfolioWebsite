@@ -1,8 +1,8 @@
 import Image from "next/image";
-import Link from "next/link";
 import type { Img, StoryBlock, StoryData } from "@/content/case-studies/story-types";
 import ContactFooter from "@/components/layout/ContactFooter";
-import SideNav from "./SideNav";
+import NextStory from "./NextStory";
+import RailSideNav from "./RailSideNav";
 
 // Discovery Education / SoL look (blue accent, light eyebrows, grey cards), laid out as a fluid column so it works
 // from phones to desktop.
@@ -200,11 +200,11 @@ function Block({ b }: { b: StoryBlock }) {
 }
 
 export default function Story({ data }: { data: StoryData }) {
-  const { hero, next } = data;
+  const { hero } = data;
   const [left, center, right] = hero.phones ?? [];
   return (
     <main className="bg-white">
-      <SideNav sections={data.nav.map((n) => ({ ...n, block: 0 }))} />
+      <RailSideNav sections={data.nav} />
 
       <section className="relative h-[clamp(360px,46vw,640px)] w-full overflow-hidden" style={{ background: hero.gradient }}>
         {hero.image && <Image src={hero.image} alt="" fill sizes="100vw" priority className="object-cover opacity-60 mix-blend-soft-light" />}
@@ -257,14 +257,7 @@ export default function Story({ data }: { data: StoryData }) {
         ))}
       </div>
 
-      <section className="mx-auto mt-20 flex flex-col items-center px-5 md:mt-32">
-        <h2 className="text-center font-body text-[20px] font-semibold leading-[1.3] text-black md:text-[24px]">{next.heading}</h2>
-        <Link href={next.href} className="mt-8 block w-full max-w-[555px] md:mt-9">
-          <Pic i={next.image} sizes="555px" />
-          <p className="mt-2 font-body text-[16px] font-semibold leading-[1.4] text-black">{next.title}</p>
-          <p className="mt-1 font-body text-[14px] text-[#6e6e6e]">{next.tags}</p>
-        </Link>
-      </section>
+      <NextStory current={data.slug} />
       <ContactFooter />
     </main>
   );
