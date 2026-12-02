@@ -178,7 +178,7 @@ export default function BloomCaseStudy() {
                   width={27}
                   height={88}
                   className="h-[88px] w-[27px] shrink-0"
-                  style={{ transform: `${d.arrow === "up" ? "scaleY(-1) " : ""}rotate(${d.tilt}deg)` }}
+                  style={{ transform: `rotate(${d.tilt}deg)${d.arrow === "up" ? " scaleY(-1)" : ""}` }}
                 />
                 <div className="font-body font-medium">
                   <h3 className="text-[22px] leading-[24px] text-[#393f5e] md:text-[24px]">{d.title}</h3>
