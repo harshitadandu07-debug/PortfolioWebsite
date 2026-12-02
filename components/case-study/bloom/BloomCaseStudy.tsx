@@ -209,61 +209,6 @@ export default function BloomCaseStudy() {
             </div>
             <Caption>{solutionCaptions.banner}</Caption>
           </figure>
-
-          <div className="mt-10 grid gap-10 md:grid-cols-2 md:gap-[136px]">
-            <figure>
-              <Image
-                src={`${F}/two-ways.png`}
-                alt="Bloom's round screen asking What would you like to do?, with Having second thoughts, Need to clear my head and Looking for a distraction, over a soft blurred flower"
-                width={910}
-                height={934}
-                sizes="(min-width: 768px) 455px, 100vw"
-                className="mx-auto h-auto w-full max-w-[455px]"
-              />
-              <Caption className="max-w-[430px]">{solutionCaptions.twoWays}</Caption>
-            </figure>
-            <figure>
-              {/* Subtle gradient blur behind the screen, as asked in Figma. */}
-              <div className="relative mx-auto flex aspect-[455/467] w-full max-w-[455px] items-center justify-center overflow-hidden rounded-[16px] bg-[#f7f9ff]">
-                <div aria-hidden className="absolute left-[8%] top-[12%] size-[55%] rounded-full bg-[#c4ecf1] opacity-70 blur-[60px]" />
-                <div aria-hidden className="absolute bottom-[8%] right-[6%] size-[50%] rounded-full bg-[#e2ace6] opacity-60 blur-[60px]" />
-                <div aria-hidden className="absolute bottom-[20%] left-[20%] size-[35%] rounded-full bg-[#ffe3a8] opacity-50 blur-[50px]" />
-                <Image
-                  src={`${F}/call-a-friend.png`}
-                  alt="Bloom's round screen asking What would feel supportive tonight?, suggesting Call a friend, with position dots, a mic button and Select"
-                  width={572}
-                  height={518}
-                  sizes="(min-width: 768px) 286px, 63vw"
-                  className="relative h-auto w-[63%] mix-blend-multiply"
-                />
-              </div>
-              <Caption className="max-w-[430px]">{solutionCaptions.activities}</Caption>
-            </figure>
-          </div>
-
-          {/* TODO(Harshita): swap these stills for the recording of how reflection looks (Figma comment). */}
-          <figure className="mt-10">
-            <div
-              className="flex flex-col items-center justify-center gap-4 rounded-[8px] px-6 py-10 sm:flex-row md:min-h-[425px] md:gap-8"
-              style={{ background: "radial-gradient(ellipse at 50% 50%, #0d2e33 0%, #081d21 30%, #000 100%)" }}
-            >
-              {[
-                { src: "awareness-lattice.png", alt: "A lattice of dots of light on the round screen" },
-                { src: "awareness-resting.png", alt: "The lattice settles into pastel circles, one for each trigger, around Bloom" },
-                { src: "awareness-open.png", alt: "An orange circle opened to read: Old photos, came up 3 times, mostly late at night" },
-              ].map((s, i) => (
-                <div key={s.src} className="flex items-center gap-4 md:gap-8">
-                  {i > 0 && (
-                    <svg aria-hidden width="28" height="14" viewBox="0 0 28 14" fill="none" stroke="#8fe6f3" strokeWidth="1.6" strokeLinecap="round" className="max-sm:rotate-90">
-                      <path d="M1 7h25M20 1l6 6-6 6" />
-                    </svg>
-                  )}
-                  <Image src={`${F}/${s.src}`} alt={s.alt} width={436} height={436} sizes="240px" className="h-auto w-[200px] [clip-path:circle(47.5%_at_50%_50%)] md:w-[240px]" />
-                </div>
-              ))}
-            </div>
-            <Caption>{solutionCaptions.checkIns}</Caption>
-          </figure>
         </Section>
 
         {/* Research */}

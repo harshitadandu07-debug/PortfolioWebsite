@@ -56,9 +56,6 @@ export const tldr = {
 
 export const solutionCaptions = {
   banner: "Guided breathing and reflection help users pause and make intentional choices.",
-  twoWays: "Offers two ways to clear the mind: processing feelings or shifting focus.",
-  activities: "Personalized activities help users rediscover interests and rebuild their identity.",
-  checkIns: "Emotional check-ins are visualised to help users recognize triggers and understand their emotional patterns.",
 };
 
 export const research = {
