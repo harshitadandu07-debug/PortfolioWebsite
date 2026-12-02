@@ -137,8 +137,8 @@ export default function SignupFunnel() {
       <DropOff p={p} at={T.signIn} x={520.4} y={112} label="Drop-off at Sign-in" value={94.5} />
       <DropOff p={p} at={T.payment} x={755.7} y={156} label="Drop-off at Payment" value={88.9} />
 
-      <motion.div aria-hidden className="absolute origin-bottom" style={{ left: 901.9, top: 255.3, width: 103.1, ...sad, scale: sadScale }}>
-        <Image src={`${IMG}/funnel/family-sad.webp`} alt="" width={170} height={127} sizes="104px" className="block h-auto w-full" />
+      <motion.div aria-hidden className="absolute origin-bottom" style={{ left: 901.9, top: 235.3, width: 103.1, ...sad, scale: sadScale }}>
+        <Image src={`${IMG}/funnel/family-let-down.webp`} alt="" width={170} height={160} sizes="104px" className="block h-auto w-full" />
       </motion.div>
       <motion.svg aria-hidden className="absolute" style={{ left: 950, top: 236, opacity: battery }} width="34" height="18" viewBox="0 0 34 18">
         <rect x="1.5" y="1.5" width="27" height="15" rx="4" fill="#fff" stroke="#e5362b" strokeWidth="3" />
