@@ -59,6 +59,5 @@ export const space = {
 /* ── Layout ─────────────────────────────────────────────────────────────────────────────────────────────────────── */
 export const layout = {
   /** The Figma content column is 1046 px; 24 px padding either side. */
-  // Between 1380 and 1620 px the side-nav card sits in the left margin, so the column shifts right to clear it.
-  page: "mx-auto w-full max-w-[1094px] px-5 md:px-6 min-[1380px]:max-[1620px]:ml-[232px] min-[1380px]:max-[1620px]:max-w-[min(1094px,calc(100vw-264px))]",
+  page: "mx-auto w-full max-w-[1094px] px-5 md:px-6",
 } as const;

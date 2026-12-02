@@ -30,8 +30,8 @@ round-screen mockups in `components/case-study/bloom/CharmScreen.tsx`, and copy 
 | Card padding, grid gutter | 24 |
 | Callout padding | 24 × 32 |
 
-Content sits in Figma's 1046 px column. Between 1380 and 1620 px wide the column shifts right so the side-nav card
-never covers text.
+Content sits in Figma's 1046 px column. On screens 1280 px and wider a slim section rail sits in the left margin
+(labels open on hover or keyboard focus); smaller screens use the site's floating section pill.
 
 ## Colour and contrast (WCAG 2.2 AA)
 

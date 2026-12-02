@@ -3,7 +3,6 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 import BloomIcon, { type BloomIconName } from "@/components/icons/BloomIcons";
 import ContactFooter from "@/components/layout/ContactFooter";
-import SideNav from "@/components/case-study/SideNav";
 import {
   D,
   F,
@@ -20,6 +19,7 @@ import {
   solutionCaptions,
   tldr,
 } from "@/content/case-studies/bloom";
+import BloomSideNav from "./BloomSideNav";
 import CharmScreen from "./CharmScreen";
 import HeroVideo from "./HeroVideo";
 import { layout, space, type } from "./tokens";
@@ -110,7 +110,7 @@ function RecoveryApps() {
 export default function BloomCaseStudy() {
   return (
     <main className="bg-white">
-      <SideNav sections={nav.map((n) => ({ ...n, block: 0 }))} />
+      <BloomSideNav sections={nav} />
 
       {/* Hero: Figma's cream → lilac → plum gradient. */}
       <div aria-hidden className="h-[clamp(280px,44.5vw,641px)] w-full bg-[linear-gradient(180deg,#f8f5f0_0%,#e2ace6_45%,#2f0710_100%)]" />
