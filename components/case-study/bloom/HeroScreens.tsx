@@ -34,10 +34,11 @@ const placeholders: [number, number, number][] = [
   [278, 1298, 5.5], [602, 1298, 4], [926, 1298, 3], [1250, 1298, 2.5], [1574, 1298, 3], [1898, 1298, 4], [2222, 1298, 5.5],
 ];
 
+// Each label hangs off its cursor (cursor tip at x, y on the Figma canvas), so every bubble starts where its arrow ends.
 const labels = [
-  { text: "Rediscover yourself beyond the relationship", x: 60, y: 903, cursor: { file: "cursor-left.svg", x: 617, y: 877 } },
-  { text: "Create space for intentional choices.", x: 2041, y: 583, cursor: { file: "cursor-right.svg", x: 2027, y: 557 } },
-  { text: "Build emotional awareness.", x: 1609, y: 1295, cursor: { file: "cursor-right.svg", x: 1597, y: 1267 } },
+  { text: "Rediscover yourself beyond the relationship", x: 617, y: 877, delay: 0 },
+  { text: "Create space for intentional choices.", x: 2027, y: 557, delay: 1.3 },
+  { text: "Build emotional awareness.", x: 1597, y: 1267, delay: 2.6 },
 ];
 
 // The whole Figma canvas, so the faint circles spread around the screens as in the design.
@@ -54,7 +55,7 @@ export default function HeroScreens() {
         Thirteen of Bloom&apos;s round screens, including “Hi, I’m Bloom”, “What would you like to do?”, a breathing pause and an
         awareness view, with three notes: {labels.map((l) => l.text).join(" ")}
       </p>
-      <div className="relative mx-auto w-full max-w-[880px] lg:max-w-[960px]">
+      <div className="relative mx-auto w-full max-w-[1000px] lg:max-w-[1240px]">
         <Fit w={WIN.w} h={WIN.h} minScale={0.3} className="[mask-image:radial-gradient(ellipse_closest-side_at_center,#000_70%,transparent_100%)]">
           <div className="relative h-[1600px] w-[2800px]" style={{ transform: `translate(${-WIN.x}px, ${-WIN.y}px)` }} aria-hidden>
             {placeholders.map(([x, y, blur]) => (
@@ -76,7 +77,7 @@ export default function HeroScreens() {
                   alt=""
                   width={356}
                   height={356}
-                  sizes="(min-width: 960px) 110px, 12vw"
+                  sizes="(min-width: 1240px) 140px, 12vw"
                   priority={t.file === "hi-im-bloom"}
                   className="absolute max-w-none"
                   style={{ left: -32, top: -24, width: 356, height: 356 }}
@@ -88,20 +89,14 @@ export default function HeroScreens() {
         {/* Labels stay at a readable size instead of scaling with the screens. */}
         <div aria-hidden className="pointer-events-none absolute inset-0 hidden lg:block">
           {labels.map((l) => (
-            <div key={l.text}>
+            <div
+              key={l.text}
+              className="absolute motion-safe:animate-[bloom-float_5s_ease-in-out_infinite]"
+              style={{ left: pct(l.x, WIN.x, WIN.w), top: pct(l.y, WIN.y, WIN.h), animationDelay: `${l.delay}s` }}
+            >
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                src={`${H}/${l.cursor.file}`}
-                alt=""
-                width={13}
-                height={13}
-                className="absolute"
-                style={{ left: pct(l.cursor.x, WIN.x, WIN.w), top: pct(l.cursor.y, WIN.y, WIN.h) }}
-              />
-              <p
-                className="absolute whitespace-nowrap rounded-full bg-[#3b3b3b] px-3 py-1.5 font-body text-[13px] font-semibold text-white shadow-[0_6px_16px_rgba(0,0,0,0.18)]"
-                style={{ left: pct(l.x, WIN.x, WIN.w), top: pct(l.y, WIN.y, WIN.h) }}
-              >
+              <img src={`${H}/cursor-right.svg`} alt="" width={16} height={16} className="absolute left-0 top-0 size-4 max-w-none" />
+              <p className="absolute left-[12px] top-[17px] whitespace-nowrap rounded-full bg-[#3b3b3b] px-3.5 py-1.5 font-body text-[14px] font-semibold text-white shadow-[0_6px_16px_rgba(0,0,0,0.18)]">
                 {l.text}
               </p>
             </div>
