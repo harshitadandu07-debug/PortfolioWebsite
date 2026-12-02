@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react";
 
 // The Bloom concept film, shown under the TL;DR. It starts muted when at least half of it scrolls into view and
 // pauses when it scrolls away. People who prefer reduced motion get no autoplay, and once someone pauses it by hand
-// it stays paused. Visible pause/play (WCAG 2.2.2) and sound on/off controls sit in the corner.
+// it stays paused. Visible sound, pause/play (WCAG 2.2.2) and full-screen controls sit in the corner.
 export default function HeroVideo({ src, poster }: { src: string; poster: string }) {
   const ref = useRef<HTMLVideoElement>(null);
   const userPaused = useRef(false);
@@ -43,6 +43,17 @@ export default function HeroVideo({ src, poster }: { src: string; poster: string
     v.muted = !v.muted;
     setMuted(v.muted);
     if (!v.muted && v.paused) {
+      userPaused.current = false;
+      v.play().catch(() => {});
+    }
+  };
+
+  const fullscreen = () => {
+    const v = ref.current as (HTMLVideoElement & { webkitEnterFullscreen?: () => void }) | null;
+    if (!v) return;
+    if (v.requestFullscreen) v.requestFullscreen().catch(() => {});
+    else v.webkitEnterFullscreen?.(); // iOS Safari
+    if (v.paused) {
       userPaused.current = false;
       v.play().catch(() => {});
     }
@@ -91,6 +102,11 @@ export default function HeroVideo({ src, poster }: { src: string; poster: string
               <path d="M4.5 2.8v10.4a.8.8 0 0 0 1.2.7l8.3-5.2a.8.8 0 0 0 0-1.4L5.7 2.1a.8.8 0 0 0-1.2.7z" />
             </svg>
           )}
+        </button>
+        <button type="button" onClick={fullscreen} aria-label="Watch full screen" className={btn}>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+            <path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" />
+          </svg>
         </button>
       </div>
     </>

@@ -48,7 +48,7 @@ never covers text.
 
 - One `h1`; every section has an `h2` (visually hidden where the design only shows an eyebrow).
 - Content images have descriptive alt text; round-screen mockups are drawn in code with a text description.
-- The Bloom film starts muted when half of it is on screen, pauses when scrolled away, never autoplays with reduced motion, stays paused once paused by hand, and has visible sound and pause/play buttons.
+- The Bloom film starts muted when half of it is on screen, pauses when scrolled away, never autoplays with reduced motion, stays paused once paused by hand, and has visible sound, pause/play and full-screen buttons.
 - Links and buttons have visible focus rings; the citation link says it opens a new tab.
 
 ## Icons
