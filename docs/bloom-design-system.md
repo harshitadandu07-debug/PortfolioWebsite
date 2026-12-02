@@ -48,8 +48,7 @@ never covers text.
 
 - One `h1`; every section has an `h2` (visually hidden where the design only shows an eyebrow).
 - Content images have descriptive alt text; round-screen mockups are drawn in code with a text description.
-- The hero film is muted, never autoplays with reduced motion, and has a visible pause/play button.
-- Tester quotes on the Breathe → Reflect → Choose banner open on hover and on keyboard focus.
+- The Bloom film is muted, never autoplays with reduced motion, and has a visible pause/play button.
 - Links and buttons have visible focus rings; the citation link says it opens a new tab.
 
 ## Icons

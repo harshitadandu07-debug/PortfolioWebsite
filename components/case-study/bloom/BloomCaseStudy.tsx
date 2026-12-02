@@ -18,7 +18,6 @@ import {
   reflections,
   research,
   solutionCaptions,
-  stepQuotes,
   tldr,
 } from "@/content/case-studies/bloom";
 import CharmScreen from "./CharmScreen";
@@ -113,16 +112,12 @@ export default function BloomCaseStudy() {
     <main className="bg-white">
       <SideNav sections={nav.map((n) => ({ ...n, block: 0 }))} />
 
-      {/* Hero: Figma's cream → lilac → plum gradient, with the Bloom film framed on top like the problem image. */}
-      <section aria-label="Bloom concept film" className="w-full bg-[linear-gradient(180deg,#f8f5f0_0%,#e2ace6_45%,#2f0710_100%)] px-5 pb-12 pt-[88px] md:px-6 md:pb-16 md:pt-[104px]">
-        <div className="relative mx-auto aspect-video w-full max-w-[1046px] overflow-hidden rounded-[24px] border border-black bg-black">
-          <HeroVideo src="/videos/case-studies/bloom/bloom-film.mp4" poster={`${D}/film-poster.jpg`} />
-        </div>
-      </section>
+      {/* Hero: Figma's cream → lilac → plum gradient. */}
+      <div aria-hidden className="h-[clamp(280px,44.5vw,641px)] w-full bg-[linear-gradient(180deg,#f8f5f0_0%,#e2ace6_45%,#2f0710_100%)]" />
 
       <div className={layout.page}>
         {/* Overview */}
-        <section id="cs-overview" aria-labelledby="cs-overview-title" className="scroll-mt-[80px] grid gap-10 pt-16 md:grid-cols-[minmax(0,565px)_279px] md:justify-between md:gap-12 md:pt-[100px]">
+        <section id="cs-overview" aria-labelledby="cs-overview-title" className="scroll-mt-[80px] grid gap-10 pt-16 md:grid-cols-[minmax(0,565px)_279px] md:justify-between md:gap-12 md:pt-[140px]">
           <div>
             <h1 id="cs-overview-title" className={type.title}>
               {overview.title}
@@ -207,35 +202,10 @@ export default function BloomCaseStudy() {
           <h2 className={`${type.heading} mt-6 !text-[rgba(0,0,0,0.8)]`}>{tldr.intro}</h2>
           <p className={`${type.body} mt-2 !text-[rgba(0,0,0,0.8)]`}>{tldr.grounding}</p>
 
-          {/* Breathe → Reflect → Choose, with tester quotes on hover or focus. */}
+          {/* The Bloom film, framed like the problem image. */}
           <figure className={space.headingToMedia}>
-            <div className="relative overflow-hidden rounded-[8px]">
-              <Image
-                src={`${F}/breathe-reflect-choose.png`}
-                alt="Three round Bloom screens on a dark background: Breathe in, What was happening when you started having second thoughts?, and What would you like to do?, labelled Breathe, Reflect and Choose"
-                width={2092}
-                height={790}
-                sizes="(min-width: 1094px) 1046px, 100vw"
-                className="h-auto w-full"
-              />
-              {stepQuotes.map((q, i) => (
-                <div key={q.step} className="group absolute top-[22%] h-[62%] w-[17%] -translate-x-1/2" style={{ left: q.left }}>
-                  <button
-                    type="button"
-                    aria-describedby={`cs-quote-${i}`}
-                    className="h-full w-full cursor-help rounded-full focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#8fe6f3]"
-                  >
-                    <span className="sr-only">{q.step}: what testers said</span>
-                  </button>
-                  <span
-                    id={`cs-quote-${i}`}
-                    role="tooltip"
-                    className="pointer-events-none absolute bottom-[calc(100%-8px)] left-1/2 z-10 w-[220px] -translate-x-1/2 rounded-[12px] bg-white px-4 py-3 font-body text-[14px] italic leading-[1.45] text-[#1e1e1e] opacity-0 shadow-[0_10px_30px_rgba(0,0,0,0.3)] transition-opacity group-focus-within:opacity-100 group-hover:opacity-100 motion-reduce:transition-none max-md:hidden"
-                  >
-                    {q.quote}
-                  </span>
-                </div>
-              ))}
+            <div className="relative aspect-video w-full overflow-hidden rounded-[24px] border border-black bg-black">
+              <HeroVideo src="/videos/case-studies/bloom/bloom-film.mp4" poster={`${D}/film-poster.jpg`} />
             </div>
             <Caption>{solutionCaptions.banner}</Caption>
           </figure>

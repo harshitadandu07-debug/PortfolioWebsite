@@ -54,14 +54,6 @@ export const tldr = {
   grounding: "Grounded in DBT (dialectical behaviour therapy), support is just a tap away.",
 };
 
-// Hover / focus a step on the Breathe → Reflect → Choose banner to read what testers said about it.
-// TODO(Harshita): replace with real quotes from user testing.
-export const stepQuotes = [
-  { step: "Breathe", left: "18%", quote: "Quote from user testing about breathing with Bloom." },
-  { step: "Reflect", left: "50%", quote: "Quote from user testing about reflecting." },
-  { step: "Choose", left: "82%", quote: "Quote from user testing about choosing what to do." },
-];
-
 export const solutionCaptions = {
   banner: "Guided breathing and reflection help users pause and make intentional choices.",
   twoWays: "Offers two ways to clear the mind: processing feelings or shifting focus.",
