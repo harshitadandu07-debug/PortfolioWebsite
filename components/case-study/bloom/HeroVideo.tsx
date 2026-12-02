@@ -2,8 +2,8 @@
 
 import { useEffect, useRef, useState } from "react";
 
-// The Bloom concept film as the hero, as asked in Figma ("bloom mp4 video"). It plays muted and looped behind
-// the hero gradient, never autoplays for people who prefer reduced motion, and always has a visible pause/play
+// The Bloom concept film in the hero, framed over the gradient ("bloom mp4 video" in Figma). It plays muted and looped,
+// never autoplays for people who prefer reduced motion, and always has a visible pause/play
 // control (WCAG 2.2.2 Pause, Stop, Hide).
 export default function HeroVideo({ src, poster }: { src: string; poster: string }) {
   const ref = useRef<HTMLVideoElement>(null);

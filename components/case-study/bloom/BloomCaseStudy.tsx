@@ -113,14 +113,16 @@ export default function BloomCaseStudy() {
     <main className="bg-white">
       <SideNav sections={nav.map((n) => ({ ...n, block: 0 }))} />
 
-      {/* Hero: the Bloom film over Figma's cream → lilac → plum gradient. */}
-      <section aria-label="Bloom concept film" className="relative h-[clamp(320px,44.5vw,641px)] w-full overflow-hidden bg-[linear-gradient(180deg,#f8f5f0_0%,#e2ace6_45%,#2f0710_100%)]">
-        <HeroVideo src="/videos/case-studies/bloom/bloom-film.mp4" poster={`${D}/film-poster.jpg`} />
+      {/* Hero: Figma's cream → lilac → plum gradient, with the Bloom film framed on top like the problem image. */}
+      <section aria-label="Bloom concept film" className="w-full bg-[linear-gradient(180deg,#f8f5f0_0%,#e2ace6_45%,#2f0710_100%)] px-5 pb-12 pt-[88px] md:px-6 md:pb-16 md:pt-[104px]">
+        <div className="relative mx-auto aspect-video w-full max-w-[1046px] overflow-hidden rounded-[24px] border border-black bg-black">
+          <HeroVideo src="/videos/case-studies/bloom/bloom-film.mp4" poster={`${D}/film-poster.jpg`} />
+        </div>
       </section>
 
       <div className={layout.page}>
         {/* Overview */}
-        <section id="cs-overview" aria-labelledby="cs-overview-title" className="scroll-mt-[80px] grid gap-10 pt-16 md:grid-cols-[minmax(0,565px)_279px] md:justify-between md:gap-12 md:pt-[140px]">
+        <section id="cs-overview" aria-labelledby="cs-overview-title" className="scroll-mt-[80px] grid gap-10 pt-16 md:grid-cols-[minmax(0,565px)_279px] md:justify-between md:gap-12 md:pt-[100px]">
           <div>
             <h1 id="cs-overview-title" className={type.title}>
               {overview.title}
