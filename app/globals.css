@@ -27,8 +27,23 @@ body {
   cursor: default; /* no I-beam over text; links and buttons still set their own pointer */
 }
 
-/* Bloom case study hero: the cursor labels drift gently (only when motion is allowed). */
-@keyframes bloom-float {
-  0%, 100% { transform: translate(0, 0); }
-  50% { transform: translate(3px, -5px); }
+/* Bloom case study hero: the labelled cursors wander like collaborators' cursors in a shared file, each on its own
+   path, pausing between moves (only when motion is allowed). */
+@keyframes bloom-cursor-a {
+  0%, 12% { transform: translate(0, 0); }
+  30%, 42% { transform: translate(-28px, 14px); }
+  60%, 72% { transform: translate(-8px, -18px); }
+  88%, 100% { transform: translate(0, 0); }
+}
+@keyframes bloom-cursor-b {
+  0%, 10% { transform: translate(0, 0); }
+  28%, 40% { transform: translate(24px, -16px); }
+  58%, 70% { transform: translate(36px, 10px); }
+  88%, 100% { transform: translate(0, 0); }
+}
+@keyframes bloom-cursor-c {
+  0%, 14% { transform: translate(0, 0); }
+  32%, 44% { transform: translate(-20px, -22px); }
+  62%, 74% { transform: translate(18px, -8px); }
+  90%, 100% { transform: translate(0, 0); }
 }

@@ -37,9 +37,9 @@ const placeholders: [number, number, number][] = [
 // Each label hangs off its cursor (cursor tip at x, y on the Figma canvas). The left label sits to the left of a
 // mirrored cursor, so its bubble ends where the arrow begins; the other two start where theirs end.
 const labels = [
-  { text: "Rediscover yourself beyond the relationship", x: 643, y: 877, delay: 0, side: "left" as const },
-  { text: "Create space for intentional choices.", x: 2027, y: 557, delay: 1.3, side: "right" as const },
-  { text: "Build emotional awareness.", x: 1597, y: 1267, delay: 2.6, side: "right" as const },
+  { text: "Rediscover yourself beyond the relationship", x: 643, y: 877, delay: 0, path: "a", side: "left" as const },
+  { text: "Create space for intentional choices.", x: 2027, y: 557, delay: 1.5, path: "b", side: "right" as const },
+  { text: "Build emotional awareness.", x: 1597, y: 1267, delay: 3, path: "c", side: "right" as const },
 ];
 
 // The whole Figma canvas, so the faint circles spread around the screens as in the design.
@@ -92,8 +92,8 @@ export default function HeroScreens() {
           {labels.map((l) => (
             <div
               key={l.text}
-              className="absolute motion-safe:animate-[bloom-float_5s_ease-in-out_infinite]"
-              style={{ left: pct(l.x, WIN.x, WIN.w), top: pct(l.y, WIN.y, WIN.h), animationDelay: `${l.delay}s` }}
+              className="absolute motion-reduce:!animate-none"
+              style={{ left: pct(l.x, WIN.x, WIN.w), top: pct(l.y, WIN.y, WIN.h), animation: `bloom-cursor-${l.path} 9s cubic-bezier(0.45, 0, 0.25, 1) ${l.delay}s infinite` }}
             >
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
