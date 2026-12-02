@@ -41,9 +41,4 @@ body {
   58%, 70% { transform: translate(36px, 10px); }
   88%, 100% { transform: translate(0, 0); }
 }
-@keyframes bloom-cursor-c {
-  0%, 14% { transform: translate(0, 0); }
-  32%, 44% { transform: translate(-20px, -22px); }
-  62%, 74% { transform: translate(18px, -8px); }
-  90%, 100% { transform: translate(0, 0); }
-}
+

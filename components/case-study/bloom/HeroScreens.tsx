@@ -39,7 +39,7 @@ const placeholders: [number, number, number][] = [
 const labels = [
   { text: "Rediscover yourself beyond the relationship", x: 643, y: 877, delay: 0, path: "a", side: "left" as const },
   { text: "Create space for intentional choices.", x: 2027, y: 557, delay: 1.5, path: "b", side: "right" as const },
-  { text: "Build emotional awareness.", x: 1597, y: 1267, delay: 3, path: "c", side: "right" as const },
+  { text: "Build emotional awareness.", x: 1597, y: 1267, delay: 3, path: null, side: "right" as const },
 ];
 
 // The whole Figma canvas, so the faint circles spread around the screens as in the design.
@@ -93,7 +93,7 @@ export default function HeroScreens() {
             <div
               key={l.text}
               className="absolute motion-reduce:!animate-none"
-              style={{ left: pct(l.x, WIN.x, WIN.w), top: pct(l.y, WIN.y, WIN.h), animation: `bloom-cursor-${l.path} 9s cubic-bezier(0.45, 0, 0.25, 1) ${l.delay}s infinite` }}
+              style={{ left: pct(l.x, WIN.x, WIN.w), top: pct(l.y, WIN.y, WIN.h), animation: l.path ? `bloom-cursor-${l.path} 9s cubic-bezier(0.45, 0, 0.25, 1) ${l.delay}s infinite` : undefined }}
             >
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
