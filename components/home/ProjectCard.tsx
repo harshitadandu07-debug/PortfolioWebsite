@@ -15,7 +15,7 @@ function ArrowCircle() {
 
 // Each card uses the artwork from its case study's hero. Discovery Education, SoL and Bloom slide their UI up into
 // place when the card scrolls into view and lift slightly on hover.
-const lift = "transition-transform duration-500 ease-out group-hover:-translate-y-2 group-hover:scale-[1.03] motion-reduce:transition-none";
+const lift = "origin-bottom transition-transform duration-500 ease-out group-hover:-translate-y-2 group-hover:scale-[1.03] motion-reduce:transition-none";
 
 const BLOOM_TILES: { file: string; x: number; y: number }[] = [
   { file: "what-happened", x: 92, y: 66 },
@@ -34,9 +34,9 @@ function Art({ slug }: { slug: string }) {
         <>
           <div className="absolute inset-0 bg-[linear-gradient(rgb(156,204,255)_0%,rgb(0,117,242)_100%)]" />
           <Image src="/images/home/hero/de-logo.png" alt="Discovery Education" width={330} height={77} className="absolute left-1/2 top-[40px] h-[38px] w-auto -translate-x-1/2" />
-          <Reveal className="absolute left-[38px] top-[214px] w-[380px]">
+          <Reveal className="absolute left-[8px] top-[208px] w-[440px]">
             <div className={lift}>
-              <Image src="/images/case-studies/doodlelearning/hero/hero-ui-01.png" alt="" width={16292} height={8916} sizes="380px" className="h-auto w-full max-w-none" />
+              <Image src="/images/case-studies/doodlelearning/hero/hero-ui-01.png" alt="" width={16292} height={8916} sizes="440px" className="h-auto w-full max-w-none" />
             </div>
           </Reveal>
         </>
@@ -46,9 +46,9 @@ function Art({ slug }: { slug: string }) {
         <>
           <Image src="/images/case-studies/soldesignsystem/hero/hero-bg.jpeg" alt="" fill sizes="456px" className="object-cover" />
           <Image src="/images/home/projects/sol-logo.png" alt="SoL" width={389} height={120} className="absolute left-1/2 top-[28px] h-[40px] w-auto -translate-x-1/2" />
-          <Reveal className="absolute left-[38px] top-[176px] w-[380px]">
+          <Reveal className="absolute left-[8px] top-[184px] w-[440px]">
             <div className={lift}>
-              <Image src="/images/case-studies/soldesignsystem/hero/hero-ui.png" alt="" width={3380} height={2046} sizes="380px" className="h-auto w-full max-w-none" />
+              <Image src="/images/case-studies/soldesignsystem/hero/hero-ui.png" alt="" width={3380} height={2046} sizes="440px" className="h-auto w-full max-w-none" />
             </div>
           </Reveal>
         </>
@@ -58,7 +58,7 @@ function Art({ slug }: { slug: string }) {
         <>
           <div className="absolute inset-0 bg-[linear-gradient(rgb(18,20,41)_0%,rgb(43,56,98)_26.5537%,rgb(77,89,132)_44.0157%,rgb(157,150,184)_71.1342%,rgb(218,202,228)_87.1094%,rgb(255,255,255)_100%)]" />
           <Image src="/images/home/projects/soakmaster-logo-hpe.png" alt="HPE" width={527} height={179} className="absolute left-[187px] top-[35px] h-[54px] w-[82px] object-contain" />
-          <Image src="/images/home/projects/soakmaster-dashboard.png" alt="" width={1440} height={1653} sizes="380px" className="absolute left-[37px] top-[214px] h-[403px] w-[380px] max-w-none rounded-[8px] object-cover object-top shadow-[0_1.42px_50px_rgba(97,74,68,0.06)]" />
+          <Image src="/images/home/projects/soakmaster-dashboard.png" alt="" width={1440} height={1653} sizes="440px" className="absolute left-[37px] top-[214px] h-[403px] w-[380px] max-w-none rounded-[8px] object-cover object-top shadow-[0_1.42px_50px_rgba(97,74,68,0.06)]" />
         </>
       );
     case "bloom":
