@@ -1,6 +1,9 @@
 import Image from "next/image";
 import type { CanvasChild } from "@/content/case-studies/types";
 import RichText from "./RichText";
+import SignupFunnel from "./doodlelearning/SignupFunnel";
+
+const components = { "signup-funnel": SignupFunnel } as const;
 
 export function Child({ c }: { c: CanvasChild }) {
   const pos = { left: c.x, top: c.y, width: c.w, height: c.h } as const;
@@ -8,6 +11,7 @@ export function Child({ c }: { c: CanvasChild }) {
     case "text":
       return (
         <RichText
+          as={c.tag}
           html={c.html}
           style={c.style}
           className="absolute m-0"
@@ -62,11 +66,19 @@ export function Child({ c }: { c: CanvasChild }) {
           ))}
         </div>
       );
+    case "component": {
+      const C = components[c.name];
+      return (
+        <div className="absolute" style={pos}>
+          <C />
+        </div>
+      );
+    }
     case "box": {
       const Tag = c.href ? "a" : "div";
       return (
         <Tag
-          {...(c.href ? { href: c.href } : {})}
+          {...(c.href ? { href: c.href, "aria-label": c.label } : {})}
           className="absolute"
           style={{
             ...pos,

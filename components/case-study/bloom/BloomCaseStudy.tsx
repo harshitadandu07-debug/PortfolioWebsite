@@ -19,7 +19,7 @@ import {
   solutionCaptions,
   tldr,
 } from "@/content/case-studies/bloom";
-import BloomSideNav from "./BloomSideNav";
+import RailSideNav from "@/components/case-study/RailSideNav";
 import CharmScreen from "./CharmScreen";
 import HeroScreens from "./HeroScreens";
 import HeroVideo from "./HeroVideo";
@@ -111,7 +111,7 @@ function RecoveryApps() {
 export default function BloomCaseStudy() {
   return (
     <main className="bg-white">
-      <BloomSideNav sections={nav} />
+      <RailSideNav sections={nav} />
 
       {/* Hero: the "Hero · Coping flows" honeycomb of Bloom screens from Figma. */}
       <HeroScreens />
