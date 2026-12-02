@@ -40,8 +40,8 @@ const labels = [
   { text: "Build emotional awareness.", x: 1609, y: 1295, cursor: { file: "cursor-right.svg", x: 1597, y: 1267 } },
 ];
 
-// Only the honeycomb itself is shown: a 2000 × 1200 window of the Figma canvas starting at (400, 200).
-const WIN = { x: 400, y: 200, w: 2000, h: 1200 };
+// The whole Figma canvas, so the faint circles spread around the screens as in the design.
+const WIN = { x: 0, y: 0, w: 2800, h: 1600 };
 const pct = (v: number, start: number, size: number) => `${((v - start) / size) * 100}%`;
 
 export default function HeroScreens() {
@@ -54,8 +54,8 @@ export default function HeroScreens() {
         Thirteen of Bloom&apos;s round screens, including “Hi, I’m Bloom”, “What would you like to do?”, a breathing pause and an
         awareness view, with three notes: {labels.map((l) => l.text).join(" ")}
       </p>
-      <div className="relative mx-auto w-full max-w-[880px]">
-        <Fit w={WIN.w} h={WIN.h} minScale={0.3} className="[mask-image:radial-gradient(ellipse_closest-side_at_center,#000_75%,transparent_100%)]">
+      <div className="relative mx-auto w-full max-w-[880px] lg:max-w-[960px]">
+        <Fit w={WIN.w} h={WIN.h} minScale={0.3} className="[mask-image:radial-gradient(ellipse_closest-side_at_center,#000_70%,transparent_100%)]">
           <div className="relative h-[1600px] w-[2800px]" style={{ transform: `translate(${-WIN.x}px, ${-WIN.y}px)` }} aria-hidden>
             {placeholders.map(([x, y, blur]) => (
               <div
@@ -68,7 +68,7 @@ export default function HeroScreens() {
               // The exports carry a white backdrop and shadow, so each sits in a round, shadowed tile window.
               <div
                 key={t.file}
-                className="absolute overflow-hidden rounded-full shadow-[0_8px_12px_rgba(0,0,0,0.18)]"
+                className="absolute overflow-hidden rounded-full border-4 border-white shadow-[0_8px_12px_rgba(0,0,0,0.18)]"
                 style={{ left: t.x, top: t.y, width: TILE, height: TILE }}
               >
                 <Image
@@ -76,10 +76,10 @@ export default function HeroScreens() {
                   alt=""
                   width={356}
                   height={356}
-                  sizes="(min-width: 880px) 160px, 18vw"
+                  sizes="(min-width: 960px) 110px, 12vw"
                   priority={t.file === "hi-im-bloom"}
                   className="absolute max-w-none"
-                  style={{ left: -28, top: -20, width: 356, height: 356 }}
+                  style={{ left: -32, top: -24, width: 356, height: 356 }}
                 />
               </div>
             ))}
@@ -93,13 +93,13 @@ export default function HeroScreens() {
               <img
                 src={`${H}/${l.cursor.file}`}
                 alt=""
-                width={16}
-                height={16}
+                width={13}
+                height={13}
                 className="absolute"
                 style={{ left: pct(l.cursor.x, WIN.x, WIN.w), top: pct(l.cursor.y, WIN.y, WIN.h) }}
               />
               <p
-                className="absolute whitespace-nowrap rounded-full bg-[#3b3b3b] px-4 py-2 font-body text-[14px] font-semibold text-white shadow-[0_6px_16px_rgba(0,0,0,0.18)]"
+                className="absolute whitespace-nowrap rounded-full bg-[#3b3b3b] px-3 py-1.5 font-body text-[13px] font-semibold text-white shadow-[0_6px_16px_rgba(0,0,0,0.18)]"
                 style={{ left: pct(l.x, WIN.x, WIN.w), top: pct(l.y, WIN.y, WIN.h) }}
               >
                 {l.text}
