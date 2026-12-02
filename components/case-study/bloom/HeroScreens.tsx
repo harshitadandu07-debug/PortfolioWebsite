@@ -1,4 +1,5 @@
 import Image from "next/image";
+import type { CSSProperties } from "react";
 import Fit from "@/components/ui/Fit";
 
 // Bloom hero: the honeycomb of round Bloom screens from the "Hero · Coping flows" Figma frame (Portfolio Final
@@ -37,9 +38,9 @@ const placeholders: [number, number, number][] = [
 // Each label hangs off its cursor (cursor tip at x, y on the Figma canvas). The left label sits to the left of a
 // mirrored cursor, so its bubble ends where the arrow begins; the other two start where theirs end.
 const labels = [
-  { text: "Rediscover yourself beyond the relationship", x: 643, y: 877, delay: 0, path: "a", side: "left" as const },
-  { text: "Create space for intentional choices.", x: 2027, y: 557, delay: 1.5, path: "b", side: "right" as const },
-  { text: "Build emotional awareness.", x: 1597, y: 1267, delay: 3, path: null, side: "right" as const },
+  { text: "Rediscover yourself beyond the relationship", x: 643, y: 877, delay: 0.3, path: "a", side: "left" as const, from: [-70, 40] },
+  { text: "Create space for intentional choices.", x: 2027, y: 557, delay: 0.6, path: "b", side: "right" as const, from: [70, -40] },
+  { text: "Build emotional awareness.", x: 1597, y: 1267, delay: 0.9, path: null, side: "right" as const, from: [40, 60] },
 ];
 
 // The whole Figma canvas, so the faint circles spread around the screens as in the design.
@@ -93,7 +94,21 @@ export default function HeroScreens() {
             <div
               key={l.text}
               className="absolute motion-reduce:!animate-none"
-              style={{ left: pct(l.x, WIN.x, WIN.w), top: pct(l.y, WIN.y, WIN.h), animation: l.path ? `bloom-cursor-${l.path} 9s cubic-bezier(0.45, 0, 0.25, 1) ${l.delay}s infinite` : undefined }}
+              style={
+                {
+                  left: pct(l.x, WIN.x, WIN.w),
+                  top: pct(l.y, WIN.y, WIN.h),
+                  "--from-x": `${l.from[0]}px`,
+                  "--from-y": `${l.from[1]}px`,
+                  // Glide in first, then (for the two that move) start wandering once the label has opened.
+                  animation: [
+                    `bloom-cursor-in 0.9s cubic-bezier(0.22, 1, 0.36, 1) ${l.delay}s both`,
+                    l.path && `bloom-cursor-${l.path} 9s cubic-bezier(0.45, 0, 0.25, 1) ${l.delay + 2}s infinite`,
+                  ]
+                    .filter(Boolean)
+                    .join(", "),
+                } as CSSProperties
+              }
             >
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
@@ -104,7 +119,8 @@ export default function HeroScreens() {
                 className={`absolute top-0 size-4 max-w-none ${l.side === "left" ? "-left-4 -scale-x-100" : "left-0"}`}
               />
               <p
-                className={`absolute top-[17px] whitespace-nowrap ${l.side === "left" ? "right-[12px]" : "left-[12px]"} rounded-full bg-[#3b3b3b] px-3.5 py-1.5 font-body text-[14px] font-semibold text-white shadow-[0_6px_16px_rgba(0,0,0,0.18)]`}
+                style={{ animation: `bloom-label-in 0.35s cubic-bezier(0.34, 1.56, 0.64, 1) ${l.delay + 0.75}s both`, transformOrigin: l.side === "left" ? "top right" : "top left" }}
+                className={`absolute top-[17px] whitespace-nowrap motion-reduce:!animate-none ${l.side === "left" ? "right-[12px]" : "left-[12px]"} rounded-full bg-[#3b3b3b] px-3.5 py-1.5 font-body text-[14px] font-semibold text-white shadow-[0_6px_16px_rgba(0,0,0,0.18)]`}
               >
                 {l.text}
               </p>
