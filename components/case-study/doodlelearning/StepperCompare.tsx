@@ -12,8 +12,8 @@ const BLUE = "#0a84ff";
 const LOOP_MS = 4000; // 1 → 2 → 3 over four seconds, then again
 
 const notes = [
-  { title: "Product education", text: "Introducing Doodle’s learning experience before signup so parents understand its value before committing." },
   { title: "Progress bar", text: "Showing all three steps throughout signup so parents know where they are and what’s left." },
+  { title: "Product education", text: "Introducing Doodle’s learning experience before signup so parents understand its value before committing." },
 ];
 
 function useStep(run: boolean) {
