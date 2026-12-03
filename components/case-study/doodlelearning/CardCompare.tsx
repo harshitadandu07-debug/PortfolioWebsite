@@ -122,7 +122,7 @@ export default function CardCompare() {
               <path d={`M ${newRim} ${newY} L ${afterNoteX - 6} ${newY}`} stroke="#c9c9c9" strokeWidth={1.5} />
               <circle cx={newRim} cy={newY} r={4} fill="#c9c9c9" />
             </svg>
-            <div className="absolute -translate-y-1/2 text-right" style={{ left: 0, top: oldY, width: NOTE_W - 8 }}>
+            <div className="absolute -translate-y-1/2" style={{ left: 24, top: oldY, width: NOTE_W - 24 - 8 }}>
               <Note side="before" />
             </div>
             <div className="absolute -translate-y-1/2" style={{ left: afterNoteX, top: newY, width: CANVAS.w - afterNoteX - 16 }}>

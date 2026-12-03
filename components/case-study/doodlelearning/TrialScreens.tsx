@@ -184,101 +184,129 @@ export function TrialMain() {
 }
 
 // ── Box 2: designing beyond the happy path, laid out as a developer handoff ──────────────────────────────────
-// Six checkout variants in a row. Short handoff callouts point with dashed lines at the exact row they describe:
-// orange "Content" for copy rules, blue "Spacing" for the layout specs (from the Figma checkout frames, 4px grid).
-type Kind = "content" | "spacing";
-type Spec = { kind: Kind; text: string; row: number; below?: boolean };
-type Variant = { s: Screen; label: string; dy: number; specs: Spec[] };
+// Six checkout variants, big, three to a row. The monthly one carries redlines (spacing and sizes measured off the
+// export, in design px on a 4px grid). Small, quiet "Content" notes sit beside a screen with a faint leader to the
+// exact row whose copy changes.
+type Variant = { s: Screen; label: string; content?: { text: string; row: number } };
 const variants: Variant[] = [
-  { s: screens.monthly, label: "Billing frequency · Monthly", dy: 0, specs: [{ kind: "content", text: "Actual first billing date, calculated from the trial end date.", row: 565 }] },
-  { s: screens.single, label: "Plan type · Single child", dy: 0, specs: [{ kind: "spacing", text: "Side padding 16 · Sections 28 apart", row: 351, below: true }] },
-  { s: screens.family, label: "Plan type · Family", dy: -40, specs: [{ kind: "content", text: "“Your family” for a family subscription.", row: 400 }] },
-  { s: screens.voucher, label: "Voucher applied", dy: 0, specs: [{ kind: "spacing", text: "Timeline rows 16 · Order rows 14", row: 470, below: true }] },
-  { s: screens.extended, label: "Extended 30 day trial", dy: 44, specs: [{ kind: "content", text: "Reminder is scheduled 3 days before the trial ends.", row: 446, below: true }] },
-  {
-    s: screens.annual,
-    label: "Billing frequency · Annual",
-    dy: 0,
-    specs: [
-      { kind: "content", text: "Annual subscription amount and billing frequency.", row: 565 },
-      { kind: "spacing", text: "Button padding 14 / 40 · Radius 12", row: 1085, below: true },
-    ],
-  },
+  { s: screens.monthly, label: "Billing frequency · Monthly", content: { text: "Actual first billing date, calculated from the trial end date.", row: 565 } },
+  { s: screens.single, label: "Plan type · Single child" },
+  { s: screens.family, label: "Plan type · Family", content: { text: "“Your family” for a family subscription.", row: 400 } },
+  { s: screens.voucher, label: "Voucher applied" },
+  { s: screens.extended, label: "Extended 30 day trial", content: { text: "Reminder is scheduled 3 days before the trial ends.", row: 446 } },
+  { s: screens.annual, label: "Billing frequency · Annual", content: { text: "Annual subscription amount and billing frequency.", row: 565 } },
 ];
 
-const V = { w: 1008, h: 720, phoneW: 100, phoneY: 150, top: 20, bottom: 520, cardW: 168, specW: 140 };
-// Bottom row: spacing specs sit level; a content note below a phone drops one row lower so neighbours never touch.
-const bottomY = (sp: Spec) => (sp.kind === "content" ? V.bottom + 80 : V.bottom);
-const TAG = { content: { label: "Content", color: "#e8892b" }, spacing: { label: "Spacing", color: "#3a60fe" } };
-const vx = (i: number) => 40 + i * ((V.w - 80 - V.phoneW) / (variants.length - 1));
-// Small phone: 5px rim + 2px padding each side, 16px status bar.
-const vRowY = (v: Variant, row: number) => V.phoneY + v.dy + 7 + 16 + ((row - (v.s.top ?? 0)) * (V.phoneW - 14)) / v.s.w;
-const CARD_H = 66;
+const PW = 190; // phone width
+const COL = 322;
+const ROW = 600;
+const V = { w: 1008, h: 40 + ROW * 2, noteW: 112 };
+const px = (i: number) => 24 + (i % 3) * COL;
+const py = (i: number) => 40 + Math.floor(i / 3) * ROW;
+const K = (PW - 14) / 396; // export px → canvas px (all variants export at ~396 wide; scaled per screen below)
+const rowY = (v: Variant, i: number, row: number) => py(i) + 7 + 16 + ((row - (v.s.top ?? 0)) * (PW - 14)) / v.s.w;
+const sx = (ex: number) => px(0) + 7 + ex * K;
+const sy = (ey: number) => py(0) + 7 + 16 + ey * K;
+const PINK = "#f0447e";
+const LEAD = "#d8a46f";
 
-function Callout({ spec, className = "", style }: { spec: Spec; className?: string; style?: React.CSSProperties }) {
-  const tag = TAG[spec.kind];
+// Redlines on the monthly screen, in its export px.
+type Red = { a: [number, number]; b: [number, number]; label: string; at: "left" | "right" | "above" | "below" };
+const reds: Red[] = [
+  { a: [0, 812], b: [20, 812], label: "20", at: "below" }, // side padding
+  { a: [10, 356], b: [10, 381], label: "24", at: "left" }, // title to first row
+  { a: [10, 415], b: [10, 445], label: "28", at: "left" }, // row to row
+  { a: [200, 594], b: [200, 670], label: "72", at: "right" }, // timeline to order summary
+  { a: [79, 1028], b: [316, 1028], label: "224", at: "above" }, // button width
+  { a: [330, 1039], b: [330, 1085], label: "44", at: "right" }, // button height
+];
+
+function Redline({ r }: { r: Red }) {
+  const [x1, y1, x2, y2] = [sx(r.a[0]), sy(r.a[1]), sx(r.b[0]), sy(r.b[1])];
+  const horiz = y1 === y2;
+  const t = 3;
+  const off = { left: [-20, 0], right: [14, 0], above: [0, -8], below: [0, 9] }[r.at];
+  const mx = (x1 + x2) / 2 + off[0];
+  const my = (y1 + y2) / 2 + off[1];
+  const w = r.label.length * 5 + 6;
   return (
-    <div className={`rounded-[10px] bg-[#222] px-3 pb-3 pt-2.5 text-white ${className}`} style={style}>
-      <span className="inline-block rounded-[4px] px-1.5 py-px font-body text-[11px] font-semibold leading-[1.4]" style={{ background: tag.color }}>
-        {tag.label}
-      </span>
-      <p className="mt-1.5 font-body text-[12.5px] leading-[1.4]">{spec.text}</p>
+    <g opacity={0.85}>
+      <line x1={x1} y1={y1} x2={x2} y2={y2} stroke={PINK} strokeWidth={0.75} />
+      {horiz ? (
+        <>
+          <line x1={x1} y1={y1 - t} x2={x1} y2={y1 + t} stroke={PINK} strokeWidth={0.75} />
+          <line x1={x2} y1={y2 - t} x2={x2} y2={y2 + t} stroke={PINK} strokeWidth={0.75} />
+        </>
+      ) : (
+        <>
+          <line x1={x1 - t} y1={y1} x2={x1 + t} y2={y1} stroke={PINK} strokeWidth={0.75} />
+          <line x1={x2 - t} y1={y2} x2={x2 + t} y2={y2} stroke={PINK} strokeWidth={0.75} />
+        </>
+      )}
+      <rect x={mx - w / 2} y={my - 5.5} width={w} height={11} rx={2} fill={PINK} />
+      <text x={mx} y={my + 3} textAnchor="middle" fontSize={8} fontWeight={600} fill="white" fontFamily="inherit">
+        {r.label}
+      </text>
+    </g>
+  );
+}
+
+function Note({ text, className = "", style }: { text: string; className?: string; style?: React.CSSProperties }) {
+  return (
+    <div className={`rounded-[6px] border border-[#e7e2dc] bg-white/80 px-2 py-1.5 ${className}`} style={style}>
+      <span className="block font-body text-[8.5px] font-semibold uppercase tracking-[0.1em] text-[#c58a4f]">Content</span>
+      <p className="mt-0.5 font-body text-[10px] leading-[1.4] text-[#6a6a6a]">{text}</p>
     </div>
   );
 }
 
 export function TrialVariants() {
   return (
-    <figure aria-label="Six checkout variants annotated for developer handoff: content rules and spacing specs" className={surface.panel}>
+    <figure aria-label="Checkout variants annotated as a developer handoff: redlined spacing and sizes, and content rules" className={surface.panel}>
       <div className="hidden md:block">
         <Fit w={V.w} h={V.h}>
           <div className="relative" style={{ width: V.w, height: V.h }}>
-            <svg className="pointer-events-none absolute inset-0 z-10" width={V.w} height={V.h} aria-hidden>
-              {variants.flatMap((v, i) =>
-                v.specs.map((sp) => {
-                  const x = vx(i) + V.phoneW / 2 + (sp.kind === "spacing" ? 22 : 0);
-                  const y = vRowY(v, sp.row);
-                  const from = sp.below ? bottomY(sp) : V.top + CARD_H;
-                  const c = TAG[sp.kind].color;
-                  return (
-                    <g key={v.label + sp.text}>
-                      <line x1={x} y1={from} x2={x} y2={y} stroke={c} strokeWidth={1.5} strokeDasharray="4 4" />
-                      <circle cx={x} cy={y} r={3.5} fill={c} />
-                    </g>
-                  );
-                }),
-              )}
-            </svg>
             {variants.map((v, i) => {
-              const x = vx(i);
+              const noteX = px(i) + PW + 14;
               return (
                 <div key={v.label}>
-                  <div className="absolute flex flex-col items-center" style={{ left: x, top: V.phoneY + v.dy, width: V.phoneW }}>
-                    <Phone s={v.s} width={V.phoneW} small />
-                    <p className="mt-3 w-[150px] text-center font-body text-[12px] leading-[1.4] text-[#3d3d3d]">{v.label}</p>
+                  <div className="absolute flex flex-col items-center" style={{ left: px(i), top: py(i), width: PW }}>
+                    <Phone s={v.s} width={PW} small />
+                    <p className="mt-3 text-center font-body text-[12px] leading-[1.4] text-[#6a6a6a]">{v.label}</p>
                   </div>
-                  {v.specs.map((sp) => {
-                    const cx = x + V.phoneW / 2 + (sp.kind === "spacing" ? 22 : 0);
-                    const w = sp.kind === "spacing" ? V.specW : V.cardW;
-                    const left = Math.min(Math.max(cx - w / 2, 12), V.w - w - 12);
-                    return <Callout key={sp.text} spec={sp} className="absolute" style={{ left, top: sp.below ? bottomY(sp) : V.top, width: w }} />;
-                  })}
+                  {v.content && (
+                    <Note text={v.content.text} className="absolute -translate-y-1/2" style={{ left: noteX, top: rowY(v, i, v.content.row), width: V.noteW }} />
+                  )}
                 </div>
               );
             })}
+            <svg className="pointer-events-none absolute inset-0 overflow-visible" width={V.w} height={V.h} aria-hidden>
+              {reds.map((r) => (
+                <Redline key={r.label + r.a.join()} r={r} />
+              ))}
+              {variants.map((v, i) => {
+                if (!v.content) return null;
+                const y = rowY(v, i, v.content.row);
+                const x0 = px(i) + PW - 18;
+                return (
+                  <g key={v.label} opacity={0.7}>
+                    <line x1={x0} y1={y} x2={px(i) + PW + 14} y2={y} stroke={LEAD} strokeWidth={1} strokeDasharray="3 3" />
+                    <circle cx={x0} cy={y} r={2.5} fill={LEAD} />
+                  </g>
+                );
+              })}
+            </svg>
           </div>
         </Fit>
       </div>
       <div className="grid grid-cols-2 gap-x-4 gap-y-10 px-4 py-10 md:hidden">
         {variants.map((v) => (
           <div key={v.label} className="flex flex-col items-center">
-            <div className="w-full max-w-[150px]">
+            <div className="w-full max-w-[170px]">
               <Phone s={v.s} width="100%" small />
             </div>
-            <p className="mt-3 text-center font-body text-[13px] leading-[1.4] text-[#3d3d3d]">{v.label}</p>
-            {v.specs.map((sp) => (
-              <Callout key={sp.text} spec={sp} className="mt-3 w-full" />
-            ))}
+            <p className="mt-3 text-center font-body text-[12px] leading-[1.4] text-[#6a6a6a]">{v.label}</p>
+            {v.content && <Note text={v.content.text} className="mt-2 w-full" />}
           </div>
         ))}
       </div>

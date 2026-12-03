@@ -476,8 +476,8 @@ export default function DiscoveryEducation() {
           <div className="mt-5 grid gap-4 md:grid-cols-3 md:gap-6">
             {[
               ["Treat experimentation as an ongoing practice.", "I learned that research and testing don't have to be confined to specific stages of the design process. Combining behavioral data, parent interviews, and A/B testing helped me challenge assumptions, navigate conflicting perspectives, and make more informed product decisions."],
-              ["Stay flexible in the solution, but intentional about the goal.", "Not every design will make it to production in its original form. Working through technical constraints, business priorities, and competing stakeholder expectations taught me to recognize which design decisions to advocate for and where to find creative compromises without losing sight of user needs."],
-              ["Affective personas reminded me that everyone feels differently.", "I learned that ownership means more than delivering designs. It means identifying gaps, asking the right questions, bringing the right people into conversations, and proactively finding ways to move the project forward rather than waiting for direction."],
+              ["Don’t be attached to your designs.", "Not every design will make it to production in its original form. Working through technical constraints, business priorities, and competing stakeholder expectations taught me to recognize which design decisions to advocate for and where to find creative compromises without losing sight of user needs."],
+              ["Be proactive and take ownership.", "I learned that ownership means more than delivering designs. It means identifying gaps, asking the right questions, bringing the right people into conversations, and proactively finding ways to move the project forward rather than waiting for direction."],
             ].map(([t, d]) => (
               <div key={t} className="rounded-[16px] bg-[#f6f6f6] p-6 md:p-7">
                 <h3 className={type.subheading}>{t}</h3>

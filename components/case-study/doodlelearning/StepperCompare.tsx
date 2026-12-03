@@ -3,7 +3,7 @@
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import { useInView, useReducedMotion } from "motion/react";
-import { note, phase, surface } from "./tokens";
+import { note, surface } from "./tokens";
 
 // Experiment 4, as in Harshita's Figma frame: After only. One progress bar (her Figma "Step Indicator") that steps
 // 1 → 2 → 3 like the prototype, over the product-education screen, with the two changes noted under it.
@@ -56,23 +56,31 @@ export default function StepperCompare() {
   const reduce = useReducedMotion();
   const at = useStep(inView && !reduce);
   return (
-    <figure ref={ref} aria-label="After: a three-step progress bar on every signup page, shown over the product education screen" className={`${surface.panel} px-5 py-10 md:px-12 md:py-14`}>
-      <div className="mx-auto w-full max-w-[300px]">
-        <p className={`${phase.label} ${phase.after}`}>After</p>
-        <div className="mt-6">
-          <Stepper at={reduce ? 2 : at} />
+    <figure ref={ref} aria-label="A three-step progress bar on every signup page, shown with the product education screen" className={`${surface.panel} px-6 py-10 md:px-14 md:py-14`}>
+      <div className="mx-auto grid max-w-[760px] items-center gap-10 md:grid-cols-[240px_minmax(0,1fr)] md:gap-16">
+        <div className="mx-auto w-[220px] md:w-[240px]">
+          <Image
+            src="/images/case-studies/doodlelearning/prototype/product-education.png"
+            alt="Product education screen: “Learning made fun”"
+            width={175}
+            height={291}
+            sizes="480px"
+            className="h-auto w-full"
+          />
         </div>
-        <div className="mt-6 w-[200px]">
-          <Image src="/images/case-studies/doodlelearning/prototype/product-education.png" alt="Product education screen: “Learning made fun”" width={175} height={291} sizes="400px" className="h-auto w-full" />
-        </div>
-        <div className="mt-4 space-y-3">
-          {notes.map((n) => (
-            <p key={n.title} className={`${note.text} ${surface.green}`}>
-              <b className={note.mark}>{n.title}</b>
-              <br />
-              {n.text}
-            </p>
-          ))}
+        <div>
+          <div className="max-w-[320px]">
+            <Stepper at={reduce ? 2 : at} />
+          </div>
+          <div className="mt-10 space-y-6">
+            {notes.map((n) => (
+              <p key={n.title} className={`${note.text} ${surface.green} max-w-[360px]`}>
+                <b className={note.mark}>{n.title}</b>
+                <br />
+                <span className="mt-1 inline-block">{n.text}</span>
+              </p>
+            ))}
+          </div>
         </div>
       </div>
     </figure>

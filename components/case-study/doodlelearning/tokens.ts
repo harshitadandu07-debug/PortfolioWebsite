@@ -40,7 +40,7 @@ export const surface = {
   /** Every image panel, demo and placeholder: same corner, same grey. */
   panel: "overflow-hidden rounded-[16px] bg-[#f6f6f6]",
   /** Pale red card for a problem (Before). */
-  red: "rounded-[16px] bg-[#f8ddd8] px-6 py-5 text-[#6e211b]",
+  red: "rounded-[12px] bg-[#f8ddd8] px-4 py-3 text-[#6e211b]",
   /** A change (After): plain dark text, no card. Its key words get the green highlighter (`note.mark`). */
   green: "text-[#2b2b2b]",
 } as const;
