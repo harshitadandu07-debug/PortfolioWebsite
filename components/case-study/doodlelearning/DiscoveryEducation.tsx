@@ -10,6 +10,7 @@ import RailSideNav from "../RailSideNav";
 import CardCompare from "./CardCompare";
 import FlowDiagram from "./FlowDiagram";
 import PrototypeDemo from "./PrototypeDemo";
+import StepperCompare from "./StepperCompare";
 import QuoteMoment from "./QuoteMoment";
 import { TrialMain, TrialVariants } from "./TrialScreens";
 import { phase, space, surface, type } from "./tokens";
@@ -464,7 +465,7 @@ export default function DiscoveryEducation() {
           </div>
           <P className={space.media}>By communicating what children gain from each subscription and making the remaining signup steps visible, we could reduce uncertainty around both the product&apos;s value and the effort required to get started.</P>
           <Media>
-            <Placeholder />
+            <StepperCompare />
           </Media>
           <P className={space.media}>Evaluate the impact of Experiment 3 before determining the scope and priority of Experiment 4.</P>
         </Section>
