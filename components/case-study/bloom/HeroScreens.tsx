@@ -27,14 +27,6 @@ const tiles: { file: string; x: number; y: number }[] = [
 ];
 
 // Faint dashed circles around the real screens; blur grows toward the edges.
-// One ring of faint, dotted circles hugging the screens (blur grows toward the outside of the ring).
-const placeholders: [number, number, number][] = [
-  [602, 2, 3], [926, 2, 2.5], [1250, 2, 2], [1574, 2, 2.5], [1898, 2, 3],
-  [440, 326, 1.5], [2060, 326, 1.5],
-  [278, 650, 2], [2222, 650, 2],
-  [440, 974, 1.5], [2060, 974, 1.5],
-  [602, 1298, 3], [926, 1298, 2.5], [1250, 1298, 2], [1574, 1298, 2.5], [1898, 1298, 3],
-];
 
 // Each label hangs off its cursor (cursor tip at x, y on the Figma canvas). The left label sits to the left of a
 // mirrored cursor, so its bubble ends where the arrow begins; the other two start where theirs end.
@@ -62,13 +54,6 @@ export default function HeroScreens() {
       <div className="relative mx-auto w-full max-w-[860px] lg:max-w-[1000px]">
         <Fit w={WIN.w} h={WIN.h} minScale={0.3} className="[mask-image:linear-gradient(to_right,transparent,#000_10%,#000_90%,transparent)]">
           <div className="relative h-[1600px] w-[2800px]" style={{ transform: `translate(${-WIN.x}px, ${-WIN.y}px)` }} aria-hidden>
-            {placeholders.map(([x, y, blur]) => (
-              <div
-                key={`${x}-${y}`}
-                className="absolute rounded-full border-[3px] border-dotted border-white/70 bg-white/15"
-                style={{ left: x, top: y, width: TILE, height: TILE, filter: `blur(${blur}px)` }}
-              />
-            ))}
             {tiles.map((t) => (
               // The exports carry a white backdrop and shadow, so each sits in a round, shadowed tile window.
               <div
