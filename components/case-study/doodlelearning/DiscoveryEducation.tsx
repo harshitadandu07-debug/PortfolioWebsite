@@ -10,6 +10,7 @@ import RailSideNav from "../RailSideNav";
 import FlowDiagram from "./FlowDiagram";
 import PrototypeDemo from "./PrototypeDemo";
 import QuoteMoment from "./QuoteMoment";
+import { phase, space, surface, type } from "./tokens";
 
 // Discovery Education case study, laid out from the Figma frame "Discovery Education — Case Study" (node 261:179)
 // as a fluid 1008px column. The Before/After toggle (with the scroll-driven sign-up funnel) and the photo carousel
@@ -49,12 +50,10 @@ const beforeAfter: Block = {
 };
 const carousel = legacy.blocks.find((b) => b.kind === "carousel")!;
 
-const eyebrow = "font-body text-[14px] font-light uppercase leading-[14px] tracking-[0.1px] text-[#898989]";
-const h2 = "font-body text-[20px] font-semibold leading-[1.33] text-black md:text-[24px]";
-const body = "font-body text-[16px] leading-[1.4] text-black md:text-[18px] [&_b]:font-semibold";
-const caption = "font-body text-[16px] font-medium leading-[1.4] text-[#393f5e] md:text-[18px]";
+// ── Building blocks ─────────────────────────────────────────────────────────────────────────────────────────────
+// Every section is built from these, so headings, text, media and gaps follow the same scale (see ./tokens).
 
-function Section({ id, children, className = "" }: { id?: string; children: React.ReactNode; className?: string }) {
+function Section({ id, children, className = space.section }: { id?: string; children: React.ReactNode; className?: string }) {
   return (
     <section id={id ? `cs-${id}` : undefined} className={`scroll-mt-[72px] ${className}`}>
       {children}
@@ -62,67 +61,109 @@ function Section({ id, children, className = "" }: { id?: string; children: Reac
   );
 }
 
+// Eyebrow label with the section's heading under it.
+function Head({ eyebrow, children }: { eyebrow: string; children?: React.ReactNode }) {
+  return (
+    <>
+      <p className={type.eyebrow}>{eyebrow}</p>
+      {children && <h2 className={`${type.heading} ${space.eyebrow}`}>{children}</h2>}
+    </>
+  );
+}
+
+const P = ({ children, className = space.text }: { children: React.ReactNode; className?: string }) => <p className={`${type.body} ${className}`}>{children}</p>;
+
+// Line icons, all 20px on a 24 grid with a 2px stroke.
+const ICON = {
+  check: "M8 12.5l2.5 2.5L16 9.5",
+  cross: "M9 9l6 6M15 9l-6 6",
+};
+function Icon({ name, className = "" }: { name: keyof typeof ICON; className?: string }) {
+  return (
+    <svg aria-hidden width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" className={`shrink-0 ${className}`}>
+      <circle cx="12" cy="12" r="9" />
+      <path d={ICON[name]} />
+    </svg>
+  );
+}
+
+// "What we tried" label: a red cross for the idea we set aside, a green check for the one we built.
+function Verdict({ ok, children }: { ok: boolean; children: React.ReactNode }) {
+  return (
+    <h3 className={`${type.subheading} flex items-center gap-2.5 ${ok ? "text-[#2f6b1e]" : "text-[#6e211b]"}`}>
+      <Icon name={ok ? "check" : "cross"} />
+      <span className="text-[#1e1e1e]">{children}</span>
+    </h3>
+  );
+}
+
 function Quote({ insight, quote, who }: { insight?: string; quote: string; who: string }) {
   // No border: a soft frosted panel with a quote mark leading the text.
   return (
-    <blockquote className="mt-2 flex gap-4 rounded-[16px] bg-[#324cd5]/[0.05] px-5 py-6 backdrop-blur-md md:gap-5 md:px-8">
-      <svg aria-hidden width="28" height="22" viewBox="0 0 28 22" className="mt-0.5 shrink-0 text-[#324cd5]/60">
+    <blockquote className="flex gap-4 rounded-[16px] bg-[#324cd5]/[0.05] px-5 py-6 backdrop-blur-md md:gap-5 md:px-8 md:py-7">
+      <svg aria-hidden width="24" height="19" viewBox="0 0 28 22" className="mt-1 shrink-0 text-[#324cd5]/60">
         <path fill="currentColor" d="M0 22V13.2C0 9.6 .9 6.6 2.6 4.2 4.3 1.8 6.8.4 10 0l1.1 2.9C9.2 3.5 7.8 4.6 6.9 6.2 6 7.7 5.6 9.3 5.7 11H11v11H0Zm17 0V13.2c0-3.6.9-6.6 2.6-9C21.3 1.8 23.8.4 27 0l1 2.9c-1.9.6-3.3 1.7-4.2 3.3-.9 1.5-1.3 3.1-1.2 4.8H28v11H17Z" />
       </svg>
-      <div className="font-body italic">
-        {insight && <p className="text-[16px] font-bold leading-[1.5] tracking-[-0.2px] text-black/80 md:text-[18px]">{insight}</p>}
-        <p className={`text-[15px] leading-[1.6] tracking-[-0.3px] text-[#292a27] md:text-[16px] ${insight ? "mt-2.5" : ""}`}>
-          “{quote}” — <b className="font-bold">{who}</b>
+      <div className="font-body">
+        {insight && <p className="text-[16px] font-semibold leading-[1.5] text-[#1e1e1e] md:text-[18px]">{insight}</p>}
+        <p className={`text-[15px] italic leading-[1.6] text-[#3d3d3d] md:text-[16px] ${insight ? "mt-2" : ""}`}>
+          “{quote}” <span className="not-italic text-[#6a6a6a]">— {who}</span>
         </p>
       </div>
     </blockquote>
   );
 }
 
-// Empty grey panel standing in for artwork that hasn't been made yet (same size and colour as in Figma).
+// Image, demo or placeholder with an optional caption, always the same distance from the text above.
+function Media({ children, caption, className = space.media }: { children: React.ReactNode; caption?: React.ReactNode; className?: string }) {
+  return (
+    <figure className={className}>
+      {children}
+      {caption && <figcaption className={`${type.caption} ${space.caption} text-center`}>{caption}</figcaption>}
+    </figure>
+  );
+}
+
+// Empty grey panel standing in for artwork that hasn't been made yet (same size as in Figma).
 function Placeholder({ children, h = 528 }: { children?: React.ReactNode; h?: number }) {
   return (
-    <div className="relative w-full overflow-hidden rounded-[8px] bg-[#f8f8f8]" style={{ aspectRatio: `1008/${h}` }}>
+    <div className={`relative w-full ${surface.panel}`} style={{ aspectRatio: `1008/${h}` }}>
       {children}
     </div>
   );
 }
 
-function Metrics({ items, big = false }: { items: { label: string; value?: string; note: string }[]; big?: boolean }) {
+// Results row: label, optional big number, what it measures. Same look for every experiment.
+function Metrics({ items }: { items: { label: string; value?: string; note: string }[] }) {
   return (
-    <div className="flex flex-wrap justify-center gap-x-12 gap-y-6">
+    <div className={`grid gap-6 ${items.length === 3 ? "md:grid-cols-3" : "md:grid-cols-2"}`}>
       {items.map((m) => (
-        <div key={m.label} className={big ? "w-[288px] max-w-full" : ""}>
-          <p className="font-body text-[14px] leading-[22px] text-[#6a6a6a] md:text-[16px]">{m.label}</p>
-          {m.value && <p className="mt-1.5 font-body text-[56px] font-semibold leading-[1.2] tracking-[-3px] text-black md:text-[72px]">{m.value}</p>}
-          <p className="mt-1.5 font-body text-[14px] font-bold leading-[22px] text-[#6a6a6a] md:text-[16px]">{m.note}</p>
+        <div key={m.label} className="rounded-[16px] bg-[#f6f6f6] px-6 py-6 md:px-8 md:py-7">
+          <p className={type.eyebrow}>{m.label}</p>
+          {m.value && <p className={`${type.stat} mt-4 text-[48px] md:text-[64px]`}>{m.value}</p>}
+          <p className={`${type.subheading} ${m.value ? "mt-3" : "mt-4"}`}>{m.note}</p>
         </div>
       ))}
     </div>
   );
 }
 
-// The two funnel charts from the data analysis, staggered, with hand-drawn brackets pointing at the two numbers.
+// The two funnel charts from the data analysis. The exports carry small type, so each runs the full column width
+// with its takeaway stat set above it.
 function FunnelCharts() {
-  const charts = {
-    conversion: { src: `${IMG}/funnel-data/trial-conversion.png`, w: 2170, h: 725, alt: "Chart: of everyone who started a trial, only 14.3% cancelled" },
-    activation: { src: `${IMG}/funnel-data/trial-activation.png`, w: 2172, h: 724, alt: "Chart: abandonment at each step of the sign-up funnel, ending at 62.5% at checkout" },
-  };
-  // The chart exports carry small type, so each one runs the full column width (about 1:1 with its text at
-  // desktop sizes) with its takeaway stat set above it, rather than two shrunken overlapping cards.
-  const frame = "overflow-hidden rounded-[12px] border border-black/15 bg-white";
+  const charts = [
+    { src: `${IMG}/funnel-data/trial-activation.png`, w: 2172, h: 724, alt: "Chart: abandonment at each step of the sign-up funnel, ending at 62.5% at checkout", n: "86.3%", t: "of interested visitors never started a free trial" },
+    { src: `${IMG}/funnel-data/trial-conversion.png`, w: 2170, h: 725, alt: "Chart: of everyone who started a trial, only 14.3% cancelled", n: "Only 14.3%", t: "cancelled their subscription after starting a trial" },
+  ];
   return (
-    <div className="mt-8 space-y-10 md:mt-12 md:space-y-14">
-      {[
-        { c: charts.activation, n: "86.3%", t: "of interested visitors never started a free trial" },
-        { c: charts.conversion, n: "Only 14.3%", t: "cancelled their subscription after starting a trial" },
-      ].map(({ c, n, t }) => (
-        <figure key={n}>
-          <figcaption className="mb-4 flex flex-wrap items-baseline gap-x-3 font-body text-[#393f5e]">
-            <b className="text-[28px] font-bold leading-[1.1] md:text-[40px]">{n}</b>
-            <span className="text-[16px] font-medium md:text-[20px]">{t}</span>
+    <div className={`${space.media} space-y-12 md:space-y-16`}>
+      {charts.map((c) => (
+        <figure key={c.n}>
+          <figcaption className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+            <span className={`${type.stat} text-[40px] md:text-[48px]`}>{c.n}</span>
+            <span className={type.subheading}>{c.t}</span>
           </figcaption>
-          <div className={frame}>
+          <div className="mt-5 overflow-hidden rounded-[16px] border border-black/10 bg-white">
             <Image src={c.src} alt={c.alt} width={c.w} height={c.h} sizes="(min-width: 768px) 1008px, 100vw" className="h-auto w-full" />
           </div>
         </figure>
@@ -133,9 +174,6 @@ function FunnelCharts() {
 
 // Experiment 2's screens (the trial lifecycle) aren't animated yet. The panel keeps Figma's notes as soft note
 // cards (red for the problem, green for each change), leaving the middle free for the screens.
-const RED_CARD = "rounded-[16px] bg-[#f8ddd8] px-6 py-5 text-[#6e211b] shadow-[0_6px_16px_-6px_rgba(0,0,0,0.12)]";
-const GREEN_CARD = "rounded-[16px] bg-[#e3fadb] px-6 py-5 text-[#2f6b1e] shadow-[0_6px_16px_-6px_rgba(0,0,0,0.12)]";
-
 function TrialNotes() {
   const problem = "Although we communicated the price, parents had limited visibility into what would happen during the trial and how they could cancel.";
   const changes = [
@@ -143,17 +181,16 @@ function TrialNotes() {
     "We highlighted the existing reminder email to reassure parents who might worry about forgetting to cancel.",
     "We placed cancellation information directly below the CTA, addressing a potential concern right when parents were deciding whether to proceed.",
   ];
-  const text = "font-body text-[16px] leading-[1.5]";
   return (
     <>
       <div className="hidden md:block">
         <Fit w={1008} h={528}>
-          <div className="relative h-[528px] w-[1008px] overflow-hidden rounded-[8px] bg-[#f8f8f8]">
-            <p className={`absolute w-[280px] ${text} ${RED_CARD}`} style={{ left: 32, top: 300 }}>
+          <div className={`relative h-[528px] w-[1008px] ${surface.panel}`}>
+            <p className={`absolute w-[280px] ${type.small} ${surface.red}`} style={{ left: 32, top: 300 }}>
               {problem}
             </p>
             {changes.map((c, i) => (
-              <p key={c} className={`absolute w-[300px] ${text} ${GREEN_CARD}`} style={{ left: 680, top: 24 + i * 162 }}>
+              <p key={c} className={`absolute w-[300px] ${type.small} ${surface.green}`} style={{ left: 680, top: 24 + i * 162 }}>
                 {c}
               </p>
             ))}
@@ -163,15 +200,32 @@ function TrialNotes() {
       <div className="md:hidden">
         <Placeholder />
         <div className="mt-4 space-y-3">
-          <p className={`${text} ${RED_CARD}`}>{problem}</p>
+          <p className={`${type.small} ${surface.red}`}>{problem}</p>
           {changes.map((c) => (
-            <p key={c} className={`${text} ${GREEN_CARD}`}>
+            <p key={c} className={`${type.small} ${surface.green}`}>
               {c}
             </p>
           ))}
         </div>
       </div>
     </>
+  );
+}
+
+// A question that carries the story from one experiment into the next.
+function Bridge({ children }: { children: React.ReactNode }) {
+  return <p className={`${type.heading} ${space.section} mx-auto text-center text-[#324cd5]`}>{children}</p>;
+}
+
+function Flow({ after, steps, accountAt, caption }: { after: boolean; steps: { title: string; sub: string }[]; accountAt: number; caption: string }) {
+  return (
+    <figure>
+      <p className={`${phase.label} ${after ? phase.after : phase.before} text-center`}>{after ? "After" : "Before"}</p>
+      <div className="mx-auto mt-6 max-w-[658px]">
+        <FlowDiagram accountAt={accountAt} steps={steps} />
+      </div>
+      <figcaption className={`${type.caption} ${space.caption} text-center`}>{caption}</figcaption>
+    </figure>
   );
 }
 
@@ -190,258 +244,248 @@ export default function DiscoveryEducation() {
 
       <div className="mx-auto w-full max-w-[1048px] px-5">
         {/* Overview */}
-        <Section id="overview" className="grid gap-10 pt-8 md:grid-cols-[minmax(0,635px)_minmax(0,250px)] md:justify-between md:gap-16">
+        <Section id="overview" className="grid gap-10 pt-12 md:grid-cols-[minmax(0,635px)_minmax(0,250px)] md:justify-between md:gap-16 md:pt-16">
           <div>
-            <h1 className="font-body text-[30px] font-bold leading-[1.2] text-black md:text-[36px]">Discovery Education</h1>
-            <div className="mt-6 space-y-6 font-body text-[16px] leading-[1.2] text-[#3d3d3d] md:mt-8 md:text-[18px] [&_b]:font-semibold">
-              <p>
-                <b>DoodleLearning</b> is a personalized Math and English learning platform for children aged 4–14. With 127K+ monthly visitors to its family-facing website, the business wanted to<b> drive direct-to-consumer subscription growth</b>
-              </p>
-              <p>
-                I drove the redesign of the parent signup experience, from identifying opportunities through <b>behavioral data and user research to designing, validating and iterating</b> on solutions. I <b>collaborated</b> with product, engineering, UX research, marketing and legal to prioritize and <b>deliver a 4-phased experimentation plan.</b>
-              </p>
-            </div>
-            <a href="#cs-solution-ideation" className="mt-9 inline-flex h-[28px] items-center rounded-[14px] bg-[#3a60fe] px-[17px] font-body text-[16px] font-medium text-white">
-              Jump to Solution
+            <h1 className={type.title}>Discovery Education</h1>
+            <P className="mt-6">
+              <b>DoodleLearning</b> is a personalized Math and English learning platform for children aged 4–14. With 127K+ monthly visitors to its family-facing website, the business wanted to <b>drive direct-to-consumer subscription growth</b>
+            </P>
+            <P>
+              I drove the redesign of the parent signup experience, from identifying opportunities through <b>behavioral data and user research to designing, validating and iterating</b> on solutions. I <b>collaborated</b> with product, engineering, UX research, marketing and legal to prioritize and <b>deliver a 4-phased experimentation plan.</b>
+            </P>
+            <a href="#cs-solution-ideation" className="mt-8 inline-flex h-10 items-center rounded-full bg-[#3a60fe] px-5 font-body text-[15px] font-semibold text-white transition-colors hover:bg-[#2d4fe0]">
+              Jump to solution
             </a>
           </div>
-          <dl className="space-y-6 font-body text-[16px] leading-[1.4] text-black md:text-[18px]">
-            <dd className="font-bold">Shipped</dd>
-            <div>
-              <dt className="font-bold">Role</dt>
-              <dd>Product Design Intern, Growth</dd>
-            </div>
-            <div>
-              <dt className="font-bold">Timeline</dt>
-              <dd>4 Months</dd>
-            </div>
-            <div>
-              <dt className="font-bold">Team</dt>
-              <dd>1 UX Researcher</dd>
-              <dd>2 Product Designers</dd>
-              <dd>1 Developer</dd>
-              <dd>1 Product Manager</dd>
-            </div>
+          <dl className="space-y-5 font-body text-[16px] leading-[1.5] text-[#3d3d3d]">
+            {[
+              ["Status", ["Shipped"]],
+              ["Role", ["Product Design Intern, Growth"]],
+              ["Timeline", ["4 months"]],
+              ["Team", ["1 UX Researcher", "2 Product Designers", "1 Developer", "1 Product Manager"]],
+            ].map(([k, v]) => (
+              <div key={k as string}>
+                <dt className={type.eyebrow}>{k}</dt>
+                {(v as string[]).map((x) => (
+                  <dd key={x} className="mt-2 first-of-type:mt-2.5">
+                    {x}
+                  </dd>
+                ))}
+              </div>
+            ))}
           </dl>
         </Section>
 
         {/* At a glance */}
-        <Section id="at-a-glance" className="mt-16 md:mt-[83px]">
-          <p className={eyebrow}>At a glance</p>
-          <div className="mt-[15px] grid gap-5 md:grid-cols-3">
+        <Section id="at-a-glance" className={space.block}>
+          <Head eyebrow="At a glance" />
+          <div className={`${space.media} !mt-5 grid gap-4 md:grid-cols-3 md:gap-6`}>
             {[
               ["25.6%", "Account creation"],
               ["+6.5%", "Trial conversion lift"],
               ["4", "Growth experiments"],
             ].map(([n, l]) => (
-              <div key={l} className="flex flex-col items-center rounded-[8px] border border-black/[0.12] bg-[#f8f8f8] px-4 pb-10 pt-[30px] text-center">
-                <p className="font-body text-[56px] font-medium leading-[1.17] text-[#324cd5] md:text-[80px]">{n}</p>
-                <p className="mt-[11px] font-body text-[18px] font-medium leading-[24px] text-[#393f5e] md:text-[20px]">{l}</p>
+              <div key={l} className="flex flex-col items-center rounded-[16px] bg-[#f6f6f6] px-6 py-8 text-center md:py-10">
+                <p className={`${type.stat} text-[56px] md:text-[72px]`}>{n}</p>
+                <p className={`${type.subheading} mt-4 font-medium text-[#393f5e]`}>{l}</p>
               </div>
             ))}
           </div>
         </Section>
 
         {/* Business goal */}
-        <Section id="business-goal" className="mt-16">
-          <p className={eyebrow}>Business goal</p>
-          <h2 className={`${h2} mt-3`}>Improve the first-time parent experience post-signup to drive activation, retention, and trial-to-paid conversion.</h2>
-        </Section>
-        <p className={`${body} mt-4`}>So, I partnered with our Product Manager and Data Analyst to analyze the conversion funnel, but the data pointed us to a bigger opportunity</p>
-        <div className="mt-8 md:mt-0">
+        <Section id="business-goal">
+          <Head eyebrow="Business goal">Improve the first-time parent experience post-signup to drive activation, retention, and trial-to-paid conversion.</Head>
+          <P>So, I partnered with our Product Manager and Data Analyst to analyze the conversion funnel, but the data pointed us to a bigger opportunity.</P>
           <FunnelCharts />
-        </div>
+        </Section>
 
         {/* Business implication + pivot */}
-        <Section id="business-implication" className="mt-8 md:mt-[31px]">
-          <p className={eyebrow}>Business implication</p>
-          <p className={`${body} mt-3`}>High drop-offs before trial activation were limiting the return on customer acquisition efforts.</p>
-          <p className={`${eyebrow} mt-6`}>The pivot</p>
-          <p className={`${body} mt-3`}>I brought these findings to the team and proposed shifting our focus to:</p>
-          <p className={`${h2} mt-3`}>Helping more families sign up and start their DoodleLearning Journey</p>
+        <Section id="business-implication">
+          <Head eyebrow="Business implication">High drop-offs before trial activation were limiting the return on customer acquisition efforts.</Head>
+          <div className={space.block}>
+            <p className={type.eyebrow}>The pivot</p>
+            <P className={space.eyebrow}>I brought these findings to the team and proposed shifting our focus to:</P>
+            <h2 className={`${type.heading} ${space.text}`}>Helping more families sign up and start their DoodleLearning journey</h2>
+          </div>
         </Section>
 
         {/* TL;DR */}
-        <Section id="tldr" className="mt-10">
-          <p className={`${eyebrow} opacity-40`}>TL;DR</p>
+        <Section id="tldr">
+          <Head eyebrow="TL;DR" />
           <div className="mt-6">
             <Blocks blocks={[beforeAfter]} />
           </div>
         </Section>
 
-        <div className="mx-[calc(50%-50vw)]">
+        <div className={`mx-[calc(50%-50vw)] ${space.section}`}>
           <QuoteMoment scriptClass={handwriting.className} />
         </div>
 
         {/* Hypothesis */}
         <Section id="hypothesis">
-          <p className={eyebrow}>Our hypothesis</p>
-          <h2 className={`${h2} mt-3`}>So, we had a hunch. Perhaps parents weren&apos;t seeing enough value to justify the effort of setting up an account or the commitment of entering their card details.</h2>
+          <Head eyebrow="Our hypothesis">So, we had a hunch. Perhaps parents weren&apos;t seeing enough value to justify the effort of setting up an account or the commitment of entering their card details.</Head>
         </Section>
 
         {/* Speaking to users */}
-        <Section id="speaking-to-users" className="mt-16 md:mt-[88px]">
-          <p className={eyebrow}>Speaking to users</p>
-          <h2 className={`${h2} mt-3`}>But who better to challenge our assumptions than parents themselves?</h2>
-          <p className={`${body} mt-3`}>I advocated for research, partnered with our Senior UX Manager to plan the study, and led 5 interviews to understand what motivated parents to try an educational platform and what held them back.</p>
-          <div className="mt-7">
+        <Section id="speaking-to-users">
+          <Head eyebrow="Speaking to users">But who better to challenge our assumptions than parents themselves?</Head>
+          <P>I advocated for research, partnered with our Senior UX Manager to plan the study, and led 5 interviews to understand what motivated parents to try an educational platform and what held them back.</P>
+          <Media caption="Led 5 moderated research sessions with parents (kids showed up in some of them as well!)">
             <Placeholder h={635} />
-          </div>
-          <p className={`${caption} mt-3 text-center`}>Led 5 moderated research sessions with parents (Kids showed up in some of them as well!)</p>
+          </Media>
         </Section>
 
         {/* From insights to experiments */}
-        <Section id="solution-ideation" className="mt-16 md:mt-[112px]">
-          <p className={eyebrow}>From insights to experiments</p>
-          <h2 className={`${h2} mt-7`}>We had several ideas, but limited engineering bandwidth and competing business priorities meant we had to be intentional about what we pursued first.</h2>
-          <p className={`${body} mt-2`}>I facilitated brainstorming sessions with designers and collaborated with cross-functional stakeholders to evaluate ideas against user needs, business impact and technical feasibility.</p>
-          <div className="mt-7 overflow-hidden rounded-[8px] bg-[#f8f8f8] pb-[6%] pr-[17%]">
-            <Image src={`${IMG}/sections/sections-08.png`} alt="Brainstorm board: the sign-up flow annotated with sticky notes, drop-off numbers and alternative flows" width={7348} height={5042} sizes="(min-width: 1048px) 837px, 83vw" className="h-auto w-full" />
-          </div>
-          <h2 className={`${h2} mt-3`}>This led to a four-phase experimentation plan, allowing us to test and learn incrementally.</h2>
+        <Section id="solution-ideation">
+          <Head eyebrow="From insights to experiments">We had several ideas, but limited engineering bandwidth and competing business priorities meant we had to be intentional about what we pursued first.</Head>
+          <P>I facilitated brainstorming sessions with designers and collaborated with cross-functional stakeholders to evaluate ideas against user needs, business impact and technical feasibility.</P>
+          <Media>
+            <div className={`${surface.panel} pb-[6%] pr-[17%]`}>
+              <Image src={`${IMG}/sections/sections-08.png`} alt="Brainstorm board: the sign-up flow annotated with sticky notes, drop-off numbers and alternative flows" width={7348} height={5042} sizes="(min-width: 1048px) 837px, 83vw" className="h-auto w-full" />
+            </div>
+          </Media>
+          <h3 className={`${type.heading} ${space.media}`}>This led to a four-phase experimentation plan, allowing us to test and learn incrementally.</h3>
         </Section>
 
         {/* Experiment 1 */}
-        <Section id="experiment-1" className="mt-12 md:mt-16">
-          <p className={eyebrow}>Experiment 1</p>
-          <h2 className={`${h2} mt-2`}>Rethinking when and how parents create an account</h2>
-          <div className="mt-2">
+        <Section id="experiment-1">
+          <Head eyebrow="Experiment 1">Rethinking when and how parents create an account</Head>
+          <div className={space.media}>
             <Quote insight="4/5 parents preferred moving quickly from evaluating the product to trying it." quote="You’ve not got to start changing passwords or anything like that. You’re kind of good to go. So probably just for speed more than anything." who="P04" />
           </div>
-          <p className={`${body} mt-2`}>Our hypothesis was that aligning the signup sequence with parents&apos; expectations and reducing manual effort would help more families start a free trial.</p>
-          <p className={`${body} mt-6`}>❌ RESTRUCTURING THE SIGNUP JOURNEY</p>
+          <P className={space.media}>Our hypothesis was that aligning the signup sequence with parents&apos; expectations and reducing manual effort would help more families start a free trial.</P>
 
-          <div className="mx-auto mt-14 max-w-[764px] space-y-10 md:space-y-14">
-            <div>
-              <p className={caption}>BEFORE</p>
-              <div className="mx-auto mt-8 max-w-[658px] md:mt-12">
-                <FlowDiagram
-                  accountAt={2}
-                  steps={[
-                    { title: "Get started", sub: "Entry point" },
-                    { title: "Select plan", sub: "Add child profile" },
-                    { title: "Create account", sub: "Parent sign-up" },
-                  ]}
-                />
-              </div>
-              <p className={`${caption} mt-8`}>Parents complete subscription and child setup before creating an account.</p>
-            </div>
-            <div>
-              <p className={caption}>AFTER</p>
-              <div className="mx-auto mt-8 max-w-[658px] md:mt-12">
-                <FlowDiagram
-                  accountAt={1}
-                  steps={[
-                    { title: "Get started", sub: "Entry point" },
-                    { title: "Create account", sub: "Parent sign-up" },
-                    { title: "Select plan", sub: "Add child profile" },
-                  ]}
-                />
-              </div>
-              <p className={`${caption} mt-8`}>Capture an account earlier, creating opportunities to re-engage parents who don&apos;t complete signup.</p>
+          <div className={space.block}>
+            <Verdict ok={false}>Restructuring the signup journey</Verdict>
+            <div className={`${space.media} mx-auto max-w-[764px] space-y-12 md:space-y-16`}>
+              <Flow
+                after={false}
+                accountAt={2}
+                caption="Parents complete subscription and child setup before creating an account."
+                steps={[
+                  { title: "Get started", sub: "Entry point" },
+                  { title: "Select plan", sub: "Add child profile" },
+                  { title: "Create account", sub: "Parent sign-up" },
+                ]}
+              />
+              <Flow
+                after
+                accountAt={1}
+                caption="Capture an account earlier, creating opportunities to re-engage parents who don't complete signup."
+                steps={[
+                  { title: "Get started", sub: "Entry point" },
+                  { title: "Create account", sub: "Parent sign-up" },
+                  { title: "Select plan", sub: "Add child profile" },
+                ]}
+              />
             </div>
           </div>
 
-          <p className={`${body} mt-16`}>✅ REDUCING ACCOUNT CREATION EFFORT</p>
-          <div className="mt-10">
-            <PrototypeDemo name="account" />
+          <div className={space.block}>
+            <Verdict ok>Reducing account creation effort</Verdict>
+            <Media>
+              <PrototypeDemo name="account" />
+            </Media>
           </div>
 
-          <h2 className={`${h2} mt-16 md:mt-20`}>More parents created an account, but trial conversion remained inconclusive.</h2>
-          <div className="mt-12 md:mt-20">
-            <Metrics
-              big
-              items={[
-                { label: "PRIMARY METRIC", value: "+6.53%", note: "Free trial conversion" },
-                { label: "SECONDARY METRIC", value: "+25.6%", note: "Account creation" },
-              ]}
-            />
+          <div className={space.block}>
+            <h3 className={type.heading}>More parents created an account, but trial conversion remained inconclusive.</h3>
+            <div className={space.media}>
+              <Metrics
+                items={[
+                  { label: "Primary metric", value: "+6.53%", note: "Free trial conversion" },
+                  { label: "Secondary metric", value: "+25.6%", note: "Account creation" },
+                ]}
+              />
+            </div>
           </div>
-          <h2 className={`${h2} mt-16 md:mt-20`}>We made it easier to sign up. But had we built enough trust for them to commit?</h2>
         </Section>
+
+        <Bridge>We made it easier to sign up. But had we built enough trust for them to commit?</Bridge>
 
         {/* Experiment 2 */}
-        <Section id="experiment-2" className="mt-12 md:mt-16">
-          <p className={eyebrow}>Experiment 2</p>
-          <h2 className={`${h2} mt-2`}>Reduce anxiety around trial commitment</h2>
-          <div className="mt-2">
-            <Quote insight="4/5 participants wanted to see how their child actually responded to Doodle before feeling comfortable paying for it" quote="I don't think I'd pay £12.99… but I don't know yet because he's not tested it… I wouldn't know until he's trialed it." who="P03" />
+        <Section id="experiment-2">
+          <Head eyebrow="Experiment 2">Reduce anxiety around trial commitment</Head>
+          <div className={space.media}>
+            <Quote insight="4/5 participants wanted to see how their child actually responded to Doodle before feeling comfortable paying for it." quote="I don't think I'd pay £12.99… but I don't know yet because he's not tested it… I wouldn't know until he's trialed it." who="P03" />
           </div>
-          <p className={`${body} mt-2`}>By making billing dates, trial reminders and cancellation options transparent, we could reduce uncertainty around unexpected charges and help more parents feel comfortable entering their payment details.</p>
-          <div className="mt-10">
+          <P className={space.media}>By making billing dates, trial reminders and cancellation options transparent, we could reduce uncertainty around unexpected charges and help more parents feel comfortable entering their payment details.</P>
+          <Media className={space.block}>
             <TrialNotes />
-          </div>
-          <p className={`${body} mt-10`}>I finalized the designs in collaboration with product and content, documented component behaviors and edge cases, and prepared the developer handoff for the upcoming sprint.</p>
-          <div className="mt-10">
+          </Media>
+
+          <P className={space.block}>I finalized the designs in collaboration with product and content, documented component behaviors and edge cases, and prepared the developer handoff for the upcoming sprint.</P>
+          <Media>
             <Placeholder />
+          </Media>
+          <div className={space.block}>
+            <h3 className={type.subheading}>Designing beyond the happy path</h3>
           </div>
-          <p className={`${body} mt-10 font-bold`}>Designing beyond the happy path</p>
-          <div className="mt-2">
+          <div className={space.media}>
             <Metrics
               items={[
-                { label: "SUCCESS METRIC", note: "Payment completion rate" },
-                { label: "NORTH STAR METRIC", note: "Free trial conversion" },
-                { label: "EXPECTED LAUNCH", note: "Upcoming sprint" },
+                { label: "Success metric", note: "Payment completion rate" },
+                { label: "North star metric", note: "Free trial conversion" },
+                { label: "Expected launch", note: "Upcoming sprint" },
               ]}
             />
           </div>
         </Section>
 
-        <h2 className={`${h2} mt-12`}>Beyond reducing commitment anxiety, could we make choosing a subscription less overwhelming?</h2>
+        <Bridge>Beyond reducing commitment anxiety, could we make choosing a subscription less overwhelming?</Bridge>
 
         {/* Experiment 3 */}
-        <Section id="experiment-3" className="mt-8">
-          <p className={eyebrow}>Experiment 3</p>
-          <h2 className={`${h2} mt-2`}>Simplifying plan selection by breaking complex choices into smaller decisions.</h2>
-          <p className={`${body} mt-2`}>Breaking plan selection into smaller, manageable decisions could reduce cognitive load and decision friction, helping more parents progress to checkout.</p>
-          <ol className={`${body} mt-6 list-decimal pl-7`}>
-            <li>Use page dividers and progressive disclosure on the subscription selection page</li>
-          </ol>
-          <div className="mt-10">
-            <PrototypeDemo name="plan" />
+        <Section id="experiment-3">
+          <Head eyebrow="Experiment 3">Simplifying plan selection by breaking complex choices into smaller decisions</Head>
+          <P>Breaking plan selection into smaller, manageable decisions could reduce cognitive load and decision friction, helping more parents progress to checkout.</P>
+          <div className={space.block}>
+            <h3 className={type.subheading}>Use page dividers and progressive disclosure on the subscription selection page</h3>
+            <Media>
+              <PrototypeDemo name="plan" />
+            </Media>
           </div>
-          <div className="mt-12 md:mt-20">
+          <div className={space.block}>
             <Metrics
-              big
               items={[
-                { label: "SUCCESS METRIC", note: "Plan selection completion" },
-                { label: "OVERARCHING GOAL", note: "Free trial conversion" },
+                { label: "Success metric", note: "Plan selection completion" },
+                { label: "Overarching goal", note: "Free trial conversion" },
               ]}
             />
           </div>
         </Section>
 
         {/* Experiment 4 */}
-        <Section id="experiment-4" className="mt-12 md:mt-16">
-          <p className={eyebrow}>Experiment 4</p>
-          <h2 className={`${h2} mt-2`}>Communicating value and setting expectations throughout signup</h2>
-          <div className="mt-2">
+        <Section id="experiment-4">
+          <Head eyebrow="Experiment 4">Communicating value and setting expectations throughout signup</Head>
+          <div className={space.media}>
             <Quote quote="I still don’t have a really good sense of like what does the experience, the interactivity for a child feel like…" who="P05" />
           </div>
-          <p className={`${body} mt-2`}>By communicating what children gain from each subscription and making the remaining signup steps visible, we could reduce uncertainty around both the product&apos;s value and the effort required to get started.</p>
-          <div className="mt-10">
+          <P className={space.media}>By communicating what children gain from each subscription and making the remaining signup steps visible, we could reduce uncertainty around both the product&apos;s value and the effort required to get started.</P>
+          <Media>
             <Placeholder />
-          </div>
-          <p className={`${body} mt-10 md:mt-20`}>Evaluate the impact of Experiment 3 before determining the scope and priority of Experiment 4.</p>
+          </Media>
+          <P className={space.media}>Evaluate the impact of Experiment 3 before determining the scope and priority of Experiment 4.</P>
         </Section>
 
         {/* Reflections */}
-        <Section id="reflections" className="mt-16 md:mt-[91px]">
-          <p className={eyebrow}>Reflections</p>
-          <div className="mt-4 space-y-2 font-body text-[16px] leading-[1.5] tracking-[-0.4px] text-[#1e1e1e] md:text-[18px] [&_b]:font-bold">
-            <p>
-              <b>Treat experimentation as an ongoing practice. </b>I learned that research and testing don&apos;t have to be confined to specific stages of the design process. Combining behavioral data, parent interviews, and A/B testing helped me challenge assumptions, navigate conflicting perspectives, and make more informed product decisions.
-            </p>
-            <p>
-              <b>Stay flexible in the solution, but intentional about the goal. </b>Not every design will make it to production in its original form. Working through technical constraints, business priorities, and competing stakeholder expectations taught me to recognize which design decisions to advocate for and where to find creative compromises without losing sight of user needs.
-            </p>
-            <p>
-              <b>Affective personas reminded me that everyone feels differently. </b>I learned that ownership means more than delivering designs. It means identifying gaps, asking the right questions, bringing the right people into conversations, and proactively finding ways to move the project forward rather than waiting for direction.
-            </p>
+        <Section id="reflections">
+          <Head eyebrow="Reflections" />
+          <div className="mt-5 grid gap-4 md:grid-cols-3 md:gap-6">
+            {[
+              ["Treat experimentation as an ongoing practice.", "I learned that research and testing don't have to be confined to specific stages of the design process. Combining behavioral data, parent interviews, and A/B testing helped me challenge assumptions, navigate conflicting perspectives, and make more informed product decisions."],
+              ["Stay flexible in the solution, but intentional about the goal.", "Not every design will make it to production in its original form. Working through technical constraints, business priorities, and competing stakeholder expectations taught me to recognize which design decisions to advocate for and where to find creative compromises without losing sight of user needs."],
+              ["Affective personas reminded me that everyone feels differently.", "I learned that ownership means more than delivering designs. It means identifying gaps, asking the right questions, bringing the right people into conversations, and proactively finding ways to move the project forward rather than waiting for direction."],
+            ].map(([t, d]) => (
+              <div key={t} className="rounded-[16px] bg-[#f6f6f6] p-6 md:p-7">
+                <h3 className={type.subheading}>{t}</h3>
+                <p className={`${type.small} mt-3 text-[#3d3d3d]`}>{d}</p>
+              </div>
+            ))}
           </div>
         </Section>
 
-        <div className="mt-16">
+        <div className={space.section}>
           <Blocks blocks={[{ ...carousel, gap: 0 }]} />
         </div>
       </div>

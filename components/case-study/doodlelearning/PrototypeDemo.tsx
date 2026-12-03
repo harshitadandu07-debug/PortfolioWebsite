@@ -221,13 +221,13 @@ function Phone({ part, t }: { part: Part; t: MotionValue<number> }) {
 const CAPTION = { before: "Before", after: "After" };
 const CAPTION_TONE = { before: "text-[#b0463b]", after: "text-[#3f8a2a]" };
 function Caption({ side }: { side: Side }) {
-  return <p className={`font-body text-[13px] font-bold uppercase tracking-[0.12em] ${CAPTION_TONE[side]}`}>{CAPTION[side]}</p>;
+  return <p className={`font-body text-[13px] font-bold uppercase leading-none tracking-[0.12em] ${CAPTION_TONE[side]}`}>{CAPTION[side]}</p>;
 }
 
 // Soft note cards from Harshita's reference: pale green for what changed, pale red for what was wrong.
 const CARD = {
-  green: "rounded-[16px] bg-[#e3fadb] px-6 py-5 text-[#2f6b1e] shadow-[0_6px_16px_-6px_rgba(0,0,0,0.12)]",
-  red: "rounded-[16px] bg-[#f8ddd8] px-6 py-5 text-[#6e211b] shadow-[0_6px_16px_-6px_rgba(0,0,0,0.12)]",
+  green: "rounded-[16px] bg-[#e3fadb] px-6 py-5 text-[#2f6b1e]",
+  red: "rounded-[16px] bg-[#f8ddd8] px-6 py-5 text-[#6e211b]",
 };
 const PLAIN = "text-[#2b2b2b]";
 
@@ -271,7 +271,7 @@ export default function PrototypeDemo({ name }: { name: keyof typeof demos }) {
   const reduce = useReducedMotion();
   const t = useClock(demo, inView, reduce);
   return (
-    <figure ref={ref} aria-label={demo.label} className="w-full rounded-[8px] bg-[#f8f8f8]">
+    <figure ref={ref} aria-label={demo.label} className="w-full overflow-hidden rounded-[16px] bg-[#f6f6f6]">
       {/* Desktop and tablet: both phones side by side, notes on their outer sides, scaled as one piece. */}
       <div className="hidden md:block">
         <Fit w={CANVAS.w} h={CANVAS.h}>
