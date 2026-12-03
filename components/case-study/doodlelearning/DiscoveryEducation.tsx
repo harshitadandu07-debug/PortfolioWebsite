@@ -148,27 +148,62 @@ function Metrics({ items }: { items: { label: string; value?: string; note: stri
   );
 }
 
-// The two funnel charts from the data analysis. The exports carry small type, so each runs the full column width
-// with its takeaway stat set above it.
+// The two funnel charts from the data analysis, overlapping as in Figma, with hand-drawn brackets pointing at the
+// two takeaways. The chart exports carry small type, so on wide screens the composition breaks out of the text
+// column (up to 1240px) to keep the chart labels readable; on phones the charts stack full width.
+const FUNNEL = { w: 1240, h: 460, card: { w: 740, h: 247 } };
 function FunnelCharts() {
-  const charts = [
-    { src: `${IMG}/funnel-data/trial-activation.png`, w: 2172, h: 724, alt: "Chart: abandonment at each step of the sign-up funnel, ending at 62.5% at checkout", n: "86.3%", t: "of interested visitors never started a free trial" },
-    { src: `${IMG}/funnel-data/trial-conversion.png`, w: 2170, h: 725, alt: "Chart: of everyone who started a trial, only 14.3% cancelled", n: "Only 14.3%", t: "cancelled their subscription after starting a trial" },
-  ];
+  const charts = {
+    activation: { src: `${IMG}/funnel-data/trial-activation.png`, w: 2172, h: 724, alt: "Chart: abandonment at each step of the sign-up funnel, ending at 62.5% at checkout" },
+    conversion: { src: `${IMG}/funnel-data/trial-conversion.png`, w: 2170, h: 725, alt: "Chart: of everyone who started a trial, only 14.3% cancelled" },
+  };
+  const frame = "absolute overflow-hidden rounded-[16px] border border-black/10 bg-white shadow-[0_12px_32px_-16px_rgba(0,0,0,0.18)]";
+  const { card } = FUNNEL;
   return (
-    <div className={`${space.media} space-y-12 md:space-y-16`}>
-      {charts.map((c) => (
-        <figure key={c.n}>
-          <figcaption className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
-            <span className={`${type.stat} text-[40px] md:text-[48px]`}>{c.n}</span>
-            <span className={type.subheading}>{c.t}</span>
-          </figcaption>
-          <div className="mt-5 overflow-hidden rounded-[16px] border border-black/10 bg-white">
-            <Image src={c.src} alt={c.alt} width={c.w} height={c.h} sizes="(min-width: 768px) 1008px, 100vw" className="h-auto w-full" />
+    <>
+      <div className={`${space.media} relative left-1/2 hidden w-[min(1240px,calc(100vw-48px))] -translate-x-1/2 md:block`}>
+        <Fit w={FUNNEL.w} h={FUNNEL.h}>
+          <div className="relative" style={{ width: FUNNEL.w, height: FUNNEL.h }}>
+            <div className={frame} style={{ left: 500, top: 0, width: card.w, height: card.h }}>
+              <Image src={charts.conversion.src} alt={charts.conversion.alt} fill sizes="740px" className="object-cover" />
+            </div>
+            <div className={frame} style={{ left: 210, top: 200, width: card.w, height: card.h }}>
+              <Image src={charts.activation.src} alt={charts.activation.alt} fill sizes="740px" className="object-cover" />
+            </div>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={`${IMG}/funnel-data/bracket-left.svg`} alt="" width={12} height={100} className="absolute -scale-y-100 rotate-180" style={{ left: 190, top: 212 }} />
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={`${IMG}/funnel-data/bracket-right.svg`} alt="" width={12} height={100} className="absolute" style={{ left: 964, top: 262 }} />
+            <div className="absolute text-right" style={{ left: 0, top: 216, width: 178 }}>
+              <p className={`${type.stat} text-[36px]`}>86.3%</p>
+              <p className={`${type.small} mt-2 font-medium text-[#393f5e]`}>of interested visitors never started a free trial</p>
+            </div>
+            <div className="absolute" style={{ left: 988, top: 266, width: 252 }}>
+              <p className={`${type.small} font-medium text-[#393f5e]`}>
+                Only <span className={`${type.stat} text-[36px]`}>14.3%</span>
+              </p>
+              <p className={`${type.small} mt-2 font-medium text-[#393f5e]`}>cancelled their subscription after starting a trial</p>
+            </div>
           </div>
-        </figure>
-      ))}
-    </div>
+        </Fit>
+      </div>
+      <div className={`${space.media} space-y-10 md:hidden`}>
+        {[
+          { c: charts.activation, n: "86.3%", t: "of interested visitors never started a free trial" },
+          { c: charts.conversion, n: "Only 14.3%", t: "cancelled their subscription after starting a trial" },
+        ].map(({ c, n, t }) => (
+          <figure key={n}>
+            <figcaption className="flex flex-wrap items-baseline gap-x-2">
+              <span className={`${type.stat} text-[32px]`}>{n}</span>
+              <span className={`${type.small} font-medium text-[#393f5e]`}>{t}</span>
+            </figcaption>
+            <div className="mt-4 overflow-hidden rounded-[16px] border border-black/10 bg-white">
+              <Image src={c.src} alt={c.alt} width={c.w} height={c.h} sizes="100vw" className="h-auto w-full" />
+            </div>
+          </figure>
+        ))}
+      </div>
+    </>
   );
 }
 
