@@ -27,7 +27,7 @@ const tiles: { file: string; x: number; y: number }[] = [
 ];
 
 // Faint dashed circles around the real screens; blur grows toward the edges.
-// One ring of faint, dotted circles hugging the screens (blur grows toward the outside of the ring).
+// One ring of faint, dotted circles hugging the screens. Blur is worked out from distance (see below).
 const placeholders: [number, number, number][] = [
   [602, 2, 3], [926, 2, 2.5], [1250, 2, 2], [1574, 2, 2.5], [1898, 2, 3],
   [440, 326, 1.5], [2060, 326, 1.5],
@@ -62,13 +62,17 @@ export default function HeroScreens() {
       <div className="relative mx-auto w-full max-w-[860px] lg:max-w-[1000px]">
         <Fit w={WIN.w} h={WIN.h} minScale={0.3} className="[mask-image:linear-gradient(to_right,transparent,#000_10%,#000_90%,transparent)]">
           <div className="relative h-[1600px] w-[2800px]" style={{ transform: `translate(${-WIN.x}px, ${-WIN.y}px)` }} aria-hidden>
-            {placeholders.map(([x, y, blur]) => (
-              <div
-                key={`${x}-${y}`}
-                className="absolute rounded-full border-[3px] border-dotted border-white/70 bg-white/15"
-                style={{ left: x, top: y, width: TILE, height: TILE, filter: `blur(${blur}px)` }}
-              />
-            ))}
+            {placeholders.map(([x, y]) => {
+              // Progressive blur: the further a circle sits from the centre of the cluster, the blurrier and fainter it is.
+              const d = Math.hypot(x + TILE / 2 - 1400, (y + TILE / 2 - 800) * 1.4) / 1100; // ~0.4 nearest → ~1 furthest
+              return (
+                <div
+                  key={`${x}-${y}`}
+                  className="absolute rounded-full border-[6px] border-dotted border-white/90 bg-white/10"
+                  style={{ left: x, top: y, width: TILE, height: TILE, filter: `blur(${(d * 7).toFixed(1)}px)`, opacity: +(1.2 - d * 0.5).toFixed(2) }}
+                />
+              );
+            })}
             {tiles.map((t) => (
               // The exports carry a white backdrop and shadow, so each sits in a round, shadowed tile window.
               <div
