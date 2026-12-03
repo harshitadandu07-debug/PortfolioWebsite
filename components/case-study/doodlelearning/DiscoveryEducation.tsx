@@ -10,6 +10,7 @@ import RailSideNav from "../RailSideNav";
 import CardCompare from "./CardCompare";
 import FlowDiagram from "./FlowDiagram";
 import PrototypeDemo from "./PrototypeDemo";
+import HeroCursors from "./HeroCursors";
 import StepperCompare from "./StepperCompare";
 import QuoteMoment from "./QuoteMoment";
 import { TrialMain, TrialVariants } from "./TrialScreens";
@@ -234,6 +235,7 @@ export default function DiscoveryEducation() {
             <Image src={`${IMG}/hero/hero-ui-02.png`} alt="Three phones showing the redesigned DoodleLearning sign-up: create account, select plan and order summary" fill priority sizes="(min-width: 1440px) 858px, 60vw" className="object-cover" />
           </div>
         </Fit>
+        <HeroCursors />
       </section>
 
       <div className="mx-auto w-full max-w-[1048px] px-5">
