@@ -249,7 +249,7 @@ function TrialNotes() {
 
 // A question that carries the story from one experiment into the next.
 function Bridge({ children }: { children: React.ReactNode }) {
-  return <p className={`${type.heading} ${space.section} mx-auto text-center text-[#324cd5]`}>{children}</p>;
+  return <p className={`${type.heading} ${space.section} text-[#324cd5]`}>{children}</p>;
 }
 
 function Flow({ after, steps, accountAt, caption }: { after: boolean; steps: { title: string; sub: string }[]; accountAt: number; caption: string }) {
