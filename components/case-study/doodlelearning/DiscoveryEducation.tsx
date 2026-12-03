@@ -108,52 +108,26 @@ function FunnelCharts() {
     conversion: { src: `${IMG}/funnel-data/trial-conversion.png`, w: 2170, h: 725, alt: "Chart: of everyone who started a trial, only 14.3% cancelled" },
     activation: { src: `${IMG}/funnel-data/trial-activation.png`, w: 2172, h: 724, alt: "Chart: abandonment at each step of the sign-up funnel, ending at 62.5% at checkout" },
   };
-  const frame = "overflow-hidden rounded-[9px] border-[0.56px] border-black bg-white";
-  const stat = "font-body text-[21px] font-bold leading-[1.1] text-[#393f5e]";
-  const small = "font-body text-[9px] font-medium leading-[1.3] text-[#393f5e]";
+  // The chart exports carry small type, so each one runs the full column width (about 1:1 with its text at
+  // desktop sizes) with its takeaway stat set above it, rather than two shrunken overlapping cards.
+  const frame = "overflow-hidden rounded-[12px] border border-black/15 bg-white";
   return (
-    <>
-      <div className="hidden md:block">
-        <Fit w={1008} h={308}>
-          <div className="relative h-[308px] w-[1008px]">
-            <div className={`absolute ${frame}`} style={{ left: 376.5, top: 36.5, width: 472.7, height: 157.9 }}>
-              <Image src={charts.conversion.src} alt={charts.conversion.alt} fill sizes="480px" className="object-cover" />
-            </div>
-            <div className={`absolute ${frame}`} style={{ left: 120, top: 115, width: 472.4, height: 157.5 }}>
-              <Image src={charts.activation.src} alt={charts.activation.alt} fill sizes="480px" className="object-cover" />
-            </div>
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={`${IMG}/funnel-data/bracket-left.svg`} alt="" width={7.9} height={62.2} className="absolute -scale-y-100 rotate-180" style={{ left: 109, top: 109 }} />
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={`${IMG}/funnel-data/bracket-right.svg`} alt="" width={7.9} height={62.2} className="absolute" style={{ left: 854, top: 139 }} />
-            <div className="absolute text-right" style={{ left: 0, top: 123, width: 104 }}>
-              <p className={stat}>86.3%</p>
-              <p className={small}>of interested visitors never started a free trial</p>
-            </div>
-            <p className="absolute" style={{ left: 866, top: 145, width: 142 }}>
-              <span className={small}>Only </span>
-              <span className={stat}>14.3% </span>
-              <span className={small}>cancelled their subscription after starting a trial</span>
-            </p>
+    <div className="mt-8 space-y-10 md:mt-12 md:space-y-14">
+      {[
+        { c: charts.activation, n: "86.3%", t: "of interested visitors never started a free trial" },
+        { c: charts.conversion, n: "Only 14.3%", t: "cancelled their subscription after starting a trial" },
+      ].map(({ c, n, t }) => (
+        <figure key={n}>
+          <figcaption className="mb-4 flex flex-wrap items-baseline gap-x-3 font-body text-[#393f5e]">
+            <b className="text-[28px] font-bold leading-[1.1] md:text-[40px]">{n}</b>
+            <span className="text-[16px] font-medium md:text-[20px]">{t}</span>
+          </figcaption>
+          <div className={frame}>
+            <Image src={c.src} alt={c.alt} width={c.w} height={c.h} sizes="(min-width: 768px) 1008px, 100vw" className="h-auto w-full" />
           </div>
-        </Fit>
-      </div>
-      <div className="space-y-6 md:hidden">
-        {[
-          { c: charts.activation, n: "86.3%", t: "of interested visitors never started a free trial" },
-          { c: charts.conversion, n: "Only 14.3%", t: "cancelled their subscription after starting a trial" },
-        ].map(({ c, n, t }) => (
-          <figure key={n}>
-            <div className={frame}>
-              <Image src={c.src} alt={c.alt} width={c.w} height={c.h} sizes="100vw" className="h-auto w-full" />
-            </div>
-            <figcaption className="mt-2 font-body text-[14px] font-medium text-[#393f5e]">
-              <b className="text-[20px] font-bold">{n}</b> {t}
-            </figcaption>
-          </figure>
-        ))}
-      </div>
-    </>
+        </figure>
+      ))}
+    </div>
   );
 }
 
