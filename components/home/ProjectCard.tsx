@@ -13,9 +13,10 @@ function ArrowCircle() {
   );
 }
 
-// Each card uses the artwork from its case study's hero. Every card slides its UI up into
-// place when the card scrolls into view and lift slightly on hover.
-const lift = "origin-bottom transition-transform duration-200 ease-out group-hover:-translate-y-2 group-hover:scale-[1.03] motion-reduce:transition-none";
+// Each card uses the artwork from its case study's hero, and its UI slides up into place when the card scrolls into
+// view. On hover the whole card (all four alike) hops up with a quick springy overshoot, no scaling.
+const lift = "";
+const hop = "transition-transform duration-[260ms] ease-[cubic-bezier(0.34,1.7,0.64,1)] group-hover:-translate-y-2.5 motion-reduce:transition-none";
 
 
 function Art({ slug }: { slug: string }) {
@@ -66,7 +67,7 @@ function Art({ slug }: { slug: string }) {
             alt=""
             fill
             sizes="456px"
-            className="object-cover object-bottom opacity-0 transition-opacity duration-200 ease-out group-hover:opacity-100 motion-reduce:transition-none"
+            className="object-cover object-bottom opacity-0 transition-opacity duration-150 ease-out group-hover:opacity-100 motion-reduce:transition-none"
           />
         </>
       );
@@ -78,7 +79,7 @@ function Art({ slug }: { slug: string }) {
 export default function ProjectCard({ project }: { project: Project }) {
   return (
     <Link href={project.href} className="group mx-auto block w-full max-w-[456px]">
-      <div className="overflow-hidden rounded-[8px]">
+      <div className={`overflow-hidden rounded-[8px] ${hop}`}>
         <Fit w={456} h={433}>
           <div className="relative h-[433px] w-[456px] overflow-hidden rounded-[8px]">
             <Art slug={project.slug} />
