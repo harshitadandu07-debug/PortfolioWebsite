@@ -8,11 +8,11 @@ export const type = {
   /** Small all-caps label above a section. */
   eyebrow: "font-body text-[13px] font-semibold uppercase leading-none tracking-[0.12em] text-[#7a7a7a]",
   /** Section statement (h2). */
-  heading: "max-w-[800px] font-body text-[22px] font-semibold leading-[1.4] tracking-[-0.011em] text-[#1e1e1e] md:text-[26px]",
+  heading: "font-body text-[22px] font-semibold leading-[1.4] tracking-[-0.011em] text-[#1e1e1e] md:text-[26px]",
   /** Smaller headings inside a section (h3). */
   subheading: "font-body text-[18px] font-semibold leading-[1.4] text-[#1e1e1e] md:text-[20px]",
-  /** Running text, kept to a readable line length. */
-  body: "max-w-[760px] font-body text-[16px] leading-[1.6] text-[#3d3d3d] md:text-[18px] [&_b]:font-semibold [&_b]:text-[#1e1e1e]",
+  /** Running text; spans the full column like the headings. */
+  body: "font-body text-[16px] leading-[1.6] text-[#3d3d3d] md:text-[18px] [&_b]:font-semibold [&_b]:text-[#1e1e1e]",
   /** Text inside cards and notes. */
   small: "font-body text-[15px] leading-[1.5] md:text-[16px]",
   /** Under every image, video and diagram. */
