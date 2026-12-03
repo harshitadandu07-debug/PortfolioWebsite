@@ -152,22 +152,30 @@ function FunnelCharts() {
   );
 }
 
-// Experiment 2's screens (the trial lifecycle) aren't animated yet: the panel keeps Figma's notes in place.
+// Experiment 2's screens (the trial lifecycle) aren't animated yet. The panel keeps Figma's notes as soft note
+// cards (red for the problem, green for each change), leaving the middle free for the screens.
+const RED_CARD = "rounded-[16px] bg-[#f8ddd8] px-6 py-5 text-[#6e211b] shadow-[0_6px_16px_-6px_rgba(0,0,0,0.12)]";
+const GREEN_CARD = "rounded-[16px] bg-[#e3fadb] px-6 py-5 text-[#2f6b1e] shadow-[0_6px_16px_-6px_rgba(0,0,0,0.12)]";
+
 function TrialNotes() {
-  const notes = [
-    { x: 0, y: 369, text: "Although we communicated the price, parents had limited visibility into what would happen during the trial and how they could cancel." },
-    { x: 727, y: 114, text: "We introduced a trial timeline to make the financial commitment predictable before parents entered their card details." },
-    { x: 504, y: 233, text: "We highlighted the existing reminder email to reassure parents who might worry about forgetting to cancel." },
-    { x: 713, y: 351, text: "We placed cancellation information directly below the CTA, addressing a potential concern right when parents were deciding whether to proceed." },
+  const problem = "Although we communicated the price, parents had limited visibility into what would happen during the trial and how they could cancel.";
+  const changes = [
+    "We introduced a trial timeline to make the financial commitment predictable before parents entered their card details.",
+    "We highlighted the existing reminder email to reassure parents who might worry about forgetting to cancel.",
+    "We placed cancellation information directly below the CTA, addressing a potential concern right when parents were deciding whether to proceed.",
   ];
+  const text = "font-body text-[16px] leading-[1.5]";
   return (
     <>
       <div className="hidden md:block">
         <Fit w={1008} h={528}>
           <div className="relative h-[528px] w-[1008px] overflow-hidden rounded-[8px] bg-[#f8f8f8]">
-            {notes.map((n) => (
-              <p key={n.x} className="absolute w-[261px] font-body text-[18px] font-medium leading-[24px] text-black" style={{ left: n.x, top: n.y }}>
-                {n.text}
+            <p className={`absolute w-[280px] ${text} ${RED_CARD}`} style={{ left: 32, top: 300 }}>
+              {problem}
+            </p>
+            {changes.map((c, i) => (
+              <p key={c} className={`absolute w-[300px] ${text} ${GREEN_CARD}`} style={{ left: 680, top: 24 + i * 162 }}>
+                {c}
               </p>
             ))}
           </div>
@@ -175,13 +183,14 @@ function TrialNotes() {
       </div>
       <div className="md:hidden">
         <Placeholder />
-        <ul className="mt-4 list-disc space-y-2 pl-5">
-          {notes.map((n) => (
-            <li key={n.x} className="font-body text-[15px] font-medium leading-[1.45] text-black">
-              {n.text}
-            </li>
+        <div className="mt-4 space-y-3">
+          <p className={`${text} ${RED_CARD}`}>{problem}</p>
+          {changes.map((c) => (
+            <p key={c} className={`${text} ${GREEN_CARD}`}>
+              {c}
+            </p>
           ))}
-        </ul>
+        </div>
       </div>
     </>
   );

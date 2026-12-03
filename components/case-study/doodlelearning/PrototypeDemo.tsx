@@ -33,7 +33,7 @@ type Note = {
   text: string;
   y: number; // canvas y the line touches the screen at
   labelY?: number; // canvas y of the label's centre, when it can't sit level with the point
-  x?: number; // screen x the line ends at (defaults to just inside the screen edge)
+  card?: "red" | "green"; // soft note card (problem / change) instead of a plain label
   show: Keys;
 };
 type Demo = {
@@ -69,8 +69,8 @@ const accountDemo: Demo = {
   ],
   taps: [{ x: W / 2, y: 1060 * K, at: 8.6 }],
   notes: [
-    { side: "left", text: "SSO options sat below the form, making the faster signup methods less discoverable.", y: S((2031 + 2606) / 2 * K - BEFORE_SCROLL), show: fade(4.1, 5.5) },
-    { side: "right", text: "Make faster, familiar signup options prominent to reduce manual effort through familiar signup methods.", y: S((968 + 1376) / 2 * K), show: fade(7.1, 11) },
+    { side: "left", card: "red", text: "SSO options sat below the form, making the faster signup methods less discoverable.", y: S((2031 + 2606) / 2 * K - BEFORE_SCROLL), show: fade(4.1, 5.5) },
+    { side: "right", card: "green", text: "Make faster, familiar signup options prominent to reduce manual effort through familiar signup methods.", y: S((968 + 1376) / 2 * K), show: fade(7.1, 11) },
   ],
   phase: [{ at: 0, after: false }, { at: 5.9, after: true }],
 };
@@ -104,21 +104,19 @@ const planDemo: Demo = {
   notes: [
     {
       side: "left",
-      text: "<b>Progressive disclosure:</b> reveal relevant choices as parents progress through plan selection.",
+      text: "Progressive disclosure: reveal relevant choices as parents progress through plan selection.",
       y: S(781 * K - SUBJECT_SCROLL),
-      labelY: S(781 * K - SUBJECT_SCROLL) - 30,
-      x: 60,
+      labelY: S(781 * K - SUBJECT_SCROLL) - 40,
       show: fade(10.2, 13.2),
     },
     {
       side: "left",
-      text: "<b>Page dividers:</b> visually separate related decisions and establish a clearer hierarchy.",
+      text: "Page dividers: visually separate related decisions and establish a clearer hierarchy.",
       y: S(880 * K - SUBJECT_SCROLL),
-      labelY: S(880 * K - SUBJECT_SCROLL) + 70,
-      x: 30,
+      labelY: S(880 * K - SUBJECT_SCROLL) + 80,
       show: fade(10.6, 13.2),
     },
-    { side: "right", text: "<b>Card redesign:</b> make subscription options easier to understand and compare.", y: S(1620 * K - SUBJECT_SCROLL), show: fade(11, 13.4) },
+    { side: "right", text: "Card redesign: make subscription options easier to understand and compare.", y: S(1620 * K - SUBJECT_SCROLL), show: fade(11, 13.4) },
   ],
   phase: [{ at: 0, after: false }, { at: 5.4, after: true }],
 };
@@ -194,10 +192,11 @@ function StatusBar() {
   );
 }
 
+// Light grey outline phone, as in the Swiggy reference: a thick soft-grey rim, white glass, no drop shadow.
 function Phone({ demo, t }: { demo: Demo; t: MotionValue<number> }) {
   return (
-    <div className="rounded-[44px] bg-[#f3f3f3] shadow-[0_24px_48px_-24px_rgba(0,0,0,0.3)] ring-1 ring-[#d9d9d9]" style={{ padding: BEZEL, width: W + BEZEL * 2 }}>
-      <div className="relative overflow-hidden rounded-[36px] bg-white ring-1 ring-black/5" style={{ width: W, height: H }}>
+    <div className="rounded-[44px] border-[7px] border-[#dadada] bg-white" style={{ padding: BEZEL - 7, width: W + BEZEL * 2 }}>
+      <div className="relative overflow-hidden rounded-[35px] bg-white" style={{ width: W, height: H }}>
         <StatusBar />
         <div className="absolute inset-x-0 bottom-0 overflow-hidden" style={{ top: STATUS }}>
           {demo.screens.map((s) => (
@@ -210,7 +209,7 @@ function Phone({ demo, t }: { demo: Demo; t: MotionValue<number> }) {
             <Tap key={i} {...p} t={t} />
           ))}
         </div>
-        <div className="absolute bottom-[6px] left-1/2 z-10 h-[4px] w-[86px] -translate-x-1/2 rounded-full bg-black/80" />
+        <div className="absolute bottom-[6px] left-1/2 z-10 h-[4px] w-[86px] -translate-x-1/2 rounded-full bg-black" />
       </div>
     </div>
   );
@@ -240,46 +239,54 @@ function Phase({ demo, t, onSeek }: { demo: Demo; t: MotionValue<number>; onSeek
   );
   return (
     <div className="inline-flex gap-1 rounded-full bg-white p-1 shadow-[0_1px_2px_rgba(0,0,0,0.06)] ring-1 ring-black/[0.06]">
-      {item(!after, "Before", 0, "bg-[#fde8e4] text-[#a3361f]")}
-      {item(after, "After", start, "bg-[#dff3e4] text-[#1f6b3a]")}
+      {item(!after, "Before", 0, "bg-[#f8ddd8] text-[#6e211b]")}
+      {item(after, "After", start, "bg-[#e3fadb] text-[#2f6b1e]")}
     </div>
   );
 }
 
 const NOTE_W = 250;
-const GAP = 30; // between a label and the phone
+const GAP = 34; // between a label and the phone
 
+// Soft note cards from Harshita's reference: pale green for what changed, pale red for what was wrong.
+const CARD = {
+  green: "rounded-[16px] bg-[#e3fadb] px-6 py-5 text-[#2f6b1e] shadow-[0_6px_16px_-6px_rgba(0,0,0,0.12)]",
+  red: "rounded-[16px] bg-[#f8ddd8] px-6 py-5 text-[#6e211b] shadow-[0_6px_16px_-6px_rgba(0,0,0,0.12)]",
+};
+const PLAIN = "text-[#2b2b2b]";
+
+// A plain grey leader line from the phone's rim (level with the feature) to the note, with an elbow when the
+// note can't sit level with it.
 function NoteLine({ n, t }: { n: Note; t: MotionValue<number> }) {
   const opacity = useKeys(t, n.show);
-  const draw = useTransform(opacity, [0, 1], [0, 1]);
   const left = n.side === "left";
-  const tip = left ? SCREEN.x + (n.x ?? 14) : SCREEN.x + W - (n.x ?? 14);
+  const rim = left ? PHONE.x : PHONE.x + W + BEZEL * 2;
   const edge = left ? PHONE.x - GAP : PHONE.x + W + BEZEL * 2 + GAP;
   const ly = n.labelY ?? n.y;
-  const elbow = left ? edge + 16 : edge - 16;
-  const d = `M ${edge} ${ly} L ${elbow} ${ly} L ${elbow} ${n.y} L ${tip} ${n.y}`;
+  const elbow = left ? edge + 14 : edge - 14;
+  const d = ly === n.y ? `M ${edge} ${ly} L ${rim} ${n.y}` : `M ${edge} ${ly} L ${elbow} ${ly} L ${elbow} ${n.y} L ${rim} ${n.y}`;
   return (
     <>
       <svg className="pointer-events-none absolute inset-0 overflow-visible" width={CANVAS.w} height={CANVAS.h} aria-hidden>
-        <motion.path d={d} fill="none" stroke="#8f96b3" strokeWidth={1} style={{ pathLength: draw, opacity }} />
-        <motion.circle cx={tip} cy={n.y} r={3.5} fill="#393f5e" stroke="#fff" strokeWidth={1.5} style={{ opacity }} />
+        <motion.path d={d} fill="none" stroke="#c9c9c9" strokeWidth={1.5} style={{ pathLength: opacity, opacity }} />
+        <motion.circle cx={rim} cy={n.y} r={4} fill="#c9c9c9" style={{ opacity }} />
       </svg>
       <motion.p
-        className="absolute -translate-y-1/2 font-body text-[17px] font-medium leading-[1.4] text-[#393f5e] [&_b]:font-semibold [&_b]:text-black"
-        style={{ opacity, top: ly, width: NOTE_W, left: left ? edge - NOTE_W - 10 : edge + 10, textAlign: left ? "right" : "left" }}
-        dangerouslySetInnerHTML={{ __html: n.text }}
-      />
+        className={`absolute -translate-y-1/2 font-body text-[17px] leading-[1.5] ${n.card ? CARD[n.card] : PLAIN}`}
+        style={{ opacity, top: ly, width: NOTE_W, left: left ? edge - NOTE_W : edge }}
+      >
+        {n.text}
+      </motion.p>
     </>
   );
 }
 
-function MobileNote({ n, i, t }: { n: Note; i: number; t: MotionValue<number> }) {
+function MobileNote({ n, t }: { n: Note; t: MotionValue<number> }) {
   const shown = useKeys(t, n.show);
-  const opacity = useTransform(shown, [0, 1], [0.35, 1]);
+  const opacity = useTransform(shown, [0, 1], [0.4, 1]);
   return (
-    <motion.li className="flex gap-3" style={{ opacity }}>
-      <span className="mt-[3px] flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#393f5e] font-body text-[11px] font-semibold text-white">{i + 1}</span>
-      <span className="font-body text-[15px] leading-[1.45] text-[#393f5e] [&_b]:font-semibold [&_b]:text-black" dangerouslySetInnerHTML={{ __html: n.text }} />
+    <motion.li className={`font-body text-[15px] leading-[1.5] ${n.card ? CARD[n.card] : `${PLAIN} border-l-2 border-[#c9c9c9] pl-3`}`} style={{ opacity }}>
+      {n.text}
     </motion.li>
   );
 }
@@ -313,15 +320,15 @@ export default function PrototypeDemo({ name }: { name: keyof typeof demos }) {
           </div>
         </Fit>
       </div>
-      {/* Phones: the notes become a numbered list under the phone and light up as their part plays. */}
+      {/* Phones: the notes stack under the phone and light up as their part plays. */}
       <div className="flex flex-col items-center gap-6 px-5 py-8 md:hidden">
         <Phase demo={demo} t={t} onSeek={seek} />
         <Phone demo={demo} t={t} />
-        <ol className="w-full max-w-[420px] space-y-3">
+        <ul className="w-full max-w-[420px] space-y-3">
           {demo.notes.map((n, i) => (
-            <MobileNote key={i} n={n} i={i} t={t} />
+            <MobileNote key={i} n={n} t={t} />
           ))}
-        </ol>
+        </ul>
       </div>
     </figure>
   );
