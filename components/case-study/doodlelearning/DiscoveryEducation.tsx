@@ -9,6 +9,7 @@ import NextStory from "../NextStory";
 import RailSideNav from "../RailSideNav";
 import FlowDiagram from "./FlowDiagram";
 import PrototypeDemo from "./PrototypeDemo";
+import QuoteMoment from "./QuoteMoment";
 
 // Discovery Education case study, laid out from the Figma frame "Discovery Education — Case Study" (node 261:179)
 // as a fluid 1008px column. The Before/After toggle (with the scroll-driven sign-up funnel) and the photo carousel
@@ -290,9 +291,8 @@ export default function DiscoveryEducation() {
           </div>
         </Section>
 
-        <div className="flex min-h-[320px] flex-col items-center justify-center gap-[18px] py-16 text-center md:min-h-[555px]">
-          <p className="font-body text-[26px] font-bold leading-[1.2] tracking-[-0.4px] text-[#324cd5] md:text-[40px]">“I love entering my card details for a free trial.”</p>
-          <p className={`${handwriting.className} text-[30px] leading-none tracking-[-0.8px] text-[#adadad] md:text-[40px]`}>said no one ever</p>
+        <div className="mx-[calc(50%-50vw)]">
+          <QuoteMoment scriptClass={handwriting.className} />
         </div>
 
         {/* Hypothesis */}
