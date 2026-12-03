@@ -2,8 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import type { Project } from "@/content/home";
 import Fit from "@/components/ui/Fit";
-
-const H = "/images/home/";
+import Reveal from "./Reveal";
 
 function ArrowCircle() {
   return (
@@ -14,54 +13,76 @@ function ArrowCircle() {
   );
 }
 
+// Each card uses the artwork from its case study's hero. Every card slides its UI up into
+// place when the card scrolls into view and lift slightly on hover.
+const lift = "origin-bottom transition-transform duration-200 ease-out group-hover:-translate-y-2 group-hover:scale-[1.03] motion-reduce:transition-none";
+
+
 function Art({ slug }: { slug: string }) {
   switch (slug) {
-    case "saciva":
+    case "doodlelearning":
       return (
         <>
-          <Image src={`${H}NIorWfMng9wdE4hageXfXG3VM.png`} alt="" width={789} height={455} className="absolute -left-[4px] -top-[22px] h-[455px] w-[789px] max-w-none object-cover" />
-          <Image src={`${H}XsDuMOXcAx3p6BRW58yFljob4Q.png`} alt="" width={25} height={34} className="absolute left-[167px] top-[46px] h-[34px] w-[25px] object-contain" />
-          <span className="absolute left-[204px] top-[46px] font-body text-[28px] font-bold leading-[33.6px] text-white">Saciva</span>
-          <Image src={`${H}OqFArB6HiFpcly8eWQXSZmFbKyc.png`} alt="" width={200} height={319} className="absolute left-[39.5px] top-[273px] h-[319px] w-[200px] max-w-none object-contain [transform:matrix3d(0.957604,-0.274588,-0.0871557,0,0.275637,0.961262,0,0,0.0837795,-0.0240234,0.996195,0,0,0,0,1)]" />
-          <Image src={`${H}YeiYRkFPyqmwg9AW1ZFhPTsjEU0.png`} alt="" width={200} height={319} className="absolute left-[220.5px] top-[274.5px] h-[319px] w-[200px] max-w-none object-contain [transform:matrix3d(0.957604,0.274588,0.0871557,0,-0.275637,0.961262,0,0,-0.0837795,-0.0240234,0.996195,0,0,0,0,1)]" />
-          <Image src={`${H}5EPe9Ymz7kFmLxR1euecxexaIyU.png`} alt="" width={148} height={304} className="absolute left-[154px] top-[230px] max-w-none object-cover" />
+          <div className="absolute inset-0 bg-[linear-gradient(rgb(156,204,255)_0%,rgb(0,117,242)_100%)]" />
+          <Image src="/images/home/hero/de-logo.png" alt="Discovery Education" width={330} height={77} className="absolute left-1/2 top-[40px] h-[38px] w-auto -translate-x-1/2" />
+          <Reveal className="absolute left-[8px] top-[208px] w-[440px]">
+            <div className={lift}>
+              <Image src="/images/case-studies/doodlelearning/hero/hero-ui-01.png" alt="" width={16292} height={8916} sizes="440px" className="h-auto w-full max-w-none" />
+            </div>
+          </Reveal>
         </>
       );
     case "soldesignsystem":
       return (
         <>
-          <Image src={`${H}LFj2Y88u8klJ6kRT5ccFLJm7pmo.png`} alt="" fill sizes="456px" className="object-cover" />
-          <Image src={`${H}QN33RjyYyGASjeqnS068vjIRFy8.png`} alt="SoL" width={117} height={78} className="absolute left-[170px] top-[23px] h-[78px] w-[117px] object-contain" />
-          <Image src={`${H}VFqvbpOH0KPWDUP5B2kne4s2QA.png`} alt="" width={441} height={319} className="absolute left-[8px] top-[228px] h-[319px] w-[441px] max-w-none object-cover" />
+          <Image src="/images/case-studies/soldesignsystem/hero/hero-bg.jpeg" alt="" fill sizes="456px" className="object-cover" />
+          <Image src="/images/home/projects/sol-logo.png" alt="SoL" width={389} height={120} className="absolute left-1/2 top-[28px] h-[40px] w-auto -translate-x-1/2" />
+          <Reveal className="absolute left-[8px] top-[184px] w-[440px]">
+            <div className={lift}>
+              <Image src="/images/case-studies/soldesignsystem/hero/hero-ui.png" alt="" width={3380} height={2046} sizes="440px" className="h-auto w-full max-w-none" />
+            </div>
+          </Reveal>
         </>
       );
     case "soakmaster":
       return (
         <>
           <div className="absolute inset-0 bg-[linear-gradient(rgb(18,20,41)_0%,rgb(43,56,98)_26.5537%,rgb(77,89,132)_44.0157%,rgb(157,150,184)_71.1342%,rgb(218,202,228)_87.1094%,rgb(255,255,255)_100%)]" />
-          <Image src={`${H}IQuY0NujuiY4MFJBGHezTRyv5m4.png`} alt="HPE" width={82} height={54} className="absolute left-[187px] top-[35px] h-[54px] w-[82px] object-contain" />
-          <Image src={`${H}Bnq25M2f7Fv0Js5QSa2IoHOQ.png`} alt="" width={380} height={403} className="absolute left-[37px] top-[214px] h-[403px] w-[380px] max-w-none rounded-[8px] object-cover shadow-[0_1.42px_50px_rgba(97,74,68,0.06)] [transform:matrix3d(0.98095,0,0,0,0,0.980408,0.0332422,-0.0000332422,0,-0.0326089,0.999447,-0.000999447,0,-7.62,0,1)]" />
+          <Image src="/images/home/projects/soakmaster-logo-hpe.png" alt="HPE" width={527} height={179} className="absolute left-[187px] top-[35px] h-[54px] w-[82px] object-contain" />
+          <Reveal className="absolute left-[18px] top-[196px] w-[420px]">
+            <div className={lift}>
+              <Image src="/images/home/projects/soakmaster-dashboard.png" alt="" width={1440} height={1653} sizes="420px" className="h-auto w-full max-w-none rounded-[8px] shadow-[0_1.42px_50px_rgba(97,74,68,0.06)]" />
+            </div>
+          </Reveal>
+        </>
+      );
+    case "bloom":
+      // Harshita's product card from the Bloom Figma file ("Hero · Bloom floating"), with its hover state crossfading in.
+      return (
+        <>
+          <Image src="/images/home/projects/bloom-card.png" alt="" fill sizes="456px" className="object-cover object-bottom" />
+          <Image
+            src="/images/home/projects/bloom-card-hover.png"
+            alt=""
+            fill
+            sizes="456px"
+            className="object-cover object-bottom opacity-0 transition-opacity duration-200 ease-out group-hover:opacity-100 motion-reduce:transition-none"
+          />
         </>
       );
     default:
-      // Placeholder for the Discovery Education case study.
-      return (
-        <div className="absolute inset-0 flex items-center justify-center bg-white">
-          <Image src={`${H}I9nhZuFalr87B3uYNEP8luTVbHo.png`} alt="Discovery Education" width={190} height={44} className="h-[44px] w-[190px] object-contain" />
-        </div>
-      );
+      return null;
   }
 }
 
 export default function ProjectCard({ project }: { project: Project }) {
-  const placeholder = project.slug === "doodlelearning";
   return (
-    <Link href={project.href} className="mx-auto block w-full max-w-[456px]">
+    <Link href={project.href} className="group mx-auto block w-full max-w-[456px]">
       <div className="overflow-hidden rounded-[8px]">
         <Fit w={456} h={433}>
           <div className="relative h-[433px] w-[456px] overflow-hidden rounded-[8px]">
             <Art slug={project.slug} />
-            {!placeholder && <ArrowCircle />}
+            <ArrowCircle />
           </div>
         </Fit>
       </div>

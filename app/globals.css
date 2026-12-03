@@ -26,3 +26,28 @@ body {
   overflow-x: hidden;
   cursor: default; /* no I-beam over text; links and buttons still set their own pointer */
 }
+
+/* Bloom case study hero: the labelled cursors wander like collaborators' cursors in a shared file, each on its own
+   path, pausing between moves (only when motion is allowed). */
+@keyframes bloom-cursor-a {
+  0%, 12% { transform: translate(0, 0); }
+  30%, 42% { transform: translate(-28px, 14px); }
+  60%, 72% { transform: translate(-8px, -18px); }
+  88%, 100% { transform: translate(0, 0); }
+}
+@keyframes bloom-cursor-b {
+  0%, 10% { transform: translate(0, 0); }
+  28%, 40% { transform: translate(24px, -16px); }
+  58%, 70% { transform: translate(36px, 10px); }
+  88%, 100% { transform: translate(0, 0); }
+}
+
+/* Bloom hero opening: each cursor glides in from off to the side and sharpens, then its label pops open. */
+@keyframes bloom-cursor-in {
+  from { opacity: 0; filter: blur(4px); transform: translate(var(--from-x, 40px), var(--from-y, 40px)); }
+  to { opacity: 1; filter: blur(0); transform: translate(0, 0); }
+}
+@keyframes bloom-label-in {
+  from { opacity: 0; transform: scale(0.6); }
+  to { opacity: 1; transform: scale(1); }
+}

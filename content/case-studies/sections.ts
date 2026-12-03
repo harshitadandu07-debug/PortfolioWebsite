@@ -8,6 +8,7 @@ export const caseStudySections: Record<string, NavSection[]> = {
     { id: "at-a-glance", label: "At a glance", block: 1 },
     { id: "business-goal", label: "Business goal", block: 2 },
     { id: "tldr", label: "TL;DR", block: 3 },
+    { id: "problem", label: "The problem", block: 4 },
     { id: "business-implication", label: "Business implication", block: 6 },
     { id: "hypothesis", label: "Our hypothesis", block: 7 },
     { id: "speaking-to-users", label: "Speaking to users", block: 8 },
