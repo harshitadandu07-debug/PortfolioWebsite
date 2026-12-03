@@ -14,9 +14,8 @@ function ArrowCircle() {
 }
 
 // Each card uses the artwork from its case study's hero, and its UI slides up into place when the card scrolls into
-// view. On hover the whole card (all four alike) hops up with a quick springy overshoot, no scaling.
-const lift = "";
-const hop = "transition-transform duration-[260ms] ease-[cubic-bezier(0.34,1.7,0.64,1)] group-hover:-translate-y-2.5 motion-reduce:transition-none";
+// view. On hover only the screens inside hop up with a quick springy overshoot (no scaling); the card stays put.
+const lift = "transition-transform duration-[260ms] ease-[cubic-bezier(0.34,1.7,0.64,1)] group-hover:-translate-y-2.5 motion-reduce:transition-none";
 
 
 function Art({ slug }: { slug: string }) {
@@ -79,7 +78,7 @@ function Art({ slug }: { slug: string }) {
 export default function ProjectCard({ project }: { project: Project }) {
   return (
     <Link href={project.href} className="group mx-auto block w-full max-w-[456px]">
-      <div className={`overflow-hidden rounded-[8px] ${hop}`}>
+      <div className="overflow-hidden rounded-[8px]">
         <Fit w={456} h={433}>
           <div className="relative h-[433px] w-[456px] overflow-hidden rounded-[8px]">
             <Art slug={project.slug} />

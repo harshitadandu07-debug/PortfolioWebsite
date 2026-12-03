@@ -27,8 +27,14 @@ export default function Camera({ className = "", style }: { className?: string; 
           className="absolute left-[30em] top-[0em] h-[142em] w-[105em] rounded-[4em] bg-white shadow-[0_8px_30px_rgba(0,0,0,0.05)]"
           style={{ zIndex: i }}
           initial={false}
-          animate={{ x: ejected > i ? `${p.x}em` : "0em", y: ejected > i ? `${p.y}em` : "0em", rotate: ejected > i ? p.rotate : 0, opacity: ejected > i ? 1 : 0 }}
-          transition={{ type: "spring", stiffness: 120, damping: 18 }}
+          // Like a real instant camera (Harshita's reference recording): the print shoots out of the slot fast,
+          // fading in as it clears the body, overshoots a touch with a little extra tilt, then settles.
+          animate={
+            ejected > i
+              ? { x: ["0em", `${p.x * 1.1}em`, `${p.x}em`], y: ["0em", `${p.y * 1.07}em`, `${p.y}em`], rotate: [0, p.rotate * 1.35, p.rotate], opacity: [0.25, 1, 1] }
+              : { x: "0em", y: "0em", rotate: 0, opacity: 0 }
+          }
+          transition={{ duration: 0.75, times: [0, 0.42, 1], ease: ["easeOut", "easeInOut"] }}
         >
           <div className="absolute left-[6em] top-[6em] h-[108em] w-[89em] rounded-[2em] bg-cover bg-center" style={{ backgroundImage: `url(${p.src})` }} />
           <p className="absolute inset-x-0 top-[14.75em] text-center font-body text-[8em] leading-[1.25] text-[#333]">{p.caption}</p>
