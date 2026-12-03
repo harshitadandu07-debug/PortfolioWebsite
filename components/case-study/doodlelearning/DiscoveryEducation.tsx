@@ -481,6 +481,9 @@ export default function DiscoveryEducation() {
               <PrototypeDemo name="plan" />
             </Media>
           </div>
+          <Media className={space.block}>
+            <PrototypeDemo name="cards" />
+          </Media>
           <div className={space.block}>
             <Metrics
               items={[

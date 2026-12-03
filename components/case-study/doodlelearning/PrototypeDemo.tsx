@@ -35,6 +35,7 @@ type Keys = { at: number[]; v: number[] };
 type Screen = { src: string; w: number; h: number; scroll: Keys; show: Keys };
 type Box = { x: number; y: number; w: number; h: number; show: Keys }; // in screen px, after scrolling
 type Note = {
+  title?: string; // bold first line, for card notes
   text: string;
   y: number; // canvas y the line touches the screen at
   labelY?: number; // canvas y of the label's centre, when it can't sit level with the point
@@ -81,15 +82,33 @@ const accountDemo: Demo = {
 const KB = W / 590;
 const SUBJECT_SCROLL = 120;
 const PLAN_LOOP = 12;
+const DECISIONS = 830; // plan-before scroll (export px) that frames "Select a plan" down to "Select a subject"
 const planDemo: Demo = {
   duration: PLAN_LOOP,
   still: 7,
   label: "Prototype: choosing a subscription before and after splitting it into smaller decisions",
   before: {
-    screens: [{ src: `${IMG}/plan-before.png`, w: 590, h: 4096, scroll: { at: [0.8, 9], v: [0, 3120 * KB] }, show: loop(PLAN_LOOP) }],
+    // Holds on the four stacked decisions (plan, type, child profile, subject) so the notes line up, then runs on
+    // down the page.
+    screens: [{ src: `${IMG}/plan-before.png`, w: 590, h: 4096, scroll: { at: [0.8, 2.4, 8, 10.8], v: [0, DECISIONS * KB, DECISIONS * KB, 3120 * KB] }, show: loop(PLAN_LOOP) }],
     highlights: [],
     taps: [],
-    notes: [],
+    notes: [
+      {
+        card: "red",
+        title: "Too many decisions at once",
+        text: "Parents were presented with four decisions upfront, potentially increasing cognitive load and making plan selection feel overwhelming.",
+        y: S((1150 - DECISIONS) * KB),
+        labelY: S((1150 - DECISIONS) * KB) - 40,
+      },
+      {
+        card: "red",
+        title: "Related decisions were disconnected",
+        text: "Billing frequency and subscription options were separated by child setup, making it harder for parents to evaluate their subscription as a whole.",
+        y: S((1500 - DECISIONS) * KB),
+        labelY: S((1500 - DECISIONS) * KB) + 110,
+      },
+    ],
   },
   after: {
     screens: [
@@ -119,6 +138,44 @@ const planDemo: Demo = {
         labelY: S(880 * K - SUBJECT_SCROLL) + 80,
       },
       { text: "Card redesign: make subscription options easier to understand and compare.", y: S(1620 * K - SUBJECT_SCROLL) + 30 },
+    ],
+  },
+};
+
+// ── Experiment 3, part two: the subscription cards ──────────────────────────────────────────────────────────────
+// Before: the old cards (plan-before, 590 wide; DoodleMaths starts at ~1705). After: the redesigned cards with
+// "what's included" bullets (plan-after-subject; Doodle Bundle from ~1275, its bullets at ~1605).
+const CARDS_LOOP = 10;
+const OLD_CARDS = 1690;
+const NEW_CARDS = 1220;
+const cardsDemo: Demo = {
+  duration: CARDS_LOOP,
+  still: 3,
+  label: "Prototype: the subscription cards before and after adding what each plan includes",
+  before: {
+    screens: [{ src: `${IMG}/plan-before.png`, w: 590, h: 4096, scroll: { at: [5, 7], v: [OLD_CARDS * KB, 2072 * KB] }, show: loop(CARDS_LOOP) }],
+    highlights: [],
+    taps: [],
+    notes: [
+      {
+        card: "red",
+        title: "Limited product education",
+        text: "The cards communicated pricing and app names but offered little insight into what children would gain, making it harder for parents new to Doodle to make an informed choice.",
+        y: S((1964 - OLD_CARDS) * KB),
+      },
+    ],
+  },
+  after: {
+    screens: [{ src: `${IMG}/plan-after-subject.png`, w: 804, h: 3873, scroll: { at: [5, 7], v: [NEW_CARDS * K, 1460 * K] }, show: loop(CARDS_LOOP) }],
+    highlights: [],
+    taps: [],
+    notes: [
+      {
+        card: "green",
+        title: "Clearer product value",
+        text: "We added short descriptions highlighting what's included and how Doodle supports children's learning, helping parents who are new to the product make a more informed subscription choice.",
+        y: S((1605 - NEW_CARDS) * K),
+      },
     ],
   },
 };
@@ -248,9 +305,10 @@ function NoteLine({ n, side }: { n: Note; side: Side }) {
         <circle cx={rim} cy={n.y} r={4} fill="#c9c9c9" />
       </svg>
       <p
-        className={`absolute -translate-y-1/2 font-body text-[17px] leading-[1.5] ${n.card ? CARD[n.card] : PLAIN}`}
+        className={`absolute -translate-y-1/2 font-body text-[16px] leading-[1.5] ${n.card ? CARD[n.card] : PLAIN}`}
         style={{ top: ly, width: NOTE_W, left: left ? edge - NOTE_W : edge }}
       >
+        {n.title && <b className="mb-1 block font-semibold">{n.title}</b>}
         {n.text}
       </p>
     </>
@@ -258,10 +316,13 @@ function NoteLine({ n, side }: { n: Note; side: Side }) {
 }
 
 function MobileNote({ n }: { n: Note }) {
-  return <li className={`font-body text-[15px] leading-[1.5] ${n.card ? CARD[n.card] : `${PLAIN} border-l-2 border-[#c9c9c9] pl-3`}`}>{n.text}</li>;
+  return <li className={`font-body text-[15px] leading-[1.5] ${n.card ? CARD[n.card] : `${PLAIN} border-l-2 border-[#c9c9c9] pl-3`}`}>
+      {n.title && <b className="mb-1 block font-semibold">{n.title}</b>}
+      {n.text}
+    </li>;
 }
 
-const demos = { account: accountDemo, plan: planDemo };
+const demos = { account: accountDemo, plan: planDemo, cards: cardsDemo };
 const SIDES: Side[] = ["before", "after"];
 
 export default function PrototypeDemo({ name }: { name: keyof typeof demos }) {
