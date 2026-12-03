@@ -33,7 +33,7 @@ const screens = {
   voucher: { src: `${DIR}/voucher.png`, h: 1220, crop: 1120, ...S376 },
   // The live checkout before the redesign (a phone screenshot, Figma "IMG_9371"), keeping its old stepper; its own
   // status bar and the browser's address pill are cut off.
-  checkoutBefore: { src: `${DIR}/checkout-before.png`, w: 1206, h: 2622, top: 178, crop: 2440 },
+  checkoutBefore: { src: `${DIR}/checkout-before.png`, w: 1206, h: 2622, top: 178, crop: 2420 },
   // The redesign (Figma "Option 5 — Hero total"), with the new stepper laid over its old one.
   checkoutAfter: { src: `${DIR}/checkout-after.png`, w: 804, h: 2462, crop: 2300, stepper: { top: 346, clear: [300, 620] } },
 } satisfies Record<string, Screen>;
@@ -42,15 +42,13 @@ const pct = (v: number, of: number) => `${(v / of) * 100}%`;
 
 // The phone frame from the prototype demos (soft grey rim, white glass), sized by `width`. Everything inside is in
 // percentages of the screen, so the same frame works at any size (`width` may be a number or e.g. "100%").
-// `ratio` (height / width of the visible screen) lets two phones share one height when one page is shorter: the rest
-// of the screen stays white, as it was on the real page.
-function Phone({ s, width, mark, small = false, ratio }: { s: Screen; width: number | string; mark?: Row; small?: boolean; ratio?: number }) {
+function Phone({ s, width, mark, small = false }: { s: Screen; width: number | string; mark?: Row; small?: boolean }) {
   const rim = small ? 5 : 7;
   const pad = 2;
   const status = small ? 16 : 24;
   const screenW = typeof width === "number" ? width - (rim + pad) * 2 : 180;
   const top = s.top ?? 0;
-  const view = ratio ? s.w * ratio : s.crop - top; // visible height, in export px
+  const view = s.crop - top; // visible height, in export px
   return (
     <div className={`border-[#dadada] bg-white ${small ? "rounded-[30px]" : "rounded-[44px]"}`} style={{ width, padding: pad, borderWidth: rim }}>
       <div className={`relative overflow-hidden bg-white ${small ? "rounded-[24px]" : "rounded-[35px]"}`}>
@@ -105,7 +103,6 @@ const SCREEN_W = PHONE_W - 18;
 const SCREEN_Y = PY + 9 + 24;
 const BEFORE = screens.checkoutBefore;
 const AFTER = screens.checkoutAfter;
-const RATIO = AFTER.crop / AFTER.w; // both phones share the After page's height
 const yAfter = (row: number) => SCREEN_Y + row * (SCREEN_W / AFTER.w);
 const yBefore = (row: number) => SCREEN_Y + (row - (BEFORE.top ?? 0)) * (SCREEN_W / BEFORE.w);
 const PROBLEM_ROW = 1915; // "Total to pay in 7 days": the only hint of what comes next
@@ -142,7 +139,7 @@ export function TrialMain() {
                   <Label side={side} />
                 </div>
                 <div className="absolute" style={{ left: PHONE_X[side], top: PY }}>
-                  <Phone s={side === "before" ? BEFORE : AFTER} width={PHONE_W} ratio={RATIO} />
+                  <Phone s={side === "before" ? BEFORE : AFTER} width={PHONE_W} />
                 </div>
               </div>
             ))}
