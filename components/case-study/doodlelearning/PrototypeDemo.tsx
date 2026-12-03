@@ -39,7 +39,6 @@ type Note = {
   y: number; // canvas y the line touches the screen at
   labelY?: number; // canvas y of the label's centre, when it can't sit level with the point
   card?: "red" | "green"; // soft note card (problem / change) instead of a plain label
-  show: Keys;
 };
 type Part = { screens: Screen[]; highlights: Box[]; taps: { x: number; y: number; at: number }[]; notes: Note[] };
 type Demo = { duration: number; still: number; label: string; before: Part; after: Part };
@@ -63,14 +62,14 @@ const accountDemo: Demo = {
     screens: [{ src: `${IMG}/signin-before.png`, w: 804, h: 3443, scroll: { at: [0.7, 3], v: [0, BEFORE_SCROLL] }, show: loop(ACCOUNT_LOOP) }],
     highlights: [{ x: 6, y: 2031 * K - BEFORE_SCROLL - 6, w: W - 12, h: (2606 - 2031) * K + 12, show: fade(3.4, 6.2, 0.3) }],
     taps: [],
-    notes: [{ card: "red", text: "SSO options sat below the form, making the faster signup methods less discoverable.", y: S(((2031 + 2606) / 2) * K - BEFORE_SCROLL), show: fade(3.6, 6.2) }],
+    notes: [{ card: "red", text: "SSO options sat below the form, making the faster signup methods less discoverable.", y: S(((2031 + 2606) / 2) * K - BEFORE_SCROLL) }],
   },
   after: {
     screens: [{ src: `${IMG}/signin-after.png`, w: 804, h: 2921, scroll: { at: [0, 1], v: [0, 0] }, show: loop(ACCOUNT_LOOP) }],
     highlights: [{ x: 6, y: 968 * K - 6, w: W - 12, h: (1376 - 968) * K + 12, show: fade(1.4, 6.2, 0.3) }],
     taps: [{ x: W / 2, y: 1060 * K, at: 3.2 }],
     notes: [
-      { card: "green", text: "Make faster, familiar signup options prominent to reduce manual effort through familiar signup methods.", y: S(((968 + 1376) / 2) * K), show: fade(1.6, 6.2) },
+      { card: "green", text: "Make faster, familiar signup options prominent to reduce manual effort through familiar signup methods.", y: S(((968 + 1376) / 2) * K) },
     ],
   },
 };
@@ -113,15 +112,13 @@ const planDemo: Demo = {
         text: "Progressive disclosure: reveal relevant choices as parents progress through plan selection.",
         y: S(781 * K - SUBJECT_SCROLL),
         labelY: S(781 * K - SUBJECT_SCROLL) - 50,
-        show: fade(4.8, 9.2),
       },
       {
         text: "Page dividers: visually separate related decisions and establish a clearer hierarchy.",
         y: S(880 * K - SUBJECT_SCROLL),
         labelY: S(880 * K - SUBJECT_SCROLL) + 80,
-        show: fade(5.2, 9.2),
       },
-      { text: "Card redesign: make subscription options easier to understand and compare.", y: S(1620 * K - SUBJECT_SCROLL) + 30, show: fade(5.6, 9.2) },
+      { text: "Card redesign: make subscription options easier to understand and compare.", y: S(1620 * K - SUBJECT_SCROLL) + 30 },
     ],
   },
 };
@@ -236,8 +233,7 @@ const PLAIN = "text-[#2b2b2b]";
 
 // A plain grey leader line from the phone's rim (level with the feature) to the note on the phone's outer side,
 // with an elbow when the note can't sit level with it. Before notes sit on the left, after notes on the right.
-function NoteLine({ n, side, t }: { n: Note; side: Side; t: MotionValue<number> }) {
-  const opacity = useKeys(t, n.show);
+function NoteLine({ n, side }: { n: Note; side: Side }) {
   const left = side === "before";
   const x = PHONE_X[side];
   const rim = left ? x : x + PHONE_W;
@@ -248,27 +244,21 @@ function NoteLine({ n, side, t }: { n: Note; side: Side; t: MotionValue<number> 
   return (
     <>
       <svg className="pointer-events-none absolute inset-0 overflow-visible" width={CANVAS.w} height={CANVAS.h} aria-hidden>
-        <motion.path d={d} fill="none" stroke="#c9c9c9" strokeWidth={1.5} style={{ pathLength: opacity, opacity }} />
-        <motion.circle cx={rim} cy={n.y} r={4} fill="#c9c9c9" style={{ opacity }} />
+        <path d={d} fill="none" stroke="#c9c9c9" strokeWidth={1.5} />
+        <circle cx={rim} cy={n.y} r={4} fill="#c9c9c9" />
       </svg>
-      <motion.p
+      <p
         className={`absolute -translate-y-1/2 font-body text-[17px] leading-[1.5] ${n.card ? CARD[n.card] : PLAIN}`}
-        style={{ opacity, top: ly, width: NOTE_W, left: left ? edge - NOTE_W : edge }}
+        style={{ top: ly, width: NOTE_W, left: left ? edge - NOTE_W : edge }}
       >
         {n.text}
-      </motion.p>
+      </p>
     </>
   );
 }
 
-function MobileNote({ n, t }: { n: Note; t: MotionValue<number> }) {
-  const shown = useKeys(t, n.show);
-  const opacity = useTransform(shown, [0, 1], [0.4, 1]);
-  return (
-    <motion.li className={`font-body text-[15px] leading-[1.5] ${n.card ? CARD[n.card] : `${PLAIN} border-l-2 border-[#c9c9c9] pl-3`}`} style={{ opacity }}>
-      {n.text}
-    </motion.li>
-  );
+function MobileNote({ n }: { n: Note }) {
+  return <li className={`font-body text-[15px] leading-[1.5] ${n.card ? CARD[n.card] : `${PLAIN} border-l-2 border-[#c9c9c9] pl-3`}`}>{n.text}</li>;
 }
 
 const demos = { account: accountDemo, plan: planDemo };
@@ -295,7 +285,7 @@ export default function PrototypeDemo({ name }: { name: keyof typeof demos }) {
                   <Phone part={demo[side]} t={t} />
                 </div>
                 {demo[side].notes.map((n, i) => (
-                  <NoteLine key={i} n={n} side={side} t={t} />
+                  <NoteLine key={i} n={n} side={side} />
                 ))}
               </div>
             ))}
@@ -311,7 +301,7 @@ export default function PrototypeDemo({ name }: { name: keyof typeof demos }) {
             {demo[side].notes.length > 0 && (
               <ul className="w-full max-w-[420px] space-y-3">
                 {demo[side].notes.map((n, i) => (
-                  <MobileNote key={i} n={n} t={t} />
+                  <MobileNote key={i} n={n} />
                 ))}
               </ul>
             )}
