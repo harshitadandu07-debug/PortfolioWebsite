@@ -11,6 +11,7 @@ import CardCompare from "./CardCompare";
 import FlowDiagram from "./FlowDiagram";
 import PrototypeDemo from "./PrototypeDemo";
 import QuoteMoment from "./QuoteMoment";
+import { TrialMain, TrialVariants } from "./TrialScreens";
 import { phase, space, surface, type } from "./tokens";
 
 // Discovery Education case study, laid out from the Figma frame "Discovery Education — Case Study" (node 261:179)
@@ -203,46 +204,6 @@ function FunnelCharts() {
             </div>
           </figure>
         ))}
-      </div>
-    </>
-  );
-}
-
-// Experiment 2's screens (the trial lifecycle) aren't animated yet. The panel keeps Figma's notes as soft note
-// cards (red for the problem, green for each change), leaving the middle free for the screens.
-function TrialNotes() {
-  const problem = "Although we communicated the price, parents had limited visibility into what would happen during the trial and how they could cancel.";
-  const changes = [
-    "We introduced a trial timeline to make the financial commitment predictable before parents entered their card details.",
-    "We highlighted the existing reminder email to reassure parents who might worry about forgetting to cancel.",
-    "We placed cancellation information directly below the CTA, addressing a potential concern right when parents were deciding whether to proceed.",
-  ];
-  return (
-    <>
-      <div className="hidden md:block">
-        <Fit w={1008} h={528}>
-          <div className={`relative h-[528px] w-[1008px] ${surface.panel}`}>
-            <p className={`absolute w-[280px] ${type.small} ${surface.red}`} style={{ left: 32, top: 300 }}>
-              {problem}
-            </p>
-            {changes.map((c, i) => (
-              <p key={c} className={`absolute w-[300px] ${type.small} ${surface.green}`} style={{ left: 680, top: 24 + i * 162 }}>
-                {c}
-              </p>
-            ))}
-          </div>
-        </Fit>
-      </div>
-      <div className="md:hidden">
-        <Placeholder />
-        <div className="mt-4 space-y-3">
-          <p className={`${type.small} ${surface.red}`}>{problem}</p>
-          {changes.map((c) => (
-            <p key={c} className={`${type.small} ${surface.green}`}>
-              {c}
-            </p>
-          ))}
-        </div>
       </div>
     </>
   );
@@ -449,12 +410,12 @@ export default function DiscoveryEducation() {
           </div>
           <P className={space.media}>By making billing dates, trial reminders and cancellation options transparent, we could reduce uncertainty around unexpected charges and help more parents feel comfortable entering their payment details.</P>
           <Media className={space.block}>
-            <TrialNotes />
+            <TrialMain />
           </Media>
 
           <P className={space.block}>I finalized the designs in collaboration with product and content, documented component behaviors and edge cases, and prepared the developer handoff for the upcoming sprint.</P>
           <Media>
-            <Placeholder />
+            <TrialVariants />
           </Media>
           <div className={space.block}>
             <h3 className={type.subheading}>Designing beyond the happy path</h3>
