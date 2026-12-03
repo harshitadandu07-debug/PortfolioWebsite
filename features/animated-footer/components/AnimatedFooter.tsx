@@ -77,6 +77,22 @@ export default function AnimatedFooter({ submitMessage = mockSubmitMessage, clas
   const dogTop = dog.feetY - DOG_CANVAS.baseline * dog.scale;
   const ready = loaded && width > 0;
   const sceneHeight = layout.h * k;
+  // The first time the section is opened, the dog wakes up.
+  const { greet } = seq;
+  useEffect(() => {
+    const el = box.current;
+    if (!ready || !el) return;
+    const io = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry.isIntersecting) return;
+        io.disconnect();
+        greet();
+      },
+      { threshold: 0.3 },
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, [ready, greet]);
   useEffect(() => {
     if (ready) onHeightChange?.(sceneHeight);
   }, [ready, sceneHeight, onHeightChange]);
@@ -120,6 +136,7 @@ export default function AnimatedFooter({ submitMessage = mockSubmitMessage, clas
 
           {seq.dog.mode !== "hidden" && (
             <motion.div
+              ref={seq.dogEl}
               className={`${styles.abs} ${styles.noPointer}`}
               style={{
                 left: -DOG_CANVAS.centerX * dog.scale,
