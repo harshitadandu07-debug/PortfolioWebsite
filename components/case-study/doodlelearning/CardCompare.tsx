@@ -16,12 +16,27 @@ type Crop = {
   y: number;
   cw: number;
   ch: number;
+  r: number; // the card's corner radius, export px
+  top: number; // where the card's border starts, below any tag sitting on it (export px, from y)
+  tag?: { x: number; y: number; w: number; h: number }; // a tag that pokes out above the border, kept whole
 };
 
 // Old card: plan-before (590 wide), "Doodle Bundle — all four apps!" with its "Best value!" tag.
-const OLD: Crop = { src: `${IMG}/plan-before.png`, w: 590, h: 4096, x: 105, y: 2750, cw: 380, ch: 545 };
+// Each crop is cut to the card's own border, so none of the page behind it shows.
+const OLD: Crop = { src: `${IMG}/plan-before.png`, w: 590, h: 4096, x: 118, y: 2762, cw: 355, ch: 500, r: 12, top: 0 };
 // New card: plan-after-subject (804 wide), the Bundle card with its "what's included" bullets.
-const NEW: Crop = { src: `${IMG}/plan-after-subject.png`, w: 804, h: 3873, x: 130, y: 1270, cw: 545, ch: 680 };
+const NEW: Crop = {
+  src: `${IMG}/plan-after-subject.png`,
+  w: 804,
+  h: 3873,
+  x: 178,
+  y: 1312,
+  cw: 449,
+  ch: 606,
+  r: 16,
+  top: 22,
+  tag: { x: 409, y: 1312, w: 172, h: 42 },
+};
 
 const CARD_H = 320; // both crops are shown this tall
 const CANVAS = { w: 1008, h: 430 };
@@ -29,8 +44,18 @@ const TOP = 70;
 
 function Cropped({ c, alt }: { c: Crop; alt: string }) {
   const k = CARD_H / c.ch;
+  const W = c.cw * k;
+  const T = c.top * k;
+  const R = c.r * k;
+  // The card's rounded rectangle, plus the tag above it when there is one.
+  let clip = `M ${R} ${T} H ${W - R} A ${R} ${R} 0 0 1 ${W} ${T + R} V ${CARD_H - R} A ${R} ${R} 0 0 1 ${W - R} ${CARD_H} H ${R} A ${R} ${R} 0 0 1 0 ${CARD_H - R} V ${T + R} A ${R} ${R} 0 0 1 ${R} ${T} Z`;
+  if (c.tag) {
+    const tx = (c.tag.x - c.x) * k;
+    const ty = (c.tag.y - c.y) * k;
+    clip += ` M ${tx} ${ty} H ${tx + c.tag.w * k} V ${ty + c.tag.h * k} H ${tx} Z`;
+  }
   return (
-    <div className="relative overflow-hidden" style={{ width: c.cw * k, height: CARD_H }} role="img" aria-label={alt}>
+    <div className="relative overflow-hidden" style={{ width: W, height: CARD_H, clipPath: `path("${clip}")` }} role="img" aria-label={alt}>
       <Image
         src={c.src}
         alt=""
