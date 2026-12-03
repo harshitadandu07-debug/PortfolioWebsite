@@ -7,6 +7,7 @@ import legacy from "@/content/case-studies/doodlelearning";
 import Blocks from "../Blocks";
 import NextStory from "../NextStory";
 import RailSideNav from "../RailSideNav";
+import CardCompare from "./CardCompare";
 import FlowDiagram from "./FlowDiagram";
 import PrototypeDemo from "./PrototypeDemo";
 import QuoteMoment from "./QuoteMoment";
@@ -482,7 +483,7 @@ export default function DiscoveryEducation() {
             </Media>
           </div>
           <Media className={space.block}>
-            <PrototypeDemo name="cards" />
+            <CardCompare />
           </Media>
           <div className={space.block}>
             <Metrics

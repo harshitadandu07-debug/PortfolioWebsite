@@ -32,7 +32,9 @@ const PHONE_X = { before: MARGIN + NOTE_W + GAP, after: CANVAS.w - MARGIN - NOTE
 const SCREEN_Y = PHONE_Y + BEZEL + STATUS;
 
 type Keys = { at: number[]; v: number[] };
-type Screen = { src: string; w: number; h: number; scroll: Keys; show: Keys };
+// `stepper`: where (export px) to lay the new Figma progress stepper over the screen's old one, and the band of
+// the old one to blank out first.
+type Screen = { src: string; w: number; h: number; scroll: Keys; show: Keys; stepper?: { top: number; clear: [number, number] } };
 type Box = { x: number; y: number; w: number; h: number; show: Keys }; // in screen px, after scrolling
 type Note = {
   title?: string; // bold first line, for card notes
@@ -66,7 +68,7 @@ const accountDemo: Demo = {
     notes: [{ card: "red", text: "SSO options sat below the form, making the faster signup methods less discoverable.", y: S(((2031 + 2606) / 2) * K - BEFORE_SCROLL) }],
   },
   after: {
-    screens: [{ src: `${IMG}/signin-after.png`, w: 804, h: 2921, scroll: { at: [0, 1], v: [0, 0] }, show: loop(ACCOUNT_LOOP) }],
+    screens: [{ src: `${IMG}/signin-after.png`, w: 804, h: 2921, scroll: { at: [0, 1], v: [0, 0] }, show: loop(ACCOUNT_LOOP), stepper: { top: 300, clear: [292, 502] } }],
     highlights: [{ x: 6, y: 968 * K - 6, w: W - 12, h: (1376 - 968) * K + 12, show: fade(1.4, 6.2, 0.3) }],
     taps: [{ x: W / 2, y: 1060 * K, at: 3.2 }],
     notes: [
@@ -82,6 +84,7 @@ const accountDemo: Demo = {
 const KB = W / 590;
 const SUBJECT_SCROLL = 120;
 const PLAN_LOOP = 12;
+const NEW_STEPPER = { top: 360, clear: [318, 604] as [number, number] };
 const DECISIONS = 830; // plan-before scroll (export px) that frames "Select a plan" down to "Select a subject"
 const planDemo: Demo = {
   duration: PLAN_LOOP,
@@ -112,13 +115,14 @@ const planDemo: Demo = {
   },
   after: {
     screens: [
-      { src: `${IMG}/plan-after-type.png`, w: 804, h: 1969, scroll: { at: [1.6, 2.4], v: [0, 88] }, show: { at: [0, 0.3, 3.4, 3.8], v: [0, 1, 1, 0] } },
+      { src: `${IMG}/plan-after-type.png`, w: 804, h: 1969, scroll: { at: [1.6, 2.4], v: [0, 88] }, show: { at: [0, 0.3, 3.4, 3.8], v: [0, 1, 1, 0] }, stepper: NEW_STEPPER },
       {
         src: `${IMG}/plan-after-subject.png`,
         w: 804,
         h: 3873,
         scroll: { at: [3.8, 4.5, 9.4, 10.8], v: [0, SUBJECT_SCROLL, SUBJECT_SCROLL, 560] },
         show: { at: [3.4, 3.8, PLAN_LOOP - 0.4, PLAN_LOOP], v: [0, 1, 1, 0] },
+        stepper: NEW_STEPPER,
       },
     ],
     highlights: [],
@@ -136,45 +140,6 @@ const planDemo: Demo = {
         text: "Page dividers: visually separate related decisions and establish a clearer hierarchy.",
         y: S(880 * K - SUBJECT_SCROLL),
         labelY: S(880 * K - SUBJECT_SCROLL) + 80,
-      },
-      { text: "Card redesign: make subscription options easier to understand and compare.", y: S(1620 * K - SUBJECT_SCROLL) + 30 },
-    ],
-  },
-};
-
-// ── Experiment 3, part two: the subscription cards ──────────────────────────────────────────────────────────────
-// Before: the old cards (plan-before, 590 wide; DoodleMaths starts at ~1705). After: the redesigned cards with
-// "what's included" bullets (plan-after-subject; Doodle Bundle from ~1275, its bullets at ~1605).
-const CARDS_LOOP = 10;
-const OLD_CARDS = 1690;
-const NEW_CARDS = 1220;
-const cardsDemo: Demo = {
-  duration: CARDS_LOOP,
-  still: 3,
-  label: "Prototype: the subscription cards before and after adding what each plan includes",
-  before: {
-    screens: [{ src: `${IMG}/plan-before.png`, w: 590, h: 4096, scroll: { at: [5, 7], v: [OLD_CARDS * KB, 2072 * KB] }, show: loop(CARDS_LOOP) }],
-    highlights: [],
-    taps: [],
-    notes: [
-      {
-        card: "red",
-        title: "Limited product education",
-        text: "The cards communicated pricing and app names but offered little insight into what children would gain, making it harder for parents new to Doodle to make an informed choice.",
-        y: S((1964 - OLD_CARDS) * KB),
-      },
-    ],
-  },
-  after: {
-    screens: [{ src: `${IMG}/plan-after-subject.png`, w: 804, h: 3873, scroll: { at: [5, 7], v: [NEW_CARDS * K, 1460 * K] }, show: loop(CARDS_LOOP) }],
-    highlights: [],
-    taps: [],
-    notes: [
-      {
-        card: "green",
-        title: "Clearer product value",
-        text: "We added short descriptions highlighting what's included and how Doodle supports children's learning, helping parents who are new to the product make a more informed subscription choice.",
-        y: S((1605 - NEW_CARDS) * K),
       },
     ],
   },
@@ -214,6 +179,12 @@ function ScreenLayer({ s, t }: { s: Screen; t: MotionValue<number> }) {
   return (
     <motion.div className="absolute inset-x-0 top-0" style={{ y, opacity }}>
       <Image src={s.src} alt="" width={s.w} height={s.h} sizes="460px" loading="eager" className="block h-auto w-full" draggable={false} />
+      {s.stepper && (
+        <>
+          <div className="absolute inset-x-0 bg-white" style={{ top: `${(s.stepper.clear[0] / s.h) * 100}%`, height: `${((s.stepper.clear[1] - s.stepper.clear[0]) / s.h) * 100}%` }} />
+          <Image src={`${IMG}/stepper.png`} alt="" width={804} height={208} sizes="460px" loading="eager" className="absolute inset-x-0 h-auto w-full" style={{ top: `${(s.stepper.top / s.h) * 100}%` }} draggable={false} />
+        </>
+      )}
     </motion.div>
   );
 }
@@ -322,7 +293,7 @@ function MobileNote({ n }: { n: Note }) {
     </li>;
 }
 
-const demos = { account: accountDemo, plan: planDemo, cards: cardsDemo };
+const demos = { account: accountDemo, plan: planDemo };
 const SIDES: Side[] = ["before", "after"];
 
 export default function PrototypeDemo({ name }: { name: keyof typeof demos }) {
