@@ -63,9 +63,13 @@ function Section({ id, children, className = "" }: { id?: string; children: Reac
 }
 
 function Quote({ insight, quote, who }: { insight?: string; quote: string; who: string }) {
+  // No border: a soft frosted panel with a quote mark leading the text.
   return (
-    <blockquote className="mt-2 rounded-[12px] border border-[#092024] px-4 py-6">
-      <div className="mx-auto max-w-[827px] font-body italic">
+    <blockquote className="mt-2 flex gap-4 rounded-[16px] bg-[#324cd5]/[0.05] px-5 py-6 backdrop-blur-md md:gap-5 md:px-8">
+      <svg aria-hidden width="28" height="22" viewBox="0 0 28 22" className="mt-0.5 shrink-0 text-[#324cd5]/60">
+        <path fill="currentColor" d="M0 22V13.2C0 9.6 .9 6.6 2.6 4.2 4.3 1.8 6.8.4 10 0l1.1 2.9C9.2 3.5 7.8 4.6 6.9 6.2 6 7.7 5.6 9.3 5.7 11H11v11H0Zm17 0V13.2c0-3.6.9-6.6 2.6-9C21.3 1.8 23.8.4 27 0l1 2.9c-1.9.6-3.3 1.7-4.2 3.3-.9 1.5-1.3 3.1-1.2 4.8H28v11H17Z" />
+      </svg>
+      <div className="font-body italic">
         {insight && <p className="text-[16px] font-bold leading-[1.5] tracking-[-0.2px] text-black/80 md:text-[18px]">{insight}</p>}
         <p className={`text-[15px] leading-[1.6] tracking-[-0.3px] text-[#292a27] md:text-[16px] ${insight ? "mt-2.5" : ""}`}>
           “{quote}” — <b className="font-bold">{who}</b>
