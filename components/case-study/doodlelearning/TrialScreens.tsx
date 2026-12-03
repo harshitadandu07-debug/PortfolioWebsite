@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Fit from "@/components/ui/Fit";
-import { phase, surface, type } from "./tokens";
+import Marked from "./Marked";
+import { note, phase, phone, surface } from "./tokens";
 
 // Experiment 2, trial transparency. The checkout screens come from the Figma frame "Frame 36" (node 392:1704),
 // exported at 4x into public/images/case-studies/doodlelearning/trial. They sit in the same light-grey phone frame as
@@ -50,8 +51,8 @@ function Phone({ s, width, mark, small = false }: { s: Screen; width: number | s
   const top = s.top ?? 0;
   const view = s.crop - top; // visible height, in export px
   return (
-    <div className={`border-[#dadada] bg-white ${small ? "rounded-[30px]" : "rounded-[44px]"}`} style={{ width, padding: pad, borderWidth: rim }}>
-      <div className={`relative overflow-hidden bg-white ${small ? "rounded-[24px]" : "rounded-[35px]"}`}>
+    <div className={`border-[#dadada] bg-white ${phone.outer}`} style={{ width, padding: pad, borderWidth: rim }}>
+      <div className={`relative overflow-hidden bg-white ${small ? "rounded-[7px]" : phone.inner}`}>
         <div className={`flex items-center justify-between bg-white font-body font-semibold text-black ${small ? "px-4 text-[8px]" : "px-6 text-[11px]"}`} style={{ height: status }}>
           <span>9:41</span>
           <span className="flex items-center gap-1" aria-hidden>
@@ -84,11 +85,11 @@ function Phone({ s, width, mark, small = false }: { s: Screen; width: number | s
 }
 
 // ── Box 1: the checkout before and after, with what was wrong and what changed ────────────────────────────────
-const problem = "Although we communicated the price, parents had limited visibility into what would happen during the trial and how they could cancel.";
+const problem = "Parents were hesitant to start the free trial because they worried about forgetting to cancel and being charged.";
 const changes = [
-  { text: "We introduced a trial timeline to make the financial commitment predictable before parents entered their card details.", row: 790 },
-  { text: "We highlighted the existing reminder email to reassure parents who might worry about forgetting to cancel.", row: 950 },
-  { text: "We placed cancellation information directly below the CTA, addressing a potential concern right when parents were deciding whether to proceed.", row: 2210 },
+  { text: "We added a trial timeline to show parents when their trial starts and when billing begins.", mark: "trial timeline", row: 790 },
+  { text: "Introduced reminder emails to address concerns about forgetting to cancel.", mark: "reminder emails", row: 950 },
+  { text: "We added cancellation details below the CTA to bring more transparency to the trial signup.", mark: "cancellation details below the CTA", row: 2210 },
 ];
 
 // Same layout as the prototype demos: Before on the left with its note outside it, After on the right.
@@ -149,12 +150,12 @@ export function TrialMain() {
                 <Line key={c.row} from={rightX} to={PHONE_X.after + PHONE_W} ly={cardY[i]} py={yAfter(c.row)} />
               ))}
             </svg>
-            <p className={`absolute -translate-y-1/2 ${type.small} ${surface.red}`} style={{ left: MARGIN, top: problemY, width: NOTE_W }}>
+            <p className={`absolute -translate-y-1/2 ${note.text} ${surface.red}`} style={{ left: MARGIN, top: problemY, width: NOTE_W }}>
               {problem}
             </p>
             {changes.map((c, i) => (
-              <p key={c.row} className={`absolute -translate-y-1/2 ${type.small} ${surface.green}`} style={{ left: rightX, top: cardY[i], width: NOTE_W }}>
-                {c.text}
+              <p key={c.row} className={`absolute -translate-y-1/2 ${note.text} ${surface.green}`} style={{ left: rightX, top: cardY[i], width: NOTE_W }}>
+                <Marked text={c.text} mark={c.mark} />
               </p>
             ))}
           </div>
@@ -164,15 +165,15 @@ export function TrialMain() {
         <div className="flex flex-col items-center gap-4">
           <Label side="before" />
           <Phone s={BEFORE} width={248} />
-          <p className={`w-full max-w-[420px] ${type.small} ${surface.red}`}>{problem}</p>
+          <p className={`w-full max-w-[420px] ${note.text} ${surface.red}`}>{problem}</p>
         </div>
         <div className="flex flex-col items-center gap-4">
           <Label side="after" />
           <Phone s={AFTER} width={248} />
           <div className="w-full max-w-[420px] space-y-3">
             {changes.map((c) => (
-              <p key={c.row} className={`${type.small} ${surface.green}`}>
-                {c.text}
+              <p key={c.row} className={`${note.text} ${surface.green}`}>
+                <Marked text={c.text} mark={c.mark} />
               </p>
             ))}
           </div>
@@ -182,28 +183,102 @@ export function TrialMain() {
   );
 }
 
-// ── Box 2: designing beyond the happy path ─────────────────────────────────────────────────────────────────────
-const variants: { s: Screen; label: string; note: string; mark: Row }[] = [
-  { s: screens.monthly, label: "Billing frequency · Monthly", note: "Actual first billing date, calculated from the trial end date.", mark: [528, 602] },
-  { s: screens.annual, label: "Billing frequency · Annual", note: "Annual subscription amount and billing frequency.", mark: [528, 602] },
-  { s: screens.single, label: "Plan type · Single child", note: "The header always says “Free trial’s timeline” when there’s a free trial.", mark: [330, 372] },
-  { s: screens.family, label: "Plan type · Family", note: "“Your family” for a family subscription.", mark: [372, 428] },
-  { s: screens.extended, label: "Extended 30 day trial", note: "Reminder is scheduled 3 days before the trial ends.", mark: [410, 482] },
-  { s: screens.lifetime, label: "Lifetime subscription", note: "A one-time payment, so there’s no trial timeline to show.", mark: [316, 394] },
-  { s: screens.voucher, label: "Voucher applied", note: "Displaying the discounted first payment.", mark: [486, 596] },
+// ── Box 2: designing beyond the happy path, laid out as a developer handoff ──────────────────────────────────
+// Six checkout variants in a row. Short handoff callouts point with dashed lines at the exact row they describe:
+// orange "Content" for copy rules, blue "Spacing" for the layout specs (from the Figma checkout frames, 4px grid).
+type Kind = "content" | "spacing";
+type Spec = { kind: Kind; text: string; row: number; below?: boolean };
+type Variant = { s: Screen; label: string; dy: number; specs: Spec[] };
+const variants: Variant[] = [
+  { s: screens.monthly, label: "Billing frequency · Monthly", dy: 0, specs: [{ kind: "content", text: "Actual first billing date, calculated from the trial end date.", row: 565 }] },
+  { s: screens.single, label: "Plan type · Single child", dy: 0, specs: [{ kind: "spacing", text: "Side padding 16 · Sections 28 apart", row: 351, below: true }] },
+  { s: screens.family, label: "Plan type · Family", dy: -40, specs: [{ kind: "content", text: "“Your family” for a family subscription.", row: 400 }] },
+  { s: screens.voucher, label: "Voucher applied", dy: 0, specs: [{ kind: "spacing", text: "Timeline rows 16 · Order rows 14", row: 470, below: true }] },
+  { s: screens.extended, label: "Extended 30 day trial", dy: 44, specs: [{ kind: "content", text: "Reminder is scheduled 3 days before the trial ends.", row: 446, below: true }] },
+  {
+    s: screens.annual,
+    label: "Billing frequency · Annual",
+    dy: 0,
+    specs: [
+      { kind: "content", text: "Annual subscription amount and billing frequency.", row: 565 },
+      { kind: "spacing", text: "Button padding 14 / 40 · Radius 12", row: 1085, below: true },
+    ],
+  },
 ];
+
+const V = { w: 1008, h: 720, phoneW: 100, phoneY: 150, top: 20, bottom: 520, cardW: 168, specW: 140 };
+// Bottom row: spacing specs sit level; a content note below a phone drops one row lower so neighbours never touch.
+const bottomY = (sp: Spec) => (sp.kind === "content" ? V.bottom + 80 : V.bottom);
+const TAG = { content: { label: "Content", color: "#e8892b" }, spacing: { label: "Spacing", color: "#3a60fe" } };
+const vx = (i: number) => 40 + i * ((V.w - 80 - V.phoneW) / (variants.length - 1));
+// Small phone: 5px rim + 2px padding each side, 16px status bar.
+const vRowY = (v: Variant, row: number) => V.phoneY + v.dy + 7 + 16 + ((row - (v.s.top ?? 0)) * (V.phoneW - 14)) / v.s.w;
+const CARD_H = 66;
+
+function Callout({ spec, className = "", style }: { spec: Spec; className?: string; style?: React.CSSProperties }) {
+  const tag = TAG[spec.kind];
+  return (
+    <div className={`rounded-[10px] bg-[#222] px-3 pb-3 pt-2.5 text-white ${className}`} style={style}>
+      <span className="inline-block rounded-[4px] px-1.5 py-px font-body text-[11px] font-semibold leading-[1.4]" style={{ background: tag.color }}>
+        {tag.label}
+      </span>
+      <p className="mt-1.5 font-body text-[12.5px] leading-[1.4]">{spec.text}</p>
+    </div>
+  );
+}
 
 export function TrialVariants() {
   return (
-    <figure aria-label="Seven checkout variants: billing frequency, plan type, extended trial, lifetime and voucher" className={`${surface.panel} px-4 py-10 md:px-8 md:py-12`}>
-      <div className="flex flex-wrap justify-center gap-y-12">
+    <figure aria-label="Six checkout variants annotated for developer handoff: content rules and spacing specs" className={surface.panel}>
+      <div className="hidden md:block">
+        <Fit w={V.w} h={V.h}>
+          <div className="relative" style={{ width: V.w, height: V.h }}>
+            <svg className="pointer-events-none absolute inset-0 z-10" width={V.w} height={V.h} aria-hidden>
+              {variants.flatMap((v, i) =>
+                v.specs.map((sp) => {
+                  const x = vx(i) + V.phoneW / 2 + (sp.kind === "spacing" ? 22 : 0);
+                  const y = vRowY(v, sp.row);
+                  const from = sp.below ? bottomY(sp) : V.top + CARD_H;
+                  const c = TAG[sp.kind].color;
+                  return (
+                    <g key={v.label + sp.text}>
+                      <line x1={x} y1={from} x2={x} y2={y} stroke={c} strokeWidth={1.5} strokeDasharray="4 4" />
+                      <circle cx={x} cy={y} r={3.5} fill={c} />
+                    </g>
+                  );
+                }),
+              )}
+            </svg>
+            {variants.map((v, i) => {
+              const x = vx(i);
+              return (
+                <div key={v.label}>
+                  <div className="absolute flex flex-col items-center" style={{ left: x, top: V.phoneY + v.dy, width: V.phoneW }}>
+                    <Phone s={v.s} width={V.phoneW} small />
+                    <p className="mt-3 w-[150px] text-center font-body text-[12px] leading-[1.4] text-[#3d3d3d]">{v.label}</p>
+                  </div>
+                  {v.specs.map((sp) => {
+                    const cx = x + V.phoneW / 2 + (sp.kind === "spacing" ? 22 : 0);
+                    const w = sp.kind === "spacing" ? V.specW : V.cardW;
+                    const left = Math.min(Math.max(cx - w / 2, 12), V.w - w - 12);
+                    return <Callout key={sp.text} spec={sp} className="absolute" style={{ left, top: sp.below ? bottomY(sp) : V.top, width: w }} />;
+                  })}
+                </div>
+              );
+            })}
+          </div>
+        </Fit>
+      </div>
+      <div className="grid grid-cols-2 gap-x-4 gap-y-10 px-4 py-10 md:hidden">
         {variants.map((v) => (
-          <div key={v.label} className="flex w-1/2 flex-col items-center px-2 md:w-1/4 md:px-3">
-            <div className="w-full max-w-[172px]">
-              <Phone s={v.s} width="100%" mark={v.mark} small />
+          <div key={v.label} className="flex flex-col items-center">
+            <div className="w-full max-w-[150px]">
+              <Phone s={v.s} width="100%" small />
             </div>
-            <p className="mt-4 text-center font-body text-[14px] font-semibold leading-[1.4] text-[#1e1e1e]">{v.label}</p>
-            <p className="mt-1 max-w-[200px] text-center font-body text-[13px] leading-[1.45] text-[#6a6a6a]">{v.note}</p>
+            <p className="mt-3 text-center font-body text-[13px] leading-[1.4] text-[#3d3d3d]">{v.label}</p>
+            {v.specs.map((sp) => (
+              <Callout key={sp.text} spec={sp} className="mt-3 w-full" />
+            ))}
           </div>
         ))}
       </div>

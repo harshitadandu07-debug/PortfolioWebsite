@@ -34,6 +34,7 @@ const nav = [
   { id: "solution-ideation", label: "Insights to experiments" },
   { id: "experiment-1", label: "Experiment 1" },
   { id: "experiment-2", label: "Experiment 2" },
+  { id: "developer-handoff", label: "Developer handoff" },
   { id: "experiment-3", label: "Experiment 3" },
   { id: "experiment-4", label: "Experiment 4" },
   { id: "reflections", label: "Reflections" },
@@ -74,7 +75,7 @@ function Head({ eyebrow, children }: { eyebrow: string; children?: React.ReactNo
   );
 }
 
-const P = ({ children, className = space.text }: { children: React.ReactNode; className?: string }) => <p className={`${type.body} ${className}`}>{children}</p>;
+const P = ({ children, className = space.text, id }: { children: React.ReactNode; className?: string; id?: string }) => <p id={id} className={`${type.body} ${className}`}>{children}</p>;
 
 // Line icons, all 20px on a 24 grid with a 2px stroke.
 const ICON = {
@@ -127,14 +128,6 @@ function Media({ children, caption, className = space.media }: { children: React
   );
 }
 
-// Empty grey panel standing in for artwork that hasn't been made yet (same size as in Figma).
-function Placeholder({ children, h = 528 }: { children?: React.ReactNode; h?: number }) {
-  return (
-    <div className={`relative w-full ${surface.panel}`} style={{ aspectRatio: `1008/${h}` }}>
-      {children}
-    </div>
-  );
-}
 
 // Results row: label, optional big number, what it measures. Same look for every experiment.
 function Metrics({ items }: { items: { label: string; value?: string; note: string }[] }) {
@@ -331,7 +324,14 @@ export default function DiscoveryEducation() {
           <Head eyebrow="Speaking to users">But who better to challenge our assumptions than parents themselves?</Head>
           <P>I advocated for research, partnered with our Senior UX Manager to plan the study, and led 5 interviews to understand what motivated parents to try an educational platform and what held them back.</P>
           <Media caption="Led 5 moderated research sessions with parents (kids showed up in some of them as well!)">
-            <Placeholder h={635} />
+            <Image
+              src="/images/case-studies/doodlelearning/research/parent-interviews.png"
+              alt="A video call from one of the parent research sessions"
+              width={1000}
+              height={457}
+              sizes="(min-width: 1024px) 1008px, 100vw"
+              className="h-auto w-full rounded-[16px]"
+            />
           </Media>
         </Section>
 
@@ -414,7 +414,7 @@ export default function DiscoveryEducation() {
             <TrialMain />
           </Media>
 
-          <P className={space.block}>I finalized the designs in collaboration with product and content, documented component behaviors and edge cases, and prepared the developer handoff for the upcoming sprint.</P>
+          <P id="cs-developer-handoff" className={`scroll-mt-[72px] ${space.block}`}>I finalized the designs in collaboration with product and content, documented component behaviors and edge cases, and prepared the developer handoff for the upcoming sprint.</P>
           <Media>
             <TrialVariants />
           </Media>

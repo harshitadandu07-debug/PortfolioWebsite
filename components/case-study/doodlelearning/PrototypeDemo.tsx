@@ -4,6 +4,8 @@ import Image from "next/image";
 import { useEffect, useRef } from "react";
 import { motion, useInView, useMotionValue, useReducedMotion, useTransform, type MotionValue } from "motion/react";
 import Fit from "@/components/ui/Fit";
+import Marked from "./Marked";
+import { note, phone, surface } from "./tokens";
 
 // Short looping "videos" of the Discovery Education prototype, built from the real screens in Figma. Two phone
 // mockups sit side by side, the old flow on the left and the redesign on the right, each scrolling and tapping
@@ -39,6 +41,7 @@ type Box = { x: number; y: number; w: number; h: number; show: Keys }; // in scr
 type Note = {
   title?: string; // bold first line, for card notes
   text: string;
+  mark?: string; // words in `text` to highlight (After notes)
   y: number; // canvas y the line touches the screen at
   labelY?: number; // canvas y of the label's centre, when it can't sit level with the point
   card?: "red" | "green"; // soft note card (problem / change) instead of a plain label
@@ -72,7 +75,7 @@ const accountDemo: Demo = {
     highlights: [{ x: 6, y: 968 * K - 6, w: W - 12, h: (1376 - 968) * K + 12, show: fade(1.4, 6.2, 0.3) }],
     taps: [{ x: W / 2, y: 1060 * K, at: 3.2 }],
     notes: [
-      { card: "green", text: "Make faster, familiar signup options prominent to reduce manual effort through familiar signup methods.", y: S(((968 + 1376) / 2) * K) },
+      { text: "Make faster, familiar signup options prominent to reduce manual effort through familiar signup methods.", y: S(((968 + 1376) / 2) * K) },
     ],
   },
 };
@@ -100,14 +103,14 @@ const planDemo: Demo = {
       {
         card: "red",
         title: "Too many decisions at once",
-        text: "Parents were presented with four decisions upfront, potentially increasing cognitive load and making plan selection feel overwhelming.",
+        text: "Parents faced 4 setup decisions upfront, making it harder to know where to focus.",
         y: S((1150 - DECISIONS) * KB),
         labelY: S((1150 - DECISIONS) * KB) - 40,
       },
       {
         card: "red",
-        title: "Related decisions were disconnected",
-        text: "Billing frequency and subscription options were separated by child setup, making it harder for parents to evaluate their subscription as a whole.",
+        title: "Related choices were separated",
+        text: "Child setup interrupted subscription choices, making it harder to review billing frequency and plan options together.",
         y: S((1500 - DECISIONS) * KB),
         labelY: S((1500 - DECISIONS) * KB) + 110,
       },
@@ -133,11 +136,13 @@ const planDemo: Demo = {
     notes: [
       {
         text: "Progressive disclosure: reveal relevant choices as parents progress through plan selection.",
+        mark: "Progressive disclosure:",
         y: S(781 * K - SUBJECT_SCROLL),
         labelY: S(781 * K - SUBJECT_SCROLL) - 50,
       },
       {
         text: "Page dividers: visually separate related decisions and establish a clearer hierarchy.",
+        mark: "Page dividers:",
         y: S(880 * K - SUBJECT_SCROLL),
         labelY: S(880 * K - SUBJECT_SCROLL) + 80,
       },
@@ -225,8 +230,8 @@ function StatusBar() {
 // Light grey outline phone, as in the Swiggy reference: a thick soft-grey rim, white glass, no drop shadow.
 function Phone({ part, t }: { part: Part; t: MotionValue<number> }) {
   return (
-    <div className="rounded-[44px] border-[7px] border-[#dadada] bg-white" style={{ padding: BEZEL - 7, width: PHONE_W }}>
-      <div className="relative overflow-hidden rounded-[35px] bg-white" style={{ width: W, height: H }}>
+    <div className={`${phone.outer} border-[7px] border-[#dadada] bg-white`} style={{ padding: BEZEL - 7, width: PHONE_W }}>
+      <div className={`relative overflow-hidden ${phone.inner} bg-white`} style={{ width: W, height: H }}>
         <StatusBar />
         <div className="absolute inset-x-0 bottom-0 overflow-hidden" style={{ top: STATUS }}>
           {part.screens.map((s) => (
@@ -252,12 +257,9 @@ function Caption({ side }: { side: Side }) {
   return <p className={`font-body text-[13px] font-bold uppercase leading-none tracking-[0.12em] ${CAPTION_TONE[side]}`}>{CAPTION[side]}</p>;
 }
 
-// Soft note cards from Harshita's reference: pale green for what changed, pale red for what was wrong.
-const CARD = {
-  green: "rounded-[16px] bg-[#e3fadb] px-6 py-5 text-[#2f6b1e]",
-  red: "rounded-[16px] bg-[#f8ddd8] px-6 py-5 text-[#6e211b]",
-};
-const PLAIN = "text-[#2b2b2b]";
+// Before notes are pale red cards; After notes are plain text with their key words highlighted (surface tokens).
+const CARD = { green: surface.green, red: surface.red };
+const PLAIN = surface.green;
 
 // A plain grey leader line from the phone's rim (level with the feature) to the note on the phone's outer side,
 // with an elbow when the note can't sit level with it. Before notes sit on the left, after notes on the right.
@@ -276,20 +278,20 @@ function NoteLine({ n, side }: { n: Note; side: Side }) {
         <circle cx={rim} cy={n.y} r={4} fill="#c9c9c9" />
       </svg>
       <p
-        className={`absolute -translate-y-1/2 font-body text-[16px] leading-[1.5] ${n.card ? CARD[n.card] : PLAIN}`}
+        className={`absolute -translate-y-1/2 ${note.text} ${n.card ? CARD[n.card] : PLAIN}`}
         style={{ top: ly, width: NOTE_W, left: left ? edge - NOTE_W : edge }}
       >
         {n.title && <b className="mb-1 block font-semibold">{n.title}</b>}
-        {n.text}
+        <Marked text={n.text} mark={n.mark} />
       </p>
     </>
   );
 }
 
 function MobileNote({ n }: { n: Note }) {
-  return <li className={`font-body text-[15px] leading-[1.5] ${n.card ? CARD[n.card] : `${PLAIN} border-l-2 border-[#c9c9c9] pl-3`}`}>
+  return <li className={`${note.text} ${n.card ? CARD[n.card] : `${PLAIN} border-l-2 border-[#c9c9c9] pl-3`}`}>
       {n.title && <b className="mb-1 block font-semibold">{n.title}</b>}
-      {n.text}
+      <Marked text={n.text} mark={n.mark} />
     </li>;
 }
 

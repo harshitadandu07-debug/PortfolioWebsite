@@ -1,107 +1,79 @@
+"use client";
+
 import Image from "next/image";
-import { phase, surface, type } from "./tokens";
+import { useEffect, useRef, useState } from "react";
+import { useInView, useReducedMotion } from "motion/react";
+import { note, phase, surface } from "./tokens";
 
-// Experiment 4: how the signup showed progress. Before, each page had its own numbered box (cropped from the three
-// old screens), so a parent only ever saw the step they were on. After, every page carries the same three-step
-// progress bar (Harshita's Figma "Step Indicator", node 389:1545), drawn here in code so each step's state shows.
-
-type Crop = { src: string; w: number; h: number; x: number; y: number; cw: number; ch: number };
-
-const old: { crop: Crop; alt: string; width: number }[] = [
-  {
-    crop: { src: "/images/case-studies/doodlelearning/prototype/plan-before.png", w: 590, h: 4096, x: 116, y: 446, cw: 358, ch: 280 },
-    alt: "Old step 1 box: “Your selection”",
-    width: 160,
-  },
-  {
-    crop: { src: "/images/case-studies/doodlelearning/prototype/signin-before.png", w: 804, h: 3443, x: 159, y: 27, cw: 489, ch: 384 },
-    alt: "Old step 2 box: “Create an account”",
-    width: 160,
-  },
-  {
-    crop: { src: "/images/case-studies/doodlelearning/trial/checkout-before.png", w: 1206, h: 2622, x: 241, y: 549, cw: 728, ch: 270 },
-    alt: "Old step 3 box: “Order summary”",
-    width: 220,
-  },
-];
+// Experiment 4, as in Harshita's Figma frame: After only. One progress bar (her Figma "Step Indicator") that steps
+// 1 → 2 → 3 like the prototype, over the product-education screen, with the two changes noted under it.
 
 const STEPS = ["Create Parent Account", "Choose Plan", "Order Summary"];
 const BLUE = "#0a84ff";
+const LOOP_MS = 4000; // 1 → 2 → 3 over four seconds, then again
 
-function Cropped({ c, alt, width }: { c: Crop; alt: string; width: number }) {
-  const k = width / c.cw;
-  return (
-    <div className="relative overflow-hidden" style={{ width, height: c.ch * k }} role="img" aria-label={alt}>
-      <Image
-        src={c.src}
-        alt=""
-        width={c.w}
-        height={c.h}
-        sizes={`${Math.round(c.w * k * 2)}px`}
-        className="absolute max-w-none"
-        style={{ width: c.w * k, height: c.h * k, left: -c.x * k, top: -c.y * k }}
-        draggable={false}
-      />
-    </div>
-  );
+const notes = [
+  { title: "Product education", text: "Introducing Doodle’s learning experience before signup so parents understand its value before committing." },
+  { title: "Progress bar", text: "Showing all three steps throughout signup so parents know where they are and what’s left." },
+];
+
+function useStep(run: boolean) {
+  const [at, setAt] = useState(0);
+  useEffect(() => {
+    if (!run) return;
+    const id = setInterval(() => setAt((a) => (a + 1) % STEPS.length), LOOP_MS / STEPS.length);
+    return () => clearInterval(id);
+  }, [run]);
+  return at;
 }
 
-// The new progress bar at one step: done and current steps in blue, the rest grey.
 function Stepper({ at }: { at: number }) {
   return (
-    <div className="w-full max-w-[280px] rounded-[16px] bg-white px-3 py-5" role="img" aria-label={`Progress bar on step ${at + 1} of 3`}>
-      <div className="relative grid grid-cols-3">
-        {[0, 1].map((i) => (
+    <div className="relative grid w-full grid-cols-3" role="img" aria-label={`Progress bar on step ${at + 1} of 3`}>
+      {[0, 1].map((i) => (
+        <span key={i} className="absolute top-[13px] h-[3px] bg-[#dcdcdc]" style={{ left: `${(i * 2 + 1) * (100 / 6)}%`, width: `${100 / 3}%` }}>
+          <span className="block h-full origin-left transition-transform duration-500 ease-out" style={{ background: BLUE, transform: `scaleX(${i < at ? 1 : 0})` }} />
+        </span>
+      ))}
+      {STEPS.map((label, i) => (
+        <div key={label} className="relative flex flex-col items-center">
           <span
-            key={i}
-            className="absolute top-[13px] h-[3px]"
-            style={{ left: `${(i * 2 + 1) * (100 / 6)}%`, width: `${100 / 3}%`, background: i < at ? BLUE : "#dcdcdc" }}
-          />
-        ))}
-        {STEPS.map((label, i) => (
-          <div key={label} className="relative flex flex-col items-center">
-            <span
-              className="flex h-[29px] w-[29px] items-center justify-center rounded-full font-body text-[14px] font-bold"
-              style={i <= at ? { background: BLUE, color: "white" } : { background: "white", color: "#9a9a9a", boxShadow: "inset 0 0 0 2px #dcdcdc" }}
-            >
-              {i + 1}
-            </span>
-            <span className={`mt-2 text-center font-body text-[11px] font-bold leading-[1.25] ${i <= at ? "text-[#2b2b2b]" : "text-[#9a9a9a]"}`}>{label}</span>
-          </div>
-        ))}
-      </div>
+            className="flex h-[29px] w-[29px] items-center justify-center rounded-full font-body text-[14px] font-bold transition-colors duration-500"
+            style={i <= at ? { background: BLUE, color: "white" } : { background: "white", color: "#9a9a9a", boxShadow: "inset 0 0 0 2px #dcdcdc" }}
+          >
+            {i + 1}
+          </span>
+          <span className={`mt-2 text-center font-body text-[11px] font-bold leading-[1.25] transition-colors duration-500 ${i <= at ? "text-[#2b2b2b]" : "text-[#9a9a9a]"}`}>{label}</span>
+        </div>
+      ))}
     </div>
   );
 }
 
-const notes = {
-  before: "Each page only showed its own step, so parents couldn’t tell how much of the signup was left.",
-  after: "The same progress bar sits on every page, showing all three steps and where the parent is.",
-};
-
 export default function StepperCompare() {
+  const ref = useRef<HTMLElement>(null);
+  const inView = useInView(ref, { amount: 0.4 });
+  const reduce = useReducedMotion();
+  const at = useStep(inView && !reduce);
   return (
-    <figure aria-label="Signup progress before and after: separate step boxes, then one progress bar" className={`${surface.panel} space-y-12 px-5 py-10 md:px-12 md:py-12`}>
-      <div>
-        <p className={`${phase.label} ${phase.before}`}>Before</p>
-        {/* Each old box sits on a white card like the new bar, so the page cut out with it blends in. */}
-        <div className="mt-6 grid justify-items-center gap-6 md:grid-cols-3">
-          {old.map((o) => (
-            <div key={o.alt} className="flex w-full max-w-[280px] items-center justify-center rounded-[16px] bg-white px-3 py-5">
-              <Cropped c={o.crop} alt={o.alt} width={o.width} />
-            </div>
-          ))}
-        </div>
-        <p className={`mt-6 ${type.small} ${surface.red}`}>{notes.before}</p>
-      </div>
-      <div>
+    <figure ref={ref} aria-label="After: a three-step progress bar on every signup page, shown over the product education screen" className={`${surface.panel} px-5 py-10 md:px-12 md:py-14`}>
+      <div className="mx-auto w-full max-w-[300px]">
         <p className={`${phase.label} ${phase.after}`}>After</p>
-        <div className="mt-6 grid justify-items-center gap-6 md:grid-cols-3">
-          {STEPS.map((s, i) => (
-            <Stepper key={s} at={i} />
+        <div className="mt-6">
+          <Stepper at={reduce ? 2 : at} />
+        </div>
+        <div className="mt-6 w-[200px]">
+          <Image src="/images/case-studies/doodlelearning/prototype/product-education.png" alt="Product education screen: “Learning made fun”" width={175} height={291} sizes="400px" className="h-auto w-full" />
+        </div>
+        <div className="mt-4 space-y-3">
+          {notes.map((n) => (
+            <p key={n.title} className={`${note.text} ${surface.green}`}>
+              <b className={note.mark}>{n.title}</b>
+              <br />
+              {n.text}
+            </p>
           ))}
         </div>
-        <p className={`mt-6 ${type.small} ${surface.green}`}>{notes.after}</p>
       </div>
     </figure>
   );

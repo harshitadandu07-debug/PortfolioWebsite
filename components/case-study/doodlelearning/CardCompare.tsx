@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Fit from "@/components/ui/Fit";
-import { phase, surface, type } from "./tokens";
+import Marked from "./Marked";
+import { note, phase, surface } from "./tokens";
 
 // Experiment 3's subscription card, before and after: just the Doodle Bundle card from each screen (cropped out of
 // the full-page exports), side by side, each with a plain note joined to it by a grey leader line, the same way the
@@ -71,8 +72,8 @@ function Cropped({ c, alt }: { c: Crop; alt: string }) {
 }
 
 const notes = {
-  before: { title: "Limited product education", text: "The cards communicated pricing and app names but offered little insight into what children would gain, making it harder for parents new to Doodle to make an informed choice." },
-  after: { title: "Clearer product value", text: "We added short descriptions highlighting what's included and how Doodle supports children's learning, helping parents who are new to the product make a more informed subscription choice." },
+  before: { text: "App names and pricing gave parents new to Doodle little context to understand what was included or whether the plan suited their child." },
+  after: { text: "Listing the included subjects and key features so parents could understand what they would get before choosing a plan." },
 };
 
 const NOTE_W = 220;
@@ -81,11 +82,10 @@ const OLD_X = NOTE_W + GAP + 10;
 const NEW_X = 540;
 
 function Note({ side }: { side: "before" | "after" }) {
-  const n = notes[side];
+  const n: { text: string; mark?: string } = notes[side];
   return (
-    <p className={`${type.small} text-[#2b2b2b]`}>
-      <b className="mb-1 block font-semibold">{n.title}</b>
-      {n.text}
+    <p className={`${note.text} ${side === "before" ? surface.red : surface.green}`}>
+      <Marked text={n.text} mark={n.mark} />
     </p>
   );
 }

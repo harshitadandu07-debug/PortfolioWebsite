@@ -39,10 +39,21 @@ export const space = {
 export const surface = {
   /** Every image panel, demo and placeholder: same corner, same grey. */
   panel: "overflow-hidden rounded-[16px] bg-[#f6f6f6]",
-  /** Pale red for a problem, pale green for a change. */
+  /** Pale red card for a problem (Before). */
   red: "rounded-[16px] bg-[#f8ddd8] px-6 py-5 text-[#6e211b]",
-  green: "rounded-[16px] bg-[#e3fadb] px-6 py-5 text-[#2f6b1e]",
+  /** A change (After): plain dark text, no card. Its key words get the green highlighter (`note.mark`). */
+  green: "text-[#2b2b2b]",
 } as const;
+
+/** Notes beside the phones: 2px smaller than running card text, per Harshita's Figma annotations. */
+export const note = {
+  text: "font-body text-[13px] leading-[1.5] md:text-[14px]",
+  /** Bold words on a thick green highlighter stroke. */
+  mark: "font-semibold text-[#1e1e1e] [background:linear-gradient(transparent_58%,#c9efb2_58%,#c9efb2_92%,transparent_92%)] [box-decoration-break:clone]",
+} as const;
+
+/** Every phone frame: 16px outer corner. */
+export const phone = { outer: "rounded-[16px]", inner: "rounded-[9px]" } as const;
 
 /** Before / After labels, used on the flow diagrams and the prototype demos alike. */
 export const phase = {
