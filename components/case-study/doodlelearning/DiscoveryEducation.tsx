@@ -264,6 +264,9 @@ function Flow({ after, steps, accountAt, caption }: { after: boolean; steps: { t
   );
 }
 
+// The overview intro is a notch smaller than running text, so it reads as a summary rather than a wall.
+const OVERVIEW = "md:!text-[16px]";
+
 export default function DiscoveryEducation() {
   return (
     <main className="bg-white">
@@ -282,17 +285,17 @@ export default function DiscoveryEducation() {
         <Section id="overview" className="grid gap-10 pt-12 md:grid-cols-[minmax(0,635px)_minmax(0,250px)] md:justify-between md:gap-16 md:pt-16">
           <div>
             <h1 className={type.title}>Discovery Education</h1>
-            <P className="mt-6">
+            <P className={`mt-5 ${OVERVIEW}`}>
               <b>DoodleLearning</b> is a personalized Math and English learning platform for children aged 4–14. With 127K+ monthly visitors to its family-facing website, the business wanted to <b>drive direct-to-consumer subscription growth</b>
             </P>
-            <P>
+            <P className={`mt-4 ${OVERVIEW}`}>
               I drove the redesign of the parent signup experience, from identifying opportunities through <b>behavioral data and user research to designing, validating and iterating</b> on solutions. I <b>collaborated</b> with product, engineering, UX research, marketing and legal to prioritize and <b>deliver a 4-phased experimentation plan.</b>
             </P>
             <a href="#cs-solution-ideation" className="mt-8 inline-flex h-10 items-center rounded-full bg-[#3a60fe] px-5 font-body text-[15px] font-semibold text-white transition-colors hover:bg-[#2d4fe0]">
               Jump to solution
             </a>
           </div>
-          <dl className="space-y-5 font-body text-[16px] leading-[1.5] text-[#3d3d3d]">
+          <dl className="space-y-6 font-body text-[15px] leading-[1.5] text-[#3d3d3d]">
             {[
               ["Status", ["Shipped"]],
               ["Role", ["Product Design Intern, Growth"]],
@@ -300,11 +303,9 @@ export default function DiscoveryEducation() {
               ["Team", ["1 UX Researcher", "2 Product Designers", "1 Developer", "1 Product Manager"]],
             ].map(([k, v]) => (
               <div key={k as string}>
-                <dt className={type.eyebrow}>{k}</dt>
+                <dt className={`${type.eyebrow} mb-2`}>{k}</dt>
                 {(v as string[]).map((x) => (
-                  <dd key={x} className="mt-2 first-of-type:mt-2.5">
-                    {x}
-                  </dd>
+                  <dd key={x}>{x}</dd>
                 ))}
               </div>
             ))}
