@@ -1,6 +1,5 @@
 "use client";
 
-import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import { useInView, useReducedMotion } from "motion/react";
 import { note, surface } from "./tokens";
@@ -59,13 +58,15 @@ export default function StepperCompare() {
     <figure ref={ref} aria-label="A three-step progress bar on every signup page, shown with the product education screen" className={`${surface.panel} px-6 py-10 md:px-14 md:py-14`}>
       <div className="mx-auto grid max-w-[760px] items-center gap-10 md:grid-cols-[240px_minmax(0,1fr)] md:gap-16">
         <div className="mx-auto w-[220px] md:w-[240px]">
-          <Image
-            src="/images/case-studies/doodlelearning/prototype/product-education.png"
-            alt="Product education screen: “Learning made fun”"
-            width={175}
-            height={291}
-            sizes="480px"
-            className="h-auto w-full"
+          <video
+            src="/videos/case-studies/doodlelearning/product-education.mp4"
+            poster="/images/case-studies/doodlelearning/prototype/product-education.png"
+            autoPlay
+            muted
+            loop
+            playsInline
+            className="h-auto w-full rounded-[16px]"
+            aria-label="Product education screen recording"
           />
         </div>
         <div>
