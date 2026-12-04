@@ -259,9 +259,10 @@ export default function BloomCaseStudy() {
 
         {/* Iterations: one entry in the side nav, three sections on the page. */}
         <div id="cs-iterations" className="scroll-mt-[80px]">
-        {iterations.map((it) => (
+        {iterations.map((it, idx) => (
           <section key={it.id} id={`cs-${it.id}`} aria-labelledby={`cs-${it.id}-title`} className={`scroll-mt-[80px] ${space.section}`}>
-            <h2 id={`cs-${it.id}-title`} className="font-body text-[22px] font-semibold leading-[32px] text-black md:text-[24px]">
+            {idx === 0 && <p className={type.eyebrow}>Iterations</p>}
+            <h2 id={`cs-${it.id}-title`} className={`font-body text-[22px] font-semibold leading-[32px] text-black md:text-[24px] ${idx === 0 ? space.eyebrowToHeading : ""}`}>
               {it.title}
             </h2>
             {it.callout && (
