@@ -156,7 +156,7 @@ export default function BloomCaseStudy() {
               className="object-cover"
             />
           </div>
-          <div className="mt-12 grid items-end gap-10 md:grid-cols-[299px_1fr_1fr] md:gap-12">
+          <div className="mt-12 grid items-end gap-10 md:grid-cols-[299px_1fr_1fr] md:gap-x-12 md:gap-y-6">
             <p className="font-body text-[30px] font-semibold leading-[1.2] tracking-[-0.011em] text-black md:text-[36px]">{problem.lead}</p>
             {problem.stats.map((s) => (
               <div key={s.n}>
@@ -164,8 +164,9 @@ export default function BloomCaseStudy() {
                 <p className="mt-[6px] max-w-[288px] font-body text-[16px] leading-[22px] text-[#6a6a6a]">{s.label}</p>
               </div>
             ))}
+            {/* Sits under the numbers, starting at the first stat's left edge. */}
+            <TypeLine text={problem.after} className={`${type.body} -mt-4 !font-semibold !text-[#1e1e1e] md:col-span-2 md:col-start-2 md:mt-0`} />
           </div>
-          <TypeLine text={problem.after} className={`${type.body} mt-8 !font-semibold !text-[#1e1e1e] md:mt-10`} />
         </Section>
 
         {/* What difference did we make? */}
