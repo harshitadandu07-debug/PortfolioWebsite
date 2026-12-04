@@ -29,7 +29,8 @@ export const overview = {
 };
 
 export const problem = {
-  heading: "Have you ever felt torn between wanting someone back & knowing you needed to move on?",
+  heading: "Have you ever struggled to let go of someone, even when you knew the relationship wasn’t good for you?",
+  sub: "Moving on isn’t always as simple as deciding to leave.",
   lead: "Turns out you’re not alone...",
   stats: [
     { n: "64M", label: "Americans have experienced intimate partner violence or stalking." },
