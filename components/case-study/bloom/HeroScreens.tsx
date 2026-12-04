@@ -38,14 +38,14 @@ const labels = [
 
 // The ring of screens plus its circles, cut off part-way through the bottom row so the cluster sits on the hero's
 // bottom edge with only a little of the faint circles showing.
-const WIN = { x: 200, y: 200, w: 2400, h: 1400 };
+const WIN = { x: 200, y: 250, w: 2400, h: 1250 };
 const pct = (v: number, start: number, size: number) => `${((v - start) / size) * 100}%`;
 
 export default function HeroScreens() {
   return (
     <section
       aria-labelledby="cs-hero-summary"
-      className="w-full overflow-hidden bg-[linear-gradient(180deg,#f8f5f0_0%,#e2ace6_45%,#2f0710_100%)] px-5 pb-0 pt-24 md:pt-28"
+      className="w-full overflow-hidden bg-[linear-gradient(180deg,#f8f5f0_0%,#e2ace6_45%,#2f0710_100%)] px-5 pb-12 pt-20 md:pb-16 md:pt-20"
     >
       <p id="cs-hero-summary" className="sr-only">
         Thirteen of Bloom&apos;s round screens, including “Hi, I’m Bloom”, “What would you like to do?”, a breathing pause and an
