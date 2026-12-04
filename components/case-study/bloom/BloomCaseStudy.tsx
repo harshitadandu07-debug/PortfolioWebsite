@@ -227,7 +227,7 @@ export default function BloomCaseStudy() {
               </li>
             ))}
           </ul>
-          <p className={`${type.caption} mt-6`}>{research.methods}</p>
+          <p className={`${type.caption} mt-6 text-center`}>{research.methods}</p>
         </Section>
 
         {/* What was missing */}
