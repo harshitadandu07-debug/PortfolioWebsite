@@ -116,7 +116,8 @@ function Art({ slug }: { slug: string }) {
       // The art is square and bottom-aligned, as the original card image was (top 23px cropped).
       return (
         <div className="absolute inset-x-0 bottom-0 aspect-square">
-          <Image src={`${HV}/bloom-bg.png`} alt="" fill sizes="456px" />
+          {/* Blush to orchid to deep plum, with a soft pink glow behind "Hi, I'm Bloom" and a faint light at the top. */}
+          <div className="absolute inset-0 bg-[radial-gradient(60%_42%_at_54%_72%,rgba(255,176,226,0.55),transparent_70%),radial-gradient(70%_35%_at_50%_0%,rgba(255,255,255,0.7),transparent_70%),linear-gradient(180deg,#fdf4f6_0%,#f4d3ea_26%,#dfa5e2_50%,#9c4f98_74%,#4a1438_92%,#2c0a22_100%)]" />
           {bloomBits.map((b) => (
             <Piece
               key={b.n}
