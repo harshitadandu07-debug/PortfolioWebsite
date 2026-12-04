@@ -169,6 +169,11 @@ export default function BloomCaseStudy() {
           </div>
         </Section>
 
+        {/* Opportunity */}
+        <Section id="opportunity" eyebrow="Opportunity">
+          <h2 className={`${type.heading} ${space.eyebrowToHeading} !text-[rgba(0,0,0,0.8)]`}>{opportunity}</h2>
+        </Section>
+
         {/* What difference did we make? */}
         <Section id="difference" eyebrow="What difference did we make?">
           <ul className={`mt-6 grid md:grid-cols-3 ${space.gutter}`}>
@@ -190,11 +195,6 @@ export default function BloomCaseStudy() {
               </li>
             ))}
           </ul>
-        </Section>
-
-        {/* Opportunity */}
-        <Section id="opportunity" eyebrow="Opportunity" className="md:!mt-[120px]">
-          <h2 className={`${type.heading} ${space.eyebrowToHeading} !text-[rgba(0,0,0,0.8)]`}>{opportunity}</h2>
         </Section>
 
         {/* TL;DR + solution */}

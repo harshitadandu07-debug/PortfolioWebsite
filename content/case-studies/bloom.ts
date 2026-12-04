@@ -7,8 +7,8 @@ export const F = `${D}/figma`;
 export const nav = [
   { id: "overview", label: "Overview" },
   { id: "problem", label: "Problem" },
-  { id: "difference", label: "What difference did we make?" },
   { id: "opportunity", label: "Opportunity" },
+  { id: "difference", label: "What difference did we make?" },
   { id: "tldr", label: "TL;DR" },
   { id: "research", label: "Research" },
   { id: "missing", label: "What was missing" },
@@ -45,7 +45,7 @@ export const difference = [
   { title: "Productivity Loss", body: "Fewer work and school days disrupted by emotional distress.", arrow: "down" as const, tilt: -4.27 },
 ];
 
-export const opportunity = "How can we help people navigate heartbreak & build healthier, independent coping habits?";
+export const opportunity = "So, how might we help people navigate heartbreak & build healthier, independent coping habits?";
 
 export const tldr = {
   thought: "It's late at night, you're scrolling through old messages, and you find yourself wondering if leaving them was the right decision.",
