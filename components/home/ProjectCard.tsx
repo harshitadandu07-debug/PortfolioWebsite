@@ -32,7 +32,7 @@ function Piece({ src, w, h, left = 0, width = 100, top = 0, height = 100, rest, 
       className={piece}
       style={{ left: `${left}%`, width: `${width}%`, top: `${top}%`, height: `${height}%`, zIndex: z, ["--rest" as string]: `${rest}px`, ["--d" as string]: `${d}ms` }}
     >
-      <Image src={src} alt="" width={w} height={h} sizes="200px" className={`h-full w-full max-w-none ${className}`} />
+      <Image src={src} alt="" width={w} height={h} sizes="320px" className={`h-full w-full max-w-none ${className}`} />
     </div>
   );
 }
@@ -51,36 +51,19 @@ function Trio({ name, W, H, cuts, rest }: { name: string; W: number; H: number; 
   );
 }
 
-const bloomTiles = [
-  { file: "hi-im-bloom", x: 106, y: 132, size: 244, rest: 110, d: 0, z: 2 },
-  { file: "what-would-you-like", x: 26, y: 112, size: 112, rest: 190, d: 60, z: 1 },
-  { file: "passing-clouds", x: 318, y: 96, size: 112, rest: 190, d: 110, z: 1 },
-  { file: "how-did-it-feel", x: 6, y: 262, size: 124, rest: 230, d: 160, z: 3 },
-  { file: "tea-helped", x: 326, y: 250, size: 124, rest: 230, d: 210, z: 3 },
+// Bloom: the elements of Harshita's Figma card ("Hero · Bloom floating"), cut out of its hover state and laid back on
+// the card's gradient at their hover positions (x, y, w, h on the 1200 x 1200 art). At rest each sits lower by `rest`
+// card px, matching the resting card; on hover "Hi, I'm Bloom" springs up first and the rest follow.
+const bloomBits = [
+  { n: "hi", x: 374, y: 562, w: 558, h: 560, rest: 54, d: 0, z: 2 },
+  { n: "breathe", x: 36, y: 676, w: 270, h: 268, rest: 56, d: 50, z: 1 },
+  { n: "flower", x: 896, y: 428, w: 276, h: 280, rest: 61, d: 90, z: 1 },
+  { n: "watch", x: 318, y: 336, w: 182, h: 184, rest: 64, d: 130, z: 1 },
+  { n: "checkin", x: 612, y: 336, w: 280, h: 116, rest: 65, d: 170, z: 1 },
+  { n: "journal", x: 246, y: 578, w: 134, h: 94, rest: 61, d: 200, z: 1 },
+  { n: "home", x: 1004, y: 760, w: 166, h: 118, rest: 55, d: 230, z: 3 },
+  { n: "clear", x: 88, y: 1004, w: 322, h: 96, rest: 51, d: 260, z: 3 },
 ];
-
-// A round Bloom screen. The exports carry a white backdrop, so each sits in a white-rimmed circle (as in the hero).
-function Tile({ file, x, y, size, rest, d, z }: (typeof bloomTiles)[number]) {
-  const k = size / 300;
-  return (
-    <div
-      className={piece}
-      style={{ left: x, top: y, width: size, height: size, zIndex: z, ["--rest" as string]: `${rest}px`, ["--d" as string]: `${d}ms` }}
-    >
-      <div className="relative h-full w-full overflow-hidden rounded-full border-[3px] border-white shadow-[0_8px_18px_rgba(47,7,16,0.25)]">
-        <Image
-          src={`/images/case-studies/bloom/hero/${file}.png`}
-          alt=""
-          width={356}
-          height={356}
-          sizes={`${Math.round(size * 1.2)}px`}
-          className="absolute max-w-none"
-          style={{ left: -32 * k, top: -24 * k, width: 356 * k, height: 356 * k }}
-        />
-      </div>
-    </div>
-  );
-}
 
 function Art({ slug }: { slug: string }) {
   switch (slug) {
@@ -89,7 +72,7 @@ function Art({ slug }: { slug: string }) {
         <>
           <div className="absolute inset-0 bg-[linear-gradient(rgb(156,204,255)_0%,rgb(0,117,242)_100%)]" />
           <Image src="/images/home/hero/de-logo.png" alt="Discovery Education" width={330} height={77} className="absolute left-1/2 top-[40px] h-[38px] w-auto -translate-x-1/2" />
-          <Reveal className="absolute left-[-46px] top-[112px] w-[548px]">
+          <Reveal className="absolute bottom-[-8px] left-[-46px] w-[548px]">
             <Trio name="de" W={2400} H={1313} cuts={[844, 1538]} rest={[110, 210]} />
           </Reveal>
         </>
@@ -99,7 +82,7 @@ function Art({ slug }: { slug: string }) {
         <>
           <Image src="/images/case-studies/soldesignsystem/hero/hero-bg.jpeg" alt="" fill sizes="456px" className="object-cover" />
           <Image src="/images/home/projects/sol-logo.png" alt="SoL" width={389} height={120} className="absolute left-1/2 top-[28px] h-[40px] w-auto -translate-x-1/2" />
-          <Reveal className="absolute left-[-40px] top-[100px] w-[536px]">
+          <Reveal className="absolute bottom-[-8px] left-[-40px] w-[536px]">
             <Trio name="sol" W={3380} H={2046} cuts={[1120, 2240]} rest={[110, 210]} />
           </Reveal>
         </>
@@ -118,16 +101,26 @@ function Art({ slug }: { slug: string }) {
         </>
       );
     case "bloom":
-      // Bloom's round screens (the same exports as its case study hero): "Hi, I'm Bloom" leads, then the smaller
-      // screens around it spring up one after another.
+      // The art is square and bottom-aligned, as the original card image was (top 23px cropped).
       return (
-        <>
-          <div className="absolute inset-0 bg-[linear-gradient(180deg,#f8f5f0_0%,#e2ace6_45%,#2f0710_100%)]" />
-          <p className="absolute left-1/2 top-[34px] -translate-x-1/2 font-display text-[40px] leading-none text-[#2f0710]">Bloom</p>
-          {bloomTiles.map((t) => (
-            <Tile key={t.file} {...t} />
+        <div className="absolute inset-x-0 bottom-0 aspect-square">
+          <Image src={`${HV}/bloom-bg.png`} alt="" fill sizes="456px" />
+          {bloomBits.map((b) => (
+            <Piece
+              key={b.n}
+              src={`${HV}/bloom-${b.n}.png`}
+              w={b.w}
+              h={b.h}
+              left={(b.x / 1200) * 100}
+              top={(b.y / 1200) * 100}
+              width={(b.w / 1200) * 100}
+              height={(b.h / 1200) * 100}
+              rest={b.rest}
+              d={b.d}
+              z={b.z}
+            />
           ))}
-        </>
+        </div>
       );
     default:
       return null;
