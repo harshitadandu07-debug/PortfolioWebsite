@@ -146,7 +146,6 @@ export default function BloomCaseStudy() {
         {/* Problem */}
         <Section id="problem" eyebrow="Problem">
           <h2 className={`${type.heading} ${space.eyebrowToHeading}`}>{problem.heading}</h2>
-          <p className={`${type.body} mt-2`}>{problem.sub}</p>
           <div className={`relative ${space.headingToMedia} aspect-[1166/427] w-full overflow-hidden rounded-[24px] border border-black`}>
             <Image
               src={`${D}/letting-go.jpg`}
@@ -165,6 +164,7 @@ export default function BloomCaseStudy() {
               </div>
             ))}
           </div>
+          <p className={`${type.heading} mt-12 md:mt-16`}>{problem.after}</p>
         </Section>
 
         {/* What difference did we make? */}
