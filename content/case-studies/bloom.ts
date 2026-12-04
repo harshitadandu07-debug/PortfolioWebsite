@@ -45,7 +45,7 @@ export const difference = [
   { title: "Productivity Loss", body: "Fewer work and school days disrupted by emotional distress.", arrow: "down" as const, tilt: -4.27 },
 ];
 
-export const opportunity = "So, how might we help people navigate heartbreak & build healthier, independent coping habits?";
+export const opportunity = "So, how might we help people navigate heartbreak & build healthier coping habits?";
 
 export const tldr = {
   thought: "It's late at night, you're scrolling through old messages, and you find yourself wondering if leaving them was the right decision.",
