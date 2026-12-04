@@ -39,17 +39,29 @@ function Piece({ src, w, h, left = 0, width = 100, top = 0, height = 100, rest, 
 
 const HV = "/images/home/projects/hover";
 // Three side-by-side strips of an artwork (cut where the front screen starts and ends).
-function Trio({ name, W, H, cuts, rest }: { name: string; W: number; H: number; cuts: [number, number]; rest: [number, number] }) {
+// `extras` are cut-out pieces (x, y, w, h on the artwork) layered behind the screens.
+type Extra = { n: string; x: number; y: number; w: number; h: number; rest: number; d: number };
+function Trio({ name, W, H, cuts, rest, extras = [] }: { name: string; W: number; H: number; cuts: [number, number]; rest: [number, number]; extras?: Extra[] }) {
   const [a, b] = cuts;
   const pct = (v: number) => (v / W) * 100;
   return (
     <div className="relative w-full" style={{ aspectRatio: `${W} / ${H}` }}>
-      <Piece src={`${HV}/${name}-left.png`} w={a} h={H} left={0} width={pct(a)} rest={rest[1]} d={70} />
-      <Piece src={`${HV}/${name}-right.png`} w={W - b} h={H} left={pct(b)} width={pct(W - b)} rest={rest[1]} d={130} />
-      <Piece src={`${HV}/${name}-center.png`} w={b - a} h={H} left={pct(a)} width={pct(b - a)} rest={rest[0]} d={0} z={1} />
+      {extras.map((e) => (
+        <Piece key={e.n} src={`${HV}/${name}-${e.n}.png`} w={e.w} h={e.h} left={pct(e.x)} width={pct(e.w)} top={(e.y / H) * 100} height={(e.h / H) * 100} rest={e.rest} d={e.d} />
+      ))}
+      <Piece src={`${HV}/${name}-left${name === "de" ? "-v2" : ""}.png`} w={a} h={H} left={0} width={pct(a)} rest={rest[1]} d={70} z={1} />
+      <Piece src={`${HV}/${name}-right${name === "de" ? "-v2" : ""}.png`} w={W - b} h={H} left={pct(b)} width={pct(W - b)} rest={rest[1]} d={130} z={1} />
+      <Piece src={`${HV}/${name}-center.png`} w={b - a} h={H} left={pct(a)} width={pct(b - a)} rest={rest[0]} d={0} z={2} />
     </div>
   );
 }
+
+// DoodleLearning's star and purple character peek out from behind the top outer corners of the side phones, and
+// spring up just after them.
+const deExtras: Extra[] = [
+  { n: "star", x: 200, y: -70, w: 215, h: 442, rest: 230, d: 200 },
+  { n: "char", x: 1985, y: -40, w: 263, h: 360, rest: 230, d: 250 },
+];
 
 // Bloom: the elements of Harshita's Figma card ("Hero · Bloom floating"), cut out of its hover state and laid back on
 // the card's gradient at their hover positions (x, y, w, h on the 1200 x 1200 art). At rest each sits lower by `rest`
@@ -73,7 +85,7 @@ function Art({ slug }: { slug: string }) {
           <div className="absolute inset-0 bg-[linear-gradient(rgb(156,204,255)_0%,rgb(0,117,242)_100%)]" />
           <Image src="/images/home/hero/de-logo.png" alt="Discovery Education" width={330} height={77} className="absolute left-1/2 top-[40px] h-[38px] w-auto -translate-x-1/2" />
           <Reveal className="absolute bottom-[-8px] left-[-46px] w-[548px]">
-            <Trio name="de" W={2400} H={1313} cuts={[844, 1538]} rest={[110, 210]} />
+            <Trio name="de" W={2400} H={1313} cuts={[844, 1538]} rest={[110, 210]} extras={deExtras} />
           </Reveal>
         </>
       );
