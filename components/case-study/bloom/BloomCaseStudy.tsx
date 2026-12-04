@@ -155,7 +155,7 @@ export default function BloomCaseStudy() {
               className="object-cover"
             />
           </div>
-          <div className="mt-12 grid items-end gap-10 md:grid-cols-[299px_1fr_1fr] md:gap-12 md:pl-4">
+          <div className="mt-12 grid items-end gap-10 md:grid-cols-[299px_1fr_1fr] md:gap-12">
             <p className="font-body text-[30px] font-semibold leading-[1.2] tracking-[-0.011em] text-black md:text-[36px]">{problem.lead}</p>
             {problem.stats.map((s) => (
               <div key={s.n}>
@@ -164,7 +164,7 @@ export default function BloomCaseStudy() {
               </div>
             ))}
           </div>
-          <p className={`${type.body} mt-12 !text-[rgba(0,0,0,0.8)] md:mt-16`}>{problem.after}</p>
+          <p className={`${type.body} mt-8 !text-[rgba(0,0,0,0.8)] md:mt-10`}>{problem.after}</p>
         </Section>
 
         {/* What difference did we make? */}
