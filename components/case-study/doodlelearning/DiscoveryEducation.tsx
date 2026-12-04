@@ -24,20 +24,17 @@ const handwriting = La_Belle_Aurore({ subsets: ["latin"], weight: "400" });
 
 const IMG = "/images/case-studies/doodlelearning";
 
+// Harshita's nine nav stops. Some cover several sections: Goal includes the business implication, and A/B testing
+// starts at Experiment 1 and runs through the handoff and Experiments 2 to 4.
 const nav = [
   { id: "overview", label: "Overview" },
-  { id: "at-a-glance", label: "At a glance" },
-  { id: "business-goal", label: "Business goal" },
-  { id: "business-implication", label: "Business implication" },
+  { id: "at-a-glance", label: "Impact" },
+  { id: "business-goal", label: "Goal" },
   { id: "tldr", label: "TL;DR" },
   { id: "hypothesis", label: "Our hypothesis" },
-  { id: "speaking-to-users", label: "Speaking to users" },
-  { id: "solution-ideation", label: "Insights to experiments" },
-  { id: "experiment-1", label: "Experiment 1" },
-  { id: "experiment-2", label: "Experiment 2" },
-  { id: "developer-handoff", label: "Developer handoff" },
-  { id: "experiment-3", label: "Experiment 3" },
-  { id: "experiment-4", label: "Experiment 4" },
+  { id: "speaking-to-users", label: "User research" },
+  { id: "solution-ideation", label: "Solution ideation" },
+  { id: "experiment-1", label: "A/B testing" },
   { id: "reflections", label: "Reflections" },
 ];
 
