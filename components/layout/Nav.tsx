@@ -20,7 +20,7 @@ export default function Nav() {
   const [visible, setVisible] = useState(true);
   const [scrolled, setScrolled] = useState(false);
 
-  // Once the page scrolls, the bar gets a sheer frosted-glass backing so the links stay readable over content.
+  // Once the page scrolls, the bar gets a sheer glass backing (heavy blur, almost no tint, so colours show through) so the links stay readable over content.
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 8);
     onScroll();
@@ -53,7 +53,7 @@ export default function Nav() {
     >
       <div
         aria-hidden
-        className={`pointer-events-none absolute inset-0 border-b border-white/50 bg-[linear-gradient(180deg,rgba(255,255,255,0.55),rgba(255,255,255,0.28))] shadow-[inset_0_1px_0_rgba(255,255,255,0.7),0_6px_24px_rgba(0,0,0,0.05)] backdrop-blur-[14px] backdrop-saturate-[1.6] transition-opacity duration-300 motion-reduce:transition-none ${scrolled ? "opacity-100" : "opacity-0"}`}
+        className={`pointer-events-none absolute inset-0 bg-white/[0.06] backdrop-blur-[22px] backdrop-saturate-[1.3] transition-opacity duration-300 motion-reduce:transition-none ${scrolled ? "opacity-100" : "opacity-0"}`}
       />
       <div className="relative mx-auto flex h-[56px] w-full max-w-[1200px] items-start justify-between px-5 pt-3 min-[1200px]:px-0">
         <Link href="/" aria-label="Home">
