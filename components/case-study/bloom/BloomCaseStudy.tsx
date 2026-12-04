@@ -164,7 +164,7 @@ export default function BloomCaseStudy() {
               </div>
             ))}
           </div>
-          <p className={`${type.heading} mt-12 md:mt-16`}>{problem.after}</p>
+          <p className={`${type.body} mt-12 !text-[rgba(0,0,0,0.8)] md:mt-16`}>{problem.after}</p>
         </Section>
 
         {/* What difference did we make? */}
