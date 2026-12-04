@@ -232,9 +232,9 @@ export default function BloomCaseStudy() {
         </Section>
 
         {/* What was missing */}
-        <Section id="missing" eyebrow="What was missing in the current solutions?" center>
+        <Section id="missing" eyebrow="What was missing in the current solutions?">
           <h2 className="sr-only">What was missing in the current solutions</h2>
-          <ul className={`mx-auto mt-6 grid max-w-[960px] sm:grid-cols-2 md:grid-cols-3 ${space.gutter}`}>
+          <ul className={`${space.headingToMedia} grid sm:grid-cols-2 md:grid-cols-3 ${space.gutter}`}>
             {missing.map((m) => (
               <li key={m.title} className="flex flex-col rounded-[8px] border border-[rgba(0,0,0,0.12)] bg-[#f8f8f8] p-5 md:p-6">
                 <div className="relative aspect-[239/198] w-full overflow-hidden">
@@ -245,7 +245,7 @@ export default function BloomCaseStudy() {
                       src={m.visual === "blocker" ? `${D}/blocker-app.jpg` : `${D}/ai-chat.jpg`}
                       alt={m.visual === "blocker" ? "A screen-time app with cartoon blob characters and the line It's not a blocker" : "A blank AI chat box reading Message ChatGPT"}
                       fill
-                      sizes="(min-width: 768px) 280px, 100vw"
+                      sizes="(min-width: 768px) 320px, 100vw"
                       className="object-cover"
                     />
                   )}

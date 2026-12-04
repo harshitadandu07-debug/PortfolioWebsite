@@ -38,7 +38,7 @@ const labels = [
 
 // The ring of screens plus its circles, cut off part-way through the bottom row so the cluster sits on the hero's
 // bottom edge with only a little of the faint circles showing.
-const WIN = { x: 200, y: 0, w: 2400, h: 1440 };
+const WIN = { x: 200, y: 200, w: 2400, h: 1400 };
 const pct = (v: number, start: number, size: number) => `${((v - start) / size) * 100}%`;
 
 export default function HeroScreens() {
