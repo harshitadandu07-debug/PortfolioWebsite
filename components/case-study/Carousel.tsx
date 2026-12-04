@@ -1,19 +1,34 @@
 "use client";
 
 import Image from "next/image";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 
 type Slide = { src: string; w: number; h: number; radius: string; pos?: string };
 
 export default function Carousel({ slides, pill }: { slides: Slide[]; pill?: boolean }) {
   const [i, setI] = useState(0);
+  const [paused, setPaused] = useState(false);
   const go = (d: number) => setI((n) => (n + d + slides.length) % slides.length);
+  // Auto-advance every 1.8s. Pauses while hovered or focused, restarts its timer after a manual change, and stays
+  // still for reduced-motion users.
+  useEffect(() => {
+    if (paused || slides.length < 2 || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const t = window.setTimeout(() => setI((n) => (n + 1) % slides.length), 1800);
+    return () => window.clearTimeout(t);
+  }, [i, paused, slides.length]);
   const s = slides[i];
   const btn =
     "absolute top-[245px] flex h-[30px] w-[30px] items-center justify-center rounded-full bg-black/65 text-white";
   return (
-    <div className="relative overflow-hidden" style={{ width: s.w, height: s.h, borderRadius: s.radius }}>
+    <div
+      className="relative overflow-hidden"
+      style={{ width: s.w, height: s.h, borderRadius: s.radius }}
+      onMouseEnter={() => setPaused(true)}
+      onMouseLeave={() => setPaused(false)}
+      onFocus={() => setPaused(true)}
+      onBlur={() => setPaused(false)}
+    >
       <AnimatePresence initial={false}>
         <motion.div
           key={s.src}
