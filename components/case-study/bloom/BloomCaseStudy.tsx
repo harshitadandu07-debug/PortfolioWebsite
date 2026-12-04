@@ -2,6 +2,7 @@ import Image from "next/image";
 import type { ReactNode } from "react";
 import BloomIcon, { type BloomIconName } from "@/components/icons/BloomIcons";
 import ContactFooter from "@/components/layout/ContactFooter";
+import TypeLine from "./TypeLine";
 import {
   D,
   F,
@@ -164,7 +165,7 @@ export default function BloomCaseStudy() {
               </div>
             ))}
           </div>
-          <p className={`${type.body} mt-8 !text-[rgba(0,0,0,0.8)] md:mt-10`}>{problem.after}</p>
+          <TypeLine text={problem.after} className={`${type.body} mt-8 !font-semibold !text-[#1e1e1e] md:mt-10`} />
         </Section>
 
         {/* What difference did we make? */}
