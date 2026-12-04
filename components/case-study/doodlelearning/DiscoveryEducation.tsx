@@ -234,8 +234,8 @@ export default function DiscoveryEducation() {
           <div className="absolute overflow-hidden" style={{ left: 291, top: 217.1, width: 858, height: 475.9 }}>
             <Image src={`${IMG}/hero/hero-ui-02.png`} alt="Three phones showing the redesigned DoodleLearning sign-up: create account, select plan and order summary" fill priority sizes="(min-width: 1440px) 858px, 60vw" className="object-cover" />
           </div>
+          <HeroCursors />
         </Fit>
-        <HeroCursors />
       </section>
 
       <div className="mx-auto w-full max-w-[1048px] px-5">

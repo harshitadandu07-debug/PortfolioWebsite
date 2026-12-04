@@ -47,6 +47,11 @@ body {
   from { opacity: 0; filter: blur(4px); transform: translate(var(--from-x, 40px), var(--from-y, 40px)); }
   to { opacity: 1; filter: blur(0); transform: translate(0, 0); }
 }
+/* Discovery Education hero cursors: like bloom-cursor-in but without filter, which would disable the labels' backdrop blur. */
+@keyframes de-cursor-in {
+  from { opacity: 0; transform: translate(var(--from-x, 40px), var(--from-y, 40px)); }
+  to { opacity: 1; transform: translate(0, 0); }
+}
 @keyframes bloom-label-in {
   from { opacity: 0; transform: scale(0.6); }
   to { opacity: 1; transform: scale(1); }
