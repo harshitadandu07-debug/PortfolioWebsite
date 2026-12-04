@@ -157,7 +157,7 @@ export default function BloomCaseStudy() {
             />
           </div>
           <div className="mt-12 grid items-end gap-10 md:grid-cols-[299px_1fr_1fr] md:gap-x-12 md:gap-y-6">
-            <p className="font-body text-[30px] font-semibold leading-[1.2] tracking-[-0.011em] text-black md:text-[36px]">{problem.lead}</p>
+            <p className="font-body text-[30px] font-semibold leading-[1.2] tracking-[-0.011em] text-black md:row-span-2 md:self-end md:text-[36px]">{problem.lead}</p>
             {problem.stats.map((s) => (
               <div key={s.n}>
                 <p className={type.stat}>{s.n}</p>
