@@ -51,6 +51,37 @@ function Trio({ name, W, H, cuts, rest }: { name: string; W: number; H: number; 
   );
 }
 
+const bloomTiles = [
+  { file: "hi-im-bloom", x: 106, y: 132, size: 244, rest: 110, d: 0, z: 2 },
+  { file: "what-would-you-like", x: 26, y: 112, size: 112, rest: 190, d: 60, z: 1 },
+  { file: "passing-clouds", x: 318, y: 96, size: 112, rest: 190, d: 110, z: 1 },
+  { file: "how-did-it-feel", x: 6, y: 262, size: 124, rest: 230, d: 160, z: 3 },
+  { file: "tea-helped", x: 326, y: 250, size: 124, rest: 230, d: 210, z: 3 },
+];
+
+// A round Bloom screen. The exports carry a white backdrop, so each sits in a white-rimmed circle (as in the hero).
+function Tile({ file, x, y, size, rest, d, z }: (typeof bloomTiles)[number]) {
+  const k = size / 300;
+  return (
+    <div
+      className={piece}
+      style={{ left: x, top: y, width: size, height: size, zIndex: z, ["--rest" as string]: `${rest}px`, ["--d" as string]: `${d}ms` }}
+    >
+      <div className="relative h-full w-full overflow-hidden rounded-full border-[3px] border-white shadow-[0_8px_18px_rgba(47,7,16,0.25)]">
+        <Image
+          src={`/images/case-studies/bloom/hero/${file}.png`}
+          alt=""
+          width={356}
+          height={356}
+          sizes={`${Math.round(size * 1.2)}px`}
+          className="absolute max-w-none"
+          style={{ left: -32 * k, top: -24 * k, width: 356 * k, height: 356 * k }}
+        />
+      </div>
+    </div>
+  );
+}
+
 function Art({ slug }: { slug: string }) {
   switch (slug) {
     case "doodlelearning":
@@ -58,8 +89,8 @@ function Art({ slug }: { slug: string }) {
         <>
           <div className="absolute inset-0 bg-[linear-gradient(rgb(156,204,255)_0%,rgb(0,117,242)_100%)]" />
           <Image src="/images/home/hero/de-logo.png" alt="Discovery Education" width={330} height={77} className="absolute left-1/2 top-[40px] h-[38px] w-auto -translate-x-1/2" />
-          <Reveal className="absolute left-[8px] top-[208px] w-[440px]">
-            <Trio name="de" W={2400} H={1313} cuts={[844, 1538]} rest={[90, 175]} />
+          <Reveal className="absolute left-[-46px] top-[112px] w-[548px]">
+            <Trio name="de" W={2400} H={1313} cuts={[844, 1538]} rest={[110, 210]} />
           </Reveal>
         </>
       );
@@ -68,42 +99,34 @@ function Art({ slug }: { slug: string }) {
         <>
           <Image src="/images/case-studies/soldesignsystem/hero/hero-bg.jpeg" alt="" fill sizes="456px" className="object-cover" />
           <Image src="/images/home/projects/sol-logo.png" alt="SoL" width={389} height={120} className="absolute left-1/2 top-[28px] h-[40px] w-auto -translate-x-1/2" />
-          <Reveal className="absolute left-[8px] top-[184px] w-[440px]">
-            <Trio name="sol" W={3380} H={2046} cuts={[1120, 2240]} rest={[90, 175]} />
+          <Reveal className="absolute left-[-40px] top-[100px] w-[536px]">
+            <Trio name="sol" W={3380} H={2046} cuts={[1120, 2240]} rest={[110, 210]} />
           </Reveal>
         </>
       );
-    case "soakmaster": {
-      // The dashboard rises in three bands (health cards, chart, table) that land as one sheet.
-      const H = 1653;
-      const band = (top: number, bottom: number) => ({ top: (top / H) * 100, height: ((bottom - top) / H) * 100 });
+    case "soakmaster":
+      // The dashboard rises as one sheet, so it never comes apart.
       return (
         <>
           <div className="absolute inset-0 bg-[linear-gradient(rgb(18,20,41)_0%,rgb(43,56,98)_26.5537%,rgb(77,89,132)_44.0157%,rgb(157,150,184)_71.1342%,rgb(218,202,228)_87.1094%,rgb(255,255,255)_100%)]" />
           <Image src="/images/home/projects/soakmaster-logo-hpe.png" alt="HPE" width={527} height={179} className="absolute left-[187px] top-[35px] h-[54px] w-[82px] object-contain" />
-          <Reveal className="absolute left-[18px] top-[196px] w-[420px]">
-            <div className="relative w-full" style={{ aspectRatio: `1440 / ${H}` }}>
-              <Piece src={`${HV}/soak-top.png`} w={1440} h={372} {...band(0, 372)} rest={120} d={0} className="rounded-t-[8px]" />
-              <Piece src={`${HV}/soak-chart.png`} w={1440} h={646} {...band(372, 1018)} rest={120} d={70} />
-              <Piece src={`${HV}/soak-table.png`} w={1440} h={635} {...band(1018, H)} rest={120} d={140} className="rounded-b-[8px]" />
+          <Reveal className="absolute left-[16px] top-[118px] w-[424px]">
+            <div className="relative w-full" style={{ aspectRatio: "1440 / 1653" }}>
+              <Piece src="/images/home/projects/soakmaster-dashboard.png" w={1440} h={1653} rest={130} d={0} className="rounded-[8px] shadow-[0_8px_40px_rgba(18,20,41,0.25)]" />
             </div>
           </Reveal>
         </>
       );
-    }
     case "bloom":
-      // Harshita's product card from the Bloom Figma file ("Hero · Bloom floating"); on hover its open state springs up
-      // and fades in over the resting one.
+      // Bloom's round screens (the same exports as its case study hero): "Hi, I'm Bloom" leads, then the smaller
+      // screens around it spring up one after another.
       return (
         <>
-          <Image src="/images/home/projects/bloom-card.png" alt="" fill sizes="456px" className="object-cover object-bottom" />
-          <Image
-            src="/images/home/projects/bloom-card-hover.png"
-            alt=""
-            fill
-            sizes="456px"
-            className="translate-y-[28px] object-cover object-bottom opacity-0 transition-[opacity,translate] duration-[300ms] ease-out group-hover:translate-y-0 group-hover:opacity-100 group-hover:duration-[650ms] group-hover:ease-[cubic-bezier(0.34,1.45,0.64,1)] motion-reduce:transition-none"
-          />
+          <div className="absolute inset-0 bg-[linear-gradient(180deg,#f8f5f0_0%,#e2ace6_45%,#2f0710_100%)]" />
+          <p className="absolute left-1/2 top-[34px] -translate-x-1/2 font-display text-[40px] leading-none text-[#2f0710]">Bloom</p>
+          {bloomTiles.map((t) => (
+            <Tile key={t.file} {...t} />
+          ))}
         </>
       );
     default:
