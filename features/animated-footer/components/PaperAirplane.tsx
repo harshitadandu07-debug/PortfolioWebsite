@@ -16,6 +16,8 @@ export type PaperMotion = {
   morph: MotionValue<number>;
   /** 1 faces right, -1 faces left. */
   flip: MotionValue<number>;
+  /** Fades the paper out as it is handed over to the sprite in her hand. */
+  opacity: MotionValue<number>;
 };
 
 /**
@@ -29,7 +31,7 @@ export default function PaperAirplane({ paper }: { paper: PaperMotion }) {
   const clipPath = useTransform(paper.morph, paperClip);
   const envelopeOpacity = useTransform(paper.morph, [1.2, 1.9], [0, 1]);
   return (
-    <motion.div className={styles.paperShadow} style={{ x, y, width: paper.w, height: paper.h, scaleX: paper.flip, rotate: paper.rotate }}>
+    <motion.div className={styles.paperShadow} style={{ x, y, width: paper.w, height: paper.h, scaleX: paper.flip, rotate: paper.rotate, opacity: paper.opacity }}>
       <motion.div className={styles.paper} style={{ clipPath }}>
         <motion.div style={{ position: "absolute", inset: 0, opacity: envelopeOpacity }}>
           <Envelope opacity={1} />

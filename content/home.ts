@@ -25,8 +25,8 @@ export const projects: Project[] = [
     // Placeholder for the Discovery Education case study (replaces the UpForm card).
     slug: "doodlelearning",
     href: "/doodlelearning",
-    title: "Discovery Education",
-    tags: ["Product Design Intern, Growth"],
+    title: "Redesigning the signup journey to drive direct-to-consumer subscription growth",
+    tags: ["Product Design", "Growth", "Shipped"],
     tagFont: "apfel",
   },
   {
@@ -37,10 +37,10 @@ export const projects: Project[] = [
     tagFont: "apfel",
   },
   {
-    slug: "saciva",
-    href: "/saciva",
-    title: "Improving feature discoverability & result relevance to increase user acquisition & conversion",
-    tags: ["B2C", "Growth", "Designing for AI"],
+    slug: "bloom",
+    href: "/bloom",
+    title: "Bloom: A physical-digital charm to help navigate heartbreaks",
+    tags: ["Emotional Design", "Design Engineering"],
     tagFont: "apfel",
   },
   {

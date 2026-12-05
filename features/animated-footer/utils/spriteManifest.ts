@@ -25,5 +25,9 @@ export const DOG_NOSE = {
   "doze": [279.4, 218.2],
   "sleep-0": [289.8, 224.5],
   "sleep-1": [283.2, 227.8],
+  // Lying with the head up, eyes looking up-left, up, up-right / left, ahead, right / down-left, down, down-right.
+  "watch-0": [219, 148], "watch-1": [219, 148], "watch-2": [219, 148],
+  "watch-3": [219, 148], "watch-4": [219, 148], "watch-5": [219, 148],
+  "watch-6": [219, 148], "watch-7": [219, 148], "watch-8": [219, 148],
 } as const;
 export type DogFrame = keyof typeof DOG_NOSE;

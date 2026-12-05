@@ -77,9 +77,18 @@ function Reflow({ items: raw, width }: { items: CanvasChild[]; width: number }) 
         return (
           <div key={i} style={{ marginTop: gap }}>
             {c.type === "box" ? (
-              <div className="flex flex-col items-center gap-2 px-4 py-6 text-center" style={{ background: c.gradient ?? c.bg ?? undefined, borderRadius: c.radius, border: c.border ?? undefined }}>
-                {body(owned.get(c) ?? [])}
-              </div>
+              (() => {
+                const Tag = c.href ? "a" : "div";
+                return (
+                  <Tag
+                    {...(c.href ? { href: c.href } : {})}
+                    className="flex flex-col items-center gap-2 px-4 py-6 text-center"
+                    style={{ background: c.gradient ?? c.bg ?? undefined, borderRadius: c.radius, border: c.border ?? undefined }}
+                  >
+                    {body(owned.get(c) ?? [])}
+                  </Tag>
+                );
+              })()
             ) : (
               <Piece c={c} width={width} />
             )}
@@ -96,7 +105,7 @@ function Piece({ c, width }: { c: CanvasChild; width: number }) {
       const s = c.style;
       const size = s.fontSize > 56 ? s.fontSize * 0.6 : s.fontSize > 28 ? s.fontSize * 0.8 : s.fontSize;
       const ratio = size / s.fontSize;
-      return <RichText html={c.html} style={{ ...s, fontSize: size, lineHeight: Math.max((s.lineHeight ?? 0) * ratio, size * 1.2) }} className="m-0" extra={{ width: "100%" }} />;
+      return <RichText as={c.tag} html={c.html} style={{ ...s, fontSize: size, lineHeight: Math.max((s.lineHeight ?? 0) * ratio, size * 1.2) }} className="m-0" extra={{ width: "100%" }} />;
     }
     case "img": {
       const small = c.w < 120;
@@ -108,6 +117,7 @@ function Piece({ c, width }: { c: CanvasChild; width: number }) {
     }
     case "video":
     case "group":
+    case "component":
       return (
         <Fit w={c.w} h={c.h}>
           <Child c={{ ...c, x: 0, y: 0 }} />

@@ -1,21 +1,23 @@
 import Image from "next/image";
-import Link from "next/link";
 import type { CaseStudyData } from "@/content/case-studies/types";
 import ContactFooter from "@/components/layout/ContactFooter";
 import Fit from "@/components/ui/Fit";
 import { caseStudySections } from "@/content/case-studies/sections";
 import Blocks from "./Blocks";
+import NextStory from "./NextStory";
 import SideNav from "./SideNav";
-import RichText from "./RichText";
+import RailSideNav from "./RailSideNav";
 
-export default function CaseStudyPage({ data, nextHref }: { data: CaseStudyData; nextHref: string }) {
-  const { hero, next } = data;
+// Every case study uses the slim section rail first built for Bloom (`nav="card"` keeps the old floating card) and
+// ends with the shared NextStory card.
+export default function CaseStudyPage({ data, nav = "rail" }: { data: CaseStudyData; nav?: "card" | "rail" }) {
+  const { hero } = data;
   const sections = caseStudySections[data.slug] ?? [];
   const anchors: Record<number, string[]> = {};
   sections.forEach((s) => (anchors[s.block] ??= []).push(s.id));
   return (
     <main className="bg-white">
-      {sections.length > 0 && <SideNav sections={sections} />}
+      {sections.length > 0 && (nav === "rail" ? <RailSideNav sections={sections} /> : <SideNav sections={sections} />)}
       {hero && (
         <section className="relative w-full overflow-hidden" style={{ background: hero.gradient ?? undefined }}>
           {hero.layers
@@ -35,16 +37,7 @@ export default function CaseStudyPage({ data, nextHref }: { data: CaseStudyData;
       <div className="mx-auto w-full max-w-[1008px] px-5 min-[1060px]:px-0" style={{ paddingTop: data.startGap }}>
         <Blocks blocks={data.blocks} anchors={anchors} />
       </div>
-      <section className="mx-auto flex flex-col items-center px-5" style={{ marginTop: `min(${next.gapBefore}px, 12vw)` }}>
-        <RichText html={next.heading} style={next.headingStyle} className="m-0 text-center" />
-        {next.image && next.imageSize && (
-          <Link href={nextHref} className="block" style={{ marginTop: next.imageGap, width: "100%", maxWidth: next.imageSize[0] }}>
-            <Image src={next.image} alt="" width={next.imageSize[0]} height={next.imageSize[1]} className="block h-auto w-full" />
-            {next.titleStyle && <RichText html={next.title} style={next.titleStyle} className="m-0" extra={{ marginTop: next.titleGap }} />}
-            {next.tagsStyle && <RichText html={next.tags} style={next.tagsStyle} className="m-0" extra={{ marginTop: next.tagsGap }} />}
-          </Link>
-        )}
-      </section>
+      <NextStory current={data.slug} />
       <ContactFooter />
     </main>
   );

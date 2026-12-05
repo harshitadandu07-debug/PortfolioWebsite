@@ -18,7 +18,7 @@ export default function Projects() {
           ))}
         </ul>
       </div>
-      <div className="mx-auto mt-10 grid w-full max-w-[960px] grid-cols-1 gap-y-12 md:mt-[200px] md:grid-cols-2 md:gap-x-[48px] md:gap-y-[48px]">
+      <div className="mx-auto mt-10 grid w-full max-w-[960px] grid-cols-1 gap-y-12 md:mt-[56px] md:grid-cols-2 md:gap-x-[48px] md:gap-y-[48px]">
         {projects.map((p) => (
           <ProjectCard key={p.slug} project={p} />
         ))}

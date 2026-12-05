@@ -11,11 +11,13 @@ export type TextStyle = {
 };
 
 export type CanvasChild =
-  | { type: "text"; x: number; y: number; w: number; h: number; html: string; style: TextStyle }
+  | { type: "text"; x: number; y: number; w: number; h: number; html: string; style: TextStyle; tag?: "h1" | "h2" | "h3" }
   | { type: "img"; x: number; y: number; w: number; h: number; src: string; alt: string; fit: string; pos?: string; radius: string; transform: string | null }
   | { type: "video"; x: number; y: number; w: number; h: number; src: string; fit: string; radius: string; ready?: boolean }
   | { type: "group"; x: number; y: number; w: number; h: number; radius: string; transform?: string | null; clip?: boolean; children: CanvasChild[] }
-  | { type: "box"; x: number; y: number; w: number; h: number; bg: string | null; gradient: string | null; radius: string; border: string | null; shadow: string | null; href?: string };
+  | { type: "box"; x: number; y: number; w: number; h: number; bg: string | null; gradient: string | null; radius: string; border: string | null; shadow: string | null; href?: string; label?: string }
+  // A hand-built interactive piece that replaces flat artwork (see components/case-study/CanvasChildView.tsx).
+  | { type: "component"; x: number; y: number; w: number; h: number; name: "signup-funnel" };
 
 export type ToggleState = {
   trackBg: string;

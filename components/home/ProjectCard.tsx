@@ -2,8 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import type { Project } from "@/content/home";
 import Fit from "@/components/ui/Fit";
-
-const H = "/images/home/";
+import Reveal from "./Reveal";
 
 function ArrowCircle() {
   return (
@@ -14,54 +13,141 @@ function ArrowCircle() {
   );
 }
 
+// Each card uses the artwork from its case study's hero. At rest a card shows its cover with the product UI resting
+// low; on hover the pieces spring up into the full composition one after another (lead screen first, then the ones
+// beside it), and drop back together when the pointer leaves. Touch screens and reduced-motion users get the full
+// composition with no resting offset, since they can't hover.
+const piece =
+  "absolute transition-[translate] duration-[380ms] ease-[cubic-bezier(0.4,0,0.2,1)] motion-reduce:transition-none " +
+  "[@media(hover:hover)_and_(prefers-reduced-motion:no-preference)]:translate-y-[var(--rest)] " +
+  "group-hover:!translate-y-0 group-hover:delay-[var(--d)] group-hover:duration-[650ms] group-hover:ease-[cubic-bezier(0.34,1.45,0.64,1)] " +
+  "group-focus-visible:!translate-y-0";
+
+type P = { src: string; w: number; h: number; left?: number; width?: number; top?: number; height?: number; rest: number; d: number; z?: number; className?: string };
+
+// A strip of an artwork, positioned in percent of its parent box so the strips join back into the original image.
+function Piece({ src, w, h, left = 0, width = 100, top = 0, height = 100, rest, d, z = 0, className = "" }: P) {
+  return (
+    <div
+      className={piece}
+      style={{ left: `${left}%`, width: `${width}%`, top: `${top}%`, height: `${height}%`, zIndex: z, ["--rest" as string]: `${rest}px`, ["--d" as string]: `${d}ms` }}
+    >
+      <Image src={src} alt="" width={w} height={h} sizes="320px" className={`h-full w-full max-w-none ${className}`} />
+    </div>
+  );
+}
+
+const HV = "/images/home/projects/hover";
+// Three side-by-side strips of an artwork (cut where the front screen starts and ends).
+// `extras` are cut-out pieces (x, y, w, h on the artwork) layered behind the screens.
+type Extra = { n: string; x: number; y: number; w: number; h: number; rest: number; d: number };
+function Trio({ name, W, H, cuts, rest, extras = [] }: { name: string; W: number; H: number; cuts: [number, number]; rest: [number, number]; extras?: Extra[] }) {
+  const [a, b] = cuts;
+  const pct = (v: number) => (v / W) * 100;
+  return (
+    <div className="relative w-full" style={{ aspectRatio: `${W} / ${H}` }}>
+      {extras.map((e) => (
+        <Piece key={e.n} src={`${HV}/${name}-${e.n}.png`} w={e.w} h={e.h} left={pct(e.x)} width={pct(e.w)} top={(e.y / H) * 100} height={(e.h / H) * 100} rest={e.rest} d={e.d} />
+      ))}
+      <Piece src={`${HV}/${name}-left${name === "de" ? "-v2" : ""}.png`} w={a} h={H} left={0} width={pct(a)} rest={rest[1]} d={70} z={1} />
+      <Piece src={`${HV}/${name}-right${name === "de" ? "-v2" : ""}.png`} w={W - b} h={H} left={pct(b)} width={pct(W - b)} rest={rest[1]} d={130} z={1} />
+      <Piece src={`${HV}/${name}-center.png`} w={b - a} h={H} left={pct(a)} width={pct(b - a)} rest={rest[0]} d={0} z={2} />
+    </div>
+  );
+}
+
+// DoodleLearning's star and purple character (Harshita's full artwork) peek out from behind the top outer corners of the side phones, and
+// spring up just after them.
+const deExtras: Extra[] = [
+  { n: "star-full", x: 120, y: -110, w: 245, h: 249, rest: 230, d: 200 },
+  { n: "char-full", x: 2010, y: -95, w: 228, h: 304, rest: 230, d: 250 },
+];
+
+// Bloom: the elements of Harshita's Figma card ("Hero · Bloom floating"), cut out of its hover state and laid back on
+// the card's gradient at their hover positions (x, y, w, h on the 1200 x 1200 art). At rest each sits lower by `rest`
+// card px, matching the resting card; on hover "Hi, I'm Bloom" springs up first and the rest follow.
+const bloomBits = [
+  { n: "hi", x: 374, y: 562, w: 558, h: 560, rest: 54, d: 0, z: 2 },
+  { n: "breathe", x: 36, y: 676, w: 270, h: 268, rest: 56, d: 50, z: 1 },
+  { n: "flower", x: 896, y: 428, w: 276, h: 280, rest: 61, d: 90, z: 1 },
+  { n: "watch", x: 318, y: 336, w: 182, h: 184, rest: 64, d: 130, z: 1 },
+  { n: "checkin", x: 612, y: 336, w: 280, h: 116, rest: 65, d: 170, z: 1 },
+  { n: "journal", x: 246, y: 578, w: 134, h: 94, rest: 61, d: 200, z: 1 },
+  { n: "home", x: 1004, y: 760, w: 166, h: 118, rest: 55, d: 230, z: 3 },
+  { n: "clear", x: 88, y: 1004, w: 322, h: 96, rest: 51, d: 260, z: 3 },
+];
+
 function Art({ slug }: { slug: string }) {
   switch (slug) {
-    case "saciva":
+    case "doodlelearning":
       return (
         <>
-          <Image src={`${H}NIorWfMng9wdE4hageXfXG3VM.png`} alt="" width={789} height={455} className="absolute -left-[4px] -top-[22px] h-[455px] w-[789px] max-w-none object-cover" />
-          <Image src={`${H}XsDuMOXcAx3p6BRW58yFljob4Q.png`} alt="" width={25} height={34} className="absolute left-[167px] top-[46px] h-[34px] w-[25px] object-contain" />
-          <span className="absolute left-[204px] top-[46px] font-body text-[28px] font-bold leading-[33.6px] text-white">Saciva</span>
-          <Image src={`${H}OqFArB6HiFpcly8eWQXSZmFbKyc.png`} alt="" width={200} height={319} className="absolute left-[39.5px] top-[273px] h-[319px] w-[200px] max-w-none object-contain [transform:matrix3d(0.957604,-0.274588,-0.0871557,0,0.275637,0.961262,0,0,0.0837795,-0.0240234,0.996195,0,0,0,0,1)]" />
-          <Image src={`${H}YeiYRkFPyqmwg9AW1ZFhPTsjEU0.png`} alt="" width={200} height={319} className="absolute left-[220.5px] top-[274.5px] h-[319px] w-[200px] max-w-none object-contain [transform:matrix3d(0.957604,0.274588,0.0871557,0,-0.275637,0.961262,0,0,-0.0837795,-0.0240234,0.996195,0,0,0,0,1)]" />
-          <Image src={`${H}5EPe9Ymz7kFmLxR1euecxexaIyU.png`} alt="" width={148} height={304} className="absolute left-[154px] top-[230px] max-w-none object-cover" />
+          <div className="absolute inset-0 bg-[linear-gradient(rgb(156,204,255)_0%,rgb(0,117,242)_100%)]" />
+          <Image src="/images/home/hero/de-logo.png" alt="Discovery Education" width={330} height={77} className="absolute left-1/2 top-[40px] h-[38px] w-auto -translate-x-1/2" />
+          <Reveal className="absolute bottom-[-8px] left-[-46px] w-[548px]">
+            <Trio name="de" W={2400} H={1313} cuts={[844, 1538]} rest={[110, 210]} extras={deExtras} />
+          </Reveal>
         </>
       );
     case "soldesignsystem":
       return (
         <>
-          <Image src={`${H}LFj2Y88u8klJ6kRT5ccFLJm7pmo.png`} alt="" fill sizes="456px" className="object-cover" />
-          <Image src={`${H}QN33RjyYyGASjeqnS068vjIRFy8.png`} alt="SoL" width={117} height={78} className="absolute left-[170px] top-[23px] h-[78px] w-[117px] object-contain" />
-          <Image src={`${H}VFqvbpOH0KPWDUP5B2kne4s2QA.png`} alt="" width={441} height={319} className="absolute left-[8px] top-[228px] h-[319px] w-[441px] max-w-none object-cover" />
+          <Image src="/images/case-studies/soldesignsystem/hero/hero-bg.jpeg" alt="" fill sizes="456px" className="object-cover" />
+          <Image src="/images/home/projects/sol-logo.png" alt="SoL" width={389} height={120} className="absolute left-1/2 top-[28px] h-[40px] w-auto -translate-x-1/2" />
+          <Reveal className="absolute bottom-[-8px] left-[-40px] w-[536px]">
+            <Trio name="sol" W={3380} H={2046} cuts={[1120, 2240]} rest={[110, 210]} />
+          </Reveal>
         </>
       );
     case "soakmaster":
+      // The dashboard rises as one sheet, so it never comes apart.
       return (
         <>
           <div className="absolute inset-0 bg-[linear-gradient(rgb(18,20,41)_0%,rgb(43,56,98)_26.5537%,rgb(77,89,132)_44.0157%,rgb(157,150,184)_71.1342%,rgb(218,202,228)_87.1094%,rgb(255,255,255)_100%)]" />
-          <Image src={`${H}IQuY0NujuiY4MFJBGHezTRyv5m4.png`} alt="HPE" width={82} height={54} className="absolute left-[187px] top-[35px] h-[54px] w-[82px] object-contain" />
-          <Image src={`${H}Bnq25M2f7Fv0Js5QSa2IoHOQ.png`} alt="" width={380} height={403} className="absolute left-[37px] top-[214px] h-[403px] w-[380px] max-w-none rounded-[8px] object-cover shadow-[0_1.42px_50px_rgba(97,74,68,0.06)] [transform:matrix3d(0.98095,0,0,0,0,0.980408,0.0332422,-0.0000332422,0,-0.0326089,0.999447,-0.000999447,0,-7.62,0,1)]" />
+          <Image src="/images/home/projects/soakmaster-logo-hpe.png" alt="HPE" width={527} height={179} className="absolute left-[187px] top-[35px] h-[54px] w-[82px] object-contain" />
+          <Reveal className="absolute left-[16px] top-[118px] w-[424px]">
+            <div className="relative w-full" style={{ aspectRatio: "1440 / 1653" }}>
+              <Piece src="/images/home/projects/soakmaster-dashboard.png" w={1440} h={1653} rest={130} d={0} className="rounded-[8px] shadow-[0_8px_40px_rgba(18,20,41,0.25)]" />
+            </div>
+          </Reveal>
         </>
       );
-    default:
-      // Placeholder for the Discovery Education case study.
+    case "bloom":
+      // The art is square and bottom-aligned, as the original card image was (top 23px cropped).
       return (
-        <div className="absolute inset-0 flex items-center justify-center bg-white">
-          <Image src={`${H}I9nhZuFalr87B3uYNEP8luTVbHo.png`} alt="Discovery Education" width={190} height={44} className="h-[44px] w-[190px] object-contain" />
+        <div className="absolute inset-x-0 bottom-0 aspect-square">
+          {/* Blush to orchid to deep plum, with a soft pink glow behind "Hi, I'm Bloom" and a faint light at the top. */}
+          <div className="absolute inset-0 bg-[radial-gradient(60%_42%_at_54%_72%,rgba(255,176,226,0.55),transparent_70%),radial-gradient(70%_35%_at_50%_0%,rgba(255,255,255,0.7),transparent_70%),linear-gradient(180deg,#fdf4f6_0%,#f4d3ea_26%,#dfa5e2_50%,#9c4f98_74%,#4a1438_92%,#2c0a22_100%)]" />
+          {bloomBits.map((b) => (
+            <Piece
+              key={b.n}
+              src={`${HV}/bloom-${b.n}.png`}
+              w={b.w}
+              h={b.h}
+              left={(b.x / 1200) * 100}
+              top={(b.y / 1200) * 100}
+              width={(b.w / 1200) * 100}
+              height={(b.h / 1200) * 100}
+              rest={b.rest}
+              d={b.d}
+              z={b.z}
+            />
+          ))}
         </div>
       );
+    default:
+      return null;
   }
 }
 
 export default function ProjectCard({ project }: { project: Project }) {
-  const placeholder = project.slug === "doodlelearning";
   return (
-    <Link href={project.href} className="mx-auto block w-full max-w-[456px]">
+    <Link href={project.href} className="group mx-auto block w-full max-w-[456px]">
       <div className="overflow-hidden rounded-[8px]">
         <Fit w={456} h={433}>
           <div className="relative h-[433px] w-[456px] overflow-hidden rounded-[8px]">
             <Art slug={project.slug} />
-            {!placeholder && <ArrowCircle />}
+            <ArrowCircle />
           </div>
         </Fit>
       </div>

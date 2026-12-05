@@ -1,6 +1,8 @@
-import CaseStudyPage from "@/components/case-study/CaseStudyPage";
-import data from "@/content/case-studies/doodlelearning";
+import type { Metadata } from "next";
+import DiscoveryEducation from "@/components/case-study/doodlelearning/DiscoveryEducation";
+
+export const metadata: Metadata = { title: "Discovery Education | Harshita's Portfolio" };
 
 export default function Page() {
-  return <CaseStudyPage data={data} nextHref="/soakmaster" />;
+  return <DiscoveryEducation />;
 }

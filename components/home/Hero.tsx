@@ -48,8 +48,8 @@ export default function Hero() {
 
       {/* Desk objects: brushes, camera, mixtape */}
       <div
-        className="relative mx-auto mt-10 [--u:calc(min(100vw_-_40px,360px)/360)] md:absolute md:left-[calc(880_*_var(--u))] md:top-[calc(500_*_var(--u))] md:mx-0 md:mt-0 md:[--u:calc(min(100vw,1440px)/1536)]"
-        style={{ width: u(DESK.w), height: u(DESK.h) }}
+        className="relative mx-auto mt-10 max-md:!h-[var(--desk-h)] [--u:calc(min(100vw_-_40px,360px)/360)] md:absolute md:left-[calc(880_*_var(--u))] md:top-[calc(500_*_var(--u))] md:mx-0 md:mt-0 md:[--u:calc(min(100vw,1440px)/1536)]"
+        style={{ width: u(DESK.w), height: u(DESK.h), ["--desk-h" as string]: u(DESK.h + 230) }}
       >
         <PaintBrushes className="absolute rotate-[14deg]" style={at(910, 557, { width: u(99), height: u(160) })} />
         <Camera className="absolute z-10" style={at(1040, 513, { fontSize: u(194 / 165) })} />

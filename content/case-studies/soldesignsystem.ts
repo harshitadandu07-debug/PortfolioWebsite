@@ -1246,7 +1246,7 @@ const data: CaseStudyData = {
     {
       "kind": "canvas",
       "gap": 36,
-      "h": 468,
+      "h": 562,
       "children": [
         {
           "type": "video",
@@ -1254,7 +1254,7 @@ const data: CaseStudyData = {
           "x": 5,
           "y": 0,
           "w": 998,
-          "h": 468,
+          "h": 562,
           "src": "/videos/case-studies/soldesignsystem/video-03.mp4",
           "fit": "cover",
           "radius": "0px"
