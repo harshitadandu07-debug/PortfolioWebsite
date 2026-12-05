@@ -167,12 +167,13 @@ function FunnelCharts() {
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src={`${IMG}/funnel-data/bracket-left.svg`} alt="" width={12} height={100} className="absolute -scale-y-100 rotate-180" style={{ left: 190, top: 212 }} />
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={`${IMG}/funnel-data/bracket-right.svg`} alt="" width={12} height={100} className="absolute" style={{ left: 964, top: 262 }} />
+            <img src={`${IMG}/funnel-data/bracket-left.svg`} alt="" width={12} height={100} className="absolute -scale-y-100 rotate-180" style={{ left: 478, top: 42 }} />
             <div className="absolute text-right" style={{ left: 0, top: 216, width: 178 }}>
               <p className={`${type.stat} text-[36px]`}>86.3%</p>
               <p className={`${type.small} mt-2 font-medium text-[#393f5e]`}>of interested visitors never started a free trial</p>
             </div>
-            <div className="absolute" style={{ left: 988, top: 266, width: 252 }}>
+            {/* Sits to the left of the first (top) chart, mirroring the 86.3% callout under it. */}
+            <div className="absolute text-right" style={{ left: 250, top: 46, width: 212 }}>
               <p className={`${type.small} font-medium text-[#393f5e]`}>
                 Only <span className={`${type.stat} text-[36px]`}>14.3%</span>
               </p>
