@@ -10,6 +10,7 @@ export const nav = [
   { id: "opportunity", label: "Opportunity" },
   { id: "difference", label: "What difference did we make?" },
   { id: "tldr", label: "TL;DR" },
+  { id: "wear", label: "How Bloom is used" },
   { id: "research", label: "Research" },
   { id: "missing", label: "What was missing" },
   { id: "iterations", label: "Iterations" },
@@ -57,6 +58,17 @@ export const solutionCaptions = {
   banner: "Guided breathing and reflection help users pause and make intentional choices.",
 };
 
+// "How can Bloom be used?": the three wearable mockups from slide 19 of the Bloom deck (Figma Slides).
+export const wear = {
+  heading: "A wearable charm with a friendly, approachable character that makes emotional support feel accessible, inviting, and less intimidating in everyday moments.",
+  items: [
+    { src: `${D}/wear/bag-charm.png`, w: 347, h: 464, label: "On a bag", alt: "Bloom as a round charm clipped to a brown leather handbag, its screen showing the blue Bloom character saying Hi, I'm Bloom." },
+    { src: `${D}/wear/necklace.png`, w: 348, h: 466, label: "As a necklace", alt: "Bloom as a round pendant on a silver chain, worn over a grey V-neck top." },
+    { src: `${D}/wear/watch.png`, w: 350, h: 468, label: "On the wrist", alt: "Bloom as a round watch face on a cream leather strap, the character waving hello." },
+  ],
+  quotes: ["“The mascot is good, easily trustable so people can talk to it.”", "“I love the vibe, it's very calming and friendly.”"],
+};
+
 export const research = {
   notes: [
     { title: "Digital platforms make it harder to move on", body: "Old conversations, shared memories and social updates can trigger emotions that pull people back into the past." },
@@ -88,7 +100,11 @@ const threePaths: Screen = {
   ],
 };
 
-// TODO(Harshita): the "before" screens are reconstructions from the iteration notes; swap in the real early screens.
+// Each iteration shows the before/after screen recordings from the "Key Iterations" slides of the Bloom deck.
+// Until a recording is in public/videos/case-studies/bloom/iterations/, `video` stays null and the code-drawn
+// CharmScreen stands in for it.
+type IterationVideo = { before: string; after: string } | null;
+export const V = "/videos/case-studies/bloom/iterations";
 export const iterations = [
   {
     id: "good-friction",
@@ -97,6 +113,7 @@ export const iterations = [
     quotes: ["“Sometimes I don't even know what I want to say. I just want to feel less lonely.”", "“Whenever I miss them, I usually put on a show or make plans with friends. It helps me get out of my own head.”"],
     before: { question: "What would you like to do?", buttons: [{ label: "Reach Out", icon: "send", kind: "primary" }, { label: "Wait a Little", kind: "secondary" }, { label: "Something Else", kind: "tertiary" }] } as Screen,
     after: threePaths,
+    video: null as IterationVideo, // `${V}/good-friction-before.mp4`, `${V}/good-friction-after.mp4`
     problem: "Reaching out was the first and most prominent option, making it the easiest action to take.",
     change: "I reversed the interaction hierarchy, making alternative activities easier to discover and reaching out a more deliberate choice without limiting user agency.",
   },
@@ -107,6 +124,7 @@ export const iterations = [
     quotes: null,
     before: { question: "How are you feeling now? Where do you notice it?", buttons: [{ label: "Pick What Fits", kind: "primary" }, { label: "Skip", kind: "tertiary" }] } as Screen,
     after: { question: "Feeling a little lighter?", buttons: [{ label: "A Little", kind: "secondary" }, { label: "Not Really", kind: "secondary" }] } as Screen,
+    video: null as IterationVideo, // `${V}/check-in-before.mp4`, `${V}/check-in-after.mp4`
     problem: "Users were presented with the same emotional check-in after each interaction, making reflection feel repetitive.",
     change: "I introduced micro check-ins and gentle variability, reducing the effort required to reflect and varying prompts to accommodate different emotional states.",
   },
@@ -117,9 +135,10 @@ export const iterations = [
       text: "A study of 981 participants found that higher AI chatbot usage was associated with greater emotional dependence.",
       cite: { label: "(Fang et al., 2025)", href: "https://arxiv.org/abs/2503.17473" },
     },
-    quotes: null,
+    quotes: ["“What do I do when something happens that brings back bitter memories?”", "“It's showing my constant patterns, where I would use Bloom and what's helped me in those times.”"],
     before: { question: "I think you should talk to them. Want help with what to say?", buttons: [{ label: "Show Me", kind: "primary" }, { label: "Not Now", kind: "tertiary" }] } as Screen,
     after: { question: "Old photos came up 3 times, mostly late at night.", accent: "Notice a pattern?", buttons: [{ label: "Explore More", kind: "secondary" }, { label: "Leave It Here", kind: "secondary" }] } as Screen,
+    video: null as IterationVideo, // `${V}/ai-before.mp4`, `${V}/ai-after.mp4`
     problem: "Explored Bloom as an AI companion that provided personalized emotional support, reassurance, and advice.",
     change: "Designed Bloom to build self-awareness by helping users identify emotional triggers, recognize patterns, and understand what helps them feel better.",
   },

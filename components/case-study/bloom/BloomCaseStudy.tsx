@@ -17,10 +17,12 @@ import {
   research,
   solutionCaptions,
   tldr,
+  wear,
 } from "@/content/case-studies/bloom";
 import NextStory from "@/components/case-study/NextStory";
 import RailSideNav from "@/components/case-study/RailSideNav";
 import CharmScreen from "./CharmScreen";
+import CharmVideo from "./CharmVideo";
 import HeroScreens from "./HeroScreens";
 import HeroVideo from "./HeroVideo";
 import { layout, space, type } from "./tokens";
@@ -214,6 +216,28 @@ export default function BloomCaseStudy() {
           </figure>
         </Section>
 
+        {/* How can Bloom be used? The three wearable mockups from the deck. */}
+        <Section id="wear" eyebrow="How can Bloom be used?">
+          <h2 className={`${type.heading} ${space.eyebrowToHeading}`}>{wear.heading}</h2>
+          <ul className="mt-8 grid grid-cols-1 gap-6 sm:grid-cols-3">
+            {wear.items.map((w) => (
+              <li key={w.src}>
+                <figure>
+                  <div className="overflow-hidden rounded-[16px] bg-[#f8f8f8]">
+                    <Image src={w.src} alt={w.alt} width={w.w} height={w.h} sizes="(min-width: 640px) 33vw, 100vw" className="aspect-[3/4] h-auto w-full object-cover" />
+                  </div>
+                  <Caption className="text-center">{w.label}</Caption>
+                </figure>
+              </li>
+            ))}
+          </ul>
+          <div className="mt-8 grid gap-4 sm:grid-cols-2">
+            {wear.quotes.map((q) => (
+              <p key={q} className={`${type.quote} rounded-[12px] bg-[#f8f8f8] px-6 py-5`}>{q}</p>
+            ))}
+          </div>
+        </Section>
+
         {/* Research */}
         <Section id="research" eyebrow="Research">
           <h2 className="sr-only">Research findings</h2>
@@ -285,13 +309,13 @@ export default function BloomCaseStudy() {
             )}
             <div className="mt-6 grid gap-10 bg-[#f8f8f8] px-6 py-10 sm:grid-cols-2 md:px-16">
               {[
-                { key: "before", label: "Before", screen: it.before, quote: it.quotes?.[0] },
-                { key: "after", label: "After", screen: it.after, quote: it.quotes?.[1] },
+                { key: "before", label: "Before", screen: it.before, video: it.video?.before, quote: it.quotes?.[0] },
+                { key: "after", label: "After", screen: it.after, video: it.video?.after, quote: it.quotes?.[1] },
               ].map((s) => (
-                <div key={s.key} className="flex flex-col items-center text-center">
+                <div key={s.key} className="flex flex-col items-center justify-end text-center">
                   {s.quote && <p className="mb-6 max-w-[300px] font-body text-[14px] font-medium italic leading-[19.5px] text-black">{s.quote}</p>}
                   <p className={`${type.eyebrow} mb-4 ${s.key === "after" ? "!text-[#327a27]" : ""}`}>{s.label}</p>
-                  <CharmScreen screen={s.screen} label={s.label} />
+                  {s.video ? <CharmVideo src={s.video} label={s.label} /> : <CharmScreen screen={s.screen} label={s.label} />}
                 </div>
               ))}
             </div>
