@@ -53,7 +53,7 @@ export const type = {
      chapter → chapter 128 (96 on mobile) + rule + 80 (64) · part → part 80 (64) · eyebrow → heading 16
      heading → media 24 · media → caption 12 · card padding 24 · grid gutter 24 · callout padding 24 × 32 */
 export const space = {
-  chapter: "mt-24 border-t border-[rgba(0,0,0,0.1)] pt-16 md:mt-32 md:pt-20",
+  chapter: "mt-32 md:mt-40",
   part: "mt-16 md:mt-20",
   section: "mt-16 md:mt-20",
   eyebrowToHeading: "mt-4",
