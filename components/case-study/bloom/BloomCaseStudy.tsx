@@ -243,7 +243,7 @@ export default function BloomCaseStudy() {
           <div className={space.part}>
             <h3 className={type.heading}>{solutionCaptions.demo}</h3>
             <div className={`relative ${space.headingToMedia} aspect-video w-full overflow-hidden rounded-[24px] border border-black bg-black`}>
-              <HeroVideo src="/videos/case-studies/bloom/bloom-film.mp4" poster={`${D}/film-poster.jpg`} />
+              <HeroVideo src="/videos/case-studies/bloom/bloom-film-v2.mp4" poster={`${D}/film-poster.jpg`} />
             </div>
           </div>
         </Chapter>

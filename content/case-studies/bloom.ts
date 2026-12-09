@@ -108,7 +108,7 @@ export const iterations = [
     quotes: ["“Sometimes I don't even know what I want to say. I just want to feel less lonely.”", "“Whenever I miss them, I usually put on a show or make plans with friends. It helps me get out of my own head.”"],
     before: { question: "What would you like to do?", buttons: [{ label: "Reach Out", icon: "send", kind: "primary" }, { label: "Wait a Little", kind: "secondary" }, { label: "Something Else", kind: "tertiary" }] } as Screen,
     after: threePaths,
-    video: null as IterationVideo, // `${V}/good-friction-before.mp4`, `${V}/good-friction-after.mp4`
+    video: { before: `${V}/good-friction-before.mp4`, after: `${V}/good-friction-after.mp4` } as IterationVideo,
     problem: "Placing “Reach out” first made contacting their ex the easiest next step, before users had considered other ways to feel supported.",
     change: "I brought alternative activities forward to give users more ways to respond to what they were feeling. Reaching out remained available, with a pause to consider the choice.",
   },
@@ -119,7 +119,7 @@ export const iterations = [
     quotes: null,
     before: { question: "How are you feeling now? Where do you notice it?", buttons: [{ label: "Pick What Fits", kind: "primary" }, { label: "Skip", kind: "tertiary" }] } as Screen,
     after: { question: "Feeling a little lighter?", buttons: [{ label: "A Little", kind: "secondary" }, { label: "Not Really", kind: "secondary" }] } as Screen,
-    video: null as IterationVideo, // `${V}/check-in-before.mp4`, `${V}/check-in-after.mp4`
+    video: { before: `${V}/check-in-before.mp4`, after: `${V}/check-in-after.mp4` } as IterationVideo,
     problem: "Users were presented with the same emotional check-in after each interaction, making reflection feel repetitive.",
     change: "I introduced micro check-ins and gentle variability, reducing the effort required to reflect and varying prompts to accommodate different emotional states.",
   },
@@ -133,7 +133,7 @@ export const iterations = [
     quotes: ["“What do I do when something happens that brings back bitter memories?”", "“It's showing my constant patterns, where I would use Bloom and what's helped me in those times.”"],
     before: { question: "I think you should talk to them. Want help with what to say?", buttons: [{ label: "Show Me", kind: "primary" }, { label: "Not Now", kind: "tertiary" }] } as Screen,
     after: { question: "Old photos came up 3 times, mostly late at night.", accent: "Notice a pattern?", buttons: [{ label: "Explore More", kind: "secondary" }, { label: "Leave It Here", kind: "secondary" }] } as Screen,
-    video: null as IterationVideo, // `${V}/ai-before.mp4`, `${V}/ai-after.mp4`
+    video: { before: `${V}/ai-before.mp4`, after: `${V}/ai-after.mp4` } as IterationVideo,
     problem: "Explored Bloom as an AI companion that provided personalized emotional support, reassurance, and advice.",
     change: "Designed Bloom to build self-awareness by helping users identify emotional triggers, recognize patterns, and understand what helps them feel better.",
   },
