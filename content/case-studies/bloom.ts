@@ -66,7 +66,6 @@ export const wear = {
     { src: `${D}/wear/necklace.png`, w: 348, h: 466, label: "As a necklace", alt: "Bloom as a round pendant on a silver chain, worn over a grey V-neck top." },
     { src: `${D}/wear/watch.png`, w: 350, h: 468, label: "On the wrist", alt: "Bloom as a round watch face on a cream leather strap, the character waving hello." },
   ],
-  quotes: ["“The mascot is good, easily trustable so people can talk to it.”", "“I love the vibe, it's very calming and friendly.”"],
 };
 
 export const research = {

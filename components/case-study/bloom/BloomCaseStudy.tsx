@@ -231,11 +231,6 @@ export default function BloomCaseStudy() {
               </li>
             ))}
           </ul>
-          <div className="mt-8 grid gap-4 sm:grid-cols-2">
-            {wear.quotes.map((q) => (
-              <p key={q} className={`${type.quote} rounded-[12px] bg-[#f8f8f8] px-6 py-5`}>{q}</p>
-            ))}
-          </div>
         </Section>
 
         {/* Research */}
