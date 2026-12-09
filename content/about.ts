@@ -41,7 +41,7 @@ export const about = {
     { n: "06", src: "/images/about/gallery/06.jpg", x: 1025, y: 2265, w: 260, h: 147 },
     { n: "07", src: "/images/about/gallery/07.jpg", x: 1025, y: 1860, w: 176, h: 234 },
     { n: "08", src: "/images/about/gallery/08.png", x: 938, y: 1542, w: 173, h: 201 },
-    { n: "09", src: "/images/about/gallery/09-figjam.png", x: 721, y: 1597, w: 132, h: 176 },
+    { n: "09", src: "/images/about/gallery/09.png", x: 721, y: 1597, w: 132, h: 176 },
     { n: "10", src: "/images/about/gallery/10.png", x: 399, y: 1542, w: 163, h: 212 },
   ],
   work: [
