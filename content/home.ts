@@ -47,7 +47,7 @@ export const projects: Project[] = [
     slug: "soakmaster",
     href: "/soakmaster",
     title: "SoakMaster - Boosting team productivity with a dashboard that reduced manual effort by 96%",
-    tags: ["B2B Enterprise Dashboard", "Data Visualization", "End-to-End"],
+    tags: ["B2B Enterprise Dashboard", "Shipped"],
     tagFont: "raleway",
   },
 ];
