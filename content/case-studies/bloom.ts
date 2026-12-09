@@ -7,11 +7,8 @@ export const F = `${D}/figma`;
 export const nav = [
   { id: "overview", label: "Overview" },
   { id: "problem", label: "Problem" },
-  { id: "opportunity", label: "Opportunity" },
-  { id: "difference", label: "What difference did we make?" },
   { id: "tldr", label: "TL;DR" },
   { id: "research", label: "Research" },
-  { id: "missing", label: "What was missing" },
   { id: "iterations", label: "Iterations" },
   { id: "reflections", label: "Reflections" },
 ];
@@ -54,7 +51,7 @@ export const tldr = {
 };
 
 export const solutionCaptions = {
-  demo: "Watch this demo to see how Bloom supports you in everyday moments!",
+  demo: "See how Bloom supports you in everyday moments!",
 };
 
 // The three wearable mockups from slide 19 of the Bloom deck (Figma Slides).
