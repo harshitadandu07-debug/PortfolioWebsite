@@ -220,12 +220,12 @@ export default function BloomCaseStudy() {
             <Caption className="text-center">{wear.caption}</Caption>
           </figure>
 
-          {/* The Bloom film, framed like the problem image. */}
+          {/* The Bloom film, framed like the problem image, introduced by one line. */}
+          <p className={`${type.body} mt-12 !text-[rgba(0,0,0,0.8)]`}>{solutionCaptions.demo}</p>
           <figure className={space.headingToMedia}>
             <div className="relative aspect-video w-full overflow-hidden rounded-[24px] border border-black bg-black">
               <HeroVideo src="/videos/case-studies/bloom/bloom-film.mp4" poster={`${D}/film-poster.jpg`} />
             </div>
-            <Caption>{solutionCaptions.banner}</Caption>
           </figure>
         </Section>
 

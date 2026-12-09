@@ -54,7 +54,7 @@ export const tldr = {
 };
 
 export const solutionCaptions = {
-  banner: "Guided breathing and reflection help users pause and make intentional choices.",
+  demo: "Watch this demo to see how Bloom supports you in everyday moments!",
 };
 
 // The three wearable mockups from slide 19 of the Bloom deck (Figma Slides).
