@@ -10,7 +10,6 @@ export const nav = [
   { id: "opportunity", label: "Opportunity" },
   { id: "difference", label: "What difference did we make?" },
   { id: "tldr", label: "TL;DR" },
-  { id: "wear", label: "How Bloom is used" },
   { id: "research", label: "Research" },
   { id: "missing", label: "What was missing" },
   { id: "iterations", label: "Iterations" },
@@ -58,13 +57,13 @@ export const solutionCaptions = {
   banner: "Guided breathing and reflection help users pause and make intentional choices.",
 };
 
-// "How can Bloom be used?": the three wearable mockups from slide 19 of the Bloom deck (Figma Slides).
+// The three wearable mockups from slide 19 of the Bloom deck (Figma Slides).
 export const wear = {
-  heading: "A wearable charm with a friendly, approachable character that makes emotional support feel accessible, inviting, and less intimidating in everyday moments.",
+  caption: "Wear or carry Bloom your way, keeping support within reach.",
   items: [
-    { src: `${D}/wear/bag-charm.png`, w: 347, h: 464, label: "On a bag", alt: "Bloom as a round charm clipped to a brown leather handbag, its screen showing the blue Bloom character saying Hi, I'm Bloom." },
-    { src: `${D}/wear/necklace.png`, w: 348, h: 466, label: "As a necklace", alt: "Bloom as a round pendant on a silver chain, worn over a grey V-neck top." },
-    { src: `${D}/wear/watch.png`, w: 350, h: 468, label: "On the wrist", alt: "Bloom as a round watch face on a cream leather strap, the character waving hello." },
+    { src: `${D}/wear/bag-charm.png`, w: 347, h: 464, alt: "Bloom as a round charm clipped to a brown leather handbag, its screen showing the blue Bloom character saying Hi, I'm Bloom." },
+    { src: `${D}/wear/necklace.png`, w: 348, h: 466, alt: "Bloom as a round pendant on a silver chain, worn over a grey V-neck top." },
+    { src: `${D}/wear/watch.png`, w: 350, h: 468, alt: "Bloom as a round watch face on a cream leather strap, the character waving hello." },
   ],
 };
 

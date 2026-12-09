@@ -207,6 +207,18 @@ export default function BloomCaseStudy() {
           <h2 className={`${type.heading} mt-6 !text-[rgba(0,0,0,0.8)]`}>{tldr.intro}</h2>
           <p className={`${type.body} mt-2 !text-[rgba(0,0,0,0.8)]`}>{tldr.grounding}</p>
 
+          {/* Ways to wear or carry Bloom: the three mockups from the deck, under one caption. */}
+          <figure className={space.headingToMedia}>
+            <ul className="grid grid-cols-1 gap-6 sm:grid-cols-3">
+              {wear.items.map((w) => (
+                <li key={w.src} className="overflow-hidden rounded-[16px] bg-[#f8f8f8]">
+                  <Image src={w.src} alt={w.alt} width={w.w} height={w.h} sizes="(min-width: 640px) 33vw, 100vw" className="aspect-[3/4] h-auto w-full object-cover" />
+                </li>
+              ))}
+            </ul>
+            <Caption className="text-center">{wear.caption}</Caption>
+          </figure>
+
           {/* The Bloom film, framed like the problem image. */}
           <figure className={space.headingToMedia}>
             <div className="relative aspect-video w-full overflow-hidden rounded-[24px] border border-black bg-black">
@@ -214,23 +226,6 @@ export default function BloomCaseStudy() {
             </div>
             <Caption>{solutionCaptions.banner}</Caption>
           </figure>
-        </Section>
-
-        {/* How can Bloom be used? The three wearable mockups from the deck. */}
-        <Section id="wear" eyebrow="How can Bloom be used?">
-          <h2 className={`${type.heading} ${space.eyebrowToHeading}`}>{wear.heading}</h2>
-          <ul className="mt-8 grid grid-cols-1 gap-6 sm:grid-cols-3">
-            {wear.items.map((w) => (
-              <li key={w.src}>
-                <figure>
-                  <div className="overflow-hidden rounded-[16px] bg-[#f8f8f8]">
-                    <Image src={w.src} alt={w.alt} width={w.w} height={w.h} sizes="(min-width: 640px) 33vw, 100vw" className="aspect-[3/4] h-auto w-full object-cover" />
-                  </div>
-                  <Caption className="text-center">{w.label}</Caption>
-                </figure>
-              </li>
-            ))}
-          </ul>
         </Section>
 
         {/* Research */}
