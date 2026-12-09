@@ -40,14 +40,14 @@ export const projects: Project[] = [
     slug: "bloom",
     href: "/bloom",
     title: "Bloom: A physical-digital charm to help navigate heartbreaks",
-    tags: ["Emotional Design", "Design Engineering"],
+    tags: ["Interaction Design", "Coded Prototype"],
     tagFont: "apfel",
   },
   {
     slug: "soakmaster",
     href: "/soakmaster",
     title: "SoakMaster - Boosting team productivity with a dashboard that reduced manual effort by 96%",
-    tags: ["B2B Enterprise Dashboard", "Data Visualization", "End-to-End"],
+    tags: ["B2B Enterprise Dashboard", "Shipped"],
     tagFont: "raleway",
   },
 ];
