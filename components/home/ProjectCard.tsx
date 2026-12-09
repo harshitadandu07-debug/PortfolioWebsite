@@ -59,8 +59,8 @@ function Trio({ name, W, H, cuts, rest, extras = [] }: { name: string; W: number
 // DoodleLearning's star and purple character (Harshita's full artwork) peek out from behind the top outer corners of the side phones, and
 // spring up just after them.
 const deExtras: Extra[] = [
-  { n: "star-full", x: 120, y: 115, w: 245, h: 249, rest: 330, d: 200 },
-  { n: "char-full", x: 2010, y: 135, w: 228, h: 304, rest: 330, d: 250 },
+  { n: "star-full", x: 270, y: 10, w: 245, h: 249, rest: 330, d: 200 },
+  { n: "char-full", x: 1890, y: 20, w: 228, h: 304, rest: 330, d: 250 },
 ];
 
 // Bloom: the elements of Harshita's Figma card ("Hero · Bloom floating"), cut out of its hover state and laid back on
