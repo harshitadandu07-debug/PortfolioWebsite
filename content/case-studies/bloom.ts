@@ -112,8 +112,8 @@ export const iterations = [
     before: { question: "What would you like to do?", buttons: [{ label: "Reach Out", icon: "send", kind: "primary" }, { label: "Wait a Little", kind: "secondary" }, { label: "Something Else", kind: "tertiary" }] } as Screen,
     after: threePaths,
     video: null as IterationVideo, // `${V}/good-friction-before.mp4`, `${V}/good-friction-after.mp4`
-    problem: "Reaching out was the first and most prominent option, making it the easiest action to take.",
-    change: "I reversed the interaction hierarchy, making alternative activities easier to discover and reaching out a more deliberate choice without limiting user agency.",
+    problem: "Placing “Reach out” first made contacting their ex the easiest next step, before users had considered other ways to feel supported.",
+    change: "I brought alternative activities forward to give users more ways to respond to what they were feeling. Reaching out remained available, with a pause to consider the choice.",
   },
   {
     id: "check-in-fatigue",
