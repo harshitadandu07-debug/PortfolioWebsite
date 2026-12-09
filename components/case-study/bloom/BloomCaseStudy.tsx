@@ -210,7 +210,7 @@ export default function BloomCaseStudy() {
           {/* Ways to wear or carry Bloom: the three mockups from the deck, under one caption. */}
           <figure className={space.headingToMedia}>
             {/* Same grey panel as the iteration comparisons, with the photos inside it. */}
-            <ul className="grid grid-cols-1 gap-6 bg-[#f8f8f8] px-6 py-10 sm:grid-cols-3 md:px-16">
+            <ul className="grid grid-cols-1 gap-6 rounded-[8px] border border-[rgba(0,0,0,0.12)] bg-[#f8f8f8] px-6 py-10 sm:grid-cols-3 md:px-16">
               {wear.items.map((w) => (
                 <li key={w.src} className="overflow-hidden rounded-[16px]">
                   <Image src={w.src} alt={w.alt} width={w.w} height={w.h} sizes="(min-width: 640px) 33vw, 100vw" className="aspect-[3/4] h-auto w-full object-cover" />
@@ -298,7 +298,7 @@ export default function BloomCaseStudy() {
                 </Thought>
               </div>
             )}
-            <div className="mt-6 grid gap-10 bg-[#f8f8f8] px-6 py-10 sm:grid-cols-2 md:px-16">
+            <div className="mt-6 grid gap-10 rounded-[8px] border border-[rgba(0,0,0,0.12)] bg-[#f8f8f8] px-6 py-10 sm:grid-cols-2 md:px-16">
               {[
                 { key: "before", label: "Before", screen: it.before, video: it.video?.before, quote: it.quotes?.[0] },
                 { key: "after", label: "After", screen: it.after, video: it.video?.after, quote: it.quotes?.[1] },
