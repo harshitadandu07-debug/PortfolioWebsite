@@ -51,7 +51,7 @@ export const opportunity = "So, how might we help people navigate heartbreak & b
 export const tldr = {
   thought: "It's late at night, you're scrolling through old messages, and you find yourself wondering if leaving them was the right decision.",
   intro: "Introducing Bloom",
-  grounding: "A physical-digital companion grounded in Dialectical Behavior Therapy (DBT) that encourages mindful pauses, intentional choices, and self-discovery. With Bloom, support is just a tap away!",
+  grounding: "A companion that helps you make sense of your feelings and decide what to do next, without pressure or judgment.",
 };
 
 export const solutionCaptions = {
