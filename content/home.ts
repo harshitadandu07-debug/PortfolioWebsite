@@ -40,7 +40,7 @@ export const projects: Project[] = [
     slug: "bloom",
     href: "/bloom",
     title: "Bloom: A physical-digital charm to help navigate heartbreaks",
-    tags: ["Emotional Design", "Design Engineering", "Working Prototype"],
+    tags: ["Interaction Design", "Coded Prototype"],
     tagFont: "apfel",
   },
   {
