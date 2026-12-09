@@ -209,9 +209,10 @@ export default function BloomCaseStudy() {
 
           {/* Ways to wear or carry Bloom: the three mockups from the deck, under one caption. */}
           <figure className={space.headingToMedia}>
-            <ul className="grid grid-cols-1 gap-6 sm:grid-cols-3">
+            {/* Same grey panel as the iteration comparisons, with the photos inside it. */}
+            <ul className="grid grid-cols-1 gap-6 bg-[#f8f8f8] px-6 py-10 sm:grid-cols-3 md:px-16">
               {wear.items.map((w) => (
-                <li key={w.src} className="overflow-hidden rounded-[16px] bg-[#f8f8f8]">
+                <li key={w.src} className="overflow-hidden rounded-[16px]">
                   <Image src={w.src} alt={w.alt} width={w.w} height={w.h} sizes="(min-width: 640px) 33vw, 100vw" className="aspect-[3/4] h-auto w-full object-cover" />
                 </li>
               ))}
