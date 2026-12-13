@@ -93,7 +93,7 @@ function Stage({ reduced }: { reduced: boolean }) {
   );
 }
 
-function Card({ item, index, reduced }: { item: GalleryItem; index: number; reduced: boolean }) {
+function Card({ item, index, reduced, className = "" }: { item: GalleryItem; index: number; reduced: boolean; className?: string }) {
   const body = (
     <>
       <Picture media={item.media} className="block h-auto w-full transition-transform duration-500 group-hover:scale-[1.03]" />
@@ -102,12 +102,12 @@ function Card({ item, index, reduced }: { item: GalleryItem; index: number; redu
   );
   return (
     <motion.figure
-      className="group relative overflow-hidden rounded-[8px] bg-white"
+      className={`group relative overflow-hidden rounded-[8px] bg-white ${className}`}
       initial={reduced ? false : { opacity: 0, y: 50 }}
       whileInView={{ opacity: 1, y: 0 }}
       whileHover={{ y: -4 }}
       viewport={{ once: true, margin: "0px 0px -8% 0px" }}
-      transition={{ duration: 0.65, ease: [0.2, 0.7, 0.2, 1], delay: index * 0.08 }}
+      transition={{ duration: 0.65, ease: [0.2, 0.7, 0.2, 1], delay: (index % 3) * 0.08 }}
     >
       {item.href ? (
         <a href={item.href} target="_blank" rel="noopener noreferrer" aria-label={`${item.caption} (opens on Medium)`} className="block">
@@ -134,18 +134,7 @@ export default function Garden() {
         </div>
         <div className="mt-[16px] columns-1 gap-[16px] sm:columns-2 lg:columns-3">
           {gallery.map((g, i) => (
-            <motion.figure
-              key={g.media.src}
-              className="group relative mb-[16px] break-inside-avoid overflow-hidden rounded-[8px] bg-white"
-              initial={reduced ? false : { opacity: 0, y: 50 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              whileHover={{ y: -4 }}
-              viewport={{ once: true, margin: "0px 0px -8% 0px" }}
-              transition={{ duration: 0.65, ease: [0.2, 0.7, 0.2, 1], delay: (i % 3) * 0.08 }}
-            >
-              <Picture media={g.media} className="block h-auto w-full transition-transform duration-500 group-hover:scale-[1.03]" />
-              {g.caption && <figcaption className="absolute bottom-[10px] left-[10px] max-w-[calc(100%-20px)] rounded-full bg-white/90 px-[10px] py-[5px] font-body text-[11px] leading-[1.25] text-[#222] shadow-[0_2px_8px_rgba(0,0,0,0.12)] backdrop-blur">{g.caption}</figcaption>}
-            </motion.figure>
+            <Card key={g.media.src} item={g} index={i} reduced={reduced} className="mb-[16px] break-inside-avoid" />
           ))}
         </div>
       </section>

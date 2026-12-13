@@ -46,7 +46,7 @@ export const gallery: GalleryItem[] = [
   { media: ring[5], caption: "AR Fashion Tryon" },
   { media: ring[0] },
   { media: ring[3] },
-  { media: { kind: "image", src: "/images/play/askmta.webp", alt: "AskMta service alert screens on two tablets", width: 1200, height: 1312 }, caption: "AskMta: An Ethnographic Study for Toyota Group" },
+  { media: { kind: "image", src: "/images/play/askmta.webp", alt: "AskMta service alert screens on two tablets", width: 1200, height: 1312 }, caption: "AskMta: An Ethnographic Study for Toyota Group", href: "https://medium.com/@harshitadandu07/designing-for-subway-disruptions-an-ethnographic-study-on-aging-and-urban-mobility-for-toyota-4f7c37788f6c?sharedUserId=harshitadandu07" },
   { media: ring[4] },
   { media: ring[6] },
 ];
