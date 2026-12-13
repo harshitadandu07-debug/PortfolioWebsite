@@ -3,7 +3,7 @@
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import { animate, motion, useAnimationFrame, useMotionValue, useReducedMotion, useScroll, useTransform, type MotionValue } from "motion/react";
-import { gallery, garden, ring, type Media } from "@/content/play";
+import { featured, gallery, garden, ring, type GalleryItem, type Media } from "@/content/play";
 
 const TURN = 70; // degrees the ring turns while it scrolls out of view
 const DRIFT = 13; // degrees per second the ring keeps turning on its own, clockwise
@@ -93,6 +93,33 @@ function Stage({ reduced }: { reduced: boolean }) {
   );
 }
 
+function Card({ item, index, reduced }: { item: GalleryItem; index: number; reduced: boolean }) {
+  const body = (
+    <>
+      <Picture media={item.media} className="block h-auto w-full transition-transform duration-500 group-hover:scale-[1.03]" />
+      {item.caption && <figcaption className="absolute bottom-[10px] left-[10px] max-w-[calc(100%-20px)] rounded-full bg-white/90 px-[10px] py-[5px] font-body text-[11px] leading-[1.25] text-[#222] shadow-[0_2px_8px_rgba(0,0,0,0.12)] backdrop-blur">{item.caption}{item.href && <span aria-hidden> ↗</span>}</figcaption>}
+    </>
+  );
+  return (
+    <motion.figure
+      className="group relative overflow-hidden rounded-[8px] bg-white"
+      initial={reduced ? false : { opacity: 0, y: 50 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      whileHover={{ y: -4 }}
+      viewport={{ once: true, margin: "0px 0px -8% 0px" }}
+      transition={{ duration: 0.65, ease: [0.2, 0.7, 0.2, 1], delay: index * 0.08 }}
+    >
+      {item.href ? (
+        <a href={item.href} target="_blank" rel="noopener noreferrer" aria-label={`${item.caption} (opens on Medium)`} className="block">
+          {body}
+        </a>
+      ) : (
+        body
+      )}
+    </motion.figure>
+  );
+}
+
 export default function Garden() {
   const reduced = useReducedMotion() ?? false;
   return (
@@ -100,7 +127,12 @@ export default function Garden() {
       <Stage reduced={reduced} />
       <section className="mx-auto w-full max-w-[1328px] px-4 pb-[40px] md:px-[56px]">
         <p className="max-w-[760px] font-display text-[32px] font-normal leading-[1.3] md:text-[34px]">{garden.intro}</p>
-        <div className="mt-[56px] columns-1 gap-[16px] sm:columns-2 lg:columns-3">
+        <div className="mt-[56px] grid grid-cols-1 gap-[16px] sm:grid-cols-2">
+          {featured.map((g, i) => (
+            <Card key={g.media.src} item={g} index={i} reduced={reduced} />
+          ))}
+        </div>
+        <div className="mt-[16px] columns-1 gap-[16px] sm:columns-2 lg:columns-3">
           {gallery.map((g, i) => (
             <motion.figure
               key={g.media.src}
