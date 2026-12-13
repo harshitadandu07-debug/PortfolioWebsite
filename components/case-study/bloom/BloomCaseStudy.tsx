@@ -17,10 +17,12 @@ import {
   research,
   solutionCaptions,
   tldr,
+  wear,
 } from "@/content/case-studies/bloom";
 import NextStory from "@/components/case-study/NextStory";
 import RailSideNav from "@/components/case-study/RailSideNav";
 import CharmScreen from "./CharmScreen";
+import CharmVideo from "./CharmVideo";
 import HeroScreens from "./HeroScreens";
 import HeroVideo from "./HeroVideo";
 import { layout, space, type } from "./tokens";
@@ -30,16 +32,37 @@ import { layout, space, type } from "./tokens";
 
 /* ── Primitives ─────────────────────────────────────────────────────────────────────────────────────────────────── */
 
-function Section({ id, eyebrow, center = false, children, className = "" }: { id: string; eyebrow?: string; center?: boolean; children: ReactNode; className?: string }) {
+/** A chapter of the story: hairline rule, eyebrow, then its heading (h2). */
+function Chapter({ id, eyebrow, heading, headingHidden = false, rule = true, children }: { id: string; eyebrow: string; heading: ReactNode; headingHidden?: boolean; rule?: boolean; children: ReactNode }) {
   return (
-    <section id={`cs-${id}`} aria-labelledby={eyebrow ? `cs-${id}-label` : undefined} className={`scroll-mt-[80px] ${space.section} ${className}`}>
-      {eyebrow && (
-        <p id={`cs-${id}-label`} className={`${type.eyebrow} ${center ? "text-center" : ""}`}>
-          {eyebrow}
-        </p>
-      )}
+    <section id={`cs-${id}`} aria-labelledby={`cs-${id}-title`} className={`scroll-mt-[80px] ${rule ? space.chapter : "mt-12 md:mt-16"}`}>
+      <p className={type.eyebrow}>{eyebrow}</p>
+      <h2 id={`cs-${id}-title`} className={headingHidden ? "sr-only" : `${type.heading} ${space.eyebrowToHeading}`}>
+        {heading}
+      </h2>
       {children}
     </section>
+  );
+}
+
+/** Centered label between two hairlines, marking a turn in the story (e.g. from the solution back to the process). */
+function Divider({ children }: { children: ReactNode }) {
+  return (
+    <div role="separator" aria-label={typeof children === "string" ? children : undefined} className="mt-24 flex items-center gap-6 md:mt-32">
+      <span aria-hidden className="h-px flex-1 bg-[rgba(0,0,0,0.1)]" />
+      <span className="font-body text-[18px] leading-none text-[#6e6e6e] md:text-[20px]">{children}</span>
+      <span aria-hidden className="h-px flex-1 bg-[rgba(0,0,0,0.1)]" />
+    </div>
+  );
+}
+
+/** A part inside a chapter, with its own title (h3). */
+function Part({ id, title, children, className = "" }: { id?: string; title: ReactNode; children?: ReactNode; className?: string }) {
+  return (
+    <div id={id ? `cs-${id}` : undefined} className={`scroll-mt-[80px] ${space.part} ${className}`}>
+      <h3 className={type.blockTitle}>{title}</h3>
+      {children}
+    </div>
   );
 }
 
@@ -145,8 +168,7 @@ export default function BloomCaseStudy() {
         </section>
 
         {/* Problem */}
-        <Section id="problem" eyebrow="Problem">
-          <h2 className={`${type.heading} ${space.eyebrowToHeading}`}>{problem.heading}</h2>
+        <Chapter id="problem" eyebrow="Problem" heading={problem.heading}>
           <div className={`relative ${space.headingToMedia} aspect-[1166/427] w-full overflow-hidden rounded-[24px] border border-black`}>
             <Image
               src={`${D}/letting-go.jpg`}
@@ -167,56 +189,70 @@ export default function BloomCaseStudy() {
             {/* Sits under the numbers, starting at the first stat's left edge. */}
             <TypeLine text={problem.after} className={`${type.body} -mt-4 !font-semibold !text-[#1e1e1e] md:col-span-2 md:col-start-2 md:mt-0`} />
           </div>
-        </Section>
 
-        {/* Opportunity */}
-        <Section id="opportunity" eyebrow="Opportunity">
-          <h2 className={`${type.heading} ${space.eyebrowToHeading} !text-[rgba(0,0,0,0.8)]`}>{opportunity}</h2>
-        </Section>
+          {/* Opportunity: the how-might-we, set as the chapter's turning point. */}
+          <div id="cs-opportunity" className={`scroll-mt-[80px] ${space.part} rounded-[12px] bg-[#e8f0ff] px-6 py-8 md:px-10 md:py-10`}>
+            <p className={type.eyebrow}>Opportunity</p>
+            <p className={`${type.heading} ${space.eyebrowToHeading}`}>{opportunity}</p>
+          </div>
 
-        {/* What difference did we make? */}
-        <Section id="difference" eyebrow="What difference did we make?">
-          <ul className={`mt-6 grid md:grid-cols-3 ${space.gutter}`}>
-            {difference.map((d) => (
-              <li key={d.title} className="flex items-end justify-center gap-4 rounded-[8px] border border-[rgba(0,0,0,0.12)] bg-[#f8f8f8] px-4 py-10">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
-                  src={`${F}/arrow-down-1.svg`}
-                  alt={d.arrow === "up" ? "Increase:" : "Decrease:"}
-                  width={27}
-                  height={88}
-                  className="h-[88px] w-[27px] shrink-0"
-                  style={{ transform: `rotate(${d.tilt}deg)${d.arrow === "up" ? " scaleY(-1)" : ""}` }}
-                />
-                <div className="font-body font-medium">
-                  <h3 className="text-[22px] leading-[24px] text-[#393f5e] md:text-[24px]">{d.title}</h3>
-                  <p className="mt-1 w-[234px] max-w-full text-[16px] leading-[1.5] tracking-[-0.022em] text-[#1e1e1e]">{d.body}</p>
-                </div>
-              </li>
-            ))}
-          </ul>
-        </Section>
+          <Part id="difference" title="What difference did we make?">
+            <ul className={`${space.headingToMedia} grid md:grid-cols-3 ${space.gutter}`}>
+              {difference.map((d) => (
+                <li key={d.title} className="flex items-end justify-center gap-4 rounded-[8px] border border-[rgba(0,0,0,0.12)] bg-[#f8f8f8] px-4 py-10">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src={`${F}/arrow-down-1.svg`}
+                    alt={d.arrow === "up" ? "Increase:" : "Decrease:"}
+                    width={27}
+                    height={88}
+                    className="h-[88px] w-[27px] shrink-0"
+                    style={{ transform: `rotate(${d.tilt}deg)${d.arrow === "up" ? " scaleY(-1)" : ""}` }}
+                  />
+                  <div className="font-body font-medium">
+                    <h4 className="text-[22px] leading-[24px] text-[#393f5e] md:text-[24px]">{d.title}</h4>
+                    <p className="mt-1 w-[234px] max-w-full text-[16px] leading-[1.5] tracking-[-0.022em] text-[#1e1e1e]">{d.body}</p>
+                  </div>
+                </li>
+              ))}
+            </ul>
+          </Part>
+        </Chapter>
 
         {/* TL;DR + solution */}
-        <Section id="tldr" eyebrow="TL;DR">
-          <div className="mt-4">
+        <Chapter id="tldr" eyebrow="TL;DR" heading={tldr.intro} headingHidden>
+          <div className={space.eyebrowToHeading}>
             <Thought>{tldr.thought}</Thought>
           </div>
-          <h2 className={`${type.heading} mt-6 !text-[rgba(0,0,0,0.8)]`}>{tldr.intro}</h2>
-          <p className={`${type.body} mt-2 !text-[rgba(0,0,0,0.8)]`}>{tldr.grounding}</p>
+          <p aria-hidden className={`${type.heading} mt-10`}>{tldr.intro}</p>
+          <p className={`${type.body} mt-2`}>{tldr.grounding}</p>
+
+          {/* Ways to wear or carry Bloom: the three mockups from the deck, in a grey panel, under one caption. */}
+          <figure className={space.headingToMedia}>
+            <ul className="grid grid-cols-1 gap-6 rounded-[8px] border border-[rgba(0,0,0,0.12)] bg-[#f8f8f8] px-6 py-10 sm:grid-cols-3 md:px-16">
+              {wear.items.map((w) => (
+                <li key={w.src} className="overflow-hidden rounded-[16px]">
+                  <Image src={w.src} alt={w.alt} width={w.w} height={w.h} sizes="(min-width: 640px) 33vw, 100vw" className="aspect-[3/4] h-auto w-full object-cover" />
+                </li>
+              ))}
+            </ul>
+            <Caption className="text-center">{wear.caption}</Caption>
+          </figure>
 
           {/* The Bloom film, framed like the problem image. */}
-          <figure className={space.headingToMedia}>
-            <div className="relative aspect-video w-full overflow-hidden rounded-[24px] border border-black bg-black">
-              <HeroVideo src="/videos/case-studies/bloom/bloom-film.mp4" poster={`${D}/film-poster.jpg`} />
+          <div className={space.part}>
+            <h3 className={type.heading}>{solutionCaptions.demo}</h3>
+            <div className={`relative ${space.headingToMedia} aspect-video w-full overflow-hidden rounded-[24px] border border-black bg-black`}>
+              <HeroVideo src="/videos/case-studies/bloom/bloom-film-v2.mp4" poster={`${D}/film-poster.jpg`} />
             </div>
-            <Caption>{solutionCaptions.banner}</Caption>
-          </figure>
-        </Section>
+          </div>
+        </Chapter>
 
         {/* Research */}
-        <Section id="research" eyebrow="Research">
-          <h2 className="sr-only">Research findings</h2>
+        {/* From the solution back to how it came about. */}
+        <Divider>Before we got here</Divider>
+
+        <Chapter id="research" eyebrow="Research" heading="Research findings" headingHidden rule={false}>
           <ul className="mt-8 flex flex-col gap-4 md:relative md:mt-[38px] md:block md:h-[423px]">
             {research.notes.map((n, i) => (
               <li
@@ -231,42 +267,40 @@ export default function BloomCaseStudy() {
             ))}
           </ul>
           <p className={`${type.caption} mt-6 text-center`}>{research.methods}</p>
-        </Section>
 
-        {/* What was missing */}
-        <Section id="missing" eyebrow="What was missing in the current solutions?">
-          <h2 className="sr-only">What was missing in the current solutions</h2>
-          <ul className={`${space.headingToMedia} grid sm:grid-cols-2 md:grid-cols-3 ${space.gutter}`}>
-            {missing.map((m) => (
-              <li key={m.title} className="flex flex-col rounded-[8px] border border-[rgba(0,0,0,0.12)] bg-[#f8f8f8] p-5 md:p-6">
-                <div className="relative aspect-[239/198] w-full overflow-hidden">
-                  {m.visual === "apps" ? (
-                    <RecoveryApps />
-                  ) : (
-                    <Image
-                      src={m.visual === "blocker" ? `${D}/blocker-app.jpg` : `${D}/ai-chat.jpg`}
-                      alt={m.visual === "blocker" ? "A screen-time app with cartoon blob characters and the line It's not a blocker" : "A blank AI chat box reading Message ChatGPT"}
-                      fill
-                      sizes="(min-width: 768px) 320px, 100vw"
-                      className="object-cover"
-                    />
-                  )}
-                </div>
-                <h3 className={`${type.subheading} mt-4`}>{m.title}</h3>
-                <p className="mt-1 font-body text-[14px] leading-[20px] tracking-[-0.011em] text-[#d61f1f]">{m.gap}</p>
-              </li>
-            ))}
-          </ul>
-        </Section>
+          <Part id="missing" title="What was missing in the current solutions?">
+            <ul className={`${space.headingToMedia} grid sm:grid-cols-2 md:grid-cols-3 ${space.gutter}`}>
+              {missing.map((m) => (
+                <li key={m.title} className="flex flex-col rounded-[8px] border border-[rgba(0,0,0,0.12)] bg-[#f8f8f8] p-5 md:p-6">
+                  <div className="relative aspect-[239/198] w-full overflow-hidden">
+                    {m.visual === "apps" ? (
+                      <RecoveryApps />
+                    ) : (
+                      <Image
+                        src={m.visual === "blocker" ? `${D}/blocker-app.jpg` : `${D}/ai-chat.jpg`}
+                        alt={m.visual === "blocker" ? "A screen-time app with cartoon blob characters and the line It's not a blocker" : "A blank AI chat box reading Message ChatGPT"}
+                        fill
+                        sizes="(min-width: 768px) 320px, 100vw"
+                        className="object-cover"
+                      />
+                    )}
+                  </div>
+                  <h4 className={`${type.subheading} mt-4`}>{m.title}</h4>
+                  <p className="mt-1 font-body text-[14px] leading-[20px] tracking-[-0.011em] text-[#d61f1f]">{m.gap}</p>
+                </li>
+              ))}
+            </ul>
+          </Part>
+        </Chapter>
 
-        {/* Iterations: one entry in the side nav, three sections on the page. */}
-        <div id="cs-iterations" className="scroll-mt-[80px]">
+        {/* Iterations: one chapter, one part per iteration. */}
+        <Chapter id="iterations" eyebrow="Iterations" heading="Key iterations" headingHidden>
         {iterations.map((it, idx) => (
-          <section key={it.id} id={`cs-${it.id}`} aria-labelledby={`cs-${it.id}-title`} className={`scroll-mt-[80px] ${space.section}`}>
-            {idx === 0 && <p className={type.eyebrow}>Iterations</p>}
-            <h2 id={`cs-${it.id}-title`} className={`font-body text-[22px] font-semibold leading-[32px] text-black md:text-[24px] ${idx === 0 ? space.eyebrowToHeading : ""}`}>
+          <section key={it.id} id={`cs-${it.id}`} aria-labelledby={`cs-${it.id}-title`} className={`scroll-mt-[80px] ${idx === 0 ? space.eyebrowToHeading : space.part}`}>
+            <h3 id={`cs-${it.id}-title`} className={type.heading}>
+              <span className="mr-3 font-light text-[#6e6e6e]">{String(idx + 1).padStart(2, "0")}</span>
               {it.title}
-            </h2>
+            </h3>
             {it.callout && (
               <div className="mt-6">
                 <Thought>
@@ -283,34 +317,33 @@ export default function BloomCaseStudy() {
                 </Thought>
               </div>
             )}
-            <div className="mt-6 grid gap-10 bg-[#f8f8f8] px-6 py-10 sm:grid-cols-2 md:px-16">
+            <div className="mt-6 grid gap-10 rounded-[8px] border border-[rgba(0,0,0,0.12)] bg-[#f8f8f8] px-6 py-10 sm:grid-cols-2 md:px-16">
               {[
-                { key: "before", label: "Before", screen: it.before, quote: it.quotes?.[0] },
-                { key: "after", label: "After", screen: it.after, quote: it.quotes?.[1] },
+                { key: "before", label: "Before", screen: it.before, video: it.video?.before, quote: it.quotes?.[0] },
+                { key: "after", label: "After", screen: it.after, video: it.video?.after, quote: it.quotes?.[1] },
               ].map((s) => (
-                <div key={s.key} className="flex flex-col items-center text-center">
+                <div key={s.key} className="flex flex-col items-center justify-end text-center">
                   {s.quote && <p className="mb-6 max-w-[300px] font-body text-[14px] font-medium italic leading-[19.5px] text-black">{s.quote}</p>}
                   <p className={`${type.eyebrow} mb-4 ${s.key === "after" ? "!text-[#327a27]" : ""}`}>{s.label}</p>
-                  <CharmScreen screen={s.screen} label={s.label} />
+                  {s.video ? <CharmVideo src={s.video} label={s.label} /> : <CharmScreen screen={s.screen} label={s.label} />}
                 </div>
               ))}
             </div>
             <BeforeAfterNotes problem={it.problem} change={it.change} />
           </section>
         ))}
-        </div>
+        </Chapter>
 
         {/* Reflections */}
-        <Section id="reflections" eyebrow="Reflections">
-          <h2 className="sr-only">Reflections</h2>
-          <div className="mt-[30px] space-y-2">
+        <Chapter id="reflections" eyebrow="Reflections" heading="Reflections" headingHidden>
+          <div className={`${space.eyebrowToHeading} space-y-4`}>
             {reflections.map((r) => (
               <p key={r.lead} className="font-body text-[16px] leading-[1.5] tracking-[-0.022em] text-[#1e1e1e] md:text-[18px]">
                 <b className="font-bold">{r.lead}</b> <span className="font-medium">{r.rest}</span>
               </p>
             ))}
           </div>
-        </Section>
+        </Chapter>
       </div>
 
       <NextStory current="bloom" />

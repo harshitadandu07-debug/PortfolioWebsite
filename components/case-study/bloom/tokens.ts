@@ -29,6 +29,8 @@ export const type = {
   eyebrow: "font-body text-[14px] font-light uppercase leading-[14px] tracking-[0.1px] text-[#6e6e6e]",
   /** Section statement (h2). Figma: SemiBold 24, 1.5. */
   heading: "font-body text-[20px] font-semibold leading-[1.5] tracking-[-0.011em] text-[#1e1e1e] md:text-[24px]",
+  /** Title of a part inside a chapter (h3), e.g. one iteration. SemiBold 22 (20). */
+  blockTitle: "font-body text-[20px] font-semibold leading-[1.4] tracking-[-0.011em] text-[#1e1e1e] md:text-[22px]",
   /** Card and sticky-note titles (h3). Figma: Bold 24. */
   subheading: "font-body text-[20px] font-bold leading-[1.25] tracking-[-0.011em] text-[#1e1e1e] md:text-[24px]",
   /** Running text. Figma: Regular 18. */
@@ -46,9 +48,13 @@ export const type = {
 } as const;
 
 /* ── Spacing (4 px base, 8 px rhythm) ───────────────────────────────────────────────────────────────────────────
-     section → section 80 (64 on mobile) · eyebrow → heading 16 · heading → media 24
-     media → caption 12 · card padding 24 · grid gutter 24 · callout padding 24 × 32 */
+     The page is a few chapters (Problem, TL;DR, Research, Iterations, Reflections). Each chapter opens with a hairline
+     rule, an eyebrow and a heading, so the switch between chapters is obvious; parts inside a chapter sit closer.
+     chapter → chapter 128 (96 on mobile) + rule + 80 (64) · part → part 80 (64) · eyebrow → heading 16
+     heading → media 24 · media → caption 12 · card padding 24 · grid gutter 24 · callout padding 24 × 32 */
 export const space = {
+  chapter: "mt-32 md:mt-40",
+  part: "mt-16 md:mt-20",
   section: "mt-16 md:mt-20",
   eyebrowToHeading: "mt-4",
   headingToMedia: "mt-6",

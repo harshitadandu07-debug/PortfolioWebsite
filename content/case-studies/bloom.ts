@@ -7,11 +7,8 @@ export const F = `${D}/figma`;
 export const nav = [
   { id: "overview", label: "Overview" },
   { id: "problem", label: "Problem" },
-  { id: "opportunity", label: "Opportunity" },
-  { id: "difference", label: "What difference did we make?" },
   { id: "tldr", label: "TL;DR" },
   { id: "research", label: "Research" },
-  { id: "missing", label: "What was missing" },
   { id: "iterations", label: "Iterations" },
   { id: "reflections", label: "Reflections" },
 ];
@@ -45,16 +42,26 @@ export const difference = [
   { title: "Productivity Loss", body: "Fewer work and school days disrupted by emotional distress.", arrow: "down" as const, tilt: -4.27 },
 ];
 
-export const opportunity = "So, how might we help people navigate heartbreak & build healthier coping habits?";
+export const opportunity = "So, how might we help people navigating heartbreak feel less overwhelmed and more confident in their own decisions?";
 
 export const tldr = {
   thought: "It's late at night, you're scrolling through old messages, and you find yourself wondering if leaving them was the right decision.",
   intro: "Introducing Bloom",
-  grounding: "A physical-digital companion grounded in Dialectical Behavior Therapy (DBT) that encourages mindful pauses, intentional choices, and self-discovery. With Bloom, support is just a tap away!",
+  grounding: "A companion that helps you make sense of your feelings and decide what to do next, without pressure or judgment.",
 };
 
 export const solutionCaptions = {
-  banner: "Guided breathing and reflection help users pause and make intentional choices.",
+  demo: "See how Bloom supports you in everyday moments!",
+};
+
+// The three wearable mockups from slide 19 of the Bloom deck (Figma Slides).
+export const wear = {
+  caption: "Wear or carry Bloom your way, keeping support within reach.",
+  items: [
+    { src: `${D}/wear/bag-charm.png`, w: 347, h: 464, alt: "Bloom as a round charm clipped to a brown leather handbag, its screen showing the blue Bloom character saying Hi, I'm Bloom." },
+    { src: `${D}/wear/necklace.png`, w: 348, h: 466, alt: "Bloom as a round pendant on a silver chain, worn over a grey V-neck top." },
+    { src: `${D}/wear/watch.png`, w: 350, h: 468, alt: "Bloom as a round watch face on a cream leather strap, the character waving hello." },
+  ],
 };
 
 export const research = {
@@ -88,7 +95,11 @@ const threePaths: Screen = {
   ],
 };
 
-// TODO(Harshita): the "before" screens are reconstructions from the iteration notes; swap in the real early screens.
+// Each iteration shows the before/after screen recordings from the "Key Iterations" slides of the Bloom deck.
+// Until a recording is in public/videos/case-studies/bloom/iterations/, `video` stays null and the code-drawn
+// CharmScreen stands in for it.
+type IterationVideo = { before: string; after: string } | null;
+export const V = "/videos/case-studies/bloom/iterations";
 export const iterations = [
   {
     id: "good-friction",
@@ -97,8 +108,9 @@ export const iterations = [
     quotes: ["“Sometimes I don't even know what I want to say. I just want to feel less lonely.”", "“Whenever I miss them, I usually put on a show or make plans with friends. It helps me get out of my own head.”"],
     before: { question: "What would you like to do?", buttons: [{ label: "Reach Out", icon: "send", kind: "primary" }, { label: "Wait a Little", kind: "secondary" }, { label: "Something Else", kind: "tertiary" }] } as Screen,
     after: threePaths,
-    problem: "Reaching out was the first and most prominent option, making it the easiest action to take.",
-    change: "I reversed the interaction hierarchy, making alternative activities easier to discover and reaching out a more deliberate choice without limiting user agency.",
+    video: { before: `${V}/good-friction-before.mp4`, after: `${V}/good-friction-after.mp4` } as IterationVideo,
+    problem: "Placing “Reach out” first made contacting their ex the easiest next step, before users had considered other ways to feel supported.",
+    change: "I brought alternative activities forward to give users more ways to respond to what they were feeling. Reaching out remained available, with a pause to consider the choice.",
   },
   {
     id: "check-in-fatigue",
@@ -107,6 +119,7 @@ export const iterations = [
     quotes: null,
     before: { question: "How are you feeling now? Where do you notice it?", buttons: [{ label: "Pick What Fits", kind: "primary" }, { label: "Skip", kind: "tertiary" }] } as Screen,
     after: { question: "Feeling a little lighter?", buttons: [{ label: "A Little", kind: "secondary" }, { label: "Not Really", kind: "secondary" }] } as Screen,
+    video: { before: `${V}/check-in-before.mp4`, after: `${V}/check-in-after.mp4` } as IterationVideo,
     problem: "Users were presented with the same emotional check-in after each interaction, making reflection feel repetitive.",
     change: "I introduced micro check-ins and gentle variability, reducing the effort required to reflect and varying prompts to accommodate different emotional states.",
   },
@@ -117,9 +130,10 @@ export const iterations = [
       text: "A study of 981 participants found that higher AI chatbot usage was associated with greater emotional dependence.",
       cite: { label: "(Fang et al., 2025)", href: "https://arxiv.org/abs/2503.17473" },
     },
-    quotes: null,
+    quotes: ["“What do I do when something happens that brings back bitter memories?”", "“It's showing my constant patterns, where I would use Bloom and what's helped me in those times.”"],
     before: { question: "I think you should talk to them. Want help with what to say?", buttons: [{ label: "Show Me", kind: "primary" }, { label: "Not Now", kind: "tertiary" }] } as Screen,
     after: { question: "Old photos came up 3 times, mostly late at night.", accent: "Notice a pattern?", buttons: [{ label: "Explore More", kind: "secondary" }, { label: "Leave It Here", kind: "secondary" }] } as Screen,
+    video: { before: `${V}/ai-before.mp4`, after: `${V}/ai-after.mp4` } as IterationVideo,
     problem: "Explored Bloom as an AI companion that provided personalized emotional support, reassurance, and advice.",
     change: "Designed Bloom to build self-awareness by helping users identify emotional triggers, recognize patterns, and understand what helps them feel better.",
   },
