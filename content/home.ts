@@ -18,7 +18,7 @@ export const filters: { label: string; slugs: string[]; wide?: string[] }[] = [
   { label: "All", slugs: ["doodlelearning", "mysteryscience", "targetgauge", "bloom", "soakmaster"], wide: ["targetgauge"] },
   { label: "Product Strategy", slugs: ["doodlelearning", "soakmaster", "targetgauge"], wide: ["targetgauge"] },
   { label: "Design Systems", slugs: ["mysteryscience", "soldesignsystem", "penny"], wide: ["penny"] },
-  { label: "Creative Technology", slugs: ["bloom", "upform", "ar-tryon", "ar-city"] },
+  { label: "Creative Technology", slugs: ["bloom", "upform", "ar-city", "ar-tryon"], wide: ["bloom", "upform"] },
 ];
 
 export type Project = {
@@ -68,6 +68,7 @@ export const projects: Project[] = [
     title: "Bloom: A physical-digital charm to help navigate heartbreaks",
     tags: ["Interaction Design", "Coded Prototype"],
     tagFont: "apfel",
+    video: { src: "/videos/case-studies/bloom/bloom-film-v2.mp4", poster: "/images/case-studies/bloom/film-poster.jpg", w: 1920, h: 1080, alt: "Bloom concept film" },
   },
   {
     slug: "soakmaster",
@@ -78,14 +79,15 @@ export const projects: Project[] = [
   },
 ];
 
-// Garden pieces that also show up under a filter. They link to their write-up when there is one, otherwise to the
-// Garden.
+// Garden pieces that also show up under a filter. They link to their write-up when there is one. `chipOnly` pieces
+// show just their tags as chips, with no title, and aren't links.
 export type GardenCard = {
   slug: string;
   href: string;
   title: string;
   tags: string[];
   video: { src: string; poster: string; w: number; h: number; alt: string };
+  chipOnly?: boolean;
 };
 
 export const gardenCards: GardenCard[] = [
@@ -99,22 +101,25 @@ export const gardenCards: GardenCard[] = [
   {
     slug: "upform",
     href: "/play",
+    chipOnly: true,
     title: "Upform: AR gym coach",
-    tags: ["AR", "Garden"],
+    tags: ["AR gym coach"],
     video: { src: "/videos/play/upform.mp4", poster: "/videos/play/upform.jpg", w: 960, h: 540, alt: "Upform AR coach tracking a lateral raise and showing the range of each rep" },
   },
   {
     slug: "ar-tryon",
     href: "/play",
+    chipOnly: true,
     title: "AR Fashion Try-on",
-    tags: ["AR", "Garden"],
+    tags: ["AR fashion try-on"],
     video: { src: "/videos/play/stylecast.mp4", poster: "/videos/play/stylecast.jpg", w: 540, h: 910, alt: "Screen recording of an AR fashion try-on" },
   },
   {
     slug: "ar-city",
     href: "/play",
+    chipOnly: true,
     title: "AR city exploration concept",
-    tags: ["AR", "UXA-Thon Winning Project"],
+    tags: ["AR city exploration", "UXA-Thon Winner"],
     video: { src: "/videos/play/route-ar.mp4", poster: "/videos/play/route-ar.jpg", w: 540, h: 960, alt: "A phone showing an AR walking-route suggestion" },
   },
 ];

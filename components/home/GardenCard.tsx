@@ -31,22 +31,34 @@ export default function GardenCard({ card, wide = false, disabled = false }: { c
           }
         />
       </div>
-      <p className="mt-4 font-body text-[18px] font-semibold leading-[1.3] md:mt-[24px] md:text-[20px] md:leading-[24px]">
-        {card.title}
-        {external && <span className="sr-only"> (opens in a new tab)</span>}
-      </p>
-      <p className="mt-3 font-body text-[15px] leading-[1.4] text-muted md:mt-[24px] md:text-[18px] md:leading-[21.6px]">
-        {card.tags.map((t, i) => (
-          <span key={t}>
-            {i > 0 && <strong className="whitespace-pre font-bold">{" • "}</strong>}
-            {t}
-          </span>
-        ))}
-      </p>
+      {card.chipOnly ? (
+        <ul className="mt-4 flex flex-wrap gap-2">
+          {card.tags.map((t) => (
+            <li key={t} className="rounded-[14px] border border-muted/60 px-4 py-[5px] font-body text-[14px] leading-[16.8px] tracking-[0.28px] text-muted">
+              {t}
+            </li>
+          ))}
+        </ul>
+      ) : (
+        <>
+          <p className="mt-4 font-body text-[18px] font-semibold leading-[1.3] md:mt-[24px] md:text-[20px] md:leading-[24px]">
+            {card.title}
+            {external && <span className="sr-only"> (opens in a new tab)</span>}
+          </p>
+          <p className="mt-3 font-body text-[15px] leading-[1.4] text-muted md:mt-[24px] md:text-[18px] md:leading-[21.6px]">
+            {card.tags.map((t, i) => (
+              <span key={t}>
+                {i > 0 && <strong className="whitespace-pre font-bold">{" • "}</strong>}
+                {t}
+              </span>
+            ))}
+          </p>
+        </>
+      )}
     </>
   );
-  // A disabled card (a "coming soon" case study) renders the same layout without the link.
-  if (disabled) return <div className={cls}>{inner}</div>;
+  // A disabled card (a "coming soon" case study) or a chip-only piece renders the same layout without the link.
+  if (disabled || card.chipOnly) return <div className={cls}>{inner}</div>;
   return (
     <Link href={card.href} target={external ? "_blank" : undefined} rel={external ? "noopener noreferrer" : undefined} className={cls}>
       {inner}
