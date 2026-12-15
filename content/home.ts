@@ -11,12 +11,14 @@ export const hero = {
   prev: "Prev Product Design @ Discovery Ed, HPE",
 };
 
-// Filter pills above the project grid, each with its project count (display only for now).
-export const filters = [
-  { label: "All", count: 6 },
-  { label: "Product Strategy", count: 3 },
-  { label: "Design Systems", count: 3 },
-  { label: "Creative Technology", count: 4 },
+// Filter pills above the project grid. Each lists the cards it shows, in order; the count on a pill is that list's
+// length. Slugs are homepage projects (below) or Garden pieces (`gardenCards`). Slugs in `wide` span the whole row
+// and play their film (projects with a `video`) or clip (Garden pieces).
+export const filters: { label: string; slugs: string[]; wide?: string[] }[] = [
+  { label: "All", slugs: ["doodlelearning", "mysteryscience", "targetgauge", "bloom", "soakmaster"], wide: ["targetgauge"] },
+  { label: "Product Strategy", slugs: ["doodlelearning", "targetgauge", "soakmaster"] },
+  { label: "Design Systems", slugs: ["mysteryscience", "soldesignsystem", "penny"], wide: ["penny"] },
+  { label: "Creative Technology", slugs: ["bloom", "upform", "ar-tryon", "ar-city"] },
 ];
 
 export type Project = {
@@ -25,6 +27,8 @@ export type Project = {
   title: string;
   tags: string[];
   tagFont: "apfel" | "raleway";
+  // The case study's film, played when the card is shown full width.
+  video?: { src: string; poster: string; w: number; h: number; alt: string };
 };
 
 export const projects: Project[] = [
@@ -42,6 +46,7 @@ export const projects: Project[] = [
     title: "Helping children build lasting learning habits with DoodleLearning’s Target Gauge",
     tags: ["Product Design", "Engagement", "EdTech"],
     tagFont: "apfel",
+    video: { src: "/videos/case-studies/targetgauge/target-gauge-promo.mp4", poster: "/images/case-studies/targetgauge/video-poster.jpg", w: 1920, h: 1080, alt: "Target Gauge redesign promo film" },
   },
   {
     slug: "mysteryscience",
@@ -70,6 +75,47 @@ export const projects: Project[] = [
     title: "SoakMaster - Boosting team productivity with a dashboard that reduced manual effort by 96%",
     tags: ["B2B Enterprise Dashboard", "Shipped"],
     tagFont: "raleway",
+  },
+];
+
+// Garden pieces that also show up under a filter. They link to their write-up when there is one, otherwise to the
+// Garden.
+export type GardenCard = {
+  slug: string;
+  href: string;
+  title: string;
+  tags: string[];
+  video: { src: string; poster: string; w: number; h: number; alt: string };
+};
+
+export const gardenCards: GardenCard[] = [
+  {
+    slug: "penny",
+    href: "https://medium.com/@harshitadandu07/designing-for-scale-building-for-trust-creating-a-design-system-for-nerdwallet-2aacd68a63ee?sharedUserId=harshitadandu07",
+    title: "Penny: A design system for NerdWallet",
+    tags: ["Design System", "NerdWallet"],
+    video: { src: "/videos/play/penny.mp4", poster: "/videos/play/penny.jpg", w: 1280, h: 720, alt: "Penny design system type scale and components for NerdWallet" },
+  },
+  {
+    slug: "upform",
+    href: "/play",
+    title: "Upform: AR gym coach",
+    tags: ["AR", "Garden"],
+    video: { src: "/videos/play/upform.mp4", poster: "/videos/play/upform.jpg", w: 960, h: 540, alt: "Upform AR coach tracking a lateral raise and showing the range of each rep" },
+  },
+  {
+    slug: "ar-tryon",
+    href: "/play",
+    title: "AR Fashion Try-on",
+    tags: ["AR", "Garden"],
+    video: { src: "/videos/play/stylecast.mp4", poster: "/videos/play/stylecast.jpg", w: 540, h: 910, alt: "Screen recording of an AR fashion try-on" },
+  },
+  {
+    slug: "ar-city",
+    href: "/play",
+    title: "AR city exploration concept",
+    tags: ["AR", "UXA-Thon Winning Project"],
+    video: { src: "/videos/play/route-ar.mp4", poster: "/videos/play/route-ar.jpg", w: 540, h: 960, alt: "A phone showing an AR walking-route suggestion" },
   },
 ];
 
