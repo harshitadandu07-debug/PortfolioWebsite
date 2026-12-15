@@ -7,10 +7,16 @@ export const hero = {
   email: "mailto:harshitadandu07@gmail.com",
   school: "MS HCI @ Pratt Institute",
   current: "Currently designing for",
-  prev: "Prev Product Design @ HPE, Homezen Inn.",
+  experience: "3 years of experience designing B2B & B2B2C products",
+  prev: "Prev Product Design @ Discovery Ed, HPE",
 };
 
-export const filters = ["Product Strategy", "AR/VR Design", "Design Systems"];
+export const filters = [
+  { label: "All", count: 6 },
+  { label: "Product Strategy", count: 3 },
+  { label: "Design Systems", count: 3 },
+  { label: "Creative Technology", count: 4 },
+];
 
 export type Project = {
   slug: string;

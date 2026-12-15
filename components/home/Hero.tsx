@@ -38,11 +38,11 @@ export default function Hero() {
         </div>
         <div className={infoRow}>
           <Image src="/icons/icon-pencil.svg" alt="" width={16} height={13} className="h-auto w-[14px] md:w-[calc(14_*_var(--u))]" />
-          <span>{hero.prev}</span>
+          <span>{hero.experience}</span>
         </div>
         <div className={infoRow}>
-          <Image src="/icons/icon-grad.svg" alt="" width={16} height={13} className="h-auto w-[16px] md:w-[calc(16_*_var(--u))]" />
-          <span>{hero.school}</span>
+          <Image src="/icons/icon-pencil.svg" alt="" width={16} height={13} className="h-auto w-[14px] md:w-[calc(14_*_var(--u))]" />
+          <span>{hero.prev}</span>
         </div>
       </div>
 
