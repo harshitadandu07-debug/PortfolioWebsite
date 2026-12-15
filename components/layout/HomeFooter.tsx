@@ -147,7 +147,7 @@ export default function HomeFooter({ children }: { children: ReactNode }) {
   const lift = usePageLift(!reduce, openPx, setIsOpen);
   const pageY = useTransform(lift, (v) => -v);
   const footer = (
-    <AnimatedFooter tone="light" maxHeight={Math.max(320, viewportH - FOOTER_PAD.bottom - FOOTER_PAD.top - 40)} onHeightChange={setSceneH} />
+    <AnimatedFooter tone="light" maxHeight={Math.max(320, viewportH - FOOTER_PAD.bottom - FOOTER_PAD.top - 40)} onHeightChange={setSceneH} visible={isOpen} />
   );
 
   // Reduced motion: the page never lifts, so the footer counts as open and stays reachable. (The markup is the same
