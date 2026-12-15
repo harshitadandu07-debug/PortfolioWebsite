@@ -5,7 +5,7 @@ import { useEffect, useRef } from "react";
 type Star = { x: number; y: number; r: number; base: number; amp: number; speed: number; phase: number };
 type Streak = { x: number; y: number; born: number; life: number; len: number };
 
-const DENSITY = 1 / 5000; // stars per px² of the footer: tiny, faint specks like dust
+const DENSITY = 1 / 5000; // stars per px² of the footer: small white specks like dust
 const CONSTELLATIONS = 0; // no joined-up constellations: just specks and shooting stars
 const STREAK_EVERY: [number, number] = [1.6, 4]; // seconds between shooting stars (random in this range)
 const MAX_STREAKS = 2; // at most this many shooting stars at once
@@ -19,7 +19,7 @@ function rng(seed: number) {
 }
 
 /**
- * A quiet night sky for the blue footer: tiny, faint white specks that twinkle slowly, and every few seconds a
+ * A quiet night sky for the blue footer: small white specks that twinkle slowly, and every few seconds a
  * thin shooting star streaking across. It fills its parent and ignores the pointer. `active` pauses it (one still
  * frame stays up); with reduced motion it is always still.
  */
@@ -62,8 +62,8 @@ export default function StarField({ active = true, className }: { active?: boole
         return {
           x: rand() * sky - (sky - w) / 2,
           y: rand() * h,
-          r: big ? 0.9 + rand() * 0.4 : 0.4 + rand() * 0.4,
-          base: big ? 0.45 : 0.15 + rand() * 0.25,
+          r: big ? 1.4 + rand() * 0.5 : 0.8 + rand() * 0.5,
+          base: big ? 0.8 : 0.4 + rand() * 0.3,
           amp: 0.1 + rand() * 0.25,
           speed: 0.4 + rand() * 1.1,
           phase: rand() * Math.PI * 2,
@@ -124,14 +124,14 @@ export default function StarField({ active = true, className }: { active?: boole
       streaks = streaks.filter((st) => sec - st.born < st.life);
       const dx = Math.cos(0.42);
       const dy = Math.sin(0.42);
-      ctx.lineWidth = 0.8;
+      ctx.lineWidth = 1.2;
       ctx.lineCap = "round";
       for (const st of streaks) {
         const p = (sec - st.born) / st.life;
         const head = { x: st.x + dx * p * 220, y: st.y + dy * p * 220 };
         const tail = { x: head.x - dx * st.len, y: head.y - dy * st.len };
         const g = ctx.createLinearGradient(tail.x, tail.y, head.x, head.y);
-        const a = Math.sin(p * Math.PI) * 0.35;
+        const a = Math.sin(p * Math.PI) * 0.5;
         g.addColorStop(0, "rgba(255,255,255,0)");
         g.addColorStop(1, `rgba(255,255,255,${a})`);
         ctx.strokeStyle = g;
