@@ -13,18 +13,6 @@ const people = heroTestimonialOrder
 const fade = (on: boolean) =>
   `transition-[opacity,transform] duration-300 ease-out ${on ? "translate-y-0 opacity-100" : "translate-y-[4px] opacity-0"}`;
 
-const k = (px: number) => `calc(${px} * var(--k))`;
-const avatar =
-  "relative block rounded-full border-[1.5px] border-white bg-white transition-[transform,opacity,box-shadow,filter] duration-300 ease-out";
-const face = "h-[calc(24_*_var(--k))] w-[calc(24_*_var(--k))] rounded-full object-cover";
-// Rest: all crisp. While one is hovered: it lifts (inline transform), the others blur.
-const state = (active: number | null, i: number) =>
-  active === null
-    ? "shadow-[0_2px_5px_rgba(0,0,0,0.15)]"
-    : active === i
-      ? "shadow-[0_4px_10px_rgba(0,0,0,0.22)]"
-      : "blur-[2px] opacity-70 shadow-none";
-
 /**
  * Hero info lines with the testimonial avatars under them. At rest: the info lines and a row of overlapping avatars.
  * Hovering (or focusing / tapping) an avatar lifts it, fades the others, shows that person's quote on top of the info
@@ -48,19 +36,17 @@ export default function HeroTestimonials({ children }: { children: ReactNode }) 
             key={t.name}
             id={`hero-quote-${i}`}
             role="tooltip"
-            className={`pointer-events-none absolute left-0 w-[min(100%,353px)] max-md:bottom-0 md:top-[calc(-7_*_var(--u))] text-[14px] leading-[24px] text-[color:var(--gray)] md:w-[calc(353_*_var(--u))] md:text-[calc(14_*_var(--u))] md:leading-[calc(24_*_var(--u))] ${fade(active === i)}`}
+            className={`pointer-events-none absolute bottom-0 left-0 w-[min(100%,353px)] text-[14px] leading-[24px] text-[color:var(--gray)] md:w-[calc(353_*_var(--u))] md:text-[calc(14_*_var(--u))] md:leading-[calc(24_*_var(--u))] ${fade(active === i)}`}
           >
             {t.quote.map((q, k) => (typeof q === "string" ? <span key={k}>{q}</span> : <strong key={k} className="font-bold">{q[0]}</strong>))}
           </blockquote>
         ))}
       </div>
 
-      {/* Avatar row, per the Figma hover frame (600:870): the hovered face lifts and tilts, the rest blur, and the
-          name + role sit just right of the hovered face, over the blurred ones. `--k` is one Figma pixel. */}
-      <div className="relative mt-4 [--k:1.1px] md:mt-[calc(16_*_var(--u))] md:[--k:var(--u)]">
-        <ul className="flex items-center" aria-label="Testimonials">
+      <div className="relative mt-4 flex items-center md:mt-[calc(16_*_var(--u))]">
+        <ul className="flex items-center pl-[2px]" aria-label="Testimonials">
           {people.map((t, i) => (
-            <li key={t.name} className="relative" style={{ zIndex: active === i ? 10 : people.length - i, marginLeft: i ? k(-8.6) : 0 }}>
+            <li key={t.name} className={i > 0 ? "-ml-[8px] md:-ml-[calc(8_*_var(--u))]" : ""} style={{ zIndex: active === i ? 10 : people.length - i }}>
               <button
                 type="button"
                 aria-label={`Testimonial from ${t.name}, ${t.role}`}
@@ -70,35 +56,47 @@ export default function HeroTestimonials({ children }: { children: ReactNode }) 
                 onFocus={() => setActive(i)}
                 onBlur={() => setActive(null)}
                 onClick={() => setActive(i)}
-                className={`${avatar} focus:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--color-brand,#0a6fd1)] ${state(active, i)}`}
-                style={active === i ? { transform: `translateY(${k(-6)}) rotate(-15deg) scale(1.15)` } : undefined}
+                className={`relative block rounded-full border-[1.5px] border-white transition-[transform,opacity,box-shadow,filter] duration-300 ease-out focus:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--color-brand,#0a6fd1)] ${
+                  active === i
+                    ? "-translate-y-[2px] scale-110 opacity-100 shadow-[0_4px_10px_rgba(0,0,0,0.22)]"
+                    : active === null
+                      ? "opacity-100 shadow-[0_2px_5px_rgba(0,0,0,0.15)]"
+                      : "opacity-35 shadow-none saturate-50"
+                }`}
               >
-                <Image src={t.avatar} alt="" width={80} height={80} className={face} />
+                <Image
+                  src={t.avatar}
+                  alt=""
+                  width={80}
+                  height={80}
+                  className="h-[26px] w-[26px] rounded-full object-cover md:h-[calc(26_*_var(--u))] md:w-[calc(26_*_var(--u))]"
+                />
               </button>
             </li>
           ))}
           {heroAvatarsWithoutQuote.map((src) => (
-            <li key={src} className="relative" style={{ zIndex: 0, marginLeft: k(-8.6) }} aria-hidden>
-              <span className={`${avatar} ${state(active, -1)}`}>
-                <Image src={src} alt="" width={80} height={80} className={face} />
+            <li key={src} className="-ml-[8px] md:-ml-[calc(8_*_var(--u))]" style={{ zIndex: 0 }} aria-hidden>
+              <span
+                className={`block rounded-full border-[1.5px] border-white transition-[transform,opacity] duration-300 ease-out hover:-translate-y-[2px] hover:scale-110 ${
+                  active === null ? "opacity-100 shadow-[0_2px_5px_rgba(0,0,0,0.15)]" : "opacity-35 saturate-50"
+                }`}
+              >
+                <Image src={src} alt="" width={80} height={80} className="h-[26px] w-[26px] rounded-full object-cover md:h-[calc(26_*_var(--u))] md:w-[calc(26_*_var(--u))]" />
               </span>
             </li>
           ))}
         </ul>
 
-        {people.map((t, i) => (
-          <div
-            key={t.name}
-            aria-hidden
-            className="pointer-events-none absolute top-1/2 z-20 -translate-y-1/2 whitespace-nowrap text-black"
-            style={{ left: k(i * 15.4 + 30) }}
-          >
-            <p className={fade(active === i)}>
-              <span className="block font-bold" style={{ fontSize: k(12), lineHeight: k(16) }}>{t.name}</span>
-              <span className="block" style={{ fontSize: k(10), lineHeight: k(14) }}>{t.role}</span>
-            </p>
-          </div>
-        ))}
+        <div className="relative ml-[10px] md:ml-[calc(10_*_var(--u))]" aria-hidden>
+          {people.map((t, i) => (
+            <div key={t.name} className="pointer-events-none absolute left-0 top-1/2 -translate-y-1/2 whitespace-nowrap text-black">
+              <p className={fade(active === i)}>
+                <span className="block text-[12px] font-bold leading-[16px] md:text-[calc(12_*_var(--u))] md:leading-[calc(16_*_var(--u))]">{t.name}</span>
+                <span className="block text-[10px] leading-[14px] md:text-[calc(10_*_var(--u))] md:leading-[calc(14_*_var(--u))]">{t.role}</span>
+              </p>
+            </div>
+          ))}
+        </div>
       </div>
     </div>
   );
