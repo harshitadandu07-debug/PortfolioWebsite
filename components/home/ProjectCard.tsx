@@ -4,11 +4,11 @@ import type { Project } from "@/content/home";
 import Fit from "@/components/ui/Fit";
 import Reveal from "./Reveal";
 
-function ArrowCircle() {
+function ArrowCircle({ color = "#fff" }: { color?: string }) {
   return (
     <svg className="absolute right-[34px] top-[44px]" width="30" height="30" viewBox="0 0 30 30" fill="none" aria-hidden="true">
-      <circle cx="15" cy="15" r="13.5" stroke="#fff" strokeWidth="2" />
-      <path d="M11 19L19 11M12.5 11H19v6.5" stroke="#fff" strokeWidth="2" strokeLinecap="square" />
+      <circle cx="15" cy="15" r="13.5" stroke={color} strokeWidth="2" />
+      <path d="M11 19L19 11M12.5 11H19v6.5" stroke={color} strokeWidth="2" strokeLinecap="square" />
     </svg>
   );
 }
@@ -166,16 +166,53 @@ function Art({ slug }: { slug: string }) {
   }
 }
 
-export default function ProjectCard({ project }: { project: Project }) {
+// A Garden piece: its video on a soft backdrop. Portrait phone recordings sit whole in the middle; landscape ones fill
+// the card.
+function MediaArt({ media }: { media: NonNullable<Project["media"]> }) {
   return (
-    <Link href={project.href} className="group mx-auto block w-full max-w-[456px]">
+    <>
+      <div className="absolute inset-0 bg-[linear-gradient(#f3f2ee_0%,#e6e2d6_100%)]" />
+      <video
+        src={media.src}
+        poster={media.poster}
+        aria-label={media.alt}
+        muted
+        loop
+        playsInline
+        autoPlay
+        preload="metadata"
+        className={
+          media.portrait
+            ? "absolute left-1/2 top-[40px] h-[calc(100%-80px)] w-auto -translate-x-1/2 rounded-[14px] shadow-[0_8px_40px_rgba(18,20,41,0.2)] transition-transform duration-500 group-hover:scale-[1.03]"
+            : "absolute inset-0 h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+        }
+      />
+    </>
+  );
+}
+
+export default function ProjectCard({ project }: { project: Project }) {
+  const external = project.href.startsWith("http");
+  return (
+    <Link
+      href={project.href}
+      {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+      className={`group mx-auto block w-full ${project.wide ? "" : "max-w-[456px]"}`}
+    >
       <div className="overflow-hidden rounded-[8px]">
-        <Fit w={456} h={433}>
-          <div className="relative h-[433px] w-[456px] overflow-hidden rounded-[8px]">
-            <Art slug={project.slug} />
-            <ArrowCircle />
+        {project.wide && project.media ? (
+          <div className="relative aspect-[16/9] w-full overflow-hidden rounded-[8px]">
+            <MediaArt media={project.media} />
+            <ArrowCircle color="#1d2a5b" />
           </div>
-        </Fit>
+        ) : (
+          <Fit w={456} h={433}>
+            <div className="relative h-[433px] w-[456px] overflow-hidden rounded-[8px]">
+              {project.media ? <MediaArt media={project.media} /> : <Art slug={project.slug} />}
+              <ArrowCircle color={project.media?.portrait ? "#1d2a5b" : "#fff"} />
+            </div>
+          </Fit>
+        )}
       </div>
       <p className="mt-4 font-body text-[18px] font-semibold leading-[1.3] md:mt-[24px] md:text-[20px] md:leading-[24px]">{project.title}</p>
       <p

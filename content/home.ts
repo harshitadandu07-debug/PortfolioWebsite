@@ -11,12 +11,13 @@ export const hero = {
   prev: "Prev Product Design @ Discovery Ed, HPE",
 };
 
+// The filter pills over the project grid. Each lists the cards it shows, in order; the pill's count is that list's length.
 export const filters = [
-  { label: "All", count: 6 },
-  { label: "Product Strategy", count: 3 },
-  { label: "Design Systems", count: 3 },
-  { label: "Creative Technology", count: 4 },
-];
+  { id: "all", label: "All", slugs: ["doodlelearning", "targetgauge", "mysteryscience", "soldesignsystem", "bloom", "soakmaster"] },
+  { id: "product-strategy", label: "Product Strategy", slugs: ["doodlelearning", "targetgauge", "soakmaster"] },
+  { id: "design-systems", label: "Design Systems", slugs: ["mysteryscience", "soldesignsystem", "penny"] },
+  { id: "creative-tech", label: "Creative Technology", slugs: ["bloom", "upform", "ar-fashion", "ar-city"] },
+] as const;
 
 export type Project = {
   slug: string;
@@ -24,6 +25,10 @@ export type Project = {
   title: string;
   tags: string[];
   tagFont: "apfel" | "raleway";
+  /** Garden pieces have no case study: the card shows this video instead of artwork. */
+  media?: { src: string; poster: string; alt: string; portrait?: boolean };
+  /** Spans both columns of the grid. */
+  wide?: boolean;
 };
 
 export const projects: Project[] = [
@@ -69,6 +74,43 @@ export const projects: Project[] = [
     title: "SoakMaster - Boosting team productivity with a dashboard that reduced manual effort by 96%",
     tags: ["B2B Enterprise Dashboard", "Shipped"],
     tagFont: "raleway",
+  },
+];
+
+// Pieces from the Garden that only show up under a filter.
+export const gardenProjects: Project[] = [
+  {
+    slug: "penny",
+    href: "https://medium.com/@harshitadandu07/designing-for-scale-building-for-trust-creating-a-design-system-for-nerdwallet-2aacd68a63ee?sharedUserId=harshitadandu07",
+    title: "Penny: a design system for NerdWallet",
+    tags: ["Design System", "NerdWallet"],
+    tagFont: "apfel",
+    media: { src: "/videos/play/penny.mp4", poster: "/videos/play/penny.jpg", alt: "Penny design system type scale and components for NerdWallet" },
+    wide: true,
+  },
+  {
+    slug: "upform",
+    href: "/play",
+    title: "Upform: AR gym coach",
+    tags: ["AR", "Fitness"],
+    tagFont: "apfel",
+    media: { src: "/videos/play/upform.mp4", poster: "/videos/play/upform.jpg", alt: "Upform AR coach tracking a lateral raise and showing the range of each rep" },
+  },
+  {
+    slug: "ar-fashion",
+    href: "/play",
+    title: "AR fashion try-on",
+    tags: ["AR", "Fashion"],
+    tagFont: "apfel",
+    media: { src: "/videos/play/stylecast.mp4", poster: "/videos/play/stylecast.jpg", alt: "Screen recording of an AR fashion try-on", portrait: true },
+  },
+  {
+    slug: "ar-city",
+    href: "/play",
+    title: "AR city exploration concept",
+    tags: ["AR", "UXA-Thon Winning Project"],
+    tagFont: "apfel",
+    media: { src: "/videos/play/route-ar.mp4", poster: "/videos/play/route-ar.jpg", alt: "A phone showing an AR walking-route suggestion", portrait: true },
   },
 ];
 
