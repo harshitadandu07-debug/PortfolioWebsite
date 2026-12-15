@@ -33,16 +33,16 @@ export default function Hero() {
 
       <div className="mt-9 flex flex-col gap-[10px] text-[14px] md:absolute md:left-[calc(324_*_var(--u))] md:top-[calc(600_*_var(--u))] md:mt-0 md:gap-[calc(13_*_var(--u))] md:text-[calc(16_*_var(--u))]">
         <div className={infoRow}>
-          <Image src="/icons/icon-grad.svg" alt="" width={16} height={13} className="h-auto w-[16px] md:w-[calc(16_*_var(--u))]" />
-          <span>{hero.school}</span>
-        </div>
-        <div className={infoRow}>
           <Image src="/icons/icon-laptop.svg" alt="" width={16} height={13} className="h-auto w-[16px] md:w-[calc(16_*_var(--u))]" />
           <span>{hero.experience}</span>
         </div>
         <div className={infoRow}>
           <Image src="/icons/icon-pencil.svg" alt="" width={16} height={13} className="h-auto w-[14px] md:w-[calc(14_*_var(--u))]" />
           <span>{hero.prev}</span>
+        </div>
+        <div className={infoRow}>
+          <Image src="/icons/icon-grad.svg" alt="" width={16} height={13} className="h-auto w-[16px] md:w-[calc(16_*_var(--u))]" />
+          <span>{hero.school}</span>
         </div>
       </div>
 
