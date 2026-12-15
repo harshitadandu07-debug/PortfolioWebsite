@@ -4,7 +4,8 @@ import Image from "next/image";
 import { useState } from "react";
 import { filters, gardenCards, projects } from "@/content/home";
 import GardenCard from "./GardenCard";
-import ProjectCard from "./ProjectCard";
+import ComingSoon from "./ComingSoon";
+import ProjectCard, { comingSoon } from "./ProjectCard";
 
 export default function Projects() {
   const [active, setActive] = useState(filters[0].label);
@@ -41,7 +42,16 @@ export default function Projects() {
         {slugs.map((slug) => {
           const p = projects.find((x) => x.slug === slug);
           const isWide = wide.includes(slug);
-          if (p && isWide && p.video) return <GardenCard key={slug} wide card={{ slug, href: p.href, title: p.title, tags: p.tags, video: p.video }} />;
+          if (p && isWide && p.video) {
+            const card = <GardenCard key={slug} wide disabled={comingSoon.includes(slug)} card={{ slug, href: p.href, title: p.title, tags: p.tags, video: p.video }} />;
+            return comingSoon.includes(slug) ? (
+              <ComingSoon key={slug} className="md:col-span-2">
+                {card}
+              </ComingSoon>
+            ) : (
+              card
+            );
+          }
           if (p) return <ProjectCard key={slug} project={p} />;
           const g = gardenCards.find((x) => x.slug === slug);
           return g ? <GardenCard key={slug} card={g} wide={isWide} /> : null;

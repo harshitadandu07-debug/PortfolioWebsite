@@ -3,17 +3,13 @@ import type { GardenCard as Card } from "@/content/home";
 
 // A Garden piece shown under a homepage filter: its looping clip on a soft panel, with the same title and tag lines
 // as a ProjectCard. Wide cards fill the clip edge to edge across the whole row (also used for a project's film).
-export default function GardenCard({ card, wide = false }: { card: Card; wide?: boolean }) {
+export default function GardenCard({ card, wide = false, disabled = false }: { card: Card; wide?: boolean; disabled?: boolean }) {
   const external = card.href.startsWith("http");
   const { video } = card;
   const portrait = video.h > video.w;
-  return (
-    <Link
-      href={card.href}
-      target={external ? "_blank" : undefined}
-      rel={external ? "noopener noreferrer" : undefined}
-      className={`group mx-auto block w-full ${wide ? "md:col-span-2 md:max-w-[960px]" : "max-w-[456px]"}`}
-    >
+  const cls = `group mx-auto block w-full ${wide ? "md:col-span-2 md:max-w-[960px]" : "max-w-[456px]"}`;
+  const inner = (
+    <>
       <div
         className={`relative flex w-full items-center justify-center overflow-hidden rounded-[8px] bg-[#efece3] ${wide ? "aspect-video" : "aspect-[456/433]"}`}
       >
@@ -47,6 +43,13 @@ export default function GardenCard({ card, wide = false }: { card: Card; wide?: 
           </span>
         ))}
       </p>
+    </>
+  );
+  // A disabled card (a "coming soon" case study) renders the same layout without the link.
+  if (disabled) return <div className={cls}>{inner}</div>;
+  return (
+    <Link href={card.href} target={external ? "_blank" : undefined} rel={external ? "noopener noreferrer" : undefined} className={cls}>
+      {inner}
     </Link>
   );
 }

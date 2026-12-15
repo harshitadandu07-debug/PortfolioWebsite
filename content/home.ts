@@ -16,7 +16,7 @@ export const hero = {
 // and play their film (projects with a `video`) or clip (Garden pieces).
 export const filters: { label: string; slugs: string[]; wide?: string[] }[] = [
   { label: "All", slugs: ["doodlelearning", "mysteryscience", "targetgauge", "bloom", "soakmaster"], wide: ["targetgauge"] },
-  { label: "Product Strategy", slugs: ["doodlelearning", "targetgauge", "soakmaster"] },
+  { label: "Product Strategy", slugs: ["doodlelearning", "soakmaster", "targetgauge"], wide: ["targetgauge"] },
   { label: "Design Systems", slugs: ["mysteryscience", "soldesignsystem", "penny"], wide: ["penny"] },
   { label: "Creative Technology", slugs: ["bloom", "upform", "ar-tryon", "ar-city"] },
 ];
