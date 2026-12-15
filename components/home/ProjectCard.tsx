@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import type { Project } from "@/content/home";
 import Fit from "@/components/ui/Fit";
+import ComingSoon from "./ComingSoon";
 import Reveal from "./Reveal";
 
 function ArrowCircle() {
@@ -135,26 +136,56 @@ function Art({ slug }: { slug: string }) {
           ))}
         </div>
       );
+    case "targetgauge":
+      // Placeholder card until its artwork exists: the case study's gradient, its name, and a still from its hero
+      // film that rises on hover like the other cards' screens.
+      return (
+        <>
+          <div className="absolute inset-0 bg-[linear-gradient(rgb(156,204,255)_0%,rgb(0,117,242)_100%)]" />
+          <p className="absolute inset-x-0 top-[36px] text-center font-display text-[30px] font-medium leading-none text-white">Target Gauge</p>
+          <Reveal className="absolute left-[28px] top-[150px] w-[400px]">
+            <div className="relative w-full" style={{ aspectRatio: "1600 / 900" }}>
+              <Piece src="/images/case-studies/targetgauge/video-poster.jpg" w={1600} h={900} rest={110} d={0} className="rounded-[10px] shadow-[0_8px_40px_rgba(18,20,41,0.25)]" />
+            </div>
+          </Reveal>
+        </>
+      );
+    case "mysteryscience":
+      // Harshita's placeholder cover: the "Mystery Ed, an accessible design system" title on sand, with the map of
+      // components resting low and springing up on hover.
+      return (
+        <>
+          <div className="absolute inset-0 bg-[#f5f4ef]" />
+          <Image src="/images/home/projects/mystery-cover.png" alt="Mystery Ed: an accessible design system" width={1410} height={610} sizes="456px" className="absolute left-0 top-[4px] w-[456px]" />
+          <Reveal className="absolute left-[78px] top-[196px] w-[300px]">
+            <div className="relative w-full" style={{ aspectRatio: "1004 / 860" }}>
+              <Piece src="/images/home/projects/mystery-components.png" w={1004} h={860} rest={90} d={0} />
+            </div>
+          </Reveal>
+        </>
+      );
     default:
       return null;
   }
 }
 
+// Cards whose case study isn't ready yet: not clickable, and a "Coming soon" tag follows the pointer over them
+// (touch screens, which can't hover, see the tag pinned in the corner instead).
+export const comingSoon = ["targetgauge", "mysteryscience"];
+
 export default function ProjectCard({ project }: { project: Project }) {
-  return (
-    <Link href={project.href} className="group mx-auto block w-full max-w-[456px]">
+  const body = (
+    <>
       <div className="overflow-hidden rounded-[8px]">
         <Fit w={456} h={433}>
           <div className="relative h-[433px] w-[456px] overflow-hidden rounded-[8px]">
             <Art slug={project.slug} />
-            <ArrowCircle />
+            {!comingSoon.includes(project.slug) && <ArrowCircle />}
           </div>
         </Fit>
       </div>
       <p className="mt-4 font-body text-[18px] font-semibold leading-[1.3] md:mt-[24px] md:text-[20px] md:leading-[24px]">{project.title}</p>
-      <p
-        className="mt-3 overflow-hidden font-body text-[15px] leading-[1.4] text-muted md:mt-[24px] md:whitespace-nowrap md:text-[18px] md:leading-[21.6px]"
-      >
+      <p className="mt-3 overflow-hidden font-body text-[15px] leading-[1.4] text-muted md:mt-[24px] md:whitespace-nowrap md:text-[18px] md:leading-[21.6px]">
         {project.tags.map((t, i) => (
           <span key={t}>
             {i > 0 && <strong className="whitespace-pre font-bold">{" • "}</strong>}
@@ -162,6 +193,14 @@ export default function ProjectCard({ project }: { project: Project }) {
           </span>
         ))}
       </p>
+    </>
+  );
+  if (comingSoon.includes(project.slug)) {
+    return <ComingSoon className="group mx-auto block w-full max-w-[456px]">{body}</ComingSoon>;
+  }
+  return (
+    <Link href={project.href} className="group mx-auto block w-full max-w-[456px]">
+      {body}
     </Link>
   );
 }

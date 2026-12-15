@@ -7,10 +7,19 @@ export const hero = {
   email: "mailto:harshitadandu07@gmail.com",
   school: "MS HCI @ Pratt Institute",
   current: "Currently designing for",
-  prev: "Prev Product Design @ HPE, Homezen Inn.",
+  experience: "3 years of experience designing B2B & B2B2C products",
+  prev: "Prev Product Design @ Discovery Ed, HPE",
 };
 
-export const filters = ["Product Strategy", "AR/VR Design", "Design Systems"];
+// Filter pills above the project grid. Each lists the cards it shows, in order; the count on a pill is that list's
+// length. Slugs are homepage projects (below) or Garden pieces (`gardenCards`). Slugs in `wide` span the whole row
+// and play their film (projects with a `video`) or clip (Garden pieces).
+export const filters: { label: string; slugs: string[]; wide?: string[] }[] = [
+  { label: "All", slugs: ["doodlelearning", "mysteryscience", "targetgauge", "bloom", "soakmaster"], wide: ["targetgauge"] },
+  { label: "Product Strategy", slugs: ["doodlelearning", "soakmaster", "targetgauge"], wide: ["targetgauge"] },
+  { label: "Design Systems", slugs: ["mysteryscience", "soldesignsystem", "penny"], wide: ["penny"] },
+  { label: "Creative Technology", slugs: ["bloom", "upform", "ar-city", "ar-tryon"], wide: ["bloom", "upform"] },
+];
 
 export type Project = {
   slug: string;
@@ -18,6 +27,8 @@ export type Project = {
   title: string;
   tags: string[];
   tagFont: "apfel" | "raleway";
+  // The case study's film, played when the card is shown full width.
+  video?: { src: string; poster: string; w: number; h: number; alt: string };
 };
 
 export const projects: Project[] = [
@@ -27,6 +38,21 @@ export const projects: Project[] = [
     href: "/doodlelearning",
     title: "Redesigning the signup journey to drive direct-to-consumer subscription growth",
     tags: ["Product Design", "Growth", "Shipped"],
+    tagFont: "apfel",
+  },
+  {
+    slug: "targetgauge",
+    href: "/targetgauge",
+    title: "Helping children build lasting learning habits with DoodleLearning’s Target Gauge",
+    tags: ["Product Design", "Engagement", "EdTech"],
+    tagFont: "apfel",
+    video: { src: "/videos/case-studies/targetgauge/target-gauge-promo.mp4", poster: "/images/case-studies/targetgauge/video-poster.jpg", w: 1920, h: 1080, alt: "Target Gauge redesign promo film" },
+  },
+  {
+    slug: "mysteryscience",
+    href: "/mysteryscience",
+    title: "Addressing accessibility barriers at scale with Mystery Science’s design system",
+    tags: ["Accessibility", "Design System", "WCAG 2.2"],
     tagFont: "apfel",
   },
   {
@@ -42,6 +68,7 @@ export const projects: Project[] = [
     title: "Bloom: A physical-digital charm to help navigate heartbreaks",
     tags: ["Interaction Design", "Coded Prototype"],
     tagFont: "apfel",
+    video: { src: "/videos/case-studies/bloom/bloom-film-v2.mp4", poster: "/images/case-studies/bloom/film-poster.jpg", w: 1920, h: 1080, alt: "Bloom concept film" },
   },
   {
     slug: "soakmaster",
@@ -49,6 +76,51 @@ export const projects: Project[] = [
     title: "SoakMaster - Boosting team productivity with a dashboard that reduced manual effort by 96%",
     tags: ["B2B Enterprise Dashboard", "Shipped"],
     tagFont: "raleway",
+  },
+];
+
+// Garden pieces that also show up under a filter. They link to their write-up when there is one. `chipOnly` pieces
+// show just their tags as chips, with no title, and aren't links.
+export type GardenCard = {
+  slug: string;
+  href: string;
+  title: string;
+  tags: string[];
+  video: { src: string; poster: string; w: number; h: number; alt: string };
+  chipOnly?: boolean;
+};
+
+export const gardenCards: GardenCard[] = [
+  {
+    slug: "penny",
+    href: "https://medium.com/@harshitadandu07/designing-for-scale-building-for-trust-creating-a-design-system-for-nerdwallet-2aacd68a63ee?sharedUserId=harshitadandu07",
+    title: "Penny: A design system for NerdWallet",
+    tags: ["Design System", "NerdWallet"],
+    video: { src: "/videos/play/penny.mp4", poster: "/videos/play/penny.jpg", w: 1280, h: 720, alt: "Penny design system type scale and components for NerdWallet" },
+  },
+  {
+    slug: "upform",
+    href: "/play",
+    chipOnly: true,
+    title: "Upform: AR gym coach",
+    tags: ["AR gym coach"],
+    video: { src: "/videos/play/upform.mp4", poster: "/videos/play/upform.jpg", w: 960, h: 540, alt: "Upform AR coach tracking a lateral raise and showing the range of each rep" },
+  },
+  {
+    slug: "ar-tryon",
+    href: "/play",
+    chipOnly: true,
+    title: "AR Fashion Try-on",
+    tags: ["AR fashion try-on"],
+    video: { src: "/videos/play/stylecast.mp4", poster: "/videos/play/stylecast.jpg", w: 540, h: 910, alt: "Screen recording of an AR fashion try-on" },
+  },
+  {
+    slug: "ar-city",
+    href: "/play",
+    chipOnly: true,
+    title: "AR city exploration concept",
+    tags: ["AR city exploration", "UXA-Thon Winner"],
+    video: { src: "/videos/play/route-ar.mp4", poster: "/videos/play/route-ar.jpg", w: 540, h: 960, alt: "A phone showing an AR walking-route suggestion" },
   },
 ];
 
