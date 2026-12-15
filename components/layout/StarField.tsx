@@ -5,7 +5,7 @@ import { useEffect, useRef } from "react";
 type Star = { x: number; y: number; r: number; base: number; amp: number; speed: number; phase: number };
 type Streak = { x: number; y: number; born: number; life: number; len: number };
 
-const DENSITY = 1 / 5000; // stars per px² of the footer: small white specks like dust
+const DENSITY = 0; // stars per px² of the footer (specks were removed: only the shooting stars remain)
 const CONSTELLATIONS = 0; // no joined-up constellations: just specks and shooting stars
 const STREAK_EVERY: [number, number] = [1.6, 4]; // seconds between shooting stars (random in this range)
 const MAX_STREAKS = 2; // at most this many shooting stars at once
@@ -19,8 +19,8 @@ function rng(seed: number) {
 }
 
 /**
- * A quiet night sky for the blue footer: small white specks that twinkle slowly, and every few seconds a
- * thin shooting star streaking across. It fills its parent and ignores the pointer. `active` pauses it (one still
+ * A quiet night sky for the blue footer: every few seconds a thin shooting star streaks across. (It can also draw
+ * twinkling specks; DENSITY sets how many.) It fills its parent and ignores the pointer. `active` pauses it (one still
  * frame stays up); with reduced motion it is always still.
  */
 export default function StarField({ active = true, className }: { active?: boolean; className?: string }) {

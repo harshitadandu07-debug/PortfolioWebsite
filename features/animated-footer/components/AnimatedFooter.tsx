@@ -92,11 +92,12 @@ export default function AnimatedFooter({ className, tone = "dark", maxHeight, on
           <div className={styles.abs} style={{ left: SCENE.card.left, top: SCENE.card.top, transform: `scale(${SCENE.card.scale})`, transformOrigin: "0 0" }}>
             <ContactNote width={SCENE.card.w / SCENE.card.scale} height={SCENE.card.h / SCENE.card.scale} />
           </div>
-          <div className={`${styles.abs} ${styles.noPointer}`} style={{ left: SCENE.pup.left, top: SCENE.pup.top }}>
-            <DogCharacter animation={pup} scale={SCENE.scale} onComplete={() => pup === "wake" && setPup("awake")} />
-          </div>
           <div className={`${styles.abs} ${styles.noPointer}`} style={{ left: SCENE.girl.left, top: SCENE.girl.top }}>
             <PortfolioCharacter animation="idle" scale={SCENE.scale} />
+          </div>
+          {/* The puppy sits against her beanbag, so it is drawn in front of it. */}
+          <div className={`${styles.abs} ${styles.noPointer}`} style={{ left: SCENE.pup.left, top: SCENE.pup.top }}>
+            <DogCharacter animation={pup} scale={SCENE.scale} onComplete={() => pup === "wake" && setPup("awake")} />
           </div>
         </div>
       </div>

@@ -62,7 +62,7 @@ export const ALL_SPRITE_SRCS: string[] = [
 // ---------------------------------------------------------------------------------------------------------
 
 const SCALE = 1.12; // design px per canvas unit, for both the girl and the puppy
-const GAP = 0; // design px between the puppy's canvas and hers
+const GAP = -62; // design px between the puppy's canvas and hers (negative: its canvas has room to the right of the sitting pup)
 const CARD_SCALE = 0.74; // the contact note is laid out at 600x400 and shown at this size
 const CARD = { w: 600 * CARD_SCALE, h: 400 * CARD_SCALE, scale: CARD_SCALE };
 
