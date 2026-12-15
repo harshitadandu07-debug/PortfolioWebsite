@@ -11,7 +11,11 @@ type Props = {
   onComplete?: () => void;
 };
 
-/** The girl on her beanbag, in line art. Every frame is aligned on the beanbag, and frames cross-fade into each other. */
+/**
+ * The girl on her beanbag, in line art. Every frame is aligned on the beanbag. Frames switch at once rather than
+ * cross-fading: each is a separate drawing with her head and hair in a slightly different place, so a cross-fade
+ * shows two faces at once and her face smudges into the hair halfway through.
+ */
 export default function PortfolioCharacter({ animation, scale, onComplete }: Props) {
   return (
     <SpriteAnimator
@@ -20,7 +24,6 @@ export default function PortfolioCharacter({ animation, scale, onComplete }: Pro
       width={GIRL_CANVAS.w * scale}
       height={GIRL_CANVAS.h * scale}
       onComplete={onComplete}
-      fadeMs={260}
     />
   );
 }

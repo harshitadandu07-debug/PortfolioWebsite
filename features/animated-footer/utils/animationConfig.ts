@@ -27,7 +27,7 @@ const seq = (loop: boolean, frames: [GirlFrame, number][]): SpriteSequence => ({
 /**
  * The girl, on her beanbag with a coffee and her laptop. While she waits (`idle`) she sips her coffee now and then.
  * When the dog arrives she looks up (`settle`, `take`), the letter reaches her and she smiles and sends a heart
- * (`receive`, `pet`), and then she goes back to her coffee. Frames cross-fade, so the hand-drawn lines gently "boil".
+ * (`receive`, `pet`), and then she goes back to her coffee.
  */
 export const GIRL_ANIMATIONS: Record<GirlAnimation, SpriteSequence> = {
   idle: seq(true, [
