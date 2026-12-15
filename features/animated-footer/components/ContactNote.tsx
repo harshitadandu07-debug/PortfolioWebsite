@@ -7,7 +7,7 @@ const RALEWAY = { fontFamily: "var(--font-raleway), Raleway, sans-serif" } as co
 /** The contact note beside the girl and the puppy: a few lines of white text on the blue, with my email. */
 export default function ContactNote({ width, height }: Props) {
   return (
-    <div style={{ ...RALEWAY, width, height, display: "flex", flexDirection: "column", justifyContent: "center", color: "#fff" }}>
+    <div style={{ ...RALEWAY, width, height, display: "flex", flexDirection: "column", justifyContent: "center", textAlign: "center", color: "#fff" }}>
       <p style={{ fontSize: 38, lineHeight: 1.15, fontWeight: 700, margin: 0 }}>
         You scrolled all the way
         <br />

@@ -16,7 +16,7 @@ const BASE = 27; // px of blue under the curved edge at the end of the page (the
 const SOFT = 200; // px the page can be pulled up before it commits, with resistance
 const COMMIT = 140; // how hard the pull has to be (before resistance) to stay open
 const CURVE_VW = 9; // height of the curve artwork (4096x368) as a share of the viewport width, rounded up
-const FOOTER_PAD = { bottom: 72, top: 78 }; // room under the scene for "Made with <3", and between the paper edge and the scene
+const FOOTER_PAD = { bottom: 72, top: 0 }; // room under the scene for "Made with <3", and between the paper edge and the scene
 const CONTACT_HASH = "#v2contact"; // the nav's "Contact" link: jumps to the end and opens the footer
 
 // Returns how far (px) the page is currently lifted by the pull. `openPx` is how far it lifts when opened.
