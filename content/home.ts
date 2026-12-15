@@ -4,7 +4,7 @@ export const hero = {
   talkLink: "Talk to me",
   talkRest: " about anything design, vibe-coding or my go-to coffee order <3",
   linkedin: "https://www.linkedin.com/in/harshita-dandu/",
-  email: "mailto:harshitadandu07@gmail.com",
+  email: "mailto:hdandu07@gmail.com",
   school: "MS HCI @ Pratt Institute",
   current: "Currently designing for",
   experience: "3 years of experience designing B2B & B2B2C products",

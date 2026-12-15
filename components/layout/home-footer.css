@@ -7,7 +7,7 @@
     display: none;
   }
   .hf-blue {
-    position: static !important;
+    position: relative !important;
     height: auto !important;
     overflow: visible !important;
     padding: 48px 0 24px;

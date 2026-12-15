@@ -13,6 +13,7 @@
   --font-display: var(--font-reckless);
   --font-body: var(--font-raleway);
   --font-script: var(--font-grape-nuts);
+  --font-hand: var(--font-mynerve);
 }
 
 html {
