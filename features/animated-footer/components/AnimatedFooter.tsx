@@ -4,13 +4,14 @@ import { useReducedMotion } from "motion/react";
 import { useEffect, useRef, useState } from "react";
 import "../styles/animated-footer.css";
 import styles from "../styles/classes";
-import { ALL_SPRITE_SRCS, SCENE, type PupAnimation } from "../utils/animationConfig";
+import { ALL_SPRITE_SRCS, LAYOUTS, STACK_BELOW, type PupAnimation } from "../utils/animationConfig";
 import DogCharacter from "./DogCharacter";
 import PortfolioCharacter from "./PortfolioCharacter";
+import StampCard from "./StampCard";
 
 export type AnimatedFooterProps = {
   className?: string;
-  /** Kept for callers; the scene has no text of its own any more. */
+  /** Kept for callers; the postcard carries its own colours. */
   tone?: "dark" | "light";
   /** Scale the scene down so it is never taller than this many px (e.g. to fit a short screen). */
   maxHeight?: number;
@@ -23,8 +24,8 @@ export type AnimatedFooterProps = {
 const WAKE_AFTER = 2.2; // seconds after the scene is opened before the puppy gets up
 
 /**
- * Me on my beanbag with a coffee, and my puppy beside me. The puppy is asleep when the footer opens and gets up a
- * couple of seconds later. The scene is drawn in a fixed design space and scaled to fit its container.
+ * A stamp postcard with my email, and beside it me on my beanbag with a coffee and my puppy. The puppy is asleep when
+ * the footer opens and gets up a couple of seconds later. The scene is drawn in a fixed design space and scaled to fit its container.
  */
 export default function AnimatedFooter({ className, tone = "dark", maxHeight, onHeightChange, visible = true }: AnimatedFooterProps) {
   const box = useRef<HTMLDivElement>(null);
@@ -60,6 +61,7 @@ export default function AnimatedFooter({ className, tone = "dark", maxHeight, on
   }, []);
 
   const ready = loaded && width > 0;
+  const SCENE = width > 0 && width < STACK_BELOW ? LAYOUTS.stacked : LAYOUTS.wide;
   const k = width > 0 ? Math.min(width / SCENE.w, maxHeight ? maxHeight / SCENE.h : Infinity, 1) : 1;
   const sceneHeight = SCENE.h * k;
 
@@ -84,9 +86,12 @@ export default function AnimatedFooter({ className, tone = "dark", maxHeight, on
   }, [ready, sceneHeight, onHeightChange]);
 
   return (
-    <section className={`${styles.root} ${className ?? ""}`} aria-label="Me on my beanbag with my puppy" data-tone={tone}>
+    <section className={`${styles.root} ${className ?? ""}`} aria-label="Contact" data-tone={tone}>
       <div ref={box} className={styles.sceneBox} style={{ height: ready ? sceneHeight : 0, maxWidth: SCENE.w, opacity: ready ? 1 : 0, transition: "opacity 0.5s ease" }}>
         <div className={styles.stage} style={{ width: SCENE.w, height: SCENE.h, transform: `scale(${k})`, left: Math.max(0, (width - SCENE.w * k) / 2) }}>
+          <div className={styles.abs} style={{ left: SCENE.card.left, top: SCENE.card.top }}>
+            <StampCard width={SCENE.card.w} height={SCENE.card.h} />
+          </div>
           <div className={`${styles.abs} ${styles.noPointer}`} style={{ left: SCENE.pup.left, top: SCENE.pup.top }}>
             <DogCharacter animation={pup} scale={SCENE.scale} onComplete={() => pup === "wake" && setPup("awake")} />
           </div>

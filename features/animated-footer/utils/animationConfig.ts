@@ -4,6 +4,7 @@ import { GIRL_CANVAS, PUP_CANVAS, type GirlFrame, type PupFrame } from "./sprite
 // Coordinates are in "design pixels"; the scene is scaled to fit its container (see AnimatedFooter).
 
 export const ASSET_BASE = "/animations/footer";
+export const CONTACT_EMAIL = "hdandu07@gmail.com";
 
 // ---------------------------------------------------------------------------------------------------------
 // Sprite sequences
@@ -61,19 +62,41 @@ export const ALL_SPRITE_SRCS: string[] = [
 // ---------------------------------------------------------------------------------------------------------
 
 const SCALE = 1.12; // design px per canvas unit, for both the girl and the puppy
-const GAP = 36; // design px between the puppy's canvas and hers
+const GAP = 0; // design px between the puppy's canvas and hers
+const CARD = { w: 600, h: 400 }; // the stamp postcard
 
-/** The scene: the puppy on the left, then a little space, then the girl on her beanbag. Both stand on one floor line. */
-export const SCENE = (() => {
+export type SceneLayout = {
+  name: "wide" | "stacked";
+  w: number;
+  h: number;
+  scale: number;
+  card: { left: number; top: number; w: number; h: number };
+  pup: { left: number; top: number };
+  girl: { left: number; top: number };
+};
+
+function build(name: SceneLayout["name"]): SceneLayout {
   const pupW = PUP_CANVAS.w * SCALE;
   const girlW = GIRL_CANVAS.w * SCALE;
   const girlH = GIRL_CANVAS.h * SCALE;
-  const floor = girlH; // her canvas bottom is the floor
-  return {
-    w: pupW + GAP + girlW,
-    h: girlH,
-    scale: SCALE,
-    pup: { left: 0, top: floor - 4 * SCALE - PUP_CANVAS.h * SCALE },
-    girl: { left: pupW + GAP, top: 0 },
-  };
-})();
+  const pairW = pupW + GAP + girlW;
+  // The pair stands on one floor line: her canvas bottom.
+  const pair = (left: number, top: number) => ({
+    pup: { left, top: top + girlH - 4 * SCALE - PUP_CANVAS.h * SCALE },
+    girl: { left: left + pupW + GAP, top },
+  });
+  if (name === "wide") {
+    // The postcard on the left, the puppy and the girl to its right, their feet level with the card's bottom.
+    const pairLeft = CARD.w + 70;
+    const h = Math.max(CARD.h + 20, girlH);
+    return { name, w: pairLeft + pairW, h, scale: SCALE, card: { left: 10, top: (h - CARD.h) / 2, ...CARD }, ...pair(pairLeft, h - girlH) };
+  }
+  // Narrow screens: the postcard on top, the pair centred below it.
+  const w = Math.max(CARD.w + 20, pairW);
+  const top = CARD.h + 40;
+  return { name, w, h: top + girlH, scale: SCALE, card: { left: (w - CARD.w) / 2, top: 6, ...CARD }, ...pair((w - pairW) / 2, top) };
+}
+
+export const LAYOUTS = { wide: build("wide"), stacked: build("stacked") } as const;
+/** Container width in px below which the stacked layout is used. */
+export const STACK_BELOW = 900;
