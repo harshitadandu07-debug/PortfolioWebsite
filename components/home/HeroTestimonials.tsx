@@ -46,7 +46,7 @@ export default function HeroTestimonials({ children }: { children: ReactNode }) 
       <div className="relative mt-4 flex items-center md:mt-[calc(16_*_var(--u))]">
         <ul className="flex items-center pl-[2px]" aria-label="Testimonials">
           {people.map((t, i) => (
-            <li key={t.name} className={i > 0 ? "-ml-[8px] md:-ml-[calc(8_*_var(--u))]" : ""} style={{ zIndex: active === i ? 10 : people.length - i }}>
+            <li key={t.name} className={i > 0 ? "-ml-[9px] md:-ml-[calc(9_*_var(--u))]" : ""} style={{ zIndex: active === i ? 10 : people.length - i }}>
               <button
                 type="button"
                 aria-label={`Testimonial from ${t.name}, ${t.role}`}
@@ -56,7 +56,7 @@ export default function HeroTestimonials({ children }: { children: ReactNode }) 
                 onFocus={() => setActive(i)}
                 onBlur={() => setActive(null)}
                 onClick={() => setActive(i)}
-                className={`relative block rounded-full border-[1.5px] border-white transition-[transform,opacity,box-shadow,filter] duration-300 ease-out focus:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--color-brand,#0a6fd1)] ${
+                className={`relative block rounded-full border border-white transition-[transform,opacity,box-shadow,filter] duration-300 ease-out focus:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--color-brand,#0a6fd1)] ${
                   active === i
                     ? "-translate-y-[2px] scale-110 opacity-100 shadow-[0_4px_10px_rgba(0,0,0,0.22)]"
                     : active === null
@@ -69,19 +69,19 @@ export default function HeroTestimonials({ children }: { children: ReactNode }) 
                   alt=""
                   width={80}
                   height={80}
-                  className="h-[26px] w-[26px] rounded-full object-cover md:h-[calc(26_*_var(--u))] md:w-[calc(26_*_var(--u))]"
+                  className="h-[22px] w-[22px] rounded-full object-cover md:h-[calc(22_*_var(--u))] md:w-[calc(22_*_var(--u))]"
                 />
               </button>
             </li>
           ))}
           {heroAvatarsWithoutQuote.map((src) => (
-            <li key={src} className="-ml-[8px] md:-ml-[calc(8_*_var(--u))]" style={{ zIndex: 0 }} aria-hidden>
+            <li key={src} className="-ml-[9px] md:-ml-[calc(9_*_var(--u))]" style={{ zIndex: 0 }} aria-hidden>
               <span
-                className={`block rounded-full border-[1.5px] border-white transition-[transform,opacity] duration-300 ease-out hover:-translate-y-[2px] hover:scale-110 ${
+                className={`block rounded-full border border-white transition-[transform,opacity] duration-300 ease-out hover:-translate-y-[2px] hover:scale-110 ${
                   active === null ? "opacity-100 shadow-[0_2px_5px_rgba(0,0,0,0.15)]" : "opacity-35 saturate-50"
                 }`}
               >
-                <Image src={src} alt="" width={80} height={80} className="h-[26px] w-[26px] rounded-full object-cover md:h-[calc(26_*_var(--u))] md:w-[calc(26_*_var(--u))]" />
+                <Image src={src} alt="" width={80} height={80} className="h-[22px] w-[22px] rounded-full object-cover md:h-[calc(22_*_var(--u))] md:w-[calc(22_*_var(--u))]" />
               </span>
             </li>
           ))}
