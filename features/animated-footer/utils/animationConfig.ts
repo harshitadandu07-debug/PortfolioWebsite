@@ -25,25 +25,23 @@ export type DogAnimation = DogWatch | "rouse" | "idle" | "look" | "crouch" | "ju
 const seq = (loop: boolean, frames: [GirlFrame, number][]): SpriteSequence => ({ loop, frames: frames.map(([f, ms]) => girl(f, ms)) });
 
 /**
- * The girl, on her beanbag with a coffee and her laptop. While she waits (`idle`) she sips her coffee now and then.
- * When the dog arrives she looks up (`settle`, `take`), the letter reaches her and she smiles and sends a heart
- * (`receive`, `pet`), and then she goes back to her coffee.
+ * The girl, on her beanbag with a coffee and her laptop. The five drawings play like a flip-book: clean cuts
+ * with long holds, in the order the moment happens. She looks up, lifts the mug, sips with her eyes closed while
+ * the steam rises, lowers it with a happy sigh, and every other round sends a little heart.
+ * When the dog arrives she looks up (`settle`, `take`), and the letter makes her smile and send a heart (`receive`).
  */
 export const GIRL_ANIMATIONS: Record<GirlAnimation, SpriteSequence> = {
   idle: seq(true, [
-    ["look", 3200], ["sip", 900], ["steam", 2200], ["sip", 700], ["look", 2600], ["smile", 1800], ["look", 2400],
-    ["sip", 800], ["steam", 1800], ["smile", 1400],
+    ["look", 2800], ["sip", 450], ["steam", 1900], ["sip", 350], ["smile", 1500],
+    ["look", 3000], ["heart", 1700], ["look", 2200], ["sip", 450], ["steam", 2100], ["smile", 1300],
   ]),
-  // She hears the dog coming and looks up.
   settle: seq(false, [["look", 500]]),
-  // The dog is at her feet; the letter comes up to her hands.
-  take: seq(false, [["look", 900], ["smile", 700]]),
-  // She has read it: a smile and a heart.
-  receive: seq(false, [["smile", 700], ["heart", 2000]]),
-  pet: seq(false, [["heart", 900]]),
-  workback: seq(false, [["smile", 700]]),
+  take: seq(false, [["look", 1600]]),
+  receive: seq(false, [["smile", 900], ["heart", 2000]]),
+  pet: seq(false, [["heart", 700]]),
+  workback: seq(false, [["look", 500]]),
   // A sip of coffee. The last frame stays up.
-  coffee: seq(false, [["sip", 600], ["steam", 1800], ["smile", 1400]]),
+  coffee: seq(false, [["sip", 450], ["steam", 1900], ["sip", 350], ["smile", 1400]]),
   resume: seq(false, [["look", 300]]),
 };
 
