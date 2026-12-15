@@ -178,8 +178,8 @@ export default function HomeFooter({ children }: { children: ReactNode }) {
         <div className="hf-scene absolute inset-x-0 px-4" style={{ bottom: FOOTER_PAD.bottom }} inert={!isOpen} aria-hidden={!isOpen}>
           {footer}
         </div>
-        <p className="hf-made absolute -bottom-[5px] left-[max(0px,calc((100%-1200px)/2))] font-script text-[40px] leading-[48px] text-white">Made with &lt;3</p>
-        <div className="hf-links absolute bottom-[14px] right-[max(16px,calc((100%-1200px)/2))] flex gap-5 text-[15px] font-semibold text-white">
+        <p className="hf-made absolute -bottom-[2px] right-[max(16px,calc((100%-1200px)/2))] font-hand text-[36px] leading-[48px] text-white">Made with &lt;3</p>
+        <div className="hf-links absolute bottom-[14px] left-[max(16px,calc((100%-1200px)/2))] flex gap-5 text-[15px] font-semibold text-white">
           <a href={hero.linkedin} className="underline-offset-4 hover:underline">
             LinkedIn
           </a>

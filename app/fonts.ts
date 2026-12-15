@@ -1,5 +1,5 @@
 import localFont from "next/font/local";
-import { Raleway, Grape_Nuts } from "next/font/google";
+import { Raleway, Grape_Nuts, Mynerve } from "next/font/google";
 
 export const reckless = localFont({
   variable: "--font-reckless",
@@ -12,6 +12,8 @@ export const reckless = localFont({
 export const raleway = Raleway({ variable: "--font-raleway", subsets: ["latin"] });
 export const grapeNuts = Grape_Nuts({ variable: "--font-grape-nuts", subsets: ["latin"], weight: "400" });
 
-export const fontVars = [reckless, raleway, grapeNuts]
+export const mynerve = Mynerve({ variable: "--font-mynerve", subsets: ["latin"], weight: "400" });
+
+export const fontVars = [reckless, raleway, grapeNuts, mynerve]
   .map((f) => f.variable)
   .join(" ");
