@@ -5,7 +5,6 @@ import { useEffect, useRef, useState, type ReactNode } from "react";
 import { motion, useMotionValue, useReducedMotion, useSpring, useTransform } from "motion/react";
 import { hero } from "@/content/home";
 import AnimatedFooter from "@/features/animated-footer/components/AnimatedFooter";
-import StarField from "./StarField";
 import "./home-footer.css";
 
 // The footer. Scrolling down ends the page on "Made with <3": the cream page with its curved,
@@ -172,8 +171,6 @@ export default function HomeFooter({ children }: { children: ReactNode }) {
       </motion.div>
 
       <div className="hf-blue fixed inset-x-0 bottom-0 z-0 overflow-hidden bg-brand" style={{ height: `calc(${BASE + openPx}px + ${CURVE_VW}vw)` }}>
-        {/* A quiet starry sky behind everything. It only twinkles while the footer is open. */}
-        <StarField active={isOpen} />
         {/* The animated footer. Hidden behind the page until it opens, so it must not be reachable by keyboard until then. */}
         <div className="hf-scene absolute inset-x-0 px-4" style={{ bottom: FOOTER_PAD.bottom }} inert={!isOpen} aria-hidden={!isOpen}>
           {footer}
