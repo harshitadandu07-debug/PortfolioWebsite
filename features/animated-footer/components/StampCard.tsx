@@ -2,6 +2,7 @@ import { CONTACT_EMAIL } from "../utils/animationConfig";
 
 type Props = { width: number; height: number };
 
+const RALEWAY = { fontFamily: "var(--font-raleway), Raleway, sans-serif" } as const;
 const BITE = 13; // radius of the stamp's perforation bites, design px
 const STEP = 40; // distance between bites along an edge
 
@@ -54,15 +55,15 @@ export default function StampCard({ width, height }: Props) {
         </g>
       </svg>
       <div style={{ position: "absolute", inset: inset + 28, display: "flex", flexDirection: "column", justifyContent: "center", color: "#111" }}>
-        <p className="font-display" style={{ fontSize: 40, lineHeight: 1.05, fontWeight: 500, margin: 0 }}>
+        <p style={{ ...RALEWAY, fontSize: 34, lineHeight: 1.15, fontWeight: 700, margin: 0 }}>
           You scrolled all the way
           <br />
           to the end.
         </p>
-        <p className="font-display" style={{ fontSize: 40, lineHeight: 1.05, fontWeight: 500, margin: "6px 0 0", fontStyle: "italic" }}>
+        <p style={{ ...RALEWAY, fontSize: 34, lineHeight: 1.15, fontWeight: 500, margin: "8px 0 0", fontStyle: "italic" }}>
           Clearly, we should cook something up!
         </p>
-        <p style={{ fontFamily: "var(--font-raleway), Raleway, sans-serif", fontSize: 21, fontWeight: 600, margin: "26px 0 0" }}>
+        <p style={{ ...RALEWAY, fontSize: 22, fontWeight: 600, margin: "26px 0 0" }}>
           Contact me at:{" "}
           <a href={`mailto:${CONTACT_EMAIL}`} style={{ color: "inherit", textDecoration: "underline", textUnderlineOffset: 4, pointerEvents: "auto" }}>
             {CONTACT_EMAIL}
