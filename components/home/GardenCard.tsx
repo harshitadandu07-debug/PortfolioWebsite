@@ -1,4 +1,5 @@
 import Link from "next/link";
+import AutoVideo from "./AutoVideo";
 import type { GardenCard as Card } from "@/content/home";
 
 // A Garden piece shown under a homepage filter: its looping clip on a soft panel, with the same title and tag lines
@@ -13,14 +14,9 @@ export default function GardenCard({ card, wide = false, disabled = false }: { c
       <div
         className={`relative flex w-full items-center justify-center overflow-hidden rounded-[8px] bg-[#efece3] ${wide ? "aspect-video" : "aspect-[456/433]"}`}
       >
-        <video
+        <AutoVideo
           src={video.src}
           poster={video.poster}
-          autoPlay
-          muted
-          loop
-          playsInline
-          preload="metadata"
           aria-label={video.alt}
           className={
             wide
