@@ -10,10 +10,11 @@ export default function Projects() {
           <Image src="/icons/icon-arrow-down.svg" alt="" width={23} height={30} />
           <h2 className="font-display text-[28px] font-medium leading-[1.2] md:text-[32px]">Selected Projects</h2>
         </div>
-        <ul className="flex flex-wrap gap-2 md:gap-[16px] lg:gap-[31px]">
+        <ul className="flex flex-wrap gap-2 md:gap-[12px] lg:gap-[16px]">
           {filters.map((f) => (
-            <li key={f} className="flex h-[28px] items-center px-4 md:w-[135px] md:px-0 justify-center rounded-[14px] border border-muted/60 font-body text-[14px] leading-[16.8px] tracking-[0.28px] text-muted">
-              {f}
+            <li key={f.label} className="flex h-[28px] items-center justify-center gap-[6px] rounded-[14px] border border-muted/60 px-4 font-body text-[14px] leading-[16.8px] tracking-[0.28px] text-muted">
+              {f.label}
+              <span className="text-[12px] tabular-nums opacity-70">{f.count}</span>
             </li>
           ))}
         </ul>
