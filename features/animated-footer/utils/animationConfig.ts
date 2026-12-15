@@ -25,36 +25,26 @@ export type DogAnimation = DogWatch | "rouse" | "idle" | "look" | "crouch" | "ju
 const seq = (loop: boolean, frames: [GirlFrame, number][]): SpriteSequence => ({ loop, frames: frames.map(([f, ms]) => girl(f, ms)) });
 
 /**
- * The girl. She works on her laptop (`idle`), then sets it aside when the dog arrives (`settle`), holds out a hand
- * (`take`), takes the letter from the dog's mouth, opens it and reads it (`receive`), pets the dog (`pet`), and finally sips a coffee
- * (`coffee`). `resume` is the way back to typing. Her frames are drawn one after the other; durations set the pace.
+ * The girl, on her beanbag with a coffee and her laptop. While she waits (`idle`) she sips her coffee now and then.
+ * When the dog arrives she looks up (`settle`, `take`), the letter reaches her and she smiles and sends a heart
+ * (`receive`, `pet`), and then she goes back to her coffee. Frames cross-fade, so the hand-drawn lines gently "boil".
  */
 export const GIRL_ANIMATIONS: Record<GirlAnimation, SpriteSequence> = {
   idle: seq(true, [
-    ["idle-0", 280], ["idle-1", 210], ["idle-2", 230], ["idle-3", 260], ["idle-2", 200], ["idle-1", 220],
-    ["idle-0", 300], ["idle-2", 210], ["idle-3", 240], ["idle-1", 210], ["idle-0", 260], ["idle-2", 230],
-    ["idle-3", 420], ["idle-2", 220], ["idle-1", 200], ["idle-0", 240],
+    ["look", 3200], ["sip", 900], ["steam", 2200], ["sip", 700], ["look", 2600], ["smile", 1800], ["look", 2400],
+    ["sip", 800], ["steam", 1800], ["smile", 1400],
   ]),
-  // The laptop is lifted, moved to her side, and her hands come to rest.
-  settle: seq(false, [["idle-3", 200], ["lift-0", 240], ["lift-1", 300], ["aside-0", 300], ["aside-1", 360]]),
-  // She looks down, reaches out to the dog's mouth and takes the letter; the last frame has the envelope in her hand.
-  take: seq(false, [["rest", 320], ["reach", 760], ["stow", 620]]),
-  // The letter is in her hands: she opens the envelope, takes the letter out and reads it.
-  receive: seq(false, [
-    ["letter-0", 560], ["letter-1", 520], ["letter-2", 520], ["read-0", 620], ["read-1", 720], ["read-2", 760], ["read-1", 620],
-  ]),
-  // The letter is put away and her free hand reaches down to pet the dog.
-  pet: seq(false, [["stow", 520], ["reach", 1100]]),
-  // The letter is read and the dog petted: the laptop comes back onto her knees and she carries on typing.
-  workback: seq(false, [["aside-1", 260], ["aside-0", 260], ["lift-1", 240], ["lift-0", 220], ["idle-3", 180]]),
-  // She picks up her coffee and takes a sip. The last frame stays up.
-  coffee: seq(false, [
-    ["setdown", 380], ["cup-0", 320], ["cup-1", 340], ["cup-2", 340], ["sip-0", 520], ["sip-1", 1500], ["sip-0", 420], ["cup-2", 900],
-  ]),
-  // Coffee down, laptop back on her knees.
-  resume: seq(false, [
-    ["cup-2", 200], ["cup-1", 220], ["cup-0", 220], ["setdown", 260], ["rest", 260], ["aside-1", 220], ["aside-0", 240], ["lift-1", 220], ["lift-0", 200], ["idle-3", 160],
-  ]),
+  // She hears the dog coming and looks up.
+  settle: seq(false, [["look", 500]]),
+  // The dog is at her feet; the letter comes up to her hands.
+  take: seq(false, [["look", 900], ["smile", 700]]),
+  // She has read it: a smile and a heart.
+  receive: seq(false, [["smile", 700], ["heart", 2000]]),
+  pet: seq(false, [["heart", 900]]),
+  workback: seq(false, [["smile", 700]]),
+  // A sip of coffee. The last frame stays up.
+  coffee: seq(false, [["sip", 600], ["steam", 1800], ["smile", 1400]]),
+  resume: seq(false, [["look", 300]]),
 };
 
 /** Which of the nine looking-around frames shows the eyes pointing along (dx, dy), as a fraction of the head size. */

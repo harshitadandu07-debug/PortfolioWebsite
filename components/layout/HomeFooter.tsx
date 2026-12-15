@@ -5,17 +5,17 @@ import { useEffect, useRef, useState, type ReactNode } from "react";
 import { motion, useMotionValue, useReducedMotion, useSpring, useTransform } from "motion/react";
 import { hero } from "@/content/home";
 import AnimatedFooter from "@/features/animated-footer/components/AnimatedFooter";
+import StarField from "./StarField";
 import "./home-footer.css";
 
-// Two-step footer. The first scroll just ends the page on "Made with <3": the cream page with its curved,
+// The footer. Scrolling down ends the page on "Made with <3": the cream page with its curved,
 // curled-corner edge over a short blue strip. The blue footer is fixed under the page.
-// A second, separate push at the very end (wheel or touch) stretches the page up against resistance; pull
+// Scrolling on at the very end (wheel or touch, no pause needed) stretches the page up against resistance; pull
 // far enough and it stays lifted, and the animated contact footer is there in the blue beneath it. Let go early
 // and it springs back; scrolling up closes it. It only ever stretches up.
 const BASE = 27; // px of blue under the curved edge at the end of the page (the original footer height)
 const SOFT = 200; // px the page can be pulled up before it commits, with resistance
-const COMMIT = 240; // how hard the pull has to be (before resistance) to stay open
-const GESTURE_GAP = 200; // ms without input that separates "the first scroll" from "scrolling again"
+const COMMIT = 140; // how hard the pull has to be (before resistance) to stay open
 const CURVE_VW = 9; // height of the curve artwork (4096x368) as a share of the viewport width, rounded up
 const FOOTER_PAD = { bottom: 72, top: 78 }; // room under the scene for "Made with <3", and between the paper edge and the scene
 const CONTACT_HASH = "#v2contact"; // the nav's "Contact" link: jumps to the end and opens the footer
@@ -36,8 +36,6 @@ function usePageLift(enabled: boolean, openPx: number, onOpenChange: (open: bool
   useEffect(() => {
     if (!enabled) return;
     let pull = 0; // how hard the user is pushing, before resistance
-    let armed = false; // true once a fresh gesture starts while already at the end
-    let lastInput = 0;
     let touchY: number | null = null;
     let release: number | undefined;
     const root = document.documentElement;
@@ -68,27 +66,17 @@ function usePageLift(enabled: boolean, openPx: number, onOpenChange: (open: bool
       window.clearTimeout(release);
       release = window.setTimeout(letGo, 140);
     };
-    // Whether this input starts a new gesture, i.e. the user paused since the last one.
-    const fresh = () => {
-      const now = performance.now();
-      const isNew = now - lastInput > GESTURE_GAP;
-      lastInput = now;
-      return isNew;
-    };
     // Scrolling a long message inside the form must not count as scrolling the page.
     const inScrollableText = (e: Event) => e.target instanceof HTMLTextAreaElement && e.target.scrollTop > 0;
     const onWheel = (e: WheelEvent) => {
-      const isNew = fresh();
       if (inScrollableText(e)) return;
       // The browser may already have scrolled the page up by the time this runs, so closing can't depend on atEnd().
       if (e.deltaY < 0 && isOpen.current) return close();
       if (!atEnd()) {
-        armed = false;
         return;
       }
       if (e.deltaY < 0) return push(e.deltaY);
-      if (isNew) armed = true; // arriving at the end in the middle of a scroll never arms it
-      if (armed) push(e.deltaY * 0.6);
+      push(e.deltaY * 0.8); // scrolling on past the end, in the same gesture or a new one, pulls the page up
     };
     // The nav's "Contact" link jumps to the end with this hash in the URL: that opens the footer straight away.
     const openFromHash = () => {
@@ -102,7 +90,6 @@ function usePageLift(enabled: boolean, openPx: number, onOpenChange: (open: bool
     };
     const onTouchStart = (e: TouchEvent) => {
       touchY = e.touches[0].clientY;
-      armed = atEnd(); // a finger that lands while already at the end is a new gesture
     };
     const onTouchMove = (e: TouchEvent) => {
       if (touchY === null) return;
@@ -111,11 +98,10 @@ function usePageLift(enabled: boolean, openPx: number, onOpenChange: (open: bool
       if (inScrollableText(e)) return;
       if (dy < 0 && isOpen.current) return close();
       if (dy < 0) return push(dy * 0.9);
-      if (armed && atEnd()) push(dy * 0.9);
+      if (atEnd()) push(dy * 0.9);
     };
     const onTouchEnd = () => {
       touchY = null;
-      armed = false;
       window.clearTimeout(release);
       letGo();
     };
@@ -177,15 +163,17 @@ export default function HomeFooter({ children }: { children: ReactNode }) {
         <div className="bg-cream pb-[36px]">{children}</div>
         {/* The page's curved edge. Its lower half is transparent, so the fixed blue shows through it. The shadow
             falls only below the paper (the clip drops anything above the edge); -1px hides a seam. */}
-        <div className="hf-curve -mt-px" style={{ filter: "drop-shadow(0 10px 12px rgba(0, 0, 0, 0.28))", clipPath: "inset(0 0 -80px 0)" }}>
+        <div className="hf-curve pointer-events-none -mt-px" style={{ filter: "drop-shadow(0 10px 12px rgba(0, 0, 0, 0.28))", clipPath: "inset(0 0 -80px 0)" }}>
           <Image src="/images/shared/footer-curve.png" alt="" width={4096} height={368} sizes="100vw" className="block h-auto w-full" />
         </div>
         {/* The blue strip the page ends on. */}
-        <div className="hf-curve" aria-hidden style={{ height: BASE }} />
+        <div className="hf-curve pointer-events-none" aria-hidden style={{ height: BASE }} />
         <div id="v2contact" aria-hidden className="h-px" />
       </motion.div>
 
       <div className="hf-blue fixed inset-x-0 bottom-0 z-0 overflow-hidden bg-brand" style={{ height: `calc(${BASE + openPx}px + ${CURVE_VW}vw)` }}>
+        {/* A quiet starry sky behind everything. It only twinkles while the footer is open. */}
+        <StarField active={isOpen} />
         {/* The animated footer. Hidden behind the page until it opens, so it must not be reachable by keyboard until then. */}
         <div className="hf-scene absolute inset-x-0 px-4" style={{ bottom: FOOTER_PAD.bottom }} inert={!isOpen} aria-hidden={!isOpen}>
           {footer}

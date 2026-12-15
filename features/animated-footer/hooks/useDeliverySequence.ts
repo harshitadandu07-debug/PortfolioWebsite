@@ -580,7 +580,7 @@ export function useDeliverySequence({ layout, submit, reducedMotion }: Options) 
         await wait(0.78, id);
         carrying.current = false;
         const from = { x: paper.cx.get(), y: paper.cy.get(), w: paper.w.get(), h: paper.h.get(), r: paper.rotate.get() };
-        const inHand = { x: L.girl.left + 44 * L.girl.scale, y: L.girl.top + 192 * L.girl.scale };
+        const inHand = { x: L.girl.left + 112 * L.girl.scale, y: L.girl.top + 124 * L.girl.scale }; // her hands round the mug
         await animate(0, 1, {
           duration: 0.3,
           ease: EASE_OUT,

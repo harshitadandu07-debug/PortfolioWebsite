@@ -59,5 +59,5 @@ export const about = {
   hello: "Say hello <3",
   helloSub: "Would love to talk projects, collaborations, or anything design!",
   linkedin: "https://www.linkedin.com/in/harshita-dandu/",
-  email: "mailto:harshitadandu07@gmail.com",
+  email: "mailto:hdandu07@gmail.com",
 };
