@@ -7,7 +7,6 @@ import "../styles/animated-footer.css";
 import styles from "../styles/classes";
 import { ALL_SPRITE_SRCS, LAYOUTS, MOBILE_BREAKPOINT } from "../utils/animationConfig";
 import { mockSubmitMessage, type SubmitMessage } from "../utils/mockSubmit";
-import { DOG_CANVAS } from "../utils/spriteManifest";
 import DogCharacter from "./DogCharacter";
 import PaperAirplane from "./PaperAirplane";
 import PortfolioCharacter from "./PortfolioCharacter";
@@ -34,8 +33,9 @@ const STATUS: Partial<Record<string, string>> = {
 };
 
 /**
- * A little story in place of a contact form: write on the postcard, press Send, and a puppy carries the message
- * to me on my beanbag. The whole scene is drawn in a fixed design space and scaled to fit its container.
+ * A little story in place of a contact form: write on the postcard, press Send, and the message folds into a paper
+ * airplane and glides over to me on my beanbag,
+ * while my puppy wakes up to watch. The whole scene is drawn in a fixed design space and scaled to fit its container.
  */
 export default function AnimatedFooter({ submitMessage = mockSubmitMessage, className, tone = "dark", maxHeight, onHeightChange }: AnimatedFooterProps) {
   const box = useRef<HTMLDivElement>(null);
@@ -73,26 +73,9 @@ export default function AnimatedFooter({ submitMessage = mockSubmitMessage, clas
   const fit = Math.min(width / layout.w, maxHeight ? maxHeight / layout.h : Infinity, layout.name === "mobile" ? 1.3 : 1);
   const k = width > 0 ? fit : 1;
   const seq = useDeliverySequence({ layout, submit: submitMessage, reducedMotion: reduced });
-  const { postcard: pc, girl, dog } = layout;
-  const dogTop = dog.feetY - DOG_CANVAS.baseline * dog.scale;
+  const { postcard: pc, girl, pup } = layout;
   const ready = loaded && width > 0;
   const sceneHeight = layout.h * k;
-  // The first time the section is opened, the dog wakes up.
-  const { greet } = seq;
-  useEffect(() => {
-    const el = box.current;
-    if (!ready || !el) return;
-    const io = new IntersectionObserver(
-      ([entry]) => {
-        if (!entry.isIntersecting) return;
-        io.disconnect();
-        greet();
-      },
-      { threshold: 0.3 },
-    );
-    io.observe(el);
-    return () => io.disconnect();
-  }, [ready, greet]);
   useEffect(() => {
     if (ready) onHeightChange?.(sceneHeight);
   }, [ready, sceneHeight, onHeightChange]);
@@ -134,25 +117,9 @@ export default function AnimatedFooter({ submitMessage = mockSubmitMessage, clas
             <PortfolioCharacter animation={seq.girlAnim} scale={girl.scale} onComplete={seq.onGirlComplete} />
           </div>
 
-          {seq.dog.mode !== "hidden" && (
-            <motion.div
-              ref={seq.dogEl}
-              className={`${styles.abs} ${styles.noPointer}`}
-              style={{
-                left: -DOG_CANVAS.centerX * dog.scale,
-                top: dogTop,
-                x: seq.dogX,
-                y: seq.dogY,
-                scaleY: seq.dogSquash,
-                rotate: seq.dogLean,
-                opacity: seq.dogOpacity,
-                transformOrigin: `${DOG_CANVAS.centerX * dog.scale}px ${(DOG_CANVAS.baseline / DOG_CANVAS.h) * 100}%`,
-                zIndex: 4,
-              }}
-            >
-              <DogCharacter animation={seq.dog.mode} scale={dog.scale} flipped={seq.dog.flipped} durationScale={seq.gait} onFrame={seq.onDogFrame} />
-            </motion.div>
-          )}
+          <div className={`${styles.abs} ${styles.noPointer}`} style={{ left: pup.left, top: pup.top, zIndex: 2 }}>
+            <DogCharacter animation={seq.pupAnim} scale={pup.scale} onComplete={seq.onPupComplete} />
+          </div>
 
           {seq.paperVisible && (
             <div className={styles.noPointer} style={{ position: "absolute", inset: 0, zIndex: 5 }}>
