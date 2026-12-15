@@ -3,6 +3,10 @@ import type { CSSProperties } from "react";
 import { hero } from "@/content/home";
 import Camera from "./Camera";
 import PaintBrushes from "./PaintBrushes";
+import HeroTestimonials from "./HeroTestimonials";
+
+const pressMe =
+  "pointer-events-none absolute whitespace-nowrap font-body text-[color:var(--gray)] opacity-0 transition-opacity duration-300 max-md:hidden";
 
 const infoRow = "flex items-center gap-[4px] font-body text-[color:var(--gray)] md:gap-[calc(4_*_var(--u))]";
 
@@ -31,19 +35,23 @@ export default function Hero() {
         </p>
       </div>
 
-      <div className="mt-9 flex flex-col gap-[10px] text-[14px] md:absolute md:left-[calc(324_*_var(--u))] md:top-[calc(600_*_var(--u))] md:mt-0 md:gap-[calc(13_*_var(--u))] md:text-[calc(16_*_var(--u))]">
-        <div className={infoRow}>
-          <Image src="/icons/icon-laptop.svg" alt="" width={16} height={13} className="h-auto w-[16px] md:w-[calc(16_*_var(--u))]" />
-          <span>{hero.experience}</span>
-        </div>
-        <div className={infoRow}>
-          <Image src="/icons/icon-pencil.svg" alt="" width={16} height={13} className="h-auto w-[14px] md:w-[calc(14_*_var(--u))]" />
-          <span>{hero.prev}</span>
-        </div>
-        <div className={infoRow}>
-          <Image src="/icons/icon-grad.svg" alt="" width={16} height={13} className="h-auto w-[16px] md:w-[calc(16_*_var(--u))]" />
-          <span>{hero.school}</span>
-        </div>
+      <div className="mt-9 md:absolute md:left-[calc(324_*_var(--u))] md:top-[calc(600_*_var(--u))] md:mt-0">
+        <HeroTestimonials>
+          <div className="flex flex-col gap-[10px] text-[14px] md:gap-[calc(13_*_var(--u))] md:text-[calc(16_*_var(--u))]">
+            <div className={infoRow}>
+              <Image src="/icons/icon-laptop.svg" alt="" width={16} height={13} className="h-auto w-[16px] md:w-[calc(16_*_var(--u))]" />
+              <span>{hero.experience}</span>
+            </div>
+            <div className={infoRow}>
+              <Image src="/icons/icon-pencil.svg" alt="" width={16} height={13} className="h-auto w-[14px] md:w-[calc(14_*_var(--u))]" />
+              <span>{hero.prev}</span>
+            </div>
+            <div className={infoRow}>
+              <Image src="/icons/icon-grad.svg" alt="" width={16} height={13} className="h-auto w-[16px] md:w-[calc(16_*_var(--u))]" />
+              <span>{hero.school}</span>
+            </div>
+          </div>
+        </HeroTestimonials>
       </div>
 
       {/* Desk objects: brushes, camera, mixtape */}
@@ -51,14 +59,27 @@ export default function Hero() {
         className="relative mx-auto mt-10 max-md:!h-[var(--desk-h)] [--u:calc(min(100vw_-_40px,360px)/360)] md:absolute md:left-[calc(880_*_var(--u))] md:top-[calc(500_*_var(--u))] md:mx-0 md:mt-0 md:[--u:calc(min(100vw,1440px)/1536)]"
         style={{ width: u(DESK.w), height: u(DESK.h), ["--desk-h" as string]: u(DESK.h + 230) }}
       >
-        <PaintBrushes className="absolute rotate-[14deg]" style={at(910, 557, { width: u(99), height: u(160) })} />
-        <Camera className="absolute z-10" style={at(1040, 513, { fontSize: u(194 / 165) })} />
+        {/* Hover: each object tilts a little; the pressable ones say so. */}
+        <PaintBrushes
+          className="peer/brush absolute rotate-[14deg] hover:rotate-[6deg] focus-visible:rotate-[6deg]"
+          style={at(910, 557, { width: u(99), height: u(160) })}
+        />
+        <span className={`${pressMe} peer-hover/brush:opacity-100 peer-focus-visible/brush:opacity-100`} style={at(905, 735, { fontSize: u(14) })}>
+          Press me!
+        </span>
+        <Camera
+          className="peer/camera absolute z-10 transition-transform duration-300 ease-out hover:-rotate-[5deg] focus-visible:-rotate-[5deg]"
+          style={at(1040, 513, { fontSize: u(194 / 165) })}
+        />
+        <span className={`${pressMe} z-20 peer-hover/camera:opacity-100 peer-focus-visible/camera:opacity-100`} style={at(1112, 486, { fontSize: u(14) })}>
+          Press me!
+        </span>
         <Image
           src="/images/home/hero/mixtape.png"
           alt=""
           width={432}
           height={324}
-          className="absolute rotate-[6.5deg] drop-shadow-[0_4px_4px_rgba(0,0,0,0.25)]"
+          className="absolute rotate-[6.5deg] drop-shadow-[0_4px_4px_rgba(0,0,0,0.25)] transition-transform duration-300 ease-out hover:rotate-[0.5deg]"
           style={at(1027, 662, { width: u(201) })}
           draggable={false}
         />

@@ -124,6 +124,10 @@ export const gardenCards: GardenCard[] = [
   },
 ];
 
+// Hero testimonials: each one with an `avatar` shows in the avatar row under the hero info lines; hovering an avatar
+// shows its quote on top of those lines. Order of the row = `heroTestimonialOrder`.
+export const heroTestimonialOrder = ["Anusree K Manoj", "Madhav Tankha"];
+
 export const testimonials = [
   {
     name: "A S Maadheswaran",
@@ -142,6 +146,7 @@ export const testimonials = [
   },
   {
     name: "Madhav Tankha",
+    avatar: "/images/home/testimonials/madhav.jpg",
     role: "Assistant Director of UX | MoMA",
     nameWeight: "semibold",
     size: 16,
@@ -153,6 +158,7 @@ export const testimonials = [
   },
   {
     name: "Anusree K Manoj",
+    avatar: "/images/home/testimonials/anusree.jpg",
     role: "Software Engineer | HPE",
     nameWeight: "bold",
     size: 18,
