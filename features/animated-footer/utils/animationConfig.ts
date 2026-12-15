@@ -63,7 +63,7 @@ export const ALL_SPRITE_SRCS: string[] = [
 
 const SCALE = 1.12; // design px per canvas unit, for both the girl and the puppy
 const GAP = 0; // design px between the puppy's canvas and hers
-const CARD_SCALE = 0.74; // the postcard is drawn at 600x400 and shown at this size
+const CARD_SCALE = 0.74; // the contact note is laid out at 600x400 and shown at this size
 const CARD = { w: 600 * CARD_SCALE, h: 400 * CARD_SCALE, scale: CARD_SCALE };
 
 export type SceneLayout = {
@@ -87,12 +87,12 @@ function build(name: SceneLayout["name"]): SceneLayout {
     girl: { left: left + pupW + GAP, top },
   });
   if (name === "wide") {
-    // The postcard on the left, the puppy and the girl to its right, their feet level with the card's bottom.
+    // The contact note on the left, the puppy and the girl to its right, their feet level with the card's bottom.
     const pairLeft = CARD.w + 80;
     const h = Math.max(CARD.h + 20, girlH);
     return { name, w: pairLeft + pairW, h, scale: SCALE, card: { left: 10, top: (h - CARD.h) / 2, ...CARD }, ...pair(pairLeft, h - girlH) };
   }
-  // Narrow screens: the postcard on top, the pair centred below it.
+  // Narrow screens: the contact note on top, the pair centred below it.
   const w = Math.max(CARD.w + 20, pairW);
   const top = CARD.h + 40;
   return { name, w, h: top + girlH, scale: SCALE, card: { left: (w - CARD.w) / 2, top: 6, ...CARD }, ...pair((w - pairW) / 2, top) };

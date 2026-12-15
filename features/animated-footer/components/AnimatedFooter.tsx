@@ -7,11 +7,11 @@ import styles from "../styles/classes";
 import { ALL_SPRITE_SRCS, LAYOUTS, STACK_BELOW, type PupAnimation } from "../utils/animationConfig";
 import DogCharacter from "./DogCharacter";
 import PortfolioCharacter from "./PortfolioCharacter";
-import StampCard from "./StampCard";
+import ContactNote from "./ContactNote";
 
 export type AnimatedFooterProps = {
   className?: string;
-  /** Kept for callers; the postcard carries its own colours. */
+  /** Kept for callers; the contact note is always white, for the blue footer. */
   tone?: "dark" | "light";
   /** Scale the scene down so it is never taller than this many px (e.g. to fit a short screen). */
   maxHeight?: number;
@@ -24,7 +24,7 @@ export type AnimatedFooterProps = {
 const WAKE_AFTER = 2.2; // seconds after the scene is opened before the puppy gets up
 
 /**
- * A stamp postcard with my email, and beside it me on my beanbag with a coffee and my puppy. The puppy is asleep when
+ * A short contact note with my email, and beside it me on my beanbag with a coffee and my puppy. The puppy is asleep when
  * the footer opens and gets up a couple of seconds later. The scene is drawn in a fixed design space and scaled to fit its container.
  */
 export default function AnimatedFooter({ className, tone = "dark", maxHeight, onHeightChange, visible = true }: AnimatedFooterProps) {
@@ -90,7 +90,7 @@ export default function AnimatedFooter({ className, tone = "dark", maxHeight, on
       <div ref={box} className={styles.sceneBox} style={{ height: ready ? sceneHeight : 0, maxWidth: SCENE.w, opacity: ready ? 1 : 0, transition: "opacity 0.5s ease" }}>
         <div className={styles.stage} style={{ width: SCENE.w, height: SCENE.h, transform: `scale(${k})`, left: Math.max(0, (width - SCENE.w * k) / 2) }}>
           <div className={styles.abs} style={{ left: SCENE.card.left, top: SCENE.card.top, transform: `scale(${SCENE.card.scale})`, transformOrigin: "0 0" }}>
-            <StampCard width={SCENE.card.w / SCENE.card.scale} height={SCENE.card.h / SCENE.card.scale} />
+            <ContactNote width={SCENE.card.w / SCENE.card.scale} height={SCENE.card.h / SCENE.card.scale} />
           </div>
           <div className={`${styles.abs} ${styles.noPointer}`} style={{ left: SCENE.pup.left, top: SCENE.pup.top }}>
             <DogCharacter animation={pup} scale={SCENE.scale} onComplete={() => pup === "wake" && setPup("awake")} />
