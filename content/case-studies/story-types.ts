@@ -14,13 +14,16 @@ export type StoryBlock =
   | { t: "video"; src?: string; w: number; h: number; caption?: string; wide?: boolean }
   | { t: "stats"; eyebrow?: string; items: { n: string; label: string }[] }
   | { t: "note"; body: string }
-  | { t: "gallery"; slides: Img[]; aspect?: number };
+  | { t: "gallery"; slides: Img[]; aspect?: number }
+  // Image slots still waiting for artwork: each one shows a labelled grey box at the given aspect ratio (w / h).
+  | { t: "slots"; items: { label: string; w: number; h: number }[]; caption?: string };
 
 export type StoryData = {
   slug: string;
   title: string;
   logo?: Img;
-  hero: { gradient: string; image?: string; phones?: Img[]; ui?: Img };
+  // `video` puts a film in the hero (framed on the gradient) in place of the phones or UI artwork.
+  hero: { gradient: string; image?: string; phones?: Img[]; ui?: Img; video?: { src: string; poster?: string; label: string } };
   description: string[];
   meta: { label: string; lines: string[] }[];
   jump: { label: string; target: string };

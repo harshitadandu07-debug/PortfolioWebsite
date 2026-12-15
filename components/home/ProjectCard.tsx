@@ -135,6 +135,32 @@ function Art({ slug }: { slug: string }) {
           ))}
         </div>
       );
+    case "targetgauge":
+    case "mysteryscience": {
+      // Placeholder cards until their artwork exists: the case study's gradient, its name, and a still from its hero
+      // film that rises on hover like the other cards' screens.
+      const tg = slug === "targetgauge";
+      return (
+        <>
+          <div className={`absolute inset-0 ${tg ? "bg-[linear-gradient(rgb(156,204,255)_0%,rgb(0,117,242)_100%)]" : "bg-[linear-gradient(#f3f2ee_0%,#e6e2d6_100%)]"}`} />
+          <p className={`absolute inset-x-0 top-[36px] text-center font-display text-[30px] font-medium leading-none ${tg ? "text-white" : "text-[#1d2a5b]"}`}>
+            {tg ? "Target Gauge" : "Mystery Science"}
+          </p>
+          <Reveal className="absolute left-[28px] top-[150px] w-[400px]">
+            <div className="relative w-full" style={{ aspectRatio: "1600 / 900" }}>
+              <Piece
+                src={`/images/case-studies/${slug}/video-poster.jpg`}
+                w={1600}
+                h={900}
+                rest={110}
+                d={0}
+                className="rounded-[10px] shadow-[0_8px_40px_rgba(18,20,41,0.25)]"
+              />
+            </div>
+          </Reveal>
+        </>
+      );
+    }
     default:
       return null;
   }

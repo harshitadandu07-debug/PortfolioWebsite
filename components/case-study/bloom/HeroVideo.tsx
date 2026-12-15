@@ -2,10 +2,10 @@
 
 import { useEffect, useRef, useState } from "react";
 
-// The Bloom concept film, shown under the TL;DR. It starts muted when at least half of it scrolls into view and
+// The Bloom concept film, shown under the TL;DR (also the hero film of the Story case studies). It starts muted when at least half of it scrolls into view and
 // pauses when it scrolls away. People who prefer reduced motion get no autoplay, and once someone pauses it by hand
 // it stays paused. Visible sound, pause/play (WCAG 2.2.2) and full-screen controls sit in the corner.
-export default function HeroVideo({ src, poster }: { src: string; poster: string }) {
+export default function HeroVideo({ src, poster, label = "Bloom concept film" }: { src: string; poster?: string; label?: string }) {
   const ref = useRef<HTMLVideoElement>(null);
   const userPaused = useRef(false);
   const [playing, setPlaying] = useState(false);
@@ -72,7 +72,7 @@ export default function HeroVideo({ src, poster }: { src: string; poster: string
         loop
         playsInline
         preload="metadata"
-        aria-label="Bloom concept film"
+        aria-label={label}
         onPlay={() => setPlaying(true)}
         onPause={() => setPlaying(false)}
         className="absolute inset-0 h-full w-full object-cover"

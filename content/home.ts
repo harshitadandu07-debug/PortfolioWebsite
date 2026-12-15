@@ -30,6 +30,20 @@ export const projects: Project[] = [
     tagFont: "apfel",
   },
   {
+    slug: "targetgauge",
+    href: "/targetgauge",
+    title: "Helping children build lasting learning habits with DoodleLearning’s Target Gauge",
+    tags: ["Product Design", "Engagement", "EdTech"],
+    tagFont: "apfel",
+  },
+  {
+    slug: "mysteryscience",
+    href: "/mysteryscience",
+    title: "Addressing accessibility barriers at scale with Mystery Science’s design system",
+    tags: ["Accessibility", "Design System", "WCAG 2.2"],
+    tagFont: "apfel",
+  },
+  {
     slug: "soldesignsystem",
     href: "/soldesignsystem",
     title: "Reducing Rework and Helping Teams Scale Faster by Building SoL’s First Design System",

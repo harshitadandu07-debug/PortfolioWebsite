@@ -3,6 +3,7 @@ import type { Img, StoryBlock, StoryData } from "@/content/case-studies/story-ty
 import ContactFooter from "@/components/layout/ContactFooter";
 import NextStory from "./NextStory";
 import RailSideNav from "./RailSideNav";
+import HeroVideo from "./bloom/HeroVideo";
 
 // Discovery Education / SoL look (blue accent, light eyebrows, grey cards), laid out as a fluid column so it works
 // from phones to desktop.
@@ -186,6 +187,28 @@ function Block({ b }: { b: StoryBlock }) {
       );
     case "note":
       return <Html html={b.body} className="mt-12 font-body text-[16px] leading-[1.5] text-black" />;
+    case "slots":
+      return (
+        <figure className="mt-8 md:mt-10">
+          <div className={`grid gap-4 ${b.items.length > 1 ? "md:grid-cols-2" : ""}`}>
+            {b.items.map((i) => (
+              <div
+                key={i.label}
+                role="img"
+                aria-label={`Image placeholder: ${i.label}`}
+                className="flex w-full items-center justify-center rounded-[8px] border border-dashed border-[#c9c9c9] bg-[#f4f4f4] px-6 text-center font-body text-[14px] leading-[1.4] text-[#8a8a8a]"
+                style={{ aspectRatio: `${i.w}/${i.h}` }}
+              >
+                <span>
+                  <span className="block text-[12px] uppercase tracking-[0.1em]">Image placeholder</span>
+                  <span className="mt-1 block">{i.label}</span>
+                </span>
+              </div>
+            ))}
+          </div>
+          {b.caption && <figcaption className="mt-3 text-center font-body text-[14px] text-[#898989]">{b.caption}</figcaption>}
+        </figure>
+      );
     case "gallery":
       return (
         <div className="-mx-5 mt-8 flex snap-x snap-mandatory gap-4 overflow-x-auto px-5 pb-2 md:mx-0 md:px-0">
@@ -206,6 +229,13 @@ export default function Story({ data }: { data: StoryData }) {
     <main className="bg-white">
       <RailSideNav sections={data.nav} />
 
+      {hero.video ? (
+        <section className="w-full px-5 pb-10 pt-[88px] md:px-6 md:pb-16 md:pt-[112px]" style={{ background: hero.gradient }}>
+          <div className="relative mx-auto aspect-video w-full max-w-[1008px] overflow-hidden rounded-[16px] bg-black shadow-[0_16px_48px_rgba(0,0,0,0.18)]">
+            <HeroVideo src={hero.video.src} poster={hero.video.poster} label={hero.video.label} />
+          </div>
+        </section>
+      ) : (
       <section className="relative h-[clamp(360px,46vw,640px)] w-full overflow-hidden" style={{ background: hero.gradient }}>
         {hero.image && <Image src={hero.image} alt="" fill sizes="100vw" priority className="object-cover opacity-60 mix-blend-soft-light" />}
         {hero.ui && (
@@ -221,6 +251,7 @@ export default function Story({ data }: { data: StoryData }) {
           </div>
         )}
       </section>
+      )}
 
       <div className="mx-auto w-full max-w-[1056px] px-5 md:px-6">
         <Anchored id="overview" className="grid gap-10 pt-10 md:grid-cols-[minmax(0,635px)_minmax(0,1fr)] md:gap-16 md:pt-12">
