@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import { useState, type ReactNode } from "react";
-import { heroTestimonialOrder, testimonials } from "@/content/home";
+import { heroAvatarsWithoutQuote, heroTestimonialOrder, testimonials } from "@/content/home";
 
 type Testimonial = (typeof testimonials)[number];
 
@@ -72,6 +72,17 @@ export default function HeroTestimonials({ children }: { children: ReactNode }) 
                   className="h-[26px] w-[26px] rounded-full object-cover md:h-[calc(26_*_var(--u))] md:w-[calc(26_*_var(--u))]"
                 />
               </button>
+            </li>
+          ))}
+          {heroAvatarsWithoutQuote.map((src) => (
+            <li key={src} className="-ml-[8px] md:-ml-[calc(8_*_var(--u))]" style={{ zIndex: 0 }} aria-hidden>
+              <span
+                className={`block rounded-full border-[1.5px] border-white transition-[transform,opacity] duration-300 ease-out hover:-translate-y-[2px] hover:scale-110 ${
+                  active === null ? "opacity-100 shadow-[0_2px_5px_rgba(0,0,0,0.15)]" : "opacity-35 saturate-50"
+                }`}
+              >
+                <Image src={src} alt="" width={80} height={80} className="h-[26px] w-[26px] rounded-full object-cover md:h-[calc(26_*_var(--u))] md:w-[calc(26_*_var(--u))]" />
+              </span>
             </li>
           ))}
         </ul>
