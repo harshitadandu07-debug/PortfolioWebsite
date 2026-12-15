@@ -18,8 +18,6 @@ type Props = {
   onFrame?: (index: number, frame: SpriteFrame) => void;
   /** Fires once when a non-looping sequence has shown its last frame for its full duration. The last frame stays up. */
   onComplete?: () => void;
-  /** Cross-fade between frames over this many ms instead of switching at once (0 = switch at once). */
-  fadeMs?: number;
   className?: string;
   style?: CSSProperties;
 };
@@ -28,7 +26,7 @@ type Props = {
  * Plays a list of pre-rendered frames. Every frame of the sequence is mounted and stacked, and only the current
  * one is visible, so switching frames never waits on the network or decoding and never moves anything.
  */
-export default function SpriteAnimator({ sequence, animationKey, width, height, playing = true, durationScale = 1, onFrame, onComplete, fadeMs = 0, className, style }: Props) {
+export default function SpriteAnimator({ sequence, animationKey, width, height, playing = true, durationScale = 1, onFrame, onComplete, className, style }: Props) {
   // The frame index is stored with the animation it belongs to, so switching animations starts from frame 0 without a reset effect.
   const [state, setState] = useState({ key: animationKey, index: 0 });
   const index = state.key === animationKey ? state.index : 0;
@@ -74,16 +72,6 @@ export default function SpriteAnimator({ sequence, animationKey, width, height, 
 
   const unique = useMemo(() => [...new Set(sequence.frames.map((f) => f.src))], [sequence]);
   const current = sequence.frames[Math.min(index, sequence.frames.length - 1)].src;
-  // For cross-fades: the frame shown before this one stays fully up underneath while the new one fades in on top,
-  // so a frame with opaque fills never lets the background show through halfway.
-  const [shown, setShown] = useState({ current, previous: current });
-  if (shown.current !== current) setShown({ current, previous: shown.current });
-  const fadeStyle = (src: string): CSSProperties =>
-    src === current
-      ? { opacity: 1, zIndex: 2, transition: `opacity ${fadeMs}ms ease-in-out` }
-      : src === shown.previous
-        ? { opacity: 1, zIndex: 1 }
-        : { opacity: 0, zIndex: 0, transition: `opacity 0s linear ${fadeMs}ms` };
   return (
     <div className={className} style={{ position: "relative", width, height, ...style }}>
       {unique.map((src) => (
@@ -96,9 +84,7 @@ export default function SpriteAnimator({ sequence, animationKey, width, height, 
           unoptimized
           loading="eager"
           draggable={false}
-          style={{ position: "absolute", inset: 0, width: "100%", height: "100%", userSelect: "none",
-            ...(fadeMs > 0 ? fadeStyle(src) : { visibility: src === current ? "visible" : "hidden" }),
-          }}
+          style={{ position: "absolute", inset: 0, width: "100%", height: "100%", visibility: src === current ? "visible" : "hidden", userSelect: "none" }}
         />
       ))}
     </div>
