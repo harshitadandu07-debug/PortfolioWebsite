@@ -49,12 +49,21 @@ export const PUP_ANIMATIONS: Record<PupAnimation, SpriteSequence> = {
   ]),
 };
 
+/**
+ * Now and then, once the puppy is up, she reaches down and pets it: one drawing of the two together replaces both
+ * sprites for a few seconds (a clean cut, like the other frames). `PET_IMAGE` is cropped to the drawing; it is placed
+ * so its feet sit on her floor line and its right edge on her beanbag's.
+ */
+export const PET_IMAGE = { src: `${ASSET_BASE}/pet.png`, w: 760, h: 636 };
+export const PET_TIMING = { firstAfter: 4000, hold: 3800, every: 15000 };
+
 /** Total playing time of a sequence in seconds. */
 export const sequenceSeconds = (s: SpriteSequence) => s.frames.reduce((t, f) => t + f.ms, 0) / 1000;
 
 /** Every image the scene uses, for preloading. */
 export const ALL_SPRITE_SRCS: string[] = [
   ...new Set([...Object.values(GIRL_ANIMATIONS), ...Object.values(PUP_ANIMATIONS)].flatMap((s) => s.frames.map((f) => f.src))),
+  PET_IMAGE.src,
 ];
 
 // ---------------------------------------------------------------------------------------------------------
@@ -74,6 +83,7 @@ export type SceneLayout = {
   card: { left: number; top: number; w: number; h: number; scale: number };
   pup: { left: number; top: number };
   girl: { left: number; top: number };
+  pet: { left: number; top: number; w: number; h: number };
 };
 
 function build(name: SceneLayout["name"]): SceneLayout {
@@ -82,9 +92,15 @@ function build(name: SceneLayout["name"]): SceneLayout {
   const girlH = GIRL_CANVAS.h * SCALE;
   const pairW = pupW + GAP + girlW;
   // The pair stands on one floor line: her canvas bottom.
+  // The petting drawing: as tall as her drawing (image rows 9-504, at 0.6 canvas units per image pixel), feet on her
+  // floor, right edge on her beanbag's (image column 425).
+  const px = 0.6 * SCALE;
+  const petH = (504 - 9) * px;
+  const petW = (petH * PET_IMAGE.w) / PET_IMAGE.h;
   const pair = (left: number, top: number) => ({
     pup: { left, top: top + girlH - 4 * SCALE - PUP_CANVAS.h * SCALE },
     girl: { left: left + pupW + GAP, top },
+    pet: { left: left + pupW + GAP + 425 * px - petW, top: top + 504 * px - petH, w: petW, h: petH },
   });
   if (name === "wide") {
     // The contact note on the left, the puppy and the girl to its right, their feet level with the card's bottom.

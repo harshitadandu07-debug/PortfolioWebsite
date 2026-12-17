@@ -4,7 +4,7 @@ import { useReducedMotion } from "motion/react";
 import { useEffect, useRef, useState } from "react";
 import "../styles/animated-footer.css";
 import styles from "../styles/classes";
-import { ALL_SPRITE_SRCS, LAYOUTS, STACK_BELOW, type PupAnimation } from "../utils/animationConfig";
+import { ALL_SPRITE_SRCS, LAYOUTS, PET_IMAGE, PET_TIMING, STACK_BELOW, type PupAnimation } from "../utils/animationConfig";
 import DogCharacter from "./DogCharacter";
 import PortfolioCharacter from "./PortfolioCharacter";
 import ContactNote from "./ContactNote";
@@ -81,6 +81,27 @@ export default function AnimatedFooter({ className, tone = "dark", maxHeight, on
     };
   }, [ready, visible, reduced]);
 
+  // Once the puppy is up, she pets it every so often (not with reduced motion: then the scene stays still).
+  const [petting, setPetting] = useState(false);
+  useEffect(() => {
+    if (pup !== "awake" || reduced || !visible) {
+      setPetting(false);
+      return;
+    }
+    const timers: number[] = [];
+    const cycle = (delay: number) => {
+      timers.push(
+        window.setTimeout(() => {
+          setPetting(true);
+          timers.push(window.setTimeout(() => setPetting(false), PET_TIMING.hold));
+          cycle(PET_TIMING.every);
+        }, delay),
+      );
+    };
+    cycle(PET_TIMING.firstAfter);
+    return () => timers.forEach((t) => window.clearTimeout(t));
+  }, [pup, reduced, visible]);
+
   useEffect(() => {
     if (ready) onHeightChange?.(sceneHeight);
   }, [ready, sceneHeight, onHeightChange]);
@@ -92,13 +113,21 @@ export default function AnimatedFooter({ className, tone = "dark", maxHeight, on
           <div className={styles.abs} style={{ left: SCENE.card.left, top: SCENE.card.top, transform: `scale(${SCENE.card.scale})`, transformOrigin: "0 0" }}>
             <ContactNote width={SCENE.card.w / SCENE.card.scale} height={SCENE.card.h / SCENE.card.scale} />
           </div>
-          <div className={`${styles.abs} ${styles.noPointer}`} style={{ left: SCENE.girl.left, top: SCENE.girl.top }}>
+          <div className={`${styles.abs} ${styles.noPointer}`} style={{ left: SCENE.girl.left, top: SCENE.girl.top, opacity: petting ? 0 : 1 }}>
             <PortfolioCharacter animation="idle" scale={SCENE.scale} />
           </div>
           {/* The puppy sits against her beanbag, so it is drawn in front of it. */}
-          <div className={`${styles.abs} ${styles.noPointer}`} style={{ left: SCENE.pup.left, top: SCENE.pup.top }}>
+          <div className={`${styles.abs} ${styles.noPointer}`} style={{ left: SCENE.pup.left, top: SCENE.pup.top, opacity: petting ? 0 : 1 }}>
             <DogCharacter animation={pup} scale={SCENE.scale} onComplete={() => pup === "wake" && setPup("awake")} />
           </div>
+          {/* eslint-disable-next-line @next/next/no-img-element -- preloaded sprite, swapped instantly like the others */}
+          <img
+            src={PET_IMAGE.src}
+            alt=""
+            draggable={false}
+            className={`${styles.abs} ${styles.noPointer}`}
+            style={{ left: SCENE.pet.left, top: SCENE.pet.top, width: SCENE.pet.w, height: SCENE.pet.h, opacity: petting ? 1 : 0 }}
+          />
         </div>
       </div>
     </section>
