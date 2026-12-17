@@ -82,12 +82,10 @@ export default function AnimatedFooter({ className, tone = "dark", maxHeight, on
   }, [ready, visible, reduced]);
 
   // Once the puppy is up, she pets it every so often (not with reduced motion: then the scene stays still).
-  const [petting, setPetting] = useState(false);
+  const [petOn, setPetting] = useState(false);
+  const petting = petOn && pup === "awake" && !reduced && visible;
   useEffect(() => {
-    if (pup !== "awake" || reduced || !visible) {
-      setPetting(false);
-      return;
-    }
+    if (pup !== "awake" || reduced || !visible) return;
     const timers: number[] = [];
     const cycle = (delay: number) => {
       timers.push(
@@ -99,7 +97,10 @@ export default function AnimatedFooter({ className, tone = "dark", maxHeight, on
       );
     };
     cycle(PET_TIMING.firstAfter);
-    return () => timers.forEach((t) => window.clearTimeout(t));
+    return () => {
+      timers.forEach((t) => window.clearTimeout(t));
+      setPetting(false);
+    };
   }, [pup, reduced, visible]);
 
   useEffect(() => {
