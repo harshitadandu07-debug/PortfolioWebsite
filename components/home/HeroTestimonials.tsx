@@ -46,7 +46,7 @@ export default function HeroTestimonials({ children }: { children: ReactNode }) 
       <div className="relative mt-4 flex items-center md:mt-[calc(16_*_var(--u))]">
         <ul className="flex items-center pl-[2px]" aria-label="Testimonials">
           {people.map((t, i) => (
-            <li key={t.name} className={i > 0 ? "-ml-[8px] md:-ml-[calc(8_*_var(--u))]" : ""} style={{ zIndex: active === i ? 10 : people.length - i }}>
+            <li key={t.name} className={i > 0 ? "-ml-[8px] md:-ml-[calc(8_*_var(--u))]" : ""} style={{ zIndex: active === i ? 10 : i + 1 }}>
               <button
                 type="button"
                 aria-label={`Testimonial from ${t.name}, ${t.role}`}
