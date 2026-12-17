@@ -137,7 +137,9 @@ export const testimonials = [
     nameWeight: "semibold",
     size: 16,
     quote: [
-      "Harshita brought enthusiasm, creativity and an open mindset to my class. She challenged herself to design for a holistic user experience, taking into account the physical context. Any team would be lucky to have her!",
+      "Harshita ",
+      ["brings enthusiasm, creativity and an open mindset to design.", true],
+      " She challenged herself to design for a holistic user experience, a small pixel watch interface, taking into account the physical context. Any team would be lucky to have her!",
     ],
   },
   {
