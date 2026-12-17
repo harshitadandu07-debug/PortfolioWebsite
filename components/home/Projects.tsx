@@ -14,7 +14,7 @@ export default function Projects() {
     <section id="work" className="mx-auto mt-[24px] w-full max-w-[1200px] px-5 md:mt-[46px] md:px-0">
       <div className="relative flex flex-col gap-5 md:flex-row md:items-center md:justify-between md:px-[48px] lg:px-[126px]">
         <div className="flex items-center gap-[12px]">
-          <Image src="/icons/icon-arrow-down.svg" alt="" width={23} height={30} />
+          <Image src="/icons/icon-arrow-down.svg" alt="" width={30} height={30} />
           <h2 className="font-display text-[28px] font-medium leading-[1.2] md:text-[32px]">Selected Projects</h2>
         </div>
         <ul className="flex flex-wrap gap-2 md:gap-[12px] lg:gap-[16px]" aria-label="Filter projects">

@@ -38,7 +38,18 @@ export default function HeroTestimonials({ children }: { children: ReactNode }) 
             role="tooltip"
             className={`pointer-events-none absolute bottom-0 left-0 w-[min(100%,353px)] text-[14px] leading-[24px] text-[color:var(--gray)] md:w-[calc(353_*_var(--u))] md:text-[calc(14_*_var(--u))] md:leading-[calc(24_*_var(--u))] ${fade(active === i)}`}
           >
-            {t.quote.map((q, k) => (typeof q === "string" ? <span key={k}>{q}</span> : <strong key={k} className="font-bold">{q[0]}</strong>))}
+            <Image
+              src="/icons/icon-quote.svg"
+              alt=""
+              width={24}
+              height={24}
+              className="mb-1 h-[22px] w-[22px] md:absolute md:-left-[calc(34_*_var(--u))] md:top-[calc(-2_*_var(--u))] md:mb-0 md:h-[calc(28_*_var(--u))] md:w-[calc(28_*_var(--u))]"
+            />
+            {t.quote.map((q, k) => {
+              // The quote icon stands in for the opening and closing quote marks some quotes carry in the copy.
+              const text = (typeof q === "string" ? q : q[0]).replace(/^“/, "").replace(/”$/, "");
+              return typeof q === "string" ? <span key={k}>{text}</span> : <strong key={k} className="font-bold">{text}</strong>;
+            })}
           </blockquote>
         ))}
       </div>
