@@ -125,13 +125,21 @@ export const gardenCards: GardenCard[] = [
 ];
 
 // Hero testimonials: each one with an `avatar` shows in the avatar row under the hero info lines; hovering an avatar
-// shows its quote on top of those lines. Order of the row = `heroTestimonialOrder`.
-export const heroTestimonialOrder = ["Anusree K Manoj", "Madhav Tankha"];
-// Photos from the Figma hero that don't have a name and quote yet: they sit at the end of the row without a quote.
-// Once a quote is added to `testimonials` (with `avatar`), move the person into `heroTestimonialOrder`.
-export const heroAvatarsWithoutQuote = ["/images/home/testimonials/person-4.jpg"];
+// shows its quote on top of those lines. Order of the row = `heroTestimonialOrder`, left to right; each face overlaps
+// the one before it (Lindsay on top of Madhav on top of Anusree).
+export const heroTestimonialOrder = ["Anusree K Manoj", "Madhav Tankha", "Lindsay Ferris"];
 
 export const testimonials = [
+  {
+    name: "Lindsay Ferris",
+    avatar: "/images/home/testimonials/lindsay.jpg",
+    role: "User Researcher | Match Group",
+    nameWeight: "semibold",
+    size: 16,
+    quote: [
+      "Harshita brought enthusiasm, creativity and an open mindset to my class. She challenged herself to design for a holistic user experience, taking into account the physical context. Any team would be lucky to have her!",
+    ],
+  },
   {
     name: "A S Maadheswaran",
     role: "Senior Manager | HPE",
