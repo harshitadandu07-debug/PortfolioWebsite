@@ -3,7 +3,7 @@ import { GIRL_CANVAS, PUP_CANVAS, type GirlFrame, type PupFrame } from "./sprite
 // Everything tunable about the footer scene lives here: sprite sequences and the layout.
 // Coordinates are in "design pixels"; the scene is scaled to fit its container (see AnimatedFooter).
 
-export const ASSET_BASE = "/animations/footer";
+export const ASSET_BASE = "/animations/footer-v2"; // renamed so browsers drop the old cached frames
 export const CONTACT_EMAIL = "hdandu07@gmail.com";
 
 // ---------------------------------------------------------------------------------------------------------
