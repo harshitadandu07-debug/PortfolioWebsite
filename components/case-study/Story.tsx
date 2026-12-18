@@ -8,16 +8,15 @@ import HeroVideo from "./bloom/HeroVideo";
 // Discovery Education / SoL look (blue accent, light eyebrows, grey cards), laid out as a fluid column so it works
 // from phones to desktop.
 const BLUE = "text-[#3a60fe]";
-const col = "max-w-[var(--text-max)]"; // text shares the left edge with media, capped for line length
-const eyebrow = `type-h3 text-[#6e6e6e] ${col}`;
-const heading = `type-h2 mt-3 text-black ${col}`;
-const body = `type-body-m text-[#3d3d3d] ${col} [&_b]:font-semibold [&_b]:text-black [&_strong]:font-semibold [&_strong]:text-black`;
+const eyebrow = "type-h3 text-[#6e6e6e]";
+const heading = "type-h2 mt-3 text-black";
+const body = "type-body-m text-[#3d3d3d] [&_b]:font-semibold [&_b]:text-black [&_strong]:font-semibold [&_strong]:text-black";
 
 const Html = ({ html, className = "", as: Tag = "p" }: { html: string; className?: string; as?: "p" | "span" | "li" }) => (
   <Tag className={className} dangerouslySetInnerHTML={{ __html: html }} />
 );
 
-function Pic({ i, className = "", sizes = "(min-width: 1264px) 1200px, 100vw" }: { i: Img; className?: string; sizes?: string }) {
+function Pic({ i, className = "", sizes = "(min-width: 1056px) 1008px, 100vw" }: { i: Img; className?: string; sizes?: string }) {
   return <Image src={i.src} alt={i.alt ?? ""} width={i.w} height={i.h} sizes={sizes} className={`h-auto w-full ${className}`} draggable={false} />;
 }
 
@@ -42,7 +41,7 @@ function Block({ b }: { b: StoryBlock }) {
   switch (b.t) {
     case "section":
       return (
-        <Anchored id={b.id} className={`section-gap ${b.center ? "text-center" : ""}`}>
+        <Anchored id={b.id} className={`mt-16 md:mt-20 ${b.center ? "text-center" : ""}`}>
           <p className={eyebrow}>{b.eyebrow}</p>
           {b.heading && <h2 className={`${heading} ${b.accent ? BLUE : ""}`}>{b.heading}</h2>}
           {b.body && (
@@ -66,10 +65,10 @@ function Block({ b }: { b: StoryBlock }) {
       );
     case "media":
       return (
-        <figure className="mt-6 md:mt-8">
+        <figure className="mt-8 md:mt-10">
           <div className={b.card ? "grid gap-4 md:grid-cols-2" : "flex flex-col gap-6 md:gap-10"}>
             {b.items.map((i) => (
-              <div key={i.src} className={`mx-auto w-full overflow-hidden rounded-[8px] ${b.card ? "bg-[#f8f8f8]" : ""}`} style={{ maxWidth: b.card ? undefined : b.max }}>
+              <div key={i.src} className={`mx-auto w-full overflow-hidden rounded-[8px] ${b.card ? "bg-[#f8f8f8]" : ""}`} style={{ maxWidth: b.card ? undefined : (b.max ?? 1008) }}>
                 <Pic i={i} />
               </div>
             ))}
@@ -86,7 +85,7 @@ function Block({ b }: { b: StoryBlock }) {
       );
     case "cluster":
       return (
-        <figure className="mt-6 md:mt-8">
+        <figure className="mt-8 md:mt-10">
           <div className={`flex justify-center ${b.card ? "rounded-[8px] bg-[#f8f8f8] px-4 py-10 md:py-16" : ""}`}>
             <div className="relative w-full" style={{ maxWidth: b.w, aspectRatio: `${b.w}/${b.h}` }}>
               {b.items.map((i) => (
@@ -101,7 +100,7 @@ function Block({ b }: { b: StoryBlock }) {
       );
     case "columns":
       return (
-        <div className="section-gap grid gap-12 md:grid-cols-2 md:gap-x-[var(--gutter)]">
+        <div className="mt-16 grid gap-12 md:mt-20 md:grid-cols-2 md:gap-12">
           {b.cols.map((c, ci) => (
             <Anchored key={ci} id={c.id}>
               {c.eyebrow && <p className={eyebrow}>{c.eyebrow}</p>}
@@ -121,7 +120,7 @@ function Block({ b }: { b: StoryBlock }) {
       );
     case "pair":
       return (
-        <div className="mt-12 grid gap-8 md:grid-cols-2 md:gap-x-[var(--gutter)]">
+        <div className="mt-12 grid gap-8 md:grid-cols-2 md:gap-12">
           <Anchored className="">
             <p className={eyebrow}>Post-Questionnaire Key Insights</p>
             <h3 className="type-body-l mt-3 font-semibold text-black">{b.left.heading}</h3>
@@ -148,9 +147,9 @@ function Block({ b }: { b: StoryBlock }) {
       );
     case "northstar":
       return (
-        <div className="section-gap text-center">
+        <div className="mt-16 text-center md:mt-24">
           <p className={eyebrow}>{b.eyebrow}</p>
-          <p className="type-h2 mx-auto mt-4 max-w-[706px] font-medium text-[#3d3d3d]">{b.text}</p>
+          <p className="mx-auto type-h2 mt-4 max-w-[706px] font-medium text-[#3d3d3d]">{b.text}</p>
         </div>
       );
     case "phones":
@@ -181,16 +180,16 @@ function Block({ b }: { b: StoryBlock }) {
           {b.items.map((s) => (
             <div key={s.n} className="flex flex-col items-center justify-center rounded-[8px] bg-[#f8f8f8] px-6 py-8 text-center">
               <p className="type-metric text-[#324cd5]">{s.n}</p>
-              <p className="type-body-m mt-2 font-medium text-[#393f5e]">{s.label}</p>
+              <p className="type-body-m mt-4 font-medium text-[#393f5e]">{s.label}</p>
             </div>
           ))}
         </div>
       );
     case "note":
-      return <Html html={b.body} className={`type-body-m mt-12 text-black ${col}`} />;
+      return <Html html={b.body} className="type-body-m mt-12 text-black" />;
     case "slots":
       return (
-        <figure className="mt-6 md:mt-8">
+        <figure className="mt-8 md:mt-10">
           <div className={`grid gap-4 ${b.items.length > 1 ? "md:grid-cols-2" : ""}`}>
             {b.items.map((i) => (
               <div
@@ -215,7 +214,7 @@ function Block({ b }: { b: StoryBlock }) {
         <div className="-mx-5 mt-8 flex snap-x snap-mandatory gap-4 overflow-x-auto px-5 pb-2 md:mx-0 md:px-0">
           {b.slides.map((s) => (
             <div key={s.src} className="relative w-[88%] shrink-0 snap-center overflow-hidden rounded-[8px] bg-[#f8f8f8] md:w-full" style={{ aspectRatio: b.aspect ?? 1008 / 520 }}>
-              <Image src={s.src} alt={s.alt ?? ""} fill sizes="(min-width: 1264px) 1200px, 88vw" className="object-cover" draggable={false} />
+              <Image src={s.src} alt={s.alt ?? ""} fill sizes="(min-width: 1056px) 1008px, 88vw" className="object-cover" draggable={false} />
             </div>
           ))}
         </div>
@@ -231,10 +230,10 @@ export default function Story({ data }: { data: StoryData }) {
       <RailSideNav sections={data.nav} />
 
       {hero.video ? (
-        <section className="w-full pb-10 pt-[88px] md:pb-16 md:pt-[112px]" style={{ background: hero.gradient }}>
-          <div className="page"><div className="relative mx-auto aspect-video w-full overflow-hidden rounded-[16px] bg-black shadow-[0_16px_48px_rgba(0,0,0,0.18)]">
+        <section className="w-full px-5 pb-10 pt-[88px] md:px-6 md:pb-16 md:pt-[112px]" style={{ background: hero.gradient }}>
+          <div className="relative mx-auto aspect-video w-full max-w-[1008px] overflow-hidden rounded-[16px] bg-black shadow-[0_16px_48px_rgba(0,0,0,0.18)]">
             <HeroVideo src={hero.video.src} poster={hero.video.poster} label={hero.video.label} />
-          </div></div>
+          </div>
         </section>
       ) : (
       <section className="relative h-[clamp(360px,46vw,640px)] w-full overflow-hidden" style={{ background: hero.gradient }}>
@@ -254,27 +253,27 @@ export default function Story({ data }: { data: StoryData }) {
       </section>
       )}
 
-      <div className="page">
-        <Anchored id="overview" className="page-grid gap-y-10 pt-12 md:pt-16">
-          <div className="col-span-full md:col-span-5 lg:col-span-8">
+      <div className="mx-auto w-full max-w-[1056px] px-5 md:px-6">
+        <Anchored id="overview" className="grid gap-10 pt-10 md:grid-cols-[minmax(0,635px)_minmax(0,1fr)] md:gap-16 md:pt-12">
+          <div>
             <div className="flex items-center gap-3">
               {data.logo && <Image src={data.logo.src} alt="" width={data.logo.w} height={data.logo.h} className="h-[34px] w-auto" />}
               <h1 className="type-h1 text-black">{data.title}</h1>
             </div>
-            <div className="mt-6 space-y-4">
+            <div className="mt-8 space-y-6 md:mt-12">
               {data.description.map((t) => (
-                <Html key={t} html={t} className="type-body-l text-[#3d3d3d] [&_b]:font-semibold [&_b]:text-black" />
+                <Html key={t} html={t} className={body} />
               ))}
             </div>
             <a href={`#cs-${data.jump.target}`} className="mt-8 inline-flex h-[28px] items-center rounded-[14px] bg-[#3a60fe] px-[17px] font-body text-[16px] font-medium text-white">
               {data.jump.label}
             </a>
           </div>
-          <div className="col-span-full space-y-6 md:col-span-3 lg:col-span-3 lg:col-start-10">
+          <div className="space-y-6 md:pt-2">
             {data.meta.map((m) => (
               <div key={m.label}>
-                <p className="type-h3 mb-2 text-[#6e6e6e]">{m.label}</p>
-                <div className="type-body-s text-black">
+                <p className="type-body-m font-bold text-black">{m.label}</p>
+                <div className="type-body-m mt-2 text-black">
                   {m.lines.map((l) => (
                     <p key={l}>{l}</p>
                   ))}

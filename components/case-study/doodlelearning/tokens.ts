@@ -1,6 +1,3 @@
-/** Text keeps to the centred 8-of-12 reading column (Figma grid); media can use the full 1200 grid. */
-const col = "max-w-[var(--text-max)]"; // text shares the left edge with media, capped for line length
-
 // One set of text, spacing and surface styles for the Discovery Education case study, so every section reads the
 // same way. Type sizes follow the Bloom case study's tokens (components/case-study/bloom/tokens.ts) so the two pages
 // match; spacing is an 8px scale. Sizes come from the site type scale in app/globals.css (Figma UI Kit › Typography).
@@ -9,15 +6,15 @@ export const type = {
   /** Page title (h1). */
   title: "type-h1 text-[#1e1e1e]",
   /** Small all-caps label above a section. */
-  eyebrow: `type-h3 text-[#6e6e6e] ${col}`,
+  eyebrow: `type-h3 text-[#6e6e6e]`,
   /** Section statement (h2). */
-  heading: `type-h2 text-[#1e1e1e] ${col}`,
+  heading: `type-h2 text-[#1e1e1e]`,
   /** Smaller headings inside a section (h3). */
-  subheading: `type-body-l font-semibold text-[#1e1e1e] ${col}`,
+  subheading: `type-body-l font-semibold text-[#1e1e1e]`,
   /** Running text; spans the full column like the headings. */
-  body: `type-body-m text-[#3d3d3d] [&_b]:font-semibold [&_b]:text-[#1e1e1e] ${col}`,
-  /** Lead paragraphs in the overview. Figma Body/l. */
-  lead: "type-body-l text-[#3d3d3d] [&_b]:font-semibold [&_b]:text-[#1e1e1e]",
+  body: `type-body-m text-[#3d3d3d] [&_b]:font-semibold [&_b]:text-[#1e1e1e]`,
+  /** Overview intro: a notch smaller than running text so it reads as a summary (Body/s, as before). */
+  lead: "type-body-s text-[#3d3d3d] [&_b]:font-semibold [&_b]:text-[#1e1e1e]",
   /** Text inside cards and notes. */
   small: "type-body-s",
   /** Under every image, video and diagram. */
@@ -30,17 +27,17 @@ export const type = {
 
 export const space = {
   /** Between top-level sections. */
-  section: "section-gap",
+  section: "mt-24 md:mt-32",
   /** Between blocks inside a section (a diagram, a demo, a result). */
-  block: "mt-12",
+  block: "mt-14 md:mt-20",
   /** Eyebrow to its heading. */
   eyebrow: "mt-3",
   /** Heading to text, or paragraph to paragraph. */
   text: "mt-4",
   /** Text to an image, demo or quote. */
-  media: "mt-6 md:mt-8",
+  media: "mt-8 md:mt-10",
   /** Image to its caption. */
-  caption: "mt-3",
+  caption: "mt-4",
 } as const;
 
 export const surface = {

@@ -184,8 +184,8 @@ export default function ProjectCard({ project }: { project: Project }) {
           </div>
         </Fit>
       </div>
-      <p className="type-body-l mt-4 font-semibold md:mt-6">{project.title}</p>
-      <p className="type-body-s mt-2 overflow-hidden text-muted md:whitespace-nowrap">
+      <p className="type-body-l mt-4 font-semibold md:mt-[24px]">{project.title}</p>
+      <p className="type-body-s mt-3 md:mt-[24px] overflow-hidden text-muted md:whitespace-nowrap">
         {project.tags.map((t, i) => (
           <span key={t}>
             {i > 0 && <strong className="whitespace-pre font-bold">{" • "}</strong>}

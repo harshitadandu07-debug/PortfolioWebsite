@@ -37,11 +37,11 @@ export default function GardenCard({ card, wide = false, disabled = false }: { c
         </ul>
       ) : (
         <>
-          <p className="type-body-l mt-4 font-semibold md:mt-6">
+          <p className="type-body-l mt-4 font-semibold md:mt-[24px]">
             {card.title}
             {external && <span className="sr-only"> (opens in a new tab)</span>}
           </p>
-          <p className="type-body-s mt-2 text-muted">
+          <p className="type-body-s mt-3 md:mt-[24px] text-muted">
             {card.tags.map((t, i) => (
               <span key={t}>
                 {i > 0 && <strong className="whitespace-pre font-bold">{" • "}</strong>}

@@ -155,7 +155,7 @@ function FunnelCharts() {
   const { card } = FUNNEL;
   return (
     <>
-      <div className={`${space.media} relative hidden w-full md:block`}>
+      <div className={`${space.media} relative left-1/2 hidden w-[min(1240px,calc(100vw-48px))] -translate-x-1/2 md:block`}>
         <Fit w={FUNNEL.w} h={FUNNEL.h}>
           <div className="relative" style={{ width: FUNNEL.w, height: FUNNEL.h }}>
             <div className={frame} style={{ left: 500, top: 0, width: card.w, height: card.h }}>
@@ -233,10 +233,10 @@ export default function DiscoveryEducation() {
         </Fit>
       </section>
 
-      <div className="page">
+      <div className="mx-auto w-full max-w-[1048px] px-5">
         {/* Overview */}
-        <Section id="overview" className="page-grid gap-y-10 pt-12 md:pt-16">
-          <div className="col-span-full md:col-span-5 lg:col-span-8">
+        <Section id="overview" className="grid gap-10 pt-12 md:grid-cols-[minmax(0,635px)_minmax(0,250px)] md:justify-between md:gap-16 md:pt-16">
+          <div>
             <h1 className={type.title}>Discovery Education</h1>
             <p className={`${type.lead} mt-5`}>
               <b>DoodleLearning</b> is a personalized Math and English learning platform for children aged 4–14. With 127K+ monthly visitors to its family-facing website, the business wanted to <b>drive direct-to-consumer subscription growth</b>
@@ -244,11 +244,11 @@ export default function DiscoveryEducation() {
             <p className={`${type.lead} mt-4`}>
               I drove the redesign of the parent signup experience, from identifying opportunities through <b>behavioral data and user research to designing, validating and iterating</b> on solutions. I <b>collaborated</b> with product, engineering, UX research, marketing and legal to prioritize and <b>deliver a 4-phased experimentation plan.</b>
             </p>
-            <a href="#cs-solution-ideation" className="mt-8 inline-flex h-10 items-center rounded-full bg-[#3a60fe] px-5 font-body text-[16px] font-semibold text-white transition-colors hover:bg-[#2d4fe0]">
+            <a href="#cs-solution-ideation" className="mt-8 inline-flex h-10 items-center rounded-full bg-[#3a60fe] px-5 font-body text-[15px] font-semibold text-white transition-colors hover:bg-[#2d4fe0]">
               Jump to solution
             </a>
           </div>
-          <dl className="type-body-s col-span-full space-y-6 text-[#3d3d3d] md:col-span-3 lg:col-span-3 lg:col-start-10">
+          <dl className="type-body-s space-y-6 text-[#3d3d3d]">
             {[
               ["Status", ["Shipped"]],
               ["Role", ["Product Design Intern, Growth"]],
@@ -326,7 +326,7 @@ export default function DiscoveryEducation() {
               alt="A video call from one of the parent research sessions"
               width={1000}
               height={457}
-              sizes="(min-width: 1264px) 1200px, 100vw"
+              sizes="(min-width: 1024px) 1008px, 100vw"
               className="h-auto w-full rounded-[16px]"
             />
           </Media>

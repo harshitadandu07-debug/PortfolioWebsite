@@ -11,11 +11,11 @@ export default function NextStory({ current, fallback = "soakmaster" }: { curren
   const pool = ready.filter((p) => !comingSoon.includes(p.slug));
   const next = i >= 0 ? ready.slice(i + 1).concat(ready.slice(0, i)).find((p) => !comingSoon.includes(p.slug))! : pool.find((p) => p.slug === fallback) ?? pool[0];
   return (
-    <section aria-labelledby="cs-next-title" className="page section-gap flex flex-col items-center">
+    <section aria-labelledby="cs-next-title" className="mx-auto mt-20 flex flex-col items-center px-5 md:mt-28">
       <h2 id="cs-next-title" className="type-h2 text-center text-black">
         Psst, you&apos;ve reached the end…how about another story?
       </h2>
-      <div className="mt-8 w-full max-w-[486px]">
+      <div className="mt-8 w-full max-w-[456px] md:mt-9">
         <ProjectCard project={next} />
       </div>
     </section>

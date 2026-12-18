@@ -20,24 +20,21 @@ export const color = {
   green: "#327a27", //      "what I changed" text                    5.1:1
 } as const;
 
-/** Text keeps to the centred 8-of-12 reading column (Figma grid); media can use the full 1200 grid. */
-const col = "max-w-[var(--text-max)]"; // text shares the left edge with media, capped for line length
-
 /* ── Type scale (Raleway, the site's body face) ──────────────────────────────────────────────────────────────────
    Mapped onto the site type scale in app/globals.css (Figma UI Kit › Typography, node 634:122). */
 export const type = {
   /** Page title (h1). Figma: Bold 36. */
   title: "type-h1 text-black",
   /** Small all-caps label above a section. Figma: Light 14, +0.1px. */
-  eyebrow: `type-h3 text-[#6e6e6e] ${col}`,
+  eyebrow: `type-h3 text-[#6e6e6e]`,
   /** Section statement (h2). Figma: SemiBold 24, 1.5. */
-  heading: `type-h2 text-[#1e1e1e] ${col}`,
+  heading: `type-h2 text-[#1e1e1e]`,
   /** Title of a part inside a chapter (h3), e.g. one iteration. SemiBold 22 (20). */
-  blockTitle: `type-body-l font-semibold text-[#1e1e1e] ${col}`,
+  blockTitle: `type-body-l font-semibold text-[#1e1e1e]`,
   /** Card and sticky-note titles (h3). Figma: Bold 24. */
   subheading: "type-h2 text-[#1e1e1e]",
   /** Running text. Figma: Regular 18. */
-  body: `type-body-m text-[#3d3d3d] ${col}`,
+  body: `type-body-m text-[#3d3d3d]`,
   /** Text inside cards. Figma: Regular 16, 1.5. */
   small: "type-body-s text-[#1e1e1e]",
   /** Captions under every image, video and diagram. Figma: Medium 18 / 24, #393f5e. */
@@ -56,9 +53,9 @@ export const type = {
      chapter → chapter 128 (96 on mobile) + rule + 80 (64) · part → part 80 (64) · eyebrow → heading 16
      heading → media 24 · media → caption 12 · card padding 24 · grid gutter 24 · callout padding 24 × 32 */
 export const space = {
-  chapter: "section-gap",
-  part: "mt-12 md:mt-16",
-  section: "mt-12 md:mt-16",
+  chapter: "mt-32 md:mt-40",
+  part: "mt-16 md:mt-20",
+  section: "mt-16 md:mt-20",
   eyebrowToHeading: "mt-4",
   headingToMedia: "mt-6",
   mediaToCaption: "mt-3",
@@ -67,6 +64,6 @@ export const space = {
 
 /* ── Layout ─────────────────────────────────────────────────────────────────────────────────────────────────────── */
 export const layout = {
-  /** The site grid: 1200 max content, 16 / 32 page margins (app/globals.css). */
-  page: "page",
+  /** The Figma content column is 1046 px; 24 px padding either side. */
+  page: "mx-auto w-full max-w-[1094px] px-5 md:px-6",
 } as const;

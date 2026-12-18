@@ -85,7 +85,7 @@ function Stage({ reduced }: { reduced: boolean }) {
       </div>
       <div className="absolute inset-x-0 top-1/2 z-10 -translate-y-1/2 text-center">
         <h1 className="type-display-m">{garden.title}</h1>
-        <motion.p className="type-body-xs mt-1 text-muted" style={{ opacity: hint }}>
+        <motion.p className="type-body-xs mt-[2px] text-muted" style={{ opacity: hint }}>
           {garden.hint}
         </motion.p>
       </div>
@@ -125,16 +125,16 @@ export default function Garden() {
   return (
     <>
       <Stage reduced={reduced} />
-      <section className="page pb-16">
-        <p className="type-display-l measure">{garden.intro}</p>
-        <div className="mt-12 grid grid-cols-1 gap-[var(--gutter)] sm:grid-cols-2">
+      <section className="mx-auto w-full max-w-[1328px] px-4 pb-[40px] md:px-[56px]">
+        <p className="type-display-l max-w-[760px]">{garden.intro}</p>
+        <div className="mt-[56px] grid grid-cols-1 gap-[16px] sm:grid-cols-2">
           {featured.map((g, i) => (
             <Card key={g.media.src} item={g} index={i} reduced={reduced} />
           ))}
         </div>
-        <div className="mt-[var(--gutter)] columns-1 gap-[var(--gutter)] sm:columns-2 lg:columns-3">
+        <div className="mt-[16px] columns-1 gap-[16px] sm:columns-2 lg:columns-3">
           {gallery.map((g, i) => (
-            <Card key={g.media.src} item={g} index={i} reduced={reduced} className="mb-[var(--gutter)] break-inside-avoid" />
+            <Card key={g.media.src} item={g} index={i} reduced={reduced} className="mb-[16px] break-inside-avoid" />
           ))}
         </div>
       </section>
