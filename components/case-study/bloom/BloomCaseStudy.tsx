@@ -141,12 +141,12 @@ export default function BloomCaseStudy() {
 
       <div className={layout.page}>
         {/* Overview */}
-        <section id="cs-overview" aria-labelledby="cs-overview-title" className="scroll-mt-[80px] grid gap-10 pt-16 md:grid-cols-[minmax(0,565px)_279px] md:justify-between md:gap-12 md:pt-[72px]">
-          <div>
+        <section id="cs-overview" aria-labelledby="cs-overview-title" className="scroll-mt-[80px] page-grid gap-y-10 pt-12 md:pt-16">
+          <div className="col-span-full md:col-span-5 lg:col-span-6 lg:col-start-3">
             <h1 id="cs-overview-title" className={type.title}>
               {overview.title}
             </h1>
-            <p className={`${type.body} mt-4 max-w-[463px]`}>{overview.description}</p>
+            <p className="type-body-l mt-5 text-[#3d3d3d]">{overview.description}</p>
             <a
               href="#cs-tldr"
               className="mt-8 inline-flex min-h-[28px] items-center rounded-[14px] bg-[#3a60fe] px-[17.5px] py-1 font-body text-[16px] font-medium leading-[19.2px] text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#3a60fe]"
@@ -154,13 +154,12 @@ export default function BloomCaseStudy() {
               Jump to Solution
             </a>
           </div>
-          <div className="font-body text-[18px] leading-[25.2px] text-black md:pt-[7px]">
-            <p className="font-bold">{overview.status}</p>
-            <dl className="mt-[14px] space-y-[14px]">
-              {overview.meta.map((m) => (
+          <div className="type-body-s col-span-full text-black md:col-span-3 lg:col-span-3 lg:col-start-9">
+            <dl className="space-y-6">
+              {[{ label: "Status", value: overview.status }, ...overview.meta].map((m) => (
                 <div key={m.label}>
-                  <dt className="font-bold">{m.label}</dt>
-                  <dd className="mt-[2px]">{m.value}</dd>
+                  <dt className="type-h3 mb-2 text-[#6e6e6e]">{m.label}</dt>
+                  <dd>{m.value}</dd>
                 </div>
               ))}
             </dl>
@@ -174,16 +173,16 @@ export default function BloomCaseStudy() {
               src={`${D}/letting-go.jpg`}
               alt="A woman holds a small yellow flower while another person's hand reaches across the frame"
               fill
-              sizes="(min-width: 1094px) 1046px, 100vw"
+              sizes="(min-width: 1264px) 1200px, 100vw"
               className="object-cover"
             />
           </div>
           <div className="mt-12 grid items-end gap-10 md:grid-cols-[299px_1fr_1fr] md:gap-x-12 md:gap-y-6">
-            <p className="font-body text-[30px] font-semibold leading-[1.2] tracking-[-0.011em] text-black md:row-span-2 md:self-end md:text-[36px]">{problem.lead}</p>
+            <p className="type-h1 text-black md:row-span-2 md:self-end">{problem.lead}</p>
             {problem.stats.map((s) => (
               <div key={s.n}>
                 <p className={type.stat}>{s.n}</p>
-                <p className="mt-[6px] max-w-[288px] font-body text-[16px] leading-[22px] text-[#6a6a6a]">{s.label}</p>
+                <p className="type-body-s mt-2 max-w-[288px] text-[#6a6a6a]">{s.label}</p>
               </div>
             ))}
             {/* Sits under the numbers, starting at the first stat's left edge. */}
@@ -261,8 +260,8 @@ export default function BloomCaseStudy() {
                   ["md:left-[214px] md:top-[32px] md:w-[342px]", "md:left-[582px] md:top-[123px] md:w-[348px]", "md:left-[116px] md:top-[228px] md:w-[430px]"][i]
                 }`}
               >
-                <h3 className="font-body text-[22px] font-bold leading-[1.15] tracking-[-0.022em] md:text-[24px]">{n.title}</h3>
-                <p className="mt-1 font-body text-[16px] leading-[1.6] tracking-[-0.02em] text-[#292a27]">{n.body}</p>
+                <h3 className="type-h2">{n.title}</h3>
+                <p className="type-body-s mt-2 text-[#292a27]">{n.body}</p>
               </li>
             ))}
           </ul>
@@ -286,7 +285,7 @@ export default function BloomCaseStudy() {
                     )}
                   </div>
                   <h4 className={`${type.subheading} mt-4`}>{m.title}</h4>
-                  <p className="mt-1 font-body text-[14px] leading-[20px] tracking-[-0.011em] text-[#d61f1f]">{m.gap}</p>
+                  <p className="type-body-xs mt-1 text-[#d61f1f]">{m.gap}</p>
                 </li>
               ))}
             </ul>
@@ -338,7 +337,7 @@ export default function BloomCaseStudy() {
         <Chapter id="reflections" eyebrow="Reflections" heading="Reflections" headingHidden>
           <div className={`${space.eyebrowToHeading} space-y-4`}>
             {reflections.map((r) => (
-              <p key={r.lead} className="font-body text-[16px] leading-[1.5] tracking-[-0.022em] text-[#1e1e1e] md:text-[18px]">
+              <p key={r.lead} className="type-body-m measure mx-auto text-[#1e1e1e]">
                 <b className="font-bold">{r.lead}</b> <span className="font-medium">{r.rest}</span>
               </p>
             ))}

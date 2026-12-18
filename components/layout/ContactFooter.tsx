@@ -18,7 +18,7 @@ export default function ContactFooter() {
         </div>
       </section>
       <footer className="mt-[19px] h-[43px] w-full overflow-hidden bg-brand">
-        <p className="font-script text-[40px] leading-[48px] text-white">Made with &lt;3</p>
+        <p className="page font-hand text-[36px] leading-[48px] text-white">Made with &lt;3</p>
       </footer>
     </>
   );

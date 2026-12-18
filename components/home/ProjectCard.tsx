@@ -184,8 +184,8 @@ export default function ProjectCard({ project }: { project: Project }) {
           </div>
         </Fit>
       </div>
-      <p className="mt-4 font-body text-[18px] font-semibold leading-[1.3] md:mt-[24px] md:text-[20px] md:leading-[24px]">{project.title}</p>
-      <p className="mt-3 overflow-hidden font-body text-[15px] leading-[1.4] text-muted md:mt-[24px] md:whitespace-nowrap md:text-[18px] md:leading-[21.6px]">
+      <p className="type-body-l mt-4 font-semibold md:mt-6">{project.title}</p>
+      <p className="type-body-s mt-2 overflow-hidden text-muted md:whitespace-nowrap">
         {project.tags.map((t, i) => (
           <span key={t}>
             {i > 0 && <strong className="whitespace-pre font-bold">{" • "}</strong>}
