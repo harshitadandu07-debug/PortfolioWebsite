@@ -23,10 +23,10 @@ export default function Hero() {
   return (
     <section className="relative mx-auto w-full max-w-[1440px] px-4 pb-16 pt-[112px] [--u:calc(min(100vw,1440px)/1536)] md:h-[calc(875_*_var(--u))] md:p-0">
       <div className="md:absolute md:left-[calc(236.8_*_var(--u))] md:top-[calc(208_*_var(--u))] md:w-[calc(960_*_var(--u))]">
-        <h1 className="whitespace-nowrap font-display text-[min(calc((100vw_-_32px)_/_6),72px)] font-medium leading-none tracking-[-0.02em] text-brand md:pt-[calc(20_*_var(--u))] md:text-[calc(128_*_var(--u))] md:leading-[calc(85.33_*_var(--u))]">
+        <h1 className="whitespace-nowrap font-display text-[min(calc((100vw_-_32px)_/_6.5),64px)] font-medium leading-none tracking-[-0.02em] text-brand md:pt-[calc(20_*_var(--u))] md:text-[calc(102.4_*_var(--u))] md:leading-[calc(85.33_*_var(--u))]">
           {hero.title}
         </h1>
-        <p className="mt-3 max-w-[560px] font-display text-[clamp(24px,6.6vw,34px)] font-normal leading-[1.2] tracking-[-0.02em] md:mt-[calc(40_*_var(--u))] md:w-[calc(900_*_var(--u))] md:max-w-none md:text-[calc(51.2_*_var(--u))] md:leading-[calc(59.73_*_var(--u))]">
+        <p className="mt-3 max-w-[560px] font-display text-[clamp(24px,6.6vw,30px)] font-normal leading-[1.2] tracking-[-0.03em] md:mt-[calc(40_*_var(--u))] md:w-[calc(713.6_*_var(--u))] md:max-w-none md:text-[calc(42.67_*_var(--u))] md:leading-[calc(51.2_*_var(--u))]">
           {hero.tagline}
         </p>
         <p className="mt-6 font-body text-[18px] leading-[1.4] tracking-[-0.01em] md:mt-[calc(26_*_var(--u))] md:text-[calc(21.33_*_var(--u))] md:leading-[1.4]">
@@ -35,7 +35,7 @@ export default function Hero() {
         </p>
       </div>
 
-      <div className="mt-9 md:absolute md:left-[calc(236.8_*_var(--u))] md:top-[calc(616_*_var(--u))] md:mt-0">
+      <div className="mt-9 md:absolute md:left-[calc(236.8_*_var(--u))] md:top-[calc(568_*_var(--u))] md:mt-0">
         <HeroTestimonials>
           <div className="flex flex-col gap-[8px] text-[16px] leading-[22px] tracking-[-0.01em] md:gap-[calc(8_*_var(--u))] md:text-[calc(17.07_*_var(--u))] md:leading-[calc(23.47_*_var(--u))]">
             <div className={infoRow}>
