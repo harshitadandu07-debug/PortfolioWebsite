@@ -105,8 +105,8 @@
   font-family: var(--font-reckless), serif;
   font-weight: 500;
   letter-spacing: 0;
-  font-size: 18px;
-  line-height: 24px;
+  font-size: 20px; /* Figma Display/s (Reckless/Navlinks): 20 / 28 */
+  line-height: 28px;
 }
 @utility type-h1 {
   font-family: var(--font-raleway), sans-serif;
@@ -121,13 +121,13 @@
 }
 @utility type-h2 {
   font-family: var(--font-raleway), sans-serif;
-  font-weight: 600; /* SemiBold, as the case-study headings were */
+  font-weight: 600; /* Figma H2: SemiBold 28 / 36, -1% */
   letter-spacing: -0.01em;
-  font-size: 20px;
-  line-height: 28px;
+  font-size: 24px;
+  line-height: 32px;
   @media (min-width: 768px) {
-    font-size: 24px;
-    line-height: 32px;
+    font-size: 28px;
+    line-height: 36px;
   }
 }
 @utility type-h3 {
@@ -187,8 +187,8 @@
   font-family: var(--font-mynerve), cursive;
   font-weight: 400;
   letter-spacing: 0;
-  font-size: 18px;
-  line-height: 24px;
+  font-size: 36px; /* Figma Accent/Handwritten: 36 / Auto */
+  line-height: normal;
 }
 
 html {

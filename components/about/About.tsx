@@ -35,7 +35,7 @@ function Polaroid({ p, style, className = "" }: { p: (typeof about.polaroids)[nu
       <div className="relative h-full w-full">
         <Image src={p.src} alt={p.caption || ""} fill sizes="240px" className="object-cover" draggable={false} />
       </div>
-      {p.caption && <figcaption className="absolute inset-x-0 bottom-[12px] text-center type-hand text-brand">{p.caption}</figcaption>}
+      {p.caption && <figcaption className="absolute inset-x-0 bottom-[12px] text-center type-hand !text-[18px] !leading-[24px] text-brand">{p.caption}</figcaption>}
     </figure>
   );
 }
@@ -61,7 +61,7 @@ function Socials({ className = "" }: { className?: string }) {
 function Desktop() {
   return (
     <div className="relative mx-auto hidden w-full max-w-[1440px] md:block [--u:calc(min(100vw,1440px)/1440)]" style={{ height: u(4128) }}>
-      <p className="type-display-s absolute inset-x-0 text-center" style={{ top: u(163), fontSize: u(18), lineHeight: u(24) }}>{about.kicker}</p>
+      <p className="type-display-s absolute inset-x-0 text-center" style={{ top: u(163), fontSize: u(20), lineHeight: u(28) }}>{about.kicker}</p>
       <h1 className="type-display-l absolute inset-x-0 text-center text-brand" style={{ top: u(200), fontSize: u(44), lineHeight: u(48) }}>{about.title}</h1>
 
       {about.polaroids.map((p) => (

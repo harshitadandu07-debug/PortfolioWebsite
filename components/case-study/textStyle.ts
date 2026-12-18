@@ -15,11 +15,11 @@ function kit(s: TextStyle): [number, number | "normal", string] {
     if (f >= 80) return [120, 80, "-0.02em"]; //   Display/xl
     if (f >= 40) return [44, 48, "-0.01em"]; //    Display/l
     if (f >= 27) return [36, 44, "-0.02em"]; //    Display/m
-    return [18, 24, "0"]; //                       Display/s
+    return [20, 28, "0"]; //                       Display/s
   }
   if (f >= 50) return [64, 72, "-0.02em"]; //      Metric
   if (f >= 30) return [36, 44, "-0.01em"]; //      Heading/H1
-  if (f >= 22) return [24, 32, "-0.01em"]; //      Heading/H2
+  if (f >= 22) return [28, 36, "-0.01em"]; //      Heading/H2
   if (f >= 19) return [20, "normal", "-0.01em"]; // Body/l
   if (f >= 17) return [18, 24, "-0.01em"]; //      Body/m
   if (f >= 15) return [16, 22, "-0.01em"]; //      Body/s
