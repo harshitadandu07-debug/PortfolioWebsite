@@ -13,7 +13,7 @@ import PrototypeDemo from "./PrototypeDemo";
 import HeroCursors from "./HeroCursors";
 import StepperCompare from "./StepperCompare";
 import QuoteMoment from "./QuoteMoment";
-import { TrialMain, TrialVariants } from "./TrialScreens";
+import { TrialMain } from "./TrialScreens";
 import { phase, space, surface, type } from "./tokens";
 
 // Discovery Education case study, laid out from the Figma frame "Discovery Education — Case Study" (node 261:179)
@@ -411,14 +411,7 @@ export default function DiscoveryEducation() {
             <TrialMain />
           </Media>
 
-          <P id="cs-developer-handoff" className={`scroll-mt-[72px] ${space.block}`}>I finalized the designs in collaboration with product and content, documented component behaviors and edge cases, and prepared the developer handoff for the upcoming sprint.</P>
-          <Media>
-            <TrialVariants />
-          </Media>
           <div className={space.block}>
-            <h3 className={type.subheading}>Designing beyond the happy path</h3>
-          </div>
-          <div className={space.media}>
             <Metrics
               items={[
                 { label: "Success metric", note: "Payment completion rate" },
