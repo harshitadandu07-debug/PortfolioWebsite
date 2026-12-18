@@ -31,7 +31,7 @@ function Anchored({ id, children, className = "" }: { id?: string; children: Rea
 function Video({ src, w, h }: { src?: string; w: number; h: number }) {
   if (src) return <video src={src} autoPlay loop muted playsInline className="block h-full w-full object-cover" />;
   return (
-    <div role="img" aria-label="Video placeholder" className="flex h-full w-full items-center justify-center bg-[#ececec] px-3 text-center font-body text-[14px] text-[#8a8a8a]" style={{ aspectRatio: `${w}/${h}` }}>
+    <div role="img" aria-label="Video placeholder" className="flex h-full w-full items-center justify-center bg-[#ececec] px-3 text-center type-body-xs text-[#8a8a8a]" style={{ aspectRatio: `${w}/${h}` }}>
       Video placeholder
     </div>
   );
@@ -196,11 +196,11 @@ function Block({ b }: { b: StoryBlock }) {
                 key={i.label}
                 role="img"
                 aria-label={`Image placeholder: ${i.label}`}
-                className="flex w-full items-center justify-center rounded-[8px] border border-dashed border-[#c9c9c9] bg-[#f4f4f4] px-6 text-center font-body text-[14px] leading-[1.4] text-[#8a8a8a]"
+                className="flex w-full items-center justify-center rounded-[8px] border border-dashed border-[#c9c9c9] bg-[#f4f4f4] px-6 text-center type-body-xs text-[#8a8a8a]"
                 style={{ aspectRatio: `${i.w}/${i.h}` }}
               >
                 <span>
-                  <span className="block text-[12px] uppercase tracking-[0.1em]">Image placeholder</span>
+                  <span className="type-h3 block">Image placeholder</span>
                   <span className="mt-1 block">{i.label}</span>
                 </span>
               </div>
@@ -265,7 +265,7 @@ export default function Story({ data }: { data: StoryData }) {
                 <Html key={t} html={t} className={body} />
               ))}
             </div>
-            <a href={`#cs-${data.jump.target}`} className="mt-8 inline-flex h-[28px] items-center rounded-[14px] bg-[#3a60fe] px-[17px] font-body text-[16px] font-medium text-white">
+            <a href={`#cs-${data.jump.target}`} className="mt-8 inline-flex h-[28px] items-center rounded-[14px] bg-[#3a60fe] px-[17px] type-body-s font-medium text-white">
               {data.jump.label}
             </a>
           </div>

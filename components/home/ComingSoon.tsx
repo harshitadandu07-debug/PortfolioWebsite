@@ -16,7 +16,7 @@ export default function ComingSoon({ children, className = "" }: { children: Rea
 
   // Portfolio blue with white text (5.2:1 contrast, passes WCAG AA). Padding sits on the 8px grid: 8px top and bottom,
 // 16px at the sides, so the pill is 32px tall around 14px / 16px-line text.
-  const pill = "pointer-events-none z-20 whitespace-nowrap rounded-full bg-brand px-4 py-2 font-body text-[14px] font-medium leading-[16px] tracking-[0.01em] text-white";
+  const pill = "pointer-events-none z-20 whitespace-nowrap rounded-full bg-brand px-4 py-2 type-body-xs font-medium text-white";
 
   return (
     <div

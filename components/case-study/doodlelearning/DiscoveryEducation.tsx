@@ -1,5 +1,4 @@
 import Image from "next/image";
-import { La_Belle_Aurore } from "next/font/google";
 import ContactFooter from "@/components/layout/ContactFooter";
 import Fit from "@/components/ui/Fit";
 import type { Block } from "@/content/case-studies/types";
@@ -20,7 +19,6 @@ import { phase, space, surface, type } from "./tokens";
 // as a fluid 1008px column. The Before/After toggle (with the scroll-driven sign-up funnel) and the photo carousel
 // are reused from the older canvas data in content/case-studies/doodlelearning.ts.
 
-const handwriting = La_Belle_Aurore({ subsets: ["latin"], weight: "400" });
 
 const IMG = "/images/case-studies/doodlelearning";
 
@@ -106,9 +104,9 @@ function Quote({ insight, quote, who }: { insight?: string; quote: string; who: 
       <svg aria-hidden width="24" height="19" viewBox="0 0 28 22" className="mt-1 shrink-0 text-[#324cd5]/60">
         <path fill="currentColor" d="M0 22V13.2C0 9.6 .9 6.6 2.6 4.2 4.3 1.8 6.8.4 10 0l1.1 2.9C9.2 3.5 7.8 4.6 6.9 6.2 6 7.7 5.6 9.3 5.7 11H11v11H0Zm17 0V13.2c0-3.6.9-6.6 2.6-9C21.3 1.8 23.8.4 27 0l1 2.9c-1.9.6-3.3 1.7-4.2 3.3-.9 1.5-1.3 3.1-1.2 4.8H28v11H17Z" />
       </svg>
-      <div className="font-body">
-        {insight && <p className="text-[16px] font-semibold leading-[1.5] text-[#1e1e1e] md:text-[18px]">{insight}</p>}
-        <p className={`text-[15px] italic leading-[1.6] text-[#3d3d3d] md:text-[16px] ${insight ? "mt-2" : ""}`}>
+      <div>
+        {insight && <p className="type-body-m font-semibold text-[#1e1e1e]">{insight}</p>}
+        <p className={`type-body-s italic text-[#3d3d3d] ${insight ? "mt-2" : ""}`}>
           “{quote}” <span className="not-italic text-[#6a6a6a]">— {who}</span>
         </p>
       </div>
@@ -244,7 +242,7 @@ export default function DiscoveryEducation() {
             <p className={`${type.lead} mt-4`}>
               I drove the redesign of the parent signup experience, from identifying opportunities through <b>behavioral data and user research to designing, validating and iterating</b> on solutions. I <b>collaborated</b> with product, engineering, UX research, marketing and legal to prioritize and <b>deliver a 4-phased experimentation plan.</b>
             </p>
-            <a href="#cs-solution-ideation" className="mt-8 inline-flex h-10 items-center rounded-full bg-[#3a60fe] px-5 font-body text-[15px] font-semibold text-white transition-colors hover:bg-[#2d4fe0]">
+            <a href="#cs-solution-ideation" className="mt-8 inline-flex h-10 items-center rounded-full bg-[#3a60fe] px-5 type-body-s font-semibold text-white transition-colors hover:bg-[#2d4fe0]">
               Jump to solution
             </a>
           </div>
@@ -308,7 +306,7 @@ export default function DiscoveryEducation() {
         </Section>
 
         <div className={`mx-[calc(50%-50vw)] ${space.section}`}>
-          <QuoteMoment scriptClass={handwriting.className} />
+          <QuoteMoment />
         </div>
 
         {/* Hypothesis */}

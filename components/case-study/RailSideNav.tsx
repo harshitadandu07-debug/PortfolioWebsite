@@ -85,7 +85,7 @@ export default function RailSideNav({ sections }: { sections: Item[] }) {
                     type="button"
                     onClick={() => go(s.id)}
                     aria-current={current ? "true" : undefined}
-                    className={`pointer-events-none ml-[46px] cursor-pointer group-hover/nav:pointer-events-auto group-focus-within/nav:pointer-events-auto whitespace-nowrap rounded-[6px] text-left font-body text-[17px] font-medium leading-none opacity-0 transition-[opacity,color] duration-200 group-hover/nav:opacity-100 group-focus-within/nav:opacity-100 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand motion-reduce:transition-none ${
+                    className={`pointer-events-none ml-[46px] cursor-pointer group-hover/nav:pointer-events-auto group-focus-within/nav:pointer-events-auto whitespace-nowrap rounded-[6px] text-left type-body-s font-medium !leading-none opacity-0 transition-[opacity,color] duration-200 group-hover/nav:opacity-100 group-focus-within/nav:opacity-100 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand motion-reduce:transition-none ${
                       read || current ? "text-[#2b2520]" : "text-[#6b7773] hover:text-[#2b2520]"
                     }`}
                   >

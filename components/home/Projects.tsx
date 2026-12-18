@@ -26,12 +26,12 @@ export default function Projects() {
                   type="button"
                   aria-pressed={on}
                   onClick={() => setActive(f.label)}
-                  className={`flex h-[28px] cursor-pointer items-center justify-center gap-[6px] rounded-[14px] border px-4 font-body text-[14px] leading-[16.8px] tracking-[0.28px] transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand ${
+                  className={`flex h-[28px] cursor-pointer items-center justify-center gap-[6px] rounded-[14px] border px-4 type-body-xs transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand ${
                     on ? "border-brand text-brand" : "border-muted/60 text-muted hover:border-brand/60 hover:text-brand"
                   }`}
                 >
                   {f.label}
-                  <span className="text-[12px] tabular-nums opacity-70">{f.slugs.length}</span>
+                  <span className="type-body-xs tabular-nums opacity-70">{f.slugs.length}</span>
                 </button>
               </li>
             );

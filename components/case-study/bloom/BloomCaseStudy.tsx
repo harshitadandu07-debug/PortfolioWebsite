@@ -50,7 +50,7 @@ function Divider({ children }: { children: ReactNode }) {
   return (
     <div role="separator" aria-label={typeof children === "string" ? children : undefined} className="mt-24 flex items-center gap-6 md:mt-32">
       <span aria-hidden className="h-px flex-1 bg-[rgba(0,0,0,0.1)]" />
-      <span className="font-body text-[18px] leading-none text-[#6e6e6e] md:text-[20px]">{children}</span>
+      <span className="type-body-l text-[#6e6e6e]">{children}</span>
       <span aria-hidden className="h-px flex-1 bg-[rgba(0,0,0,0.1)]" />
     </div>
   );
@@ -85,13 +85,13 @@ function BeforeAfterNotes({ problem, change }: { problem: string; change: string
   return (
     <div className="mx-auto mt-8 flex max-w-[560px] flex-col items-center gap-3 sm:flex-row sm:items-stretch sm:gap-4">
       <div className="w-full rounded-[9px] border border-[#ddd] bg-[#fafafa] px-5 py-4 sm:w-[242px]">
-        <p className={`${type.eyebrow} !text-[12px]`}>What I saw</p>
+        <p className={`${type.eyebrow}`}>What I saw</p>
         <p className={`${type.note} mt-2 text-black`}>{problem}</p>
       </div>
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img src={`${F}/right-arrow.svg`} alt="" width={14} height={14} className="rotate-90 self-center sm:rotate-0" />
       <div className="w-full rounded-[9px] border border-[#00ba25] bg-[#fafafa] px-5 py-4 sm:w-[242px]">
-        <p className={`${type.eyebrow} !text-[12px] !text-[#327a27]`}>What I changed</p>
+        <p className={`${type.eyebrow} !text-[#327a27]`}>What I changed</p>
         <p className={`${type.note} mt-2 text-[#327a27]`}>{change}</p>
       </div>
     </div>
@@ -114,7 +114,7 @@ function RecoveryApps() {
       <svg aria-hidden className="absolute inset-0 h-full w-full" viewBox="0 0 100 100" preserveAspectRatio="none">
         <ellipse cx="50" cy="50" rx="37" ry="38" fill="none" stroke="#1e1e1e" strokeOpacity="0.35" strokeWidth="0.6" vectorEffect="non-scaling-stroke" />
       </svg>
-      <p className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 whitespace-nowrap font-body text-[14px] font-semibold text-[#1e1e1e]">Recovery apps</p>
+      <p className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 whitespace-nowrap type-body-xs font-semibold text-[#1e1e1e]">Recovery apps</p>
       {apps.map((a) => (
         <span
           key={a.icon + a.x}
@@ -149,7 +149,7 @@ export default function BloomCaseStudy() {
             <p className={`${type.body} mt-4 max-w-[463px]`}>{overview.description}</p>
             <a
               href="#cs-tldr"
-              className="mt-8 inline-flex min-h-[28px] items-center rounded-[14px] bg-[#3a60fe] px-[17.5px] py-1 font-body text-[16px] font-medium leading-[19.2px] text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#3a60fe]"
+              className="mt-8 inline-flex min-h-[28px] items-center rounded-[14px] bg-[#3a60fe] px-[17.5px] py-1 type-body-s font-medium text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#3a60fe]"
             >
               Jump to Solution
             </a>
@@ -209,9 +209,9 @@ export default function BloomCaseStudy() {
                     className="h-[88px] w-[27px] shrink-0"
                     style={{ transform: `rotate(${d.tilt}deg)${d.arrow === "up" ? " scaleY(-1)" : ""}` }}
                   />
-                  <div className="font-body font-medium">
-                    <h4 className="text-[22px] leading-[24px] text-[#393f5e] md:text-[24px]">{d.title}</h4>
-                    <p className="mt-1 w-[234px] max-w-full text-[16px] leading-[1.5] tracking-[-0.022em] text-[#1e1e1e]">{d.body}</p>
+                  <div className="font-medium">
+                    <h4 className="type-h2 !font-medium text-[#393f5e]">{d.title}</h4>
+                    <p className="type-body-s mt-1 w-[234px] max-w-full text-[#1e1e1e]">{d.body}</p>
                   </div>
                 </li>
               ))}
@@ -323,7 +323,7 @@ export default function BloomCaseStudy() {
                 { key: "after", label: "After", screen: it.after, video: it.video?.after, quote: it.quotes?.[1] },
               ].map((s) => (
                 <div key={s.key} className="flex flex-col items-center justify-end text-center">
-                  {s.quote && <p className="mb-6 max-w-[300px] font-body text-[14px] font-medium italic leading-[19.5px] text-black">{s.quote}</p>}
+                  {s.quote && <p className="mb-6 max-w-[300px] type-body-xs font-medium italic text-black">{s.quote}</p>}
                   <p className={`${type.eyebrow} mb-4 ${s.key === "after" ? "!text-[#327a27]" : ""}`}>{s.label}</p>
                   {s.video ? <CharmVideo src={s.video} label={s.label} /> : <CharmScreen screen={s.screen} label={s.label} />}
                 </div>

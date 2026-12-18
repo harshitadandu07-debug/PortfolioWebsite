@@ -97,7 +97,7 @@ function Card({ item, index, reduced, className = "" }: { item: GalleryItem; ind
   const body = (
     <>
       <Picture media={item.media} className="block h-auto w-full transition-transform duration-500 group-hover:scale-[1.03]" />
-      {item.caption && <figcaption className="absolute bottom-[10px] left-[10px] max-w-[calc(100%-20px)] rounded-full bg-white/90 px-[10px] py-[5px] font-body text-[11px] leading-[1.25] text-[#222] shadow-[0_2px_8px_rgba(0,0,0,0.12)] backdrop-blur">{item.caption}{item.href && <span aria-hidden> ↗</span>}</figcaption>}
+      {item.caption && <figcaption className="absolute bottom-[10px] left-[10px] max-w-[calc(100%-20px)] rounded-full bg-white/90 px-[10px] py-[5px] type-body-xs text-[#222] shadow-[0_2px_8px_rgba(0,0,0,0.12)] backdrop-blur">{item.caption}{item.href && <span aria-hidden> ↗</span>}</figcaption>}
     </>
   );
   return (

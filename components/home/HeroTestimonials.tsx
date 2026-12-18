@@ -36,7 +36,7 @@ export default function HeroTestimonials({ children }: { children: ReactNode }) 
             key={t.name}
             id={`hero-quote-${i}`}
             role="tooltip"
-            className={`pointer-events-none absolute bottom-0 left-0 w-[min(100%,353px)] text-[14px] leading-[24px] text-[color:var(--gray)] md:w-[calc(353_*_var(--u))] md:text-[calc(14_*_var(--u))] md:leading-[calc(24_*_var(--u))] ${fade(active === i)}`}
+            className={`pointer-events-none absolute bottom-0 left-0 w-[min(100%,353px)] text-[14px] leading-[20px] tracking-[-0.01em] text-[color:var(--gray)] md:w-[calc(353_*_var(--u))] md:text-[calc(14.93_*_var(--u))] md:leading-[calc(21.33_*_var(--u))] ${fade(active === i)}`}
           >
             <Image
               src="/icons/icon-quote.svg"
@@ -91,8 +91,8 @@ export default function HeroTestimonials({ children }: { children: ReactNode }) 
           {people.map((t, i) => (
             <div key={t.name} className="pointer-events-none absolute left-0 top-1/2 -translate-y-1/2 whitespace-nowrap text-black">
               <p className={fade(active === i)}>
-                <span className="block text-[12px] font-bold leading-[16px] md:text-[calc(12_*_var(--u))] md:leading-[calc(16_*_var(--u))]">{t.name}</span>
-                <span className="block text-[10px] leading-[14px] md:text-[calc(10_*_var(--u))] md:leading-[calc(14_*_var(--u))]">{t.role}</span>
+                <span className="block text-[14px] font-semibold leading-[20px] tracking-[-0.01em] md:text-[calc(14.93_*_var(--u))] md:leading-[calc(21.33_*_var(--u))]">{t.name}</span>
+                <span className="block text-[14px] leading-[20px] tracking-[-0.01em] md:text-[calc(14.93_*_var(--u))] md:leading-[calc(21.33_*_var(--u))]">{t.role}</span>
               </p>
             </div>
           ))}

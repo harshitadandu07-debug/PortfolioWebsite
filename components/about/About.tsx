@@ -35,7 +35,7 @@ function Polaroid({ p, style, className = "" }: { p: (typeof about.polaroids)[nu
       <div className="relative h-full w-full">
         <Image src={p.src} alt={p.caption || ""} fill sizes="240px" className="object-cover" draggable={false} />
       </div>
-      {p.caption && <figcaption className="absolute inset-x-0 bottom-[12px] text-center font-script text-[16px] text-brand">{p.caption}</figcaption>}
+      {p.caption && <figcaption className="absolute inset-x-0 bottom-[12px] text-center type-hand text-brand">{p.caption}</figcaption>}
     </figure>
   );
 }
@@ -61,8 +61,8 @@ function Socials({ className = "" }: { className?: string }) {
 function Desktop() {
   return (
     <div className="relative mx-auto hidden w-full max-w-[1440px] md:block [--u:calc(min(100vw,1440px)/1440)]" style={{ height: u(4128) }}>
-      <p className="absolute inset-x-0 text-center font-display" style={{ top: u(163), fontSize: u(24.4) }}>{about.kicker}</p>
-      <h1 className="absolute inset-x-0 text-center font-display font-normal text-brand" style={{ top: u(200), fontSize: u(50) }}>{about.title}</h1>
+      <p className="type-display-s absolute inset-x-0 text-center" style={{ top: u(163), fontSize: u(18), lineHeight: u(24) }}>{about.kicker}</p>
+      <h1 className="type-display-l absolute inset-x-0 text-center text-brand" style={{ top: u(200), fontSize: u(44), lineHeight: u(48) }}>{about.title}</h1>
 
       {about.polaroids.map((p) => (
         <Rise key={p.src} className="absolute" style={{ left: u(p.x - 13), top: u(p.y - 13), width: u(p.w + 26), height: u(p.h + 58) }}>
@@ -71,46 +71,46 @@ function Desktop() {
       ))}
 
       <Rise className="absolute" style={{ left: u(335), top: u(830), width: u(755) }}>
-        <h2 className="font-display font-normal" style={{ fontSize: u(30) }}>{about.welcome}</h2>
-        <div className="font-body text-black" style={{ marginTop: u(26), fontSize: u(18.5), lineHeight: u(28) }}>
+        <h2 className="type-display-m" style={{ fontSize: u(36), lineHeight: u(44) }}>{about.welcome}</h2>
+        <div className="type-body-m text-black" style={{ marginTop: u(26), fontSize: u(18), lineHeight: u(24) }}>
           {about.bio.map((runs, i) => (
             <p key={i} style={{ marginTop: i ? u(36) : 0 }}><Text runs={runs} /></p>
           ))}
         </div>
       </Rise>
 
-      <h2 className="absolute font-display font-normal " style={{ left: u(531), top: u(1857), fontSize: u(74), lineHeight: u(81) }}>
+      <h2 className="type-display-xl absolute" style={{ left: u(531), top: u(1857), fontSize: u(120), lineHeight: u(80) }}>
         <span className="block">{about.sliceTitle[0]}</span>
         <span className="block" style={{ paddingLeft: u(184) }}>{about.sliceTitle[1]}</span>
       </h2>
       {about.slices.map((s, i) => (
         <Rise key={s.n} className="absolute" style={{ left: u(s.x), top: u(s.y), width: u(s.w), height: u(s.h) }}>
-          <span className={`absolute font-body text-muted ${i % 2 ? "right-0" : "left-0"}`} style={{ bottom: "100%", marginBottom: u(6), fontSize: u(13) }}>{`{ ${s.n} }`}</span>
+          <span className={`type-body-xs absolute text-muted ${i % 2 ? "right-0" : "left-0"}`} style={{ bottom: "100%", marginBottom: u(6), fontSize: u(14), lineHeight: u(20) }}>{`{ ${s.n} }`}</span>
           <Image src={s.src} alt="" fill sizes="270px" className="object-cover" draggable={false} />
         </Rise>
       ))}
 
-      <h3 className="absolute font-display font-normal" style={{ left: u(60), top: u(2512), fontSize: u(33) }}>+ Work</h3>
+      <h3 className="type-display-m absolute" style={{ left: u(60), top: u(2512), fontSize: u(36), lineHeight: u(44) }}>+ Work</h3>
       <div className="absolute h-px bg-black/60" style={{ left: u(60), right: u(60), top: u(2562) }} />
       {about.work.map((e, i) => (
         <div key={e.place} className="absolute inset-x-0 flex items-center" style={{ top: u(2641 + i * 104), height: u(104) }}>
-          <Name e={e} className="absolute font-display" style={{ left: u(190), fontSize: u(32) }} />
-          <span className="absolute font-body text-muted" style={{ left: u(715), fontSize: u(20.5) }}>{e.role}</span>
+          <Name e={e} className="type-display-m absolute" style={{ left: u(190), fontSize: u(36), lineHeight: u(44) }} />
+          <span className="type-body-l absolute text-muted" style={{ left: u(715), fontSize: u(20) }}>{e.role}</span>
         </div>
       ))}
 
-      <h3 className="absolute font-display font-normal" style={{ left: u(80), top: u(3445), fontSize: u(33) }}>+ Education</h3>
+      <h3 className="type-display-m absolute" style={{ left: u(80), top: u(3445), fontSize: u(36), lineHeight: u(44) }}>+ Education</h3>
       <div className="absolute h-px bg-black/60" style={{ left: u(80), right: u(79), top: u(3490) }} />
       {about.education.map((e, i) => (
         <div key={e.place} className="absolute inset-x-0 flex items-center" style={{ top: u(3491 + i * 94), height: u(94) }}>
-          <span className="absolute font-display" style={{ left: u(196), fontSize: u(32) }}>{e.place}</span>
-          <span className="absolute font-body text-muted" style={{ left: u(702), fontSize: u(21) }}>{e.role}</span>
+          <span className="type-display-m absolute" style={{ left: u(196), fontSize: u(36), lineHeight: u(44) }}>{e.place}</span>
+          <span className="type-body-l absolute text-muted" style={{ left: u(702), fontSize: u(20) }}>{e.role}</span>
         </div>
       ))}
 
       <Rise className="absolute inset-x-0 text-center" style={{ top: u(3840) }}>
-        <h2 className="font-display font-normal text-brand" style={{ fontSize: u(82) }}>{about.hello}</h2>
-        <p className="font-display" style={{ marginTop: u(18), fontSize: u(32) }}>{about.helloSub}</p>
+        <h2 className="type-display-xl text-brand" style={{ fontSize: u(120), lineHeight: u(80) }}>{about.hello}</h2>
+        <p className="type-display-m" style={{ marginTop: u(18), fontSize: u(36), lineHeight: u(44) }}>{about.helloSub}</p>
         <Socials className="mt-[23px]" />
       </Rise>
     </div>
@@ -120,8 +120,8 @@ function Desktop() {
 function Mobile() {
   return (
     <div className="px-5 pb-16 pt-[110px] md:hidden">
-      <p className="text-center font-display text-[18px]">{about.kicker}</p>
-      <h1 className="mt-3 text-center font-display text-[30px] font-normal text-brand">{about.title}</h1>
+      <p className="type-display-s text-center">{about.kicker}</p>
+      <h1 className="type-display-l mt-3 text-center text-brand">{about.title}</h1>
 
       <div className="-mx-5 mt-8 flex gap-4 overflow-x-auto px-5 pb-4">
         {about.polaroids.map((p) => (
@@ -129,47 +129,47 @@ function Mobile() {
         ))}
       </div>
 
-      <h2 className="mt-10 font-display text-[26px] font-normal">{about.welcome}</h2>
-      <div className="mt-4 space-y-6 font-body text-[16px] leading-[1.6]">
+      <h2 className="type-display-m mt-10">{about.welcome}</h2>
+      <div className="type-body-m mt-4 space-y-6">
         {about.bio.map((runs, i) => (
           <p key={i}><Text runs={runs} /></p>
         ))}
       </div>
 
-      <h2 className="mt-16 font-display text-[48px] font-normal leading-[1.1]">
+      <h2 className="type-display-xl mt-16">
         {about.sliceTitle[0]}<br /><span className="pl-[30%]">{about.sliceTitle[1]}</span>
       </h2>
       <div className="mt-8 grid grid-cols-2 items-start gap-x-4 gap-y-8">
         {about.slices.map((s) => (
           <div key={s.n}>
-            <p className="mb-1 font-body text-[12px] text-muted">{`{ ${s.n} }`}</p>
+            <p className="type-body-xs mb-1 text-muted">{`{ ${s.n} }`}</p>
             <Image src={s.src} alt="" width={s.w * 2} height={s.h * 2} className="h-auto w-full" draggable={false} />
           </div>
         ))}
       </div>
 
-      <h3 className="mt-16 border-b border-black/60 pb-3 font-display text-[24px] font-normal">+ Work</h3>
+      <h3 className="mt-16 border-b border-black/60 pb-3 type-display-m">+ Work</h3>
       <ul>
         {about.work.map((e) => (
           <li key={e.place} className="py-4">
-            <Name e={e} className="font-display text-[22px]" />
-            <p className="mt-1 font-body text-[14px] text-muted">{e.role}</p>
+            <Name e={e} className="type-display-m" />
+            <p className="type-body-xs mt-1 text-muted">{e.role}</p>
           </li>
         ))}
       </ul>
-      <h3 className="mt-10 border-b border-black/60 pb-3 font-display text-[24px] font-normal">+ Education</h3>
+      <h3 className="mt-10 border-b border-black/60 pb-3 type-display-m">+ Education</h3>
       <ul>
         {about.education.map((e) => (
           <li key={e.place} className="py-4">
-            <p className="font-display text-[22px]">{e.place}</p>
-            <p className="mt-1 font-body text-[14px] text-muted">{e.role}</p>
+            <p className="type-display-m">{e.place}</p>
+            <p className="type-body-xs mt-1 text-muted">{e.role}</p>
           </li>
         ))}
       </ul>
 
       <div className="mt-16 text-center">
-        <h2 className="font-display text-[44px] font-normal text-brand">{about.hello}</h2>
-        <p className="mt-3 font-display text-[20px]">{about.helloSub}</p>
+        <h2 className="type-display-xl text-brand">{about.hello}</h2>
+        <p className="type-display-s mt-3">{about.helloSub}</p>
         <Socials className="mt-5" />
       </div>
     </div>
