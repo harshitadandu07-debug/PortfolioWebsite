@@ -21,7 +21,7 @@ export const color = {
 } as const;
 
 /** Text keeps to the centred 8-of-12 reading column (Figma grid); media can use the full 1200 grid. */
-const col = "measure mx-auto";
+const col = "max-w-[var(--text-max)]"; // text shares the left edge with media, capped for line length
 
 /* ── Type scale (Raleway, the site's body face) ──────────────────────────────────────────────────────────────────
    Mapped onto the site type scale in app/globals.css (Figma UI Kit › Typography, node 634:122). */

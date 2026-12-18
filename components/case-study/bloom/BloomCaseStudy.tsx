@@ -142,7 +142,7 @@ export default function BloomCaseStudy() {
       <div className={layout.page}>
         {/* Overview */}
         <section id="cs-overview" aria-labelledby="cs-overview-title" className="scroll-mt-[80px] page-grid gap-y-10 pt-12 md:pt-16">
-          <div className="col-span-full md:col-span-5 lg:col-span-6 lg:col-start-3">
+          <div className="col-span-full md:col-span-5 lg:col-span-8">
             <h1 id="cs-overview-title" className={type.title}>
               {overview.title}
             </h1>
@@ -154,7 +154,7 @@ export default function BloomCaseStudy() {
               Jump to Solution
             </a>
           </div>
-          <div className="type-body-s col-span-full text-black md:col-span-3 lg:col-span-3 lg:col-start-9">
+          <div className="type-body-s col-span-full text-black md:col-span-3 lg:col-span-3 lg:col-start-10">
             <dl className="space-y-6">
               {[{ label: "Status", value: overview.status }, ...overview.meta].map((m) => (
                 <div key={m.label}>
@@ -337,7 +337,7 @@ export default function BloomCaseStudy() {
         <Chapter id="reflections" eyebrow="Reflections" heading="Reflections" headingHidden>
           <div className={`${space.eyebrowToHeading} space-y-4`}>
             {reflections.map((r) => (
-              <p key={r.lead} className="type-body-m measure mx-auto text-[#1e1e1e]">
+              <p key={r.lead} className="type-body-m max-w-[var(--text-max)] text-[#1e1e1e]">
                 <b className="font-bold">{r.lead}</b> <span className="font-medium">{r.rest}</span>
               </p>
             ))}

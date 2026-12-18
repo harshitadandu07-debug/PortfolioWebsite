@@ -143,7 +143,7 @@
   font-weight: 400;
   letter-spacing: -0.01em;
   font-size: 18px;
-  line-height: 1.4;
+  line-height: normal; /* Figma Body/l: 20 / Auto */
   @media (min-width: 768px) {
     font-size: 20px;
   }

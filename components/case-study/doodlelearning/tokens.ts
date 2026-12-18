@@ -1,5 +1,5 @@
 /** Text keeps to the centred 8-of-12 reading column (Figma grid); media can use the full 1200 grid. */
-const col = "measure mx-auto";
+const col = "max-w-[var(--text-max)]"; // text shares the left edge with media, capped for line length
 
 // One set of text, spacing and surface styles for the Discovery Education case study, so every section reads the
 // same way. Type sizes follow the Bloom case study's tokens (components/case-study/bloom/tokens.ts) so the two pages

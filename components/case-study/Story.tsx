@@ -8,7 +8,7 @@ import HeroVideo from "./bloom/HeroVideo";
 // Discovery Education / SoL look (blue accent, light eyebrows, grey cards), laid out as a fluid column so it works
 // from phones to desktop.
 const BLUE = "text-[#3a60fe]";
-const col = "measure mx-auto"; // centred 8-of-12 reading column (Figma grid)
+const col = "max-w-[var(--text-max)]"; // text shares the left edge with media, capped for line length
 const eyebrow = `type-h3 text-[#6e6e6e] ${col}`;
 const heading = `type-h2 mt-3 text-black ${col}`;
 const body = `type-body-m text-[#3d3d3d] ${col} [&_b]:font-semibold [&_b]:text-black [&_strong]:font-semibold [&_strong]:text-black`;
@@ -232,7 +232,7 @@ export default function Story({ data }: { data: StoryData }) {
 
       {hero.video ? (
         <section className="w-full pb-10 pt-[88px] md:pb-16 md:pt-[112px]" style={{ background: hero.gradient }}>
-          <div className="page"><div className="relative mx-auto aspect-video w-full lg:max-w-[calc(var(--content-max)_-_204px)] overflow-hidden rounded-[16px] bg-black shadow-[0_16px_48px_rgba(0,0,0,0.18)]">
+          <div className="page"><div className="relative mx-auto aspect-video w-full overflow-hidden rounded-[16px] bg-black shadow-[0_16px_48px_rgba(0,0,0,0.18)]">
             <HeroVideo src={hero.video.src} poster={hero.video.poster} label={hero.video.label} />
           </div></div>
         </section>
@@ -256,7 +256,7 @@ export default function Story({ data }: { data: StoryData }) {
 
       <div className="page">
         <Anchored id="overview" className="page-grid gap-y-10 pt-12 md:pt-16">
-          <div className="col-span-full md:col-span-5 lg:col-span-6 lg:col-start-3">
+          <div className="col-span-full md:col-span-5 lg:col-span-8">
             <div className="flex items-center gap-3">
               {data.logo && <Image src={data.logo.src} alt="" width={data.logo.w} height={data.logo.h} className="h-[34px] w-auto" />}
               <h1 className="type-h1 text-black">{data.title}</h1>
@@ -270,7 +270,7 @@ export default function Story({ data }: { data: StoryData }) {
               {data.jump.label}
             </a>
           </div>
-          <div className="col-span-full space-y-6 md:col-span-3 lg:col-span-3 lg:col-start-9">
+          <div className="col-span-full space-y-6 md:col-span-3 lg:col-span-3 lg:col-start-10">
             {data.meta.map((m) => (
               <div key={m.label}>
                 <p className="type-h3 mb-2 text-[#6e6e6e]">{m.label}</p>

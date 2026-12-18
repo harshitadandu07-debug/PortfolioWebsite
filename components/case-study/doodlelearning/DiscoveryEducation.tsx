@@ -236,7 +236,7 @@ export default function DiscoveryEducation() {
       <div className="page">
         {/* Overview */}
         <Section id="overview" className="page-grid gap-y-10 pt-12 md:pt-16">
-          <div className="col-span-full md:col-span-5 lg:col-span-6 lg:col-start-3">
+          <div className="col-span-full md:col-span-5 lg:col-span-8">
             <h1 className={type.title}>Discovery Education</h1>
             <p className={`${type.lead} mt-5`}>
               <b>DoodleLearning</b> is a personalized Math and English learning platform for children aged 4–14. With 127K+ monthly visitors to its family-facing website, the business wanted to <b>drive direct-to-consumer subscription growth</b>
@@ -248,7 +248,7 @@ export default function DiscoveryEducation() {
               Jump to solution
             </a>
           </div>
-          <dl className="type-body-s col-span-full space-y-6 text-[#3d3d3d] md:col-span-3 lg:col-span-3 lg:col-start-9">
+          <dl className="type-body-s col-span-full space-y-6 text-[#3d3d3d] md:col-span-3 lg:col-span-3 lg:col-start-10">
             {[
               ["Status", ["Shipped"]],
               ["Role", ["Product Design Intern, Growth"]],
