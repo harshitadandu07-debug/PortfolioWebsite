@@ -34,7 +34,7 @@ export default function CaseStudyPage({ data, nav = "rail" }: { data: CaseStudyD
           </Fit>
         </section>
       )}
-      <div className="mx-auto w-full max-w-[1008px] px-5 min-[1060px]:px-0" style={{ paddingTop: data.startGap }}>
+      <div className="mx-auto w-full max-w-[1136px] px-5 md:px-12 lg:px-16" style={{ paddingTop: data.startGap }}>
         <Blocks blocks={data.blocks} anchors={anchors} />
       </div>
       <NextStory current={data.slug} />

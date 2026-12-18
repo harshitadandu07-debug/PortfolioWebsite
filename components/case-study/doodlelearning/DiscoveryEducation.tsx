@@ -153,7 +153,7 @@ function FunnelCharts() {
   const { card } = FUNNEL;
   return (
     <>
-      <div className={`${space.media} relative left-1/2 hidden w-[min(1240px,calc(100vw-48px))] -translate-x-1/2 md:block`}>
+      <div className={`${space.media} relative hidden w-full md:block`}>
         <Fit w={FUNNEL.w} h={FUNNEL.h}>
           <div className="relative" style={{ width: FUNNEL.w, height: FUNNEL.h }}>
             <div className={frame} style={{ left: 500, top: 0, width: card.w, height: card.h }}>
@@ -231,7 +231,7 @@ export default function DiscoveryEducation() {
         </Fit>
       </section>
 
-      <div className="mx-auto w-full max-w-[1048px] px-5">
+      <div className="mx-auto w-full max-w-[1136px] px-5 md:px-12 lg:px-16">
         {/* Overview */}
         <Section id="overview" className="grid gap-10 pt-12 md:grid-cols-[minmax(0,635px)_minmax(0,250px)] md:justify-between md:gap-16 md:pt-16">
           <div>

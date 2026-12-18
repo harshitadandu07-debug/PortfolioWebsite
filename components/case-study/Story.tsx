@@ -230,7 +230,7 @@ export default function Story({ data }: { data: StoryData }) {
       <RailSideNav sections={data.nav} />
 
       {hero.video ? (
-        <section className="w-full px-5 pb-10 pt-[88px] md:px-6 md:pb-16 md:pt-[112px]" style={{ background: hero.gradient }}>
+        <section className="w-full px-5 pb-10 pt-[88px] md:px-12 md:pb-16 md:pt-[112px] lg:px-16" style={{ background: hero.gradient }}>
           <div className="relative mx-auto aspect-video w-full max-w-[1008px] overflow-hidden rounded-[16px] bg-black shadow-[0_16px_48px_rgba(0,0,0,0.18)]">
             <HeroVideo src={hero.video.src} poster={hero.video.poster} label={hero.video.label} />
           </div>
@@ -253,7 +253,7 @@ export default function Story({ data }: { data: StoryData }) {
       </section>
       )}
 
-      <div className="mx-auto w-full max-w-[1056px] px-5 md:px-6">
+      <div className="mx-auto w-full max-w-[1136px] px-5 md:px-12 lg:px-16">
         <Anchored id="overview" className="grid gap-10 pt-10 md:grid-cols-[minmax(0,635px)_minmax(0,1fr)] md:gap-16 md:pt-12">
           <div>
             <div className="flex items-center gap-3">

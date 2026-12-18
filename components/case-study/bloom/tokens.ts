@@ -65,5 +65,5 @@ export const space = {
 /* ── Layout ─────────────────────────────────────────────────────────────────────────────────────────────────────── */
 export const layout = {
   /** The Figma content column is 1046 px; 24 px padding either side. */
-  page: "mx-auto w-full max-w-[1094px] px-5 md:px-6",
+  page: "mx-auto w-full max-w-[1174px] px-5 md:px-12 lg:px-16",
 } as const;
