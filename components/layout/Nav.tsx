@@ -7,12 +7,17 @@ import { useEffect, useState } from "react";
 
 const links = [
   { label: "Work", href: "/#work" },
-  { label: "About(me)", href: "/aboutpage" },
+  { label: "About", href: "/aboutpage" },
   { label: "Garden", href: "/play" },
   { label: "Contact", href: "/#v2contact" },
 ];
 
 const CASE_STUDIES = ["/saciva", "/soldesignsystem", "/soakmaster", "/doodlelearning", "/bloom"];
+const WORK_PAGES = ["/", ...CASE_STUDIES, "/targetgauge", "/mysteryscience"];
+
+// Figma › Top nav (node 662:1115): links are #1e1e1e, hover #3f92c9, the current page #0071bc; the logo tilts on hover.
+const isCurrent = (href: string, pathname: string) =>
+  href === "/#work" ? WORK_PAGES.includes(pathname) : href.startsWith("/#") ? false : pathname === href;
 
 export default function Nav() {
   const pathname = usePathname();
@@ -56,12 +61,17 @@ export default function Nav() {
         className={`pointer-events-none absolute inset-0 bg-white/[0.06] backdrop-blur-[22px] backdrop-saturate-[1.3] transition-opacity duration-300 motion-reduce:transition-none ${scrolled ? "opacity-100" : "opacity-0"}`}
       />
       <div className="relative mx-auto flex h-[56px] w-full max-w-[1200px] items-start justify-between px-5 pt-3 min-[1200px]:px-0">
-        <Link href="/" aria-label="Home">
-          <Image src="/icons/logo.svg" alt="" width={31} height={33} priority />
+        <Link href="/" aria-label="Home" className="group/logo">
+          <Image src="/icons/logo.svg" alt="" width={31} height={33} priority className="transition-transform duration-200 ease-out group-hover/logo:rotate-[15deg] group-focus-visible/logo:rotate-[15deg] motion-reduce:transition-none" />
         </Link>
         <nav className="type-display-s flex gap-4 !font-normal pt-[5px] max-[599px]:text-[16px] min-[600px]:gap-12">
           {links.map((l) => (
-            <Link key={l.label} href={l.href} className={pathname === l.href ? "text-brand" : undefined}>
+            <Link
+              key={l.label}
+              href={l.href}
+              aria-current={isCurrent(l.href, pathname) ? "page" : undefined}
+              className={`transition-colors duration-150 ${isCurrent(l.href, pathname) ? "text-[#0071bc]" : "text-[#1e1e1e] hover:text-[#3f92c9] focus-visible:text-[#3f92c9]"}`}
+            >
               {l.label}
             </Link>
           ))}
