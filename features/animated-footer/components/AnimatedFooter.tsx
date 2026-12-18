@@ -4,7 +4,7 @@ import { useReducedMotion } from "motion/react";
 import { useEffect, useRef, useState } from "react";
 import "../styles/animated-footer.css";
 import styles from "../styles/classes";
-import { ALL_SPRITE_SRCS, LAYOUTS, PET_IMAGE, PET_TIMING, STACK_BELOW, type PupAnimation } from "../utils/animationConfig";
+import { ALL_SPRITE_SRCS, LAYOUTS, PAT, PAT_TIMING, STACK_BELOW, type PupAnimation } from "../utils/animationConfig";
 import DogCharacter from "./DogCharacter";
 import PortfolioCharacter from "./PortfolioCharacter";
 import ContactNote from "./ContactNote";
@@ -20,6 +20,8 @@ export type AnimatedFooterProps = {
   /** Whether the scene can be seen (e.g. the footer has been opened). The puppy gets up a moment after this turns true. */
   visible?: boolean;
 };
+
+const placed = (r: { x: number; y: number; w: number; h: number }, px: number) => ({ left: r.x * px, top: r.y * px, width: r.w * px, height: r.h * px });
 
 const WAKE_AFTER = 2.2; // seconds after the scene is opened before the puppy gets up
 
@@ -84,6 +86,12 @@ export default function AnimatedFooter({ className, tone = "dark", maxHeight, on
   // Once the puppy is up, she pets it every so often (not with reduced motion: then the scene stays still).
   const [petOn, setPetting] = useState(false);
   const petting = petOn && pup === "awake" && !reduced && visible;
+  const [stroke, setStroke] = useState(0);
+  useEffect(() => {
+    if (!petting) return;
+    const id = window.setInterval(() => setStroke((n) => n + 1), PAT_TIMING.stroke);
+    return () => window.clearInterval(id);
+  }, [petting]);
   useEffect(() => {
     if (pup !== "awake" || reduced || !visible) return;
     const timers: number[] = [];
@@ -91,12 +99,12 @@ export default function AnimatedFooter({ className, tone = "dark", maxHeight, on
       timers.push(
         window.setTimeout(() => {
           setPetting(true);
-          timers.push(window.setTimeout(() => setPetting(false), PET_TIMING.hold));
-          cycle(PET_TIMING.every);
+          timers.push(window.setTimeout(() => setPetting(false), PAT_TIMING.hold));
+          cycle(PAT_TIMING.every);
         }, delay),
       );
     };
-    cycle(PET_TIMING.firstAfter);
+    cycle(PAT_TIMING.firstAfter);
     return () => {
       timers.forEach((t) => window.clearTimeout(t));
       setPetting(false);
@@ -121,14 +129,16 @@ export default function AnimatedFooter({ className, tone = "dark", maxHeight, on
           <div className={`${styles.abs} ${styles.noPointer}`} style={{ left: SCENE.pup.left, top: SCENE.pup.top, opacity: petting ? 0 : 1 }}>
             <DogCharacter animation={pup} scale={SCENE.scale} onComplete={() => pup === "wake" && setPup("awake")} />
           </div>
-          {/* eslint-disable-next-line @next/next/no-img-element -- preloaded sprite, swapped instantly like the others */}
-          <img
-            src={PET_IMAGE.src}
-            alt=""
-            draggable={false}
-            className={`${styles.abs} ${styles.noPointer}`}
-            style={{ left: SCENE.pet.left, top: SCENE.pet.top, width: SCENE.pet.w, height: SCENE.pet.h, opacity: petting ? 1 : 0 }}
-          />
+          {/* The pat: her and the puppy held on one drawing each, with her arm on top, patting. */}
+          {petting && (
+            <div className={`${styles.abs} ${styles.noPointer}`} style={{ left: SCENE.pat.left, top: SCENE.pat.top, width: PAT.size.w * SCENE.pat.px, height: PAT.size.h * SCENE.pat.px }}>
+              {/* eslint-disable @next/next/no-img-element -- preloaded sprites, swapped instantly like the others */}
+              <img src={PAT.girl} alt="" draggable={false} className={styles.abs} style={placed(PAT.girlAt, SCENE.pat.px)} />
+              <img src={PAT.pup} alt="" draggable={false} className={styles.abs} style={placed(PAT.pupAt, SCENE.pat.px)} />
+              <img src={PAT.arm[stroke % 2]} alt="" draggable={false} className={styles.abs} style={placed({ x: 0, y: 0, ...PAT.size }, SCENE.pat.px)} />
+              {/* eslint-enable @next/next/no-img-element */}
+            </div>
+          )}
         </div>
       </div>
     </section>

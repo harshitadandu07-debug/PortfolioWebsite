@@ -50,12 +50,20 @@ export const PUP_ANIMATIONS: Record<PupAnimation, SpriteSequence> = {
 };
 
 /**
- * Now and then, once the puppy is up, she reaches down and pets it: one drawing of the two together replaces both
- * sprites for a few seconds (a clean cut, like the other frames). `PET_IMAGE` is cropped to the drawing; it is placed
- * so its feet sit on her floor line and its right edge on her beanbag's.
+ * Now and then, once the puppy is up, she reaches over and pats it. The girl ("look") and the puppy ("pup-7") are the
+ * same drawings in the same places; only her arm is added, drawn over them (`pat-1` hand down on its head, `pat-2`
+ * lifted), so the pat is those two arm frames alternating. The arm frames are 708x510 image pixels with the puppy's
+ * canvas at (0, 200) and hers at (276, 0).
  */
-export const PET_IMAGE = { src: `${ASSET_BASE}/pet.png`, w: 760, h: 636 };
-export const PET_TIMING = { firstAfter: 4000, hold: 3800, every: 15000 };
+export const PAT = {
+  arm: [`${ASSET_BASE}/pat-1.png`, `${ASSET_BASE}/pat-2.png`],
+  girl: `${ASSET_BASE}/character/look.png`,
+  pup: `${ASSET_BASE}/dog/pup-7.png`,
+  size: { w: 708, h: 510 },
+  girlAt: { x: 276, y: 0, w: 432, h: 510 },
+  pupAt: { x: 0, y: 200, w: 369, h: 303 },
+};
+export const PAT_TIMING = { firstAfter: 4000, hold: 3600, every: 15000, stroke: 380 };
 
 /** Total playing time of a sequence in seconds. */
 export const sequenceSeconds = (s: SpriteSequence) => s.frames.reduce((t, f) => t + f.ms, 0) / 1000;
@@ -63,7 +71,7 @@ export const sequenceSeconds = (s: SpriteSequence) => s.frames.reduce((t, f) => 
 /** Every image the scene uses, for preloading. */
 export const ALL_SPRITE_SRCS: string[] = [
   ...new Set([...Object.values(GIRL_ANIMATIONS), ...Object.values(PUP_ANIMATIONS)].flatMap((s) => s.frames.map((f) => f.src))),
-  PET_IMAGE.src,
+  ...PAT.arm,
 ];
 
 // ---------------------------------------------------------------------------------------------------------
@@ -83,7 +91,7 @@ export type SceneLayout = {
   card: { left: number; top: number; w: number; h: number; scale: number };
   pup: { left: number; top: number };
   girl: { left: number; top: number };
-  pet: { left: number; top: number; w: number; h: number };
+  pat: { left: number; top: number; px: number };
 };
 
 function build(name: SceneLayout["name"]): SceneLayout {
@@ -92,15 +100,11 @@ function build(name: SceneLayout["name"]): SceneLayout {
   const girlH = GIRL_CANVAS.h * SCALE;
   const pairW = pupW + GAP + girlW;
   // The pair stands on one floor line: her canvas bottom.
-  // The petting drawing: as tall as her drawing (image rows 9-504, at 0.6 canvas units per image pixel), feet on her
-  // floor, right edge on her beanbag's (image column 425).
-  const px = 0.6 * SCALE;
-  const petH = (504 - 9) * px;
-  const petW = (petH * PET_IMAGE.w) / PET_IMAGE.h;
   const pair = (left: number, top: number) => ({
     pup: { left, top: top + girlH - 4 * SCALE - PUP_CANVAS.h * SCALE },
     girl: { left: left + pupW + GAP, top },
-    pet: { left: left + pupW + GAP + 425 * px - petW, top: top + 504 * px - petH, w: petW, h: petH },
+    // The pat frames: design px per image pixel is 0.6 canvas units x SCALE, origin at the puppy's left and her top.
+    pat: { left, top, px: 0.6 * SCALE },
   });
   if (name === "wide") {
     // The contact note on the left, the puppy and the girl to its right, their feet level with the card's bottom.
