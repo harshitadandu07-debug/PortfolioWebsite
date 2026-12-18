@@ -18,10 +18,10 @@ function kit(s: TextStyle): [number, number | "normal", string] {
     return [20, 28, "0"]; //                       Display/s
   }
   if (f >= 50) return [64, 72, "-0.02em"]; //      Metric
-  if (f >= 30) return [20, 24, "-0.01em"]; //      Heading/H1
-  if (f >= 22) return [16, 36, "-0.02em"]; //      Heading/H2
+  if (f >= 30) return [36, 44, "-0.01em"]; //      Heading/H1
+  if (f >= 22) return [28, 36, "-0.01em"]; //      Heading/H2
   if (f >= 19) return [20, "normal", "-0.01em"]; // Body/l
-  if (f >= 17) return [14, 20, "-0.01em"]; //      Body/m
+  if (f >= 17) return [18, 24, "-0.01em"]; //      Body/m
   if (f >= 15) return [16, 22, "-0.01em"]; //      Body/s
   return [14, 20, "-0.01em"]; //                   Body/xs
 }

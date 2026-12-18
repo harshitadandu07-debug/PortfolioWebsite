@@ -110,24 +110,32 @@
 }
 @utility type-h1 {
   font-family: var(--font-raleway), sans-serif;
-  font-weight: 700; /* Figma H1: Bold 20 / 24, -1% */
+  font-weight: 700;
   letter-spacing: -0.01em;
-  font-size: 20px;
-  line-height: 24px;
+  font-size: 28px;
+  line-height: 36px;
+  @media (min-width: 768px) {
+    font-size: 36px;
+    line-height: 44px;
+  }
 }
 @utility type-h2 {
   font-family: var(--font-raleway), sans-serif;
-  font-weight: 500; /* Figma H2: Medium 16 / 36, -2% */
-  letter-spacing: -0.02em;
-  font-size: 16px;
-  line-height: 36px;
+  font-weight: 600; /* Figma H2: SemiBold 28 / 36, -1% */
+  letter-spacing: -0.01em;
+  font-size: 24px;
+  line-height: 32px;
+  @media (min-width: 768px) {
+    font-size: 28px;
+    line-height: 36px;
+  }
 }
 @utility type-h3 {
   font-family: var(--font-raleway), sans-serif;
-  font-weight: 600; /* Figma H3: SemiBold 12 / 20, +2%, caps */
-  font-size: 12px;
+  font-weight: 600;
+  font-size: 14px;
   line-height: 20px;
-  letter-spacing: 0.02em;
+  letter-spacing: 0.03em;
   text-transform: uppercase;
 }
 @utility type-body-l {
@@ -142,10 +150,13 @@
 }
 @utility type-body-m {
   font-family: var(--font-raleway), sans-serif;
-  font-weight: 400; /* Figma Body/m: Regular 14 / 20, -1% */
+  font-weight: 400;
   letter-spacing: -0.01em;
-  font-size: 14px;
-  line-height: 20px;
+  font-size: 16px;
+  line-height: 24px;
+  @media (min-width: 768px) {
+    font-size: 18px;
+  }
 }
 @utility type-body-s {
   font-family: var(--font-raleway), sans-serif;
@@ -163,7 +174,7 @@
 }
 @utility type-metric {
   font-family: var(--font-raleway), sans-serif;
-  font-weight: 600; /* Figma Metric: SemiBold 64 / 72, -2% */
+  font-weight: 500;
   font-size: 48px;
   line-height: 56px;
   letter-spacing: -0.02em;

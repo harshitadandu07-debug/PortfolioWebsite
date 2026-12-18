@@ -72,7 +72,7 @@ function Desktop() {
 
       <Rise className="absolute" style={{ left: u(335), top: u(830), width: u(755) }}>
         <h2 className="type-display-m" style={{ fontSize: u(36), lineHeight: u(44) }}>{about.welcome}</h2>
-        <div className="type-body-m text-black" style={{ marginTop: u(26), fontSize: u(14), lineHeight: u(20) }}>
+        <div className="type-body-m text-black" style={{ marginTop: u(26), fontSize: u(18), lineHeight: u(24) }}>
           {about.bio.map((runs, i) => (
             <p key={i} style={{ marginTop: i ? u(36) : 0 }}><Text runs={runs} /></p>
           ))}
