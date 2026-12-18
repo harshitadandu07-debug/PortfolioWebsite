@@ -60,7 +60,7 @@ export default function Nav() {
         aria-hidden
         className={`pointer-events-none absolute inset-0 bg-white/[0.06] backdrop-blur-[22px] backdrop-saturate-[1.3] transition-opacity duration-300 motion-reduce:transition-none ${scrolled ? "opacity-100" : "opacity-0"}`}
       />
-      <div className="relative mx-auto flex h-[56px] w-full max-w-[1200px] items-start justify-between px-5 pt-3 min-[1200px]:px-0">
+      <div className="home-page relative flex h-[56px] items-start justify-between pt-3">
         <Link href="/" aria-label="Home" className="group/logo">
           <Image src="/icons/logo.svg" alt="" width={31} height={33} priority className="transition-transform duration-200 ease-out group-hover/logo:rotate-[15deg] group-focus-visible/logo:rotate-[15deg] motion-reduce:transition-none" />
         </Link>

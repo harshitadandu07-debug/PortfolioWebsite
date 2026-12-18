@@ -34,7 +34,7 @@ export const type = {
   /** Card and sticky-note titles (h3). Figma: Bold 24. */
   subheading: "type-h2 !font-bold text-[#1e1e1e]",
   /** Running text. Figma: Regular 18. */
-  body: `type-body-m text-[#3d3d3d]`,
+  body: `type-body-m measure text-[#3d3d3d]`,
   /** Text inside cards. Figma: Regular 16, 1.5. */
   small: "type-body-s text-[#1e1e1e]",
   /** Captions under every image, video and diagram. Figma: Medium 18 / 24, #393f5e. */
@@ -59,11 +59,11 @@ export const space = {
   eyebrowToHeading: "mt-4",
   headingToMedia: "mt-6",
   mediaToCaption: "mt-3",
-  gutter: "gap-6",
+  gutter: "gap-4",
 } as const;
 
 /* ── Layout ─────────────────────────────────────────────────────────────────────────────────────────────────────── */
 export const layout = {
   /** The Figma content column is 1046 px; 24 px padding either side. */
-  page: "mx-auto w-full max-w-[1174px] px-5 md:px-12 lg:px-16",
+  page: "cs-page",
 } as const;

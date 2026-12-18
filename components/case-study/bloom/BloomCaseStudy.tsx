@@ -141,8 +141,8 @@ export default function BloomCaseStudy() {
 
       <div className={layout.page}>
         {/* Overview */}
-        <section id="cs-overview" aria-labelledby="cs-overview-title" className="scroll-mt-[80px] grid gap-10 pt-16 md:grid-cols-[minmax(0,565px)_279px] md:justify-between md:gap-12 md:pt-[72px]">
-          <div>
+        <section id="cs-overview" aria-labelledby="cs-overview-title" className="scroll-mt-[80px] grid gap-10 pt-16 md:grid-cols-6 md:gap-x-4 md:pt-[72px]">
+          <div className="md:col-span-4">
             <h1 id="cs-overview-title" className={type.title}>
               {overview.title}
             </h1>
@@ -154,7 +154,7 @@ export default function BloomCaseStudy() {
               Jump to Solution
             </a>
           </div>
-          <div className="type-body-m text-black md:pt-[7px]">
+          <div className="type-body-m text-black md:col-span-2 md:pt-[7px]">
             <p className="font-bold">{overview.status}</p>
             <dl className="mt-[14px] space-y-[14px]">
               {overview.meta.map((m) => (
@@ -178,7 +178,7 @@ export default function BloomCaseStudy() {
               className="object-cover"
             />
           </div>
-          <div className="mt-12 grid items-end gap-10 md:grid-cols-[299px_1fr_1fr] md:gap-x-12 md:gap-y-6">
+          <div className="mt-12 grid items-end gap-10 md:grid-cols-[299px_1fr_1fr] md:gap-x-4 md:gap-y-6">
             <p className="type-h1 text-black md:row-span-2 md:self-end">{problem.lead}</p>
             {problem.stats.map((s) => (
               <div key={s.n}>

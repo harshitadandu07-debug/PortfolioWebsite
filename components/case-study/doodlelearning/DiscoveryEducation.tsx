@@ -128,7 +128,7 @@ function Media({ children, caption, className = space.media }: { children: React
 // Results row: label, optional big number, what it measures. Same look for every experiment.
 function Metrics({ items }: { items: { label: string; value?: string; note: string }[] }) {
   return (
-    <div className={`grid gap-6 ${items.length === 3 ? "md:grid-cols-3" : "md:grid-cols-2"}`}>
+    <div className={`grid gap-4 ${items.length === 3 ? "md:grid-cols-3" : "md:grid-cols-2"}`}>
       {items.map((m) => (
         <div key={m.label} className="rounded-[16px] bg-[#f6f6f6] px-6 py-6 md:px-8 md:py-7">
           <p className={type.eyebrow}>{m.label}</p>
@@ -231,10 +231,10 @@ export default function DiscoveryEducation() {
         </Fit>
       </section>
 
-      <div className="mx-auto w-full max-w-[1136px] px-5 md:px-12 lg:px-16">
+      <div className="cs-page">
         {/* Overview */}
-        <Section id="overview" className="grid gap-10 pt-12 md:grid-cols-[minmax(0,635px)_minmax(0,250px)] md:justify-between md:gap-16 md:pt-16">
-          <div>
+        <Section id="overview" className="grid gap-10 pt-12 md:grid-cols-6 md:gap-x-4 md:pt-16">
+          <div className="md:col-span-4">
             <h1 className={type.title}>Discovery Education</h1>
             <p className={`${type.lead} mt-5`}>
               <b>DoodleLearning</b> is a personalized Math and English learning platform for children aged 4–14. With 127K+ monthly visitors to its family-facing website, the business wanted to <b>drive direct-to-consumer subscription growth</b>
@@ -246,7 +246,7 @@ export default function DiscoveryEducation() {
               Jump to solution
             </a>
           </div>
-          <dl className="type-body-s space-y-6 text-[#3d3d3d]">
+          <dl className="type-body-s space-y-6 text-[#3d3d3d] md:col-span-2">
             {[
               ["Status", ["Shipped"]],
               ["Role", ["Product Design Intern, Growth"]],
@@ -266,7 +266,7 @@ export default function DiscoveryEducation() {
         {/* At a glance */}
         <Section id="at-a-glance" className={space.block}>
           <Head eyebrow="At a glance" />
-          <div className={`${space.media} !mt-5 grid gap-4 md:grid-cols-3 md:gap-6`}>
+          <div className={`${space.media} !mt-5 grid gap-4 md:grid-cols-3`}>
             {[
               ["25.6%", "Account creation"],
               ["+6.5%", "Trial conversion lift"],
@@ -461,7 +461,7 @@ export default function DiscoveryEducation() {
         {/* Reflections */}
         <Section id="reflections">
           <Head eyebrow="Reflections" />
-          <div className="mt-5 grid gap-4 md:grid-cols-3 md:gap-6">
+          <div className="mt-5 grid gap-4 md:grid-cols-3">
             {[
               ["Treat experimentation as an ongoing practice.", "I learned that research and testing don't have to be confined to specific stages of the design process. Combining behavioral data, parent interviews, and A/B testing helped me challenge assumptions, navigate conflicting perspectives, and make more informed product decisions."],
               ["Don’t be attached to your designs.", "Not every design will make it to production in its original form. Working through technical constraints, business priorities, and competing stakeholder expectations taught me to recognize which design decisions to advocate for and where to find creative compromises without losing sight of user needs."],

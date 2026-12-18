@@ -12,7 +12,7 @@ export const type = {
   /** Smaller headings inside a section (h3). */
   subheading: `type-body-l font-semibold text-[#1e1e1e]`,
   /** Running text; spans the full column like the headings. */
-  body: `type-body-m text-[#3d3d3d] [&_b]:font-semibold [&_b]:text-[#1e1e1e]`,
+  body: `type-body-m measure text-[#3d3d3d] [&_b]:font-semibold [&_b]:text-[#1e1e1e]`,
   /** Overview intro: a notch smaller than running text so it reads as a summary (Body/s, as before). */
   lead: "type-body-s text-[#3d3d3d] [&_b]:font-semibold [&_b]:text-[#1e1e1e]",
   /** Text inside cards and notes. */

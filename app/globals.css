@@ -16,52 +16,56 @@
   --font-hand: var(--font-mynerve);
 }
 
-/* ── Layout grid (Figma: UI Kit › Foundations › Responsive grid, node 641:137) ─────────────────────────────────────
-   Mobile < 768: 4 columns, 16 margin, 16 gutter · Tablet 768–1023: 8 columns, 32 margin, 24 gutter ·
-   Desktop ≥ 1024: 12 columns, 24 gutter, content centred in a 1200 max-width container (120 margin at 1440, never
-   under 32). Section gaps follow the Spacing frame (641:136): 64 mobile, 80 tablet, 128 desktop. */
+/* ── Responsive layout (Figma: UI Kit › Responsive layout, node 654:126) ──────────────────────────────────────────
+   Six columns on tablet and desktop, four on mobile.
+   Mobile < 768: 32 margin (24 at 360 or narrower), 16 gutter · Tablet 768–1023: 48 margin, 16 gutter ·
+   Desktop ≥ 1024: homepage up to 1280 wide with a 48 gutter (80 margins at 1440); case studies up to 928 wide with a
+   16 gutter (256 margins at 1440); never under 48 side margins on smaller desktops.
+   Case studies: images, cards and headlines use the full 928; longer body text keeps to 4 of the 6 columns (~613). */
 :root {
-  --content-max: 1200px;
-  --text-max: 792px; /* 8 of 12 columns: 8 × 78 + 7 × 24 */
-  --page-margin: 16px;
+  --page-margin: 32px;
+  --home-max: 1280px;
+  --cs-max: 928px;
   --gutter: 16px;
+  --home-gutter: 16px;
   --cols: 4;
-  --section-gap: 64px;
+  --read-max: 640px;
+}
+@media (max-width: 360px) {
+  :root { --page-margin: 24px; }
 }
 @media (min-width: 768px) {
   :root {
-    --page-margin: 32px;
-    --gutter: 24px;
-    --cols: 8;
-    --section-gap: 80px;
+    --page-margin: 48px;
+    --cols: 6;
   }
 }
 @media (min-width: 1024px) {
   :root {
-    --cols: 12;
-    --section-gap: 128px;
+    --home-gutter: 48px;
+    --read-max: 613px; /* 4 of 6 columns: 4 × 141.33 + 3 × 16 */
   }
 }
 
-/* The page's content box: 1200 wide at most, with the breakpoint's margin either side. */
-@utility page {
-  width: 100%;
-  max-width: calc(var(--content-max) + 2 * var(--page-margin));
+/* Homepage content box: up to 1280 wide, page margins either side. */
+@utility home-page {
+  width: min(var(--home-max), 100% - 2 * var(--page-margin));
   margin-inline: auto;
-  padding-inline: var(--page-margin);
 }
-/* The column grid itself (4 / 8 / 12 columns). */
+/* Case-study content box: up to 928 wide, page margins either side. */
+@utility cs-page {
+  width: min(var(--cs-max), 100% - 2 * var(--page-margin));
+  margin-inline: auto;
+}
+/* The six-column grid (four on mobile). */
 @utility page-grid {
   display: grid;
   grid-template-columns: repeat(var(--cols), minmax(0, 1fr));
   column-gap: var(--gutter);
 }
-/* Running text keeps to 8 of the 12 columns on desktop; it's the full width below that. */
+/* Long body text in case studies: 4 of 6 columns on desktop, capped at 640 below that. */
 @utility measure {
-  max-width: var(--text-max);
-}
-@utility section-gap {
-  margin-top: var(--section-gap);
+  max-width: var(--read-max);
 }
 
 /* ── Type scale (Figma: UI Kit › Typography, node 634:122) ──────────────────────────────────────────────────────

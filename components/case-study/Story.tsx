@@ -10,7 +10,7 @@ import HeroVideo from "./bloom/HeroVideo";
 const BLUE = "text-[#3a60fe]";
 const eyebrow = "type-h3 text-[#6e6e6e]";
 const heading = "type-h2 mt-3 text-black";
-const body = "type-body-m text-[#3d3d3d] [&_b]:font-semibold [&_b]:text-black [&_strong]:font-semibold [&_strong]:text-black";
+const body = "type-body-m measure text-[#3d3d3d] [&_b]:font-semibold [&_b]:text-black [&_strong]:font-semibold [&_strong]:text-black";
 
 const Html = ({ html, className = "", as: Tag = "p" }: { html: string; className?: string; as?: "p" | "span" | "li" }) => (
   <Tag className={className} dangerouslySetInnerHTML={{ __html: html }} />
@@ -100,7 +100,7 @@ function Block({ b }: { b: StoryBlock }) {
       );
     case "columns":
       return (
-        <div className="mt-16 grid gap-12 md:mt-20 md:grid-cols-2 md:gap-12">
+        <div className="mt-16 grid gap-12 md:mt-20 md:grid-cols-2 md:gap-x-4">
           {b.cols.map((c, ci) => (
             <Anchored key={ci} id={c.id}>
               {c.eyebrow && <p className={eyebrow}>{c.eyebrow}</p>}
@@ -120,7 +120,7 @@ function Block({ b }: { b: StoryBlock }) {
       );
     case "pair":
       return (
-        <div className="mt-12 grid gap-8 md:grid-cols-2 md:gap-12">
+        <div className="mt-12 grid gap-8 md:grid-cols-2 md:gap-x-4">
           <Anchored className="">
             <p className={eyebrow}>Post-Questionnaire Key Insights</p>
             <h3 className="type-body-l mt-3 font-semibold text-black">{b.left.heading}</h3>
@@ -230,8 +230,8 @@ export default function Story({ data }: { data: StoryData }) {
       <RailSideNav sections={data.nav} />
 
       {hero.video ? (
-        <section className="w-full px-5 pb-10 pt-[88px] md:px-12 md:pb-16 md:pt-[112px] lg:px-16" style={{ background: hero.gradient }}>
-          <div className="relative mx-auto aspect-video w-full max-w-[1008px] overflow-hidden rounded-[16px] bg-black shadow-[0_16px_48px_rgba(0,0,0,0.18)]">
+        <section className="w-full pb-10 pt-[88px] md:pb-16 md:pt-[112px]" style={{ background: hero.gradient }}>
+          <div className="cs-page relative aspect-video overflow-hidden rounded-[16px] bg-black shadow-[0_16px_48px_rgba(0,0,0,0.18)]">
             <HeroVideo src={hero.video.src} poster={hero.video.poster} label={hero.video.label} />
           </div>
         </section>
@@ -253,9 +253,9 @@ export default function Story({ data }: { data: StoryData }) {
       </section>
       )}
 
-      <div className="mx-auto w-full max-w-[1136px] px-5 md:px-12 lg:px-16">
-        <Anchored id="overview" className="grid gap-10 pt-10 md:grid-cols-[minmax(0,635px)_minmax(0,1fr)] md:gap-16 md:pt-12">
-          <div>
+      <div className="cs-page">
+        <Anchored id="overview" className="grid gap-10 pt-10 md:grid-cols-6 md:gap-x-4 md:pt-12">
+          <div className="md:col-span-4">
             <div className="flex items-center gap-3">
               {data.logo && <Image src={data.logo.src} alt="" width={data.logo.w} height={data.logo.h} className="h-[34px] w-auto" />}
               <h1 className="type-h1 text-black">{data.title}</h1>
@@ -269,7 +269,7 @@ export default function Story({ data }: { data: StoryData }) {
               {data.jump.label}
             </a>
           </div>
-          <div className="space-y-6 md:pt-2">
+          <div className="space-y-6 md:col-span-2 md:pt-2">
             {data.meta.map((m) => (
               <div key={m.label}>
                 <p className="type-body-m font-bold text-black">{m.label}</p>
