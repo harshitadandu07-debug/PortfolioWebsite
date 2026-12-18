@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import type { Project } from "@/content/home";
@@ -5,11 +6,17 @@ import Fit from "@/components/ui/Fit";
 import ComingSoon from "./ComingSoon";
 import Reveal from "./Reveal";
 
-function ArrowCircle() {
+// Harshita's ink arrow (Figma "Icon / Arrow Up Right", 24px in a 30px box). On hover it turns 45deg to point right.
+function Arrow() {
   return (
-    <svg className="absolute right-[34px] top-[44px]" width="30" height="30" viewBox="0 0 30 30" fill="none" aria-hidden="true">
-      <circle cx="15" cy="15" r="13.5" stroke="#fff" strokeWidth="2" />
-      <path d="M11 19L19 11M12.5 11H19v6.5" stroke="#fff" strokeWidth="2" strokeLinecap="square" />
+    <svg
+      className="absolute left-[392px] top-[44px] size-[30px] p-[3px] transition-transform duration-300 ease-out group-hover:rotate-45 group-focus-visible:rotate-45 motion-reduce:transition-none"
+      viewBox="0 0 24 24"
+      fill="#FEFCF2"
+      aria-hidden="true"
+    >
+      <path fillRule="evenodd" clipRule="evenodd" d="M4 20C7.66667 15 12.6667 9.66667 19 4L20 5.4C14.6667 11.4667 9.33333 16.3333 4 20Z" />
+      <path fillRule="evenodd" clipRule="evenodd" d="M8 4.60003C12 3.93336 16.0667 3.73336 20.2 4.00003C20.7333 4.00003 21 4.33336 21 5.00003C20.8 9.46669 20.4 13.1334 19.8 16C19.0667 12 18.8667 8.60003 19.2 5.80003C15.0667 5.93336 11.3333 5.53336 8 4.60003Z" />
     </svg>
   );
 }
@@ -171,35 +178,40 @@ function Art({ slug }: { slug: string }) {
 
 // Cards whose case study isn't ready yet: not clickable, and a "Coming soon" tag follows the pointer over them
 // (touch screens, which can't hover, see the tag pinned in the corner instead).
+// Title and tag lines under a card (Figma: 16 below the cover, Raleway SemiBold 12/16 -1% title, Regular 10/14 #6a6a6a tags, 4 apart).
+export function CardText({ title, tags, children }: { title: string; tags: string[]; children?: ReactNode }) {
+  return (
+    <div className="mt-4 flex flex-col gap-1">
+      <p className="font-body text-[12px] font-semibold leading-[16px] tracking-[-0.01em] text-black">
+        {title}
+        {children}
+      </p>
+      <p className="font-body text-[10px] leading-[14px] text-[#6a6a6a]">{tags.join(" • ")}</p>
+    </div>
+  );
+}
+
 export const comingSoon = ["targetgauge", "mysteryscience"];
 
 export default function ProjectCard({ project }: { project: Project }) {
   const body = (
     <>
       <div className="overflow-hidden rounded-[8px]">
-        <Fit w={456} h={433}>
+        <Fit w={456} h={433} grow>
           <div className="relative h-[433px] w-[456px] overflow-hidden rounded-[8px]">
             <Art slug={project.slug} />
-            {!comingSoon.includes(project.slug) && <ArrowCircle />}
+            {!comingSoon.includes(project.slug) && <Arrow />}
           </div>
         </Fit>
       </div>
-      <p className="type-body-l mt-4 font-semibold md:mt-[24px]">{project.title}</p>
-      <p className="type-body-s mt-3 md:mt-[24px] overflow-hidden text-muted md:whitespace-nowrap">
-        {project.tags.map((t, i) => (
-          <span key={t}>
-            {i > 0 && <strong className="whitespace-pre font-bold">{" • "}</strong>}
-            {t}
-          </span>
-        ))}
-      </p>
+      <CardText title={project.title} tags={project.tags} />
     </>
   );
   if (comingSoon.includes(project.slug)) {
-    return <ComingSoon className="group mx-auto block w-full max-w-[456px]">{body}</ComingSoon>;
+    return <ComingSoon className="group block w-full">{body}</ComingSoon>;
   }
   return (
-    <Link href={project.href} className="group mx-auto block w-full max-w-[456px]">
+    <Link href={project.href} className="group block w-full">
       {body}
     </Link>
   );

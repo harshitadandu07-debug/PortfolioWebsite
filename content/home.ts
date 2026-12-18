@@ -58,7 +58,7 @@ export const projects: Project[] = [
   {
     slug: "soldesignsystem",
     href: "/soldesignsystem",
-    title: "Reducing Rework and Helping Teams Scale Faster by Building SoL’s First Design System",
+    title: "Helping Teams Scale Faster by Building SoL’s 0 → 1 Design System",
     tags: ["Design System", "Dev Handoff", "EdTech"],
     tagFont: "apfel",
   },
@@ -73,7 +73,7 @@ export const projects: Project[] = [
   {
     slug: "soakmaster",
     href: "/soakmaster",
-    title: "SoakMaster - Boosting team productivity with a dashboard that reduced manual effort by 96%",
+    title: "Boosting team productivity with a dashboard that reduced manual effort by 96%",
     tags: ["B2B Enterprise Dashboard", "Shipped"],
     tagFont: "raleway",
   },
