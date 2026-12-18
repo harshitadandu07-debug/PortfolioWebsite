@@ -121,7 +121,7 @@
 }
 @utility type-h2 {
   font-family: var(--font-raleway), sans-serif;
-  font-weight: 700;
+  font-weight: 600; /* SemiBold, as the case-study headings were */
   letter-spacing: -0.01em;
   font-size: 20px;
   line-height: 28px;

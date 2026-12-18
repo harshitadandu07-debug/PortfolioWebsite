@@ -32,7 +32,7 @@ export const type = {
   /** Title of a part inside a chapter (h3), e.g. one iteration. SemiBold 22 (20). */
   blockTitle: `type-body-l font-semibold text-[#1e1e1e]`,
   /** Card and sticky-note titles (h3). Figma: Bold 24. */
-  subheading: "type-h2 text-[#1e1e1e]",
+  subheading: "type-h2 !font-bold text-[#1e1e1e]",
   /** Running text. Figma: Regular 18. */
   body: `type-body-m text-[#3d3d3d]`,
   /** Text inside cards. Figma: Regular 16, 1.5. */

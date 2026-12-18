@@ -261,7 +261,7 @@ export default function BloomCaseStudy() {
                   ["md:left-[214px] md:top-[32px] md:w-[342px]", "md:left-[582px] md:top-[123px] md:w-[348px]", "md:left-[116px] md:top-[228px] md:w-[430px]"][i]
                 }`}
               >
-                <h3 className="type-h2">{n.title}</h3>
+                <h3 className="type-h2 !font-bold">{n.title}</h3>
                 <p className="type-body-s mt-1 text-[#292a27]">{n.body}</p>
               </li>
             ))}
