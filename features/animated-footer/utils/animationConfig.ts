@@ -49,25 +49,12 @@ export const PUP_ANIMATIONS: Record<PupAnimation, SpriteSequence> = {
   ]),
 };
 
-/**
- * Now and then, once the puppy is up, it scoots closer and she leans forward to pat it. The pat frames are whole
- * scenes built from the same drawings ("look" and "pup-7"): her upper body tilted toward the puppy, the puppy moved a
- * little nearer, and her arm added (`pat-1` hand on its head, `pat-2` lifted). They are 708x510 image pixels with the
- * puppy's canvas origin at (0, 200) and hers at (276, 0), so they line up with the sprites they replace.
- */
-export const PAT = {
-  frames: [`${ASSET_BASE}/pat-1.png`, `${ASSET_BASE}/pat-2.png`],
-  size: { w: 708, h: 510 },
-};
-export const PAT_TIMING = { firstAfter: 4000, hold: 3600, every: 15000, stroke: 380 };
-
 /** Total playing time of a sequence in seconds. */
 export const sequenceSeconds = (s: SpriteSequence) => s.frames.reduce((t, f) => t + f.ms, 0) / 1000;
 
 /** Every image the scene uses, for preloading. */
 export const ALL_SPRITE_SRCS: string[] = [
   ...new Set([...Object.values(GIRL_ANIMATIONS), ...Object.values(PUP_ANIMATIONS)].flatMap((s) => s.frames.map((f) => f.src))),
-  ...PAT.frames,
 ];
 
 // ---------------------------------------------------------------------------------------------------------
@@ -87,7 +74,6 @@ export type SceneLayout = {
   card: { left: number; top: number; w: number; h: number; scale: number };
   pup: { left: number; top: number };
   girl: { left: number; top: number };
-  pat: { left: number; top: number; px: number };
 };
 
 function build(name: SceneLayout["name"]): SceneLayout {
@@ -99,8 +85,6 @@ function build(name: SceneLayout["name"]): SceneLayout {
   const pair = (left: number, top: number) => ({
     pup: { left, top: top + girlH - 4 * SCALE - PUP_CANVAS.h * SCALE },
     girl: { left: left + pupW + GAP, top },
-    // The pat frames: design px per image pixel is 0.6 canvas units x SCALE, origin at the puppy's left and her top.
-    pat: { left, top, px: 0.6 * SCALE },
   });
   if (name === "wide") {
     // The contact note on the left, the puppy and the girl to its right, their feet level with the card's bottom.

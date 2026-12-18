@@ -4,7 +4,7 @@ import { useReducedMotion } from "motion/react";
 import { useEffect, useRef, useState } from "react";
 import "../styles/animated-footer.css";
 import styles from "../styles/classes";
-import { ALL_SPRITE_SRCS, LAYOUTS, PAT, PAT_TIMING, STACK_BELOW, type PupAnimation } from "../utils/animationConfig";
+import { ALL_SPRITE_SRCS, LAYOUTS, STACK_BELOW, type PupAnimation } from "../utils/animationConfig";
 import DogCharacter from "./DogCharacter";
 import PortfolioCharacter from "./PortfolioCharacter";
 import ContactNote from "./ContactNote";
@@ -20,8 +20,6 @@ export type AnimatedFooterProps = {
   /** Whether the scene can be seen (e.g. the footer has been opened). The puppy gets up a moment after this turns true. */
   visible?: boolean;
 };
-
-const placed = (r: { x: number; y: number; w: number; h: number }, px: number) => ({ left: r.x * px, top: r.y * px, width: r.w * px, height: r.h * px });
 
 const WAKE_AFTER = 2.2; // seconds after the scene is opened before the puppy gets up
 
@@ -83,34 +81,6 @@ export default function AnimatedFooter({ className, tone = "dark", maxHeight, on
     };
   }, [ready, visible, reduced]);
 
-  // Once the puppy is up, she pets it every so often (not with reduced motion: then the scene stays still).
-  const [petOn, setPetting] = useState(false);
-  const petting = petOn && pup === "awake" && !reduced && visible;
-  const [stroke, setStroke] = useState(0);
-  useEffect(() => {
-    if (!petting) return;
-    const id = window.setInterval(() => setStroke((n) => n + 1), PAT_TIMING.stroke);
-    return () => window.clearInterval(id);
-  }, [petting]);
-  useEffect(() => {
-    if (pup !== "awake" || reduced || !visible) return;
-    const timers: number[] = [];
-    const cycle = (delay: number) => {
-      timers.push(
-        window.setTimeout(() => {
-          setPetting(true);
-          timers.push(window.setTimeout(() => setPetting(false), PAT_TIMING.hold));
-          cycle(PAT_TIMING.every);
-        }, delay),
-      );
-    };
-    cycle(PAT_TIMING.firstAfter);
-    return () => {
-      timers.forEach((t) => window.clearTimeout(t));
-      setPetting(false);
-    };
-  }, [pup, reduced, visible]);
-
   useEffect(() => {
     if (ready) onHeightChange?.(sceneHeight);
   }, [ready, sceneHeight, onHeightChange]);
@@ -122,21 +92,13 @@ export default function AnimatedFooter({ className, tone = "dark", maxHeight, on
           <div className={styles.abs} style={{ left: SCENE.card.left, top: SCENE.card.top, transform: `scale(${SCENE.card.scale})`, transformOrigin: "0 0" }}>
             <ContactNote width={SCENE.card.w / SCENE.card.scale} height={SCENE.card.h / SCENE.card.scale} />
           </div>
-          <div className={`${styles.abs} ${styles.noPointer}`} style={{ left: SCENE.girl.left, top: SCENE.girl.top, opacity: petting ? 0 : 1 }}>
+          <div className={`${styles.abs} ${styles.noPointer}`} style={{ left: SCENE.girl.left, top: SCENE.girl.top }}>
             <PortfolioCharacter animation="idle" scale={SCENE.scale} />
           </div>
           {/* The puppy sits against her beanbag, so it is drawn in front of it. */}
-          <div className={`${styles.abs} ${styles.noPointer}`} style={{ left: SCENE.pup.left, top: SCENE.pup.top, opacity: petting ? 0 : 1 }}>
+          <div className={`${styles.abs} ${styles.noPointer}`} style={{ left: SCENE.pup.left, top: SCENE.pup.top }}>
             <DogCharacter animation={pup} scale={SCENE.scale} onComplete={() => pup === "wake" && setPup("awake")} />
           </div>
-          {/* The pat: she leans forward and pats the puppy (two frames alternating). */}
-          {petting && (
-            <div className={`${styles.abs} ${styles.noPointer}`} style={{ left: SCENE.pat.left, top: SCENE.pat.top, width: PAT.size.w * SCENE.pat.px, height: PAT.size.h * SCENE.pat.px }}>
-              {/* eslint-disable @next/next/no-img-element -- preloaded sprites, swapped instantly like the others */}
-              <img src={PAT.frames[stroke % 2]} alt="" draggable={false} className={styles.abs} style={placed({ x: 0, y: 0, ...PAT.size }, SCENE.pat.px)} />
-              {/* eslint-enable @next/next/no-img-element */}
-            </div>
-          )}
         </div>
       </div>
     </section>
