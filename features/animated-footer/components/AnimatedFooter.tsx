@@ -129,13 +129,11 @@ export default function AnimatedFooter({ className, tone = "dark", maxHeight, on
           <div className={`${styles.abs} ${styles.noPointer}`} style={{ left: SCENE.pup.left, top: SCENE.pup.top, opacity: petting ? 0 : 1 }}>
             <DogCharacter animation={pup} scale={SCENE.scale} onComplete={() => pup === "wake" && setPup("awake")} />
           </div>
-          {/* The pat: her and the puppy held on one drawing each, with her arm on top, patting. */}
+          {/* The pat: she leans forward and pats the puppy (two frames alternating). */}
           {petting && (
             <div className={`${styles.abs} ${styles.noPointer}`} style={{ left: SCENE.pat.left, top: SCENE.pat.top, width: PAT.size.w * SCENE.pat.px, height: PAT.size.h * SCENE.pat.px }}>
               {/* eslint-disable @next/next/no-img-element -- preloaded sprites, swapped instantly like the others */}
-              <img src={PAT.girl} alt="" draggable={false} className={styles.abs} style={placed(PAT.girlAt, SCENE.pat.px)} />
-              <img src={PAT.pup} alt="" draggable={false} className={styles.abs} style={placed(PAT.pupAt, SCENE.pat.px)} />
-              <img src={PAT.arm[stroke % 2]} alt="" draggable={false} className={styles.abs} style={placed({ x: 0, y: 0, ...PAT.size }, SCENE.pat.px)} />
+              <img src={PAT.frames[stroke % 2]} alt="" draggable={false} className={styles.abs} style={placed({ x: 0, y: 0, ...PAT.size }, SCENE.pat.px)} />
               {/* eslint-enable @next/next/no-img-element */}
             </div>
           )}

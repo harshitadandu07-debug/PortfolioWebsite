@@ -50,18 +50,14 @@ export const PUP_ANIMATIONS: Record<PupAnimation, SpriteSequence> = {
 };
 
 /**
- * Now and then, once the puppy is up, she reaches over and pats it. The girl ("look") and the puppy ("pup-7") are the
- * same drawings in the same places; only her arm is added, drawn over them (`pat-1` hand down on its head, `pat-2`
- * lifted), so the pat is those two arm frames alternating. The arm frames are 708x510 image pixels with the puppy's
- * canvas at (0, 200) and hers at (276, 0).
+ * Now and then, once the puppy is up, it scoots closer and she leans forward to pat it. The pat frames are whole
+ * scenes built from the same drawings ("look" and "pup-7"): her upper body tilted toward the puppy, the puppy moved a
+ * little nearer, and her arm added (`pat-1` hand on its head, `pat-2` lifted). They are 708x510 image pixels with the
+ * puppy's canvas origin at (0, 200) and hers at (276, 0), so they line up with the sprites they replace.
  */
 export const PAT = {
-  arm: [`${ASSET_BASE}/pat-1.png`, `${ASSET_BASE}/pat-2.png`],
-  girl: `${ASSET_BASE}/character/look.png`,
-  pup: `${ASSET_BASE}/dog/pup-7.png`,
+  frames: [`${ASSET_BASE}/pat-1.png`, `${ASSET_BASE}/pat-2.png`],
   size: { w: 708, h: 510 },
-  girlAt: { x: 276, y: 0, w: 432, h: 510 },
-  pupAt: { x: 0, y: 200, w: 369, h: 303 },
 };
 export const PAT_TIMING = { firstAfter: 4000, hold: 3600, every: 15000, stroke: 380 };
 
@@ -71,7 +67,7 @@ export const sequenceSeconds = (s: SpriteSequence) => s.frames.reduce((t, f) => 
 /** Every image the scene uses, for preloading. */
 export const ALL_SPRITE_SRCS: string[] = [
   ...new Set([...Object.values(GIRL_ANIMATIONS), ...Object.values(PUP_ANIMATIONS)].flatMap((s) => s.frames.map((f) => f.src))),
-  ...PAT.arm,
+  ...PAT.frames,
 ];
 
 // ---------------------------------------------------------------------------------------------------------
