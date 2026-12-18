@@ -66,7 +66,7 @@
 
 /* ── Type scale (Figma: UI Kit › Typography, node 634:122) ──────────────────────────────────────────────────────
    Desktop sizes are Figma's. Below 768px the larger styles step down so they fit a phone. Two Figma line heights were
-   tighter than the size (Display/xl 96/80, Heading/H1 36/24); a single-line greeting can take 80, but a case-study
+   tighter than the size (Display/xl 120/80, Heading/H1 36/24); a single-line greeting can take 80, but a case-study
    title wraps, so H1 uses 44 so its lines don't overlap. Letter spacing is Figma's, in em (-2% = -0.02em). */
 @utility type-display-xl {
   font-family: var(--font-reckless), serif;
@@ -75,25 +75,25 @@
   font-size: min(calc((100vw - 32px) / 6), 72px);
   line-height: 1;
   @media (min-width: 768px) {
-    font-size: clamp(64px, 6.667vw, 96px);
-    line-height: 0.833;
+    font-size: clamp(80px, 8.333vw, 120px);
+    line-height: 0.667;
   }
 }
 @utility type-display-l {
   font-family: var(--font-reckless), serif;
   font-weight: 400;
-  letter-spacing: -0.03em;
-  font-size: 26px;
+  letter-spacing: -0.01em;
+  font-size: 28px;
   line-height: 32px;
   @media (min-width: 768px) {
-    font-size: clamp(32px, 2.778vw, 40px);
-    line-height: 1.2;
+    font-size: clamp(34px, 3.056vw, 44px);
+    line-height: 1.0909;
   }
 }
 @utility type-display-m {
   font-family: var(--font-reckless), serif;
   font-weight: 500;
-  letter-spacing: 0;
+  letter-spacing: -0.02em;
   font-size: 28px;
   line-height: 36px;
   @media (min-width: 768px) {
