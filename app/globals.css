@@ -29,7 +29,7 @@
   --gutter: 16px;
   --home-gutter: 16px;
   --cols: 4;
-  --read-max: 640px;
+  --read-max: none; /* paragraphs use the full content width, like headings and images */
 }
 @media (max-width: 360px) {
   :root { --page-margin: 24px; }
@@ -43,7 +43,6 @@
 @media (min-width: 1024px) {
   :root {
     --home-gutter: 48px;
-    --read-max: 613px; /* 4 of 6 columns: 4 × 141.33 + 3 × 16 */
   }
 }
 

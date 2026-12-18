@@ -63,8 +63,10 @@ export const ALL_SPRITE_SRCS: string[] = [
 
 const SCALE = 1.12; // design px per canvas unit, for both the girl and the puppy
 const GAP = -62; // design px between the puppy's canvas and hers (negative: its canvas has room to the right of the sitting pup)
-const CARD_SCALE = 0.74; // the contact note is laid out at 480x400 and shown at this size
-const CARD = { w: 480 * CARD_SCALE, h: 400 * CARD_SCALE, scale: CARD_SCALE };
+// Figma › Footer / Contact (node 671:159), 1440 wide: the note sits on the left page margin, 490 wide, 26 below the
+// top of her canvas; the puppy and the girl stand on the right page margin. The wide scene is the homepage content width.
+const CARD = { w: 490, h: 120, scale: 1 };
+const WIDE_W = 1280; // homepage content width (UI Kit › Responsive layout)
 
 export type SceneLayout = {
   name: "wide" | "stacked";
@@ -87,10 +89,9 @@ function build(name: SceneLayout["name"]): SceneLayout {
     girl: { left: left + pupW + GAP, top },
   });
   if (name === "wide") {
-    // The contact note on the left, the puppy and the girl to its right, their feet level with the card's bottom.
-    const pairLeft = CARD.w + 56;
-    const h = Math.max(CARD.h + 20, girlH);
-    return { name, w: pairLeft + pairW, h, scale: SCALE, card: { left: 10, top: (h - CARD.h) / 2, ...CARD }, ...pair(pairLeft, h - girlH) };
+    // The contact note on the left margin, the puppy and the girl against the right margin.
+    const h = girlH;
+    return { name, w: WIDE_W, h, scale: SCALE, card: { left: 0, top: 26, ...CARD }, ...pair(WIDE_W - pairW, 0) };
   }
   // Narrow screens: the contact note on top, the pair centred below it.
   const w = Math.max(CARD.w + 20, pairW);
@@ -100,4 +101,4 @@ function build(name: SceneLayout["name"]): SceneLayout {
 
 export const LAYOUTS = { wide: build("wide"), stacked: build("stacked") } as const;
 /** Container width in px below which the stacked layout is used. */
-export const STACK_BELOW = 640;
+export const STACK_BELOW = 768;

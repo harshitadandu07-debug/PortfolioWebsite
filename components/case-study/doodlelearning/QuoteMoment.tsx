@@ -4,7 +4,7 @@ import { useRef } from "react";
 import { motion, useReducedMotion, useScroll, useTransform } from "motion/react";
 
 // "I love entering my card details…" as a full-screen beat: the panel pins to the viewport while you scroll
-// through it, the quote grows slightly and "said no one ever" writes in underneath.
+// through it (a quarter screen of scroll, so one scroll gets past it), the quote grows slightly and "said no one ever" writes in underneath.
 // With reduced motion it is simply a full-height panel with both lines shown.
 export default function QuoteMoment() {
   const ref = useRef<HTMLDivElement>(null);
@@ -14,7 +14,7 @@ export default function QuoteMoment() {
   const aside = useTransform(scrollYProgress, [0.35, 0.65], [0, 1]);
   const clip = useTransform(aside, (v) => `inset(0 ${100 - v * 100}% 0 0)`);
   return (
-    <div ref={ref} className={reduce ? "" : "h-[180svh]"}>
+    <div ref={ref} className={reduce ? "" : "h-[125svh]"}>
       <div className={`${reduce ? "" : "sticky top-0"} flex h-[100svh] flex-col items-center justify-center gap-[18px] overflow-hidden px-5 text-center`}>
         <motion.p
           className="type-h1 text-[#324cd5]"

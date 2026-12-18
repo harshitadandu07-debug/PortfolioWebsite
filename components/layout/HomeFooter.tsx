@@ -16,7 +16,7 @@ const BASE = 27; // px of blue under the curved edge at the end of the page (the
 const SOFT = 200; // px the page can be pulled up before it commits, with resistance
 const COMMIT = 140; // how hard the pull has to be (before resistance) to stay open
 const CURVE_VW = 9; // height of the curve artwork (4096x368) as a share of the viewport width, rounded up
-const FOOTER_PAD = { bottom: 72, top: 0 }; // room under the scene for "Made with <3", and between the paper edge and the scene
+const FOOTER_PAD = { bottom: 67, top: 0 }; // room under the scene for "Made with <3", and between the paper edge and the scene
 const CONTACT_HASH = "#v2contact"; // the nav's "Contact" link: jumps to the end and opens the footer
 
 // Returns how far (px) the page is currently lifted by the pull. `openPx` is how far it lifts when opened.
@@ -172,15 +172,16 @@ export default function HomeFooter({ children }: { children: ReactNode }) {
 
       <div className="hf-blue fixed inset-x-0 bottom-0 z-0 overflow-hidden bg-brand" style={{ height: `calc(${BASE + openPx}px + ${CURVE_VW}vw)` }}>
         {/* The animated footer. Hidden behind the page until it opens, so it must not be reachable by keyboard until then. */}
-        <div className="hf-scene absolute inset-x-0 px-4" style={{ bottom: FOOTER_PAD.bottom }} inert={!isOpen} aria-hidden={!isOpen}>
-          {footer}
+        <div className="hf-scene absolute inset-x-0" style={{ bottom: FOOTER_PAD.bottom }} inert={!isOpen} aria-hidden={!isOpen}>
+          <div className="home-page">{footer}</div>
         </div>
-        <p className="hf-made absolute bottom-0 right-[max(var(--page-margin),calc((100%-1280px)/2))] type-hand text-white">Made with &lt;3</p>
-        <div className="hf-links absolute bottom-[14px] left-[max(var(--page-margin),calc((100%-1280px)/2))] flex gap-5 type-body-s font-semibold text-white">
-          <a href={hero.linkedin} className="underline-offset-4 hover:underline">
+        {/* Figma 671:159: "Made with <3" in Mynerve 16 / 24, its right edge 1059 px into the 1280 content row. */}
+        <p className="hf-made absolute bottom-[20px] right-[calc(max(var(--page-margin),(100%-1280px)/2)+min(1280px,100%-2*var(--page-margin))*0.1727)] font-hand text-[16px] leading-[24px] text-white max-md:right-[var(--page-margin)]">Made with &lt;3</p>
+        <div className="hf-links absolute bottom-[22px] left-[max(var(--page-margin),calc((100%-1280px)/2))] flex w-[173px] justify-between text-[16px] leading-[22px] text-white">
+          <a href={hero.linkedin} className="font-bold underline-offset-4 hover:underline">
             LinkedIn
           </a>
-          <a href={hero.email} className="underline-offset-4 hover:underline">
+          <a href={hero.email} className="font-semibold underline-offset-4 hover:underline">
             Email
           </a>
         </div>
