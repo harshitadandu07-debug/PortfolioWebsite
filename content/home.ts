@@ -15,8 +15,8 @@ export const hero = {
 // length. Slugs are homepage projects (below) or Garden pieces (`gardenCards`). Slugs in `wide` span the whole row
 // and play their film (projects with a `video`) or clip (Garden pieces).
 export const filters: { label: string; slugs: string[]; wide?: string[] }[] = [
-  { label: "All", slugs: ["doodlelearning", "soldesignsystem", "mysteryscience", "targetgauge", "bloom", "soakmaster"] },
-  { label: "Product Strategy", slugs: ["doodlelearning", "soakmaster", "targetgauge"] },
+  { label: "All", slugs: ["doodlelearning", "mysteryscience", "targetgauge", "bloom", "soakmaster"], wide: ["targetgauge"] },
+  { label: "Product Strategy", slugs: ["doodlelearning", "soakmaster", "targetgauge"], wide: ["targetgauge"] },
   { label: "Design Systems", slugs: ["mysteryscience", "soldesignsystem", "penny"], wide: ["penny"] },
   { label: "Creative Technology", slugs: ["bloom", "upform", "ar-city", "ar-tryon"], wide: ["bloom", "upform"] },
 ];
