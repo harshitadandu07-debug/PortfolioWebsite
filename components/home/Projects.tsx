@@ -38,7 +38,7 @@ export default function Projects() {
           })}
         </ul>
       </div>
-      <div className="mt-10 grid w-full grid-cols-1 gap-y-12 md:mt-[20px] md:grid-cols-2 md:gap-x-[var(--gutter)] md:gap-y-[141px]">
+      <div className="mt-10 grid w-full grid-cols-1 gap-y-12 md:mt-[20px] md:grid-cols-2 md:gap-x-[var(--gutter)] md:gap-y-[48px]">
         {slugs.map((slug) => {
           const p = projects.find((x) => x.slug === slug);
           const isWide = wide.includes(slug);
