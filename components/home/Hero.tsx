@@ -26,7 +26,7 @@ export default function Hero() {
         <h1 className="whitespace-nowrap font-display text-[min(calc((100vw_-_40px)_/_6),72px)] font-medium leading-none tracking-[-0.02em] text-brand md:pt-[calc(20_*_var(--u))] md:text-[calc(128_*_var(--u))] md:leading-[calc(85.33_*_var(--u))]">
           {hero.title}
         </h1>
-        <p className="mt-2 max-w-[560px] font-display text-[clamp(24px,7vw,30px)] font-normal leading-[1.1] tracking-[-0.01em] md:mt-[calc(11_*_var(--u))] md:w-[calc(791.5_*_var(--u))] md:max-w-none md:text-[calc(46.93_*_var(--u))] md:leading-[calc(51.2_*_var(--u))]">
+        <p className="mt-2 max-w-[560px] font-display text-[clamp(24px,7vw,30px)] font-normal leading-[1.1] tracking-[-0.01em] md:mt-[calc(41_*_var(--u))] md:w-[calc(791.5_*_var(--u))] md:max-w-none md:text-[calc(46.93_*_var(--u))] md:leading-[calc(51.2_*_var(--u))]">
           {hero.tagline}
         </p>
         <p className="mt-5 font-body text-[18px] leading-[1.4] tracking-[-0.01em] md:mt-[calc(25_*_var(--u))] md:text-[calc(21.33_*_var(--u))] md:leading-[1.4]">
