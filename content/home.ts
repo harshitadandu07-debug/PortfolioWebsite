@@ -52,7 +52,7 @@ export const projects: Project[] = [
     slug: "mysteryscience",
     href: "/mysteryscience",
     title: "Addressing accessibility barriers at scale with Mystery Science’s design system",
-    tags: ["Accessibility", "Design System", "WCAG 2.2"],
+    tags: ["Design System", "WCAG 2.2", "Designing & Documenting"],
     tagFont: "apfel",
   },
   {
