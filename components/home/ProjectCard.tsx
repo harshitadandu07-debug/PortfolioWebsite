@@ -164,7 +164,7 @@ export function CardText({ title, tags, children }: { title: string; tags: strin
   );
 }
 
-export const comingSoon = ["targetgauge", "mysteryscience"];
+export const comingSoon = ["targetgauge"];
 
 export default function ProjectCard({ project }: { project: Project }) {
   const body = (
