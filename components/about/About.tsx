@@ -49,18 +49,9 @@ function Rise({ children, className = "", style }: { children: React.ReactNode; 
   );
 }
 
-function Socials({ className = "" }: { className?: string }) {
-  return (
-    <div className={`flex justify-center gap-[24px] ${className}`}>
-      <a href={about.linkedin} aria-label="LinkedIn" target="_blank" rel="noreferrer"><Image src="/images/about/icons/linkedin.png" alt="" width={58} height={58} className="h-[58px] w-[58px]" /></a>
-      <a href={about.email} aria-label="Email"><Image src="/images/about/icons/mail.png" alt="" width={58} height={58} className="h-[58px] w-[58px]" /></a>
-    </div>
-  );
-}
-
 function Desktop() {
   return (
-    <div className="relative mx-auto hidden w-full max-w-[1440px] md:block [--u:calc(min(100vw,1440px)/1440)]" style={{ height: u(4128) }}>
+    <div className="relative mx-auto hidden w-full max-w-[1440px] md:block [--u:calc(min(100vw,1440px)/1440)]" style={{ height: u(3720) }}>
       <p className="type-display-s absolute inset-x-0 text-center" style={{ top: u(163), fontSize: u(20), lineHeight: u(28) }}>{about.kicker}</p>
       <h1 className="type-display-l absolute inset-x-0 text-center text-brand" style={{ top: u(200), fontSize: u(44), lineHeight: u(48) }}>{about.title}</h1>
 
@@ -108,11 +99,6 @@ function Desktop() {
         </div>
       ))}
 
-      <Rise className="absolute inset-x-0 text-center" style={{ top: u(3840) }}>
-        <h2 className="type-display-xl text-brand" style={{ fontSize: u(120), lineHeight: u(80) }}>{about.hello}</h2>
-        <p className="type-display-m" style={{ marginTop: u(18), fontSize: u(36), lineHeight: u(44) }}>{about.helloSub}</p>
-        <Socials className="mt-[23px]" />
-      </Rise>
     </div>
   );
 }
@@ -167,11 +153,6 @@ function Mobile() {
         ))}
       </ul>
 
-      <div className="mt-16 text-center">
-        <h2 className="type-display-xl text-brand">{about.hello}</h2>
-        <p className="type-display-s mt-3">{about.helloSub}</p>
-        <Socials className="mt-5" />
-      </div>
     </div>
   );
 }
