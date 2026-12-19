@@ -11,7 +11,7 @@ export default function Projects() {
   const [active, setActive] = useState(filters[0].label);
   const { slugs, wide = [] } = filters.find((f) => f.label === active)!;
   return (
-    <section id="work" className="cs-page mt-[24px] md:mt-[46px]">
+    <section id="work" className="cs-page mt-[24px] md:mt-[24px]">
       <div className="relative flex flex-col gap-5 md:flex-row md:items-center md:justify-between">
         <div className="flex items-center gap-[12px]">
           <Image src="/icons/icon-arrow-down.svg" alt="" width={30} height={30} />
