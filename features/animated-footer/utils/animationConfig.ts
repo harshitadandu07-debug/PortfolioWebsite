@@ -93,10 +93,10 @@ function build(name: SceneLayout["name"]): SceneLayout {
     const h = girlH;
     return { name, w: WIDE_W, h, scale: SCALE, card: { left: 0, top: 26, ...CARD }, ...pair(WIDE_W - pairW, 0) };
   }
-  // Narrow screens: the contact note on top, the pair centred below it.
-  const w = Math.max(CARD.w + 20, pairW);
-  const top = CARD.h + 40;
-  return { name, w, h: top + girlH, scale: SCALE, card: { left: (w - CARD.w) / 2, top: 6, ...CARD }, ...pair((w - pairW) / 2, top) };
+  // Narrow screens: the contact note on top, the pair below it, both on the left page margin like the links.
+  const w = Math.max(CARD.w, pairW);
+  const top = CARD.h + 32;
+  return { name, w, h: top + girlH, scale: SCALE, card: { left: 0, top: 6, ...CARD }, ...pair(0, top) };
 }
 
 export const LAYOUTS = { wide: build("wide"), stacked: build("stacked") } as const;

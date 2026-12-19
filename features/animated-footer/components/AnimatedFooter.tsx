@@ -88,7 +88,7 @@ export default function AnimatedFooter({ className, tone = "dark", maxHeight, on
   return (
     <section className={`${styles.root} ${className ?? ""}`} aria-label="Contact" data-tone={tone}>
       <div ref={box} className={styles.sceneBox} style={{ height: ready ? sceneHeight : 0, maxWidth: SCENE.w, opacity: ready ? 1 : 0, transition: "opacity 0.5s ease" }}>
-        <div className={styles.stage} style={{ width: SCENE.w, height: SCENE.h, transform: `scale(${k})`, left: Math.max(0, (width - SCENE.w * k) / 2) }}>
+        <div className={styles.stage} style={{ width: SCENE.w, height: SCENE.h, transform: `scale(${k})`, left: 0 }}>
           <div className={styles.abs} style={{ left: SCENE.card.left, top: SCENE.card.top, transform: `scale(${SCENE.card.scale})`, transformOrigin: "0 0" }}>
             <ContactNote width={SCENE.card.w / SCENE.card.scale} height={SCENE.card.h / SCENE.card.scale} />
           </div>

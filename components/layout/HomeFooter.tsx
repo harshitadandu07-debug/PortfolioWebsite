@@ -177,7 +177,7 @@ export default function HomeFooter({ children, paper = "cream" }: { children: Re
           <div className="home-page">{footer}</div>
         </div>
         {/* Figma 671:159: "Made with <3" in Mynerve 16 / 24, its right edge 1059 px into the 1280 content row. */}
-        <p className="hf-made absolute bottom-[20px] right-[calc(max(var(--page-margin),(100%-1280px)/2)+min(1280px,100%-2*var(--page-margin))*0.1727)] font-hand text-[16px] leading-[24px] text-white max-md:right-[var(--page-margin)]">Made with &lt;3</p>
+        <p className="hf-made absolute bottom-[20px] right-[calc(max(var(--page-margin),(100%-1280px)/2)+min(1280px,100%-2*var(--page-margin))*0.1727)] font-hand text-[16px] leading-[24px] text-white max-[863px]:right-[var(--page-margin)]">Made with &lt;3</p>
         <div className="hf-links absolute bottom-[22px] left-[max(var(--page-margin),calc((100%-1280px)/2))] flex w-[173px] justify-between text-[16px] leading-[22px] text-white">
           <a href={hero.linkedin} className="font-bold underline-offset-4 hover:underline">
             LinkedIn
