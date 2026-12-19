@@ -52,7 +52,7 @@ export function Child({ c }: { c: CanvasChild }) {
         <div
           role="img"
           aria-label="Video placeholder"
-          className="absolute flex items-center justify-center bg-[#ececec] font-body text-[14px] text-[#8a8a8a]"
+          className="surface-gray absolute flex items-center justify-center font-body text-[14px] text-[#8a8a8a]"
           style={{ ...pos, borderRadius: c.radius }}
         >
           Video placeholder
@@ -85,6 +85,8 @@ export function Child({ c }: { c: CanvasChild }) {
             background: c.gradient ?? c.bg ?? undefined,
             borderRadius: c.radius,
             border: c.border ?? undefined,
+            // Grey panels share the case studies' one grey surface (#f8f8f8, 1px black/10 border, 8px corners).
+            ...(c.bg === "rgb(248, 248, 248)" && !c.gradient ? { background: "#f8f8f8", borderRadius: 8, border: "1px solid rgb(0 0 0 / 0.1)" } : {}),
             boxShadow: c.shadow ?? undefined,
           }}
         />

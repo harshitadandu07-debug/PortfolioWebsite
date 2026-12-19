@@ -12,7 +12,7 @@
 .af-scene-box {
   position: relative;
   width: 100%;
-  margin: 0 auto;
+  margin: 0; /* on the left page margin, like the links under it */
 }
 .af-stage {
   position: absolute;

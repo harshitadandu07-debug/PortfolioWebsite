@@ -21,30 +21,30 @@ export const color = {
 } as const;
 
 /* ── Type scale (Raleway, the site's body face) ──────────────────────────────────────────────────────────────────
-   Sizes step down on small screens only, so desktop matches Figma. */
+   Mapped onto the site type scale in app/globals.css (Figma UI Kit › Typography, node 634:122). */
 export const type = {
   /** Page title (h1). Figma: Bold 36. */
-  title: "font-body text-[30px] font-bold leading-[1.2] text-black md:text-[36px]",
+  title: "type-h1 text-black",
   /** Small all-caps label above a section. Figma: Light 14, +0.1px. */
-  eyebrow: "font-body text-[14px] font-light uppercase leading-[14px] tracking-[0.1px] text-[#6e6e6e]",
+  eyebrow: `type-h3 text-[#6e6e6e]`,
   /** Section statement (h2). Figma: SemiBold 24, 1.5. */
-  heading: "font-body text-[20px] font-semibold leading-[1.5] tracking-[-0.011em] text-[#1e1e1e] md:text-[24px]",
+  heading: `type-h2 text-[#1e1e1e]`,
   /** Title of a part inside a chapter (h3), e.g. one iteration. SemiBold 22 (20). */
-  blockTitle: "font-body text-[20px] font-semibold leading-[1.4] tracking-[-0.011em] text-[#1e1e1e] md:text-[22px]",
+  blockTitle: `type-body-l font-semibold text-[#1e1e1e]`,
   /** Card and sticky-note titles (h3). Figma: Bold 24. */
-  subheading: "font-body text-[20px] font-bold leading-[1.25] tracking-[-0.011em] text-[#1e1e1e] md:text-[24px]",
+  subheading: "type-h2 !font-bold text-[#1e1e1e]",
   /** Running text. Figma: Regular 18. */
-  body: "font-body text-[16px] leading-[1.5] text-[#3d3d3d] md:text-[18px]",
+  body: `type-body-m measure text-[#3d3d3d]`,
   /** Text inside cards. Figma: Regular 16, 1.5. */
-  small: "font-body text-[15px] leading-[1.5] text-[#1e1e1e] md:text-[16px]",
-  /** Captions under every image, video and diagram. Figma: Medium 18 / 24, #393f5e. */
-  caption: "font-body text-[16px] font-medium leading-[1.5] text-[#393f5e] md:text-[18px] md:leading-[24px]",
+  small: "type-body-s text-[#1e1e1e]",
+  /** Captions under every image, video and diagram: the site-wide caption style (Medium 14/20, navy #393f5e). */
+  caption: "type-caption",
   /** Italic quotes and callouts. Figma: Italic 18, 1.5. */
-  quote: "font-body text-[16px] italic leading-[1.5] text-[rgba(0,0,0,0.8)] md:text-[18px]",
+  quote: "type-body-m italic text-[rgba(0,0,0,0.8)]",
   /** Big numbers. Figma: SemiBold 72, -3px. */
-  stat: "font-body text-[56px] font-semibold leading-none tracking-[-0.04em] text-black md:text-[72px]",
+  stat: "type-metric text-black",
   /** Notes in the before/after cards. Figma: Regular 14 / 19.5. */
-  note: "font-body text-[14px] leading-[19.5px]",
+  note: "type-body-xs",
 } as const;
 
 /* ── Spacing (4 px base, 8 px rhythm) ───────────────────────────────────────────────────────────────────────────
@@ -59,11 +59,11 @@ export const space = {
   eyebrowToHeading: "mt-4",
   headingToMedia: "mt-6",
   mediaToCaption: "mt-3",
-  gutter: "gap-6",
+  gutter: "gap-4",
 } as const;
 
 /* ── Layout ─────────────────────────────────────────────────────────────────────────────────────────────────────── */
 export const layout = {
   /** The Figma content column is 1046 px; 24 px padding either side. */
-  page: "mx-auto w-full max-w-[1094px] px-5 md:px-6",
+  page: "cs-page",
 } as const;

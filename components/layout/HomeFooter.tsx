@@ -16,7 +16,7 @@ const BASE = 27; // px of blue under the curved edge at the end of the page (the
 const SOFT = 200; // px the page can be pulled up before it commits, with resistance
 const COMMIT = 140; // how hard the pull has to be (before resistance) to stay open
 const CURVE_VW = 9; // height of the curve artwork (4096x368) as a share of the viewport width, rounded up
-const FOOTER_PAD = { bottom: 72, top: 0 }; // room under the scene for "Made with <3", and between the paper edge and the scene
+const FOOTER_PAD = { bottom: 67, top: 0 }; // room under the scene for "Made with <3", and between the paper edge and the scene
 const CONTACT_HASH = "#v2contact"; // the nav's "Contact" link: jumps to the end and opens the footer
 
 // Returns how far (px) the page is currently lifted by the pull. `openPx` is how far it lifts when opened.
@@ -127,7 +127,8 @@ function usePageLift(enabled: boolean, openPx: number, onOpenChange: (open: bool
   return lift;
 }
 
-export default function HomeFooter({ children }: { children: ReactNode }) {
+// `paper` is the page colour above the curved edge: cream on the homepage/About, white on the case studies.
+export default function HomeFooter({ children, paper = "cream" }: { children: ReactNode; paper?: "cream" | "white" }) {
   const reduce = useReducedMotion();
   const [sceneH, setSceneH] = useState(640); // the animated footer reports its real height once it has measured itself
   const [viewportH, setViewportH] = useState(900);
@@ -159,11 +160,11 @@ export default function HomeFooter({ children }: { children: ReactNode }) {
     <>
       {/* Everything above the fixed blue. Opaque, so the blue only shows once the curved edge lifts. */}
       <motion.div className="relative z-10" style={{ y: pageY }}>
-        <div className="bg-cream pb-[36px]">{children}</div>
+        <div className={`${paper === "white" ? "bg-white" : "bg-cream"} pb-[36px]`}>{children}</div>
         {/* The page's curved edge. Its lower half is transparent, so the fixed blue shows through it. The shadow
             falls only below the paper (the clip drops anything above the edge); -1px hides a seam. */}
         <div className="hf-curve pointer-events-none -mt-px" style={{ filter: "drop-shadow(0 10px 12px rgba(0, 0, 0, 0.28))", clipPath: "inset(0 0 -80px 0)" }}>
-          <Image src="/images/shared/footer-curve.png" alt="" width={4096} height={368} sizes="100vw" className="block h-auto w-full" />
+          <Image src={paper === "white" ? "/images/shared/footer-curve-white.png" : "/images/shared/footer-curve.png"} alt="" width={4096} height={368} sizes="100vw" className="block h-auto w-full" />
         </div>
         {/* The blue strip the page ends on. */}
         <div className="hf-curve pointer-events-none" aria-hidden style={{ height: BASE }} />
@@ -172,15 +173,16 @@ export default function HomeFooter({ children }: { children: ReactNode }) {
 
       <div className="hf-blue fixed inset-x-0 bottom-0 z-0 overflow-hidden bg-brand" style={{ height: `calc(${BASE + openPx}px + ${CURVE_VW}vw)` }}>
         {/* The animated footer. Hidden behind the page until it opens, so it must not be reachable by keyboard until then. */}
-        <div className="hf-scene absolute inset-x-0 px-4" style={{ bottom: FOOTER_PAD.bottom }} inert={!isOpen} aria-hidden={!isOpen}>
-          {footer}
+        <div className="hf-scene absolute inset-x-0" style={{ bottom: FOOTER_PAD.bottom }} inert={!isOpen} aria-hidden={!isOpen}>
+          <div className="home-page">{footer}</div>
         </div>
-        <p className="hf-made absolute -bottom-[2px] right-[max(16px,calc((100%-1200px)/2))] font-hand text-[36px] leading-[48px] text-white">Made with &lt;3</p>
-        <div className="hf-links absolute bottom-[14px] left-[max(16px,calc((100%-1200px)/2))] flex gap-5 text-[15px] font-semibold text-white">
-          <a href={hero.linkedin} className="underline-offset-4 hover:underline">
+        {/* "Made with <3" in Mynerve 16 / 24 on the right page margin, mirroring LinkedIn / Email on the left. */}
+        <p className="hf-made absolute bottom-[20px] right-[max(var(--page-margin),calc((100%-1280px)/2))] font-hand text-[16px] leading-[24px] text-white">Made with &lt;3</p>
+        <div className="hf-links absolute bottom-[22px] left-[max(var(--page-margin),calc((100%-1280px)/2))] flex w-[173px] justify-between text-[16px] leading-[22px] text-white">
+          <a href={hero.linkedin} className="font-bold underline-offset-4 hover:underline">
             LinkedIn
           </a>
-          <a href={hero.email} className="underline-offset-4 hover:underline">
+          <a href={hero.email} className="font-semibold underline-offset-4 hover:underline">
             Email
           </a>
         </div>

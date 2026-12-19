@@ -16,6 +16,201 @@
   --font-hand: var(--font-mynerve);
 }
 
+/* ── Responsive layout (Figma: UI Kit › Responsive layout, node 654:126) ──────────────────────────────────────────
+   Six columns on tablet and desktop, four on mobile.
+   Mobile < 768: 32 margin (24 at 360 or narrower), 16 gutter · Tablet 768–1023: 48 margin, 16 gutter ·
+   Desktop ≥ 1024: homepage up to 1280 wide with a 48 gutter (80 margins at 1440); case studies up to 928 wide with a
+   16 gutter (256 margins at 1440); never under 48 side margins on smaller desktops.
+   Case studies: images, cards and headlines use the full 928; longer body text keeps to 4 of the 6 columns (~613). */
+:root {
+  --page-margin: 32px;
+  --home-max: 1280px;
+  --cs-max: 928px;
+  --gutter: 16px;
+  --home-gutter: 16px;
+  --cols: 4;
+  --read-max: none; /* paragraphs use the full content width, like headings and images */
+}
+@media (max-width: 360px) {
+  :root { --page-margin: 24px; }
+}
+@media (min-width: 768px) {
+  :root {
+    --page-margin: 48px;
+    --cols: 6;
+  }
+}
+@media (min-width: 1024px) {
+  :root {
+    --home-gutter: 48px;
+  }
+}
+
+/* Homepage content box: up to 1280 wide, page margins either side. */
+@utility home-page {
+  width: min(var(--home-max), 100% - 2 * var(--page-margin));
+  margin-inline: auto;
+}
+/* Case-study content box: up to 928 wide, page margins either side. */
+@utility cs-page {
+  width: min(var(--cs-max), 100% - 2 * var(--page-margin));
+  margin-inline: auto;
+}
+/* The six-column grid (four on mobile). */
+@utility page-grid {
+  display: grid;
+  grid-template-columns: repeat(var(--cols), minmax(0, 1fr));
+  column-gap: var(--gutter);
+}
+/* Long body text in case studies: 4 of 6 columns on desktop, capped at 640 below that. */
+@utility measure {
+  max-width: var(--read-max);
+}
+
+/* ── Type scale (Figma: UI Kit › Typography, node 634:122) ──────────────────────────────────────────────────────
+   Desktop sizes are Figma's. Below 768px the larger styles step down so they fit a phone. Two Figma line heights were
+   tighter than the size (Display/xl 120/80, Heading/H1 36/24); a single-line greeting can take 80, but a case-study
+   title wraps, so H1 uses 44 so its lines don't overlap. Letter spacing is Figma's, in em (-2% = -0.02em). */
+@utility type-display-xl {
+  font-family: var(--font-reckless), serif;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  font-size: min(calc((100vw - 32px) / 6), 72px);
+  line-height: 1;
+  @media (min-width: 768px) {
+    font-size: clamp(80px, 8.333vw, 120px);
+    line-height: 0.667;
+  }
+}
+@utility type-display-l {
+  font-family: var(--font-reckless), serif;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+  font-size: 28px;
+  line-height: 32px;
+  @media (min-width: 768px) {
+    font-size: clamp(34px, 3.056vw, 44px);
+    line-height: 1.0909;
+  }
+}
+@utility type-display-m {
+  font-family: var(--font-reckless), serif;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  font-size: 28px;
+  line-height: 36px;
+  @media (min-width: 768px) {
+    font-size: 36px;
+    line-height: 44px;
+  }
+}
+@utility type-display-s {
+  font-family: var(--font-reckless), serif;
+  font-weight: 500;
+  letter-spacing: 0;
+  font-size: 20px; /* Figma Display/s (Reckless/Navlinks): 20 / 28 */
+  line-height: 28px;
+}
+@utility type-h1 {
+  font-family: var(--font-raleway), sans-serif;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  font-size: 28px;
+  line-height: 36px;
+  @media (min-width: 768px) {
+    font-size: 36px;
+    line-height: 44px;
+  }
+}
+@utility type-h2 {
+  font-family: var(--font-raleway), sans-serif;
+  font-weight: 600; /* Figma H2: SemiBold 28 / 36, -1% */
+  letter-spacing: -0.01em;
+  font-size: 24px;
+  line-height: 32px;
+  @media (min-width: 768px) {
+    font-size: 28px;
+    line-height: 36px;
+  }
+}
+@utility type-h3 {
+  font-family: var(--font-raleway), sans-serif;
+  font-weight: 600;
+  font-size: 14px;
+  line-height: 20px;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+}
+@utility type-body-l {
+  font-family: var(--font-raleway), sans-serif;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+  font-size: 18px;
+  line-height: normal; /* Figma Body/l: 20 / Auto */
+  @media (min-width: 768px) {
+    font-size: 20px;
+  }
+}
+@utility type-body-m {
+  font-family: var(--font-raleway), sans-serif;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+  font-size: 16px;
+  line-height: 24px;
+  @media (min-width: 768px) {
+    font-size: 18px;
+  }
+}
+@utility type-body-s {
+  font-family: var(--font-raleway), sans-serif;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+  font-size: 16px;
+  line-height: 22px;
+}
+@utility type-body-xs {
+  font-family: var(--font-raleway), sans-serif;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+  font-size: 14px;
+  line-height: 20px;
+}
+
+/* Grey panels and cards in the case studies (figures, metric cards, placeholders): one fill, border and corner. */
+@utility surface-gray {
+  background-color: #f8f8f8;
+  border: 1px solid rgb(0 0 0 / 0.1);
+  border-radius: 8px;
+}
+
+/* Image captions, the same everywhere (Figma Raleway/Caption: Medium 14/20), in navy. */
+@utility type-caption {
+  font-family: var(--font-raleway), sans-serif;
+  font-weight: 500;
+  letter-spacing: 0;
+  font-size: 14px;
+  line-height: 20px;
+  color: #393f5e;
+}
+@utility type-metric {
+  font-family: var(--font-raleway), sans-serif;
+  font-weight: 500;
+  font-size: 48px;
+  line-height: 56px;
+  letter-spacing: -0.02em;
+  @media (min-width: 768px) {
+    font-size: 64px;
+    line-height: 72px;
+  }
+}
+@utility type-hand {
+  font-family: var(--font-mynerve), cursive;
+  font-weight: 400;
+  letter-spacing: 0;
+  font-size: 36px; /* Figma Accent/Handwritten: 36 / Auto */
+  line-height: normal;
+}
+
 html {
   scroll-behavior: smooth;
 }

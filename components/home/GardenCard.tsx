@@ -1,6 +1,7 @@
 import Link from "next/link";
 import AutoVideo from "./AutoVideo";
 import type { GardenCard as Card } from "@/content/home";
+import { CardText } from "./ProjectCard";
 
 // A Garden piece shown under a homepage filter: its looping clip on a soft panel, with the same title and tag lines
 // as a ProjectCard. Wide cards fill the clip edge to edge across the whole row (also used for a project's film).
@@ -8,7 +9,7 @@ export default function GardenCard({ card, wide = false, disabled = false }: { c
   const external = card.href.startsWith("http");
   const { video } = card;
   const portrait = video.h > video.w;
-  const cls = `group mx-auto block w-full ${wide ? "md:col-span-2 md:max-w-[960px]" : "max-w-[456px]"}`;
+  const cls = `group mx-auto block w-full ${wide ? "md:col-span-2" : ""}`;
   const inner = (
     <>
       <div
@@ -36,20 +37,9 @@ export default function GardenCard({ card, wide = false, disabled = false }: { c
           ))}
         </ul>
       ) : (
-        <>
-          <p className="mt-4 font-body text-[18px] font-semibold leading-[1.3] md:mt-[24px] md:text-[20px] md:leading-[24px]">
-            {card.title}
-            {external && <span className="sr-only"> (opens in a new tab)</span>}
-          </p>
-          <p className="mt-3 font-body text-[15px] leading-[1.4] text-muted md:mt-[24px] md:text-[18px] md:leading-[21.6px]">
-            {card.tags.map((t, i) => (
-              <span key={t}>
-                {i > 0 && <strong className="whitespace-pre font-bold">{" • "}</strong>}
-                {t}
-              </span>
-            ))}
-          </p>
-        </>
+        <CardText title={card.title} tags={card.tags}>
+          {external && <span className="sr-only"> (opens in a new tab)</span>}
+        </CardText>
       )}
     </>
   );

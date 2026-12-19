@@ -254,7 +254,7 @@ function Phone({ part, t }: { part: Part; t: MotionValue<number> }) {
 const CAPTION = { before: "Before", after: "After" };
 const CAPTION_TONE = { before: "text-[#b0463b]", after: "text-[#3f8a2a]" };
 function Caption({ side }: { side: Side }) {
-  return <p className={`font-body text-[13px] font-bold uppercase leading-none tracking-[0.12em] ${CAPTION_TONE[side]}`}>{CAPTION[side]}</p>;
+  return <p className={`type-h3 !leading-none ${CAPTION_TONE[side]}`}>{CAPTION[side]}</p>;
 }
 
 // Before notes are pale red cards; After notes are plain text with their key words highlighted (surface tokens).
@@ -305,7 +305,7 @@ export default function PrototypeDemo({ name }: { name: keyof typeof demos }) {
   const reduce = useReducedMotion();
   const t = useClock(demo, inView, reduce);
   return (
-    <figure ref={ref} aria-label={demo.label} className="w-full overflow-hidden rounded-[16px] bg-[#f6f6f6]">
+    <figure ref={ref} aria-label={demo.label} className="surface-gray w-full overflow-hidden">
       {/* Desktop and tablet: both phones side by side, notes on their outer sides, scaled as one piece. */}
       <div className="hidden md:block">
         <Fit w={CANVAS.w} h={CANVAS.h}>

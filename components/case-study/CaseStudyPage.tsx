@@ -1,6 +1,6 @@
 import Image from "next/image";
 import type { CaseStudyData } from "@/content/case-studies/types";
-import ContactFooter from "@/components/layout/ContactFooter";
+import HomeFooter from "@/components/layout/HomeFooter";
 import Fit from "@/components/ui/Fit";
 import { caseStudySections } from "@/content/case-studies/sections";
 import Blocks from "./Blocks";
@@ -16,6 +16,7 @@ export default function CaseStudyPage({ data, nav = "rail" }: { data: CaseStudyD
   const anchors: Record<number, string[]> = {};
   sections.forEach((s) => (anchors[s.block] ??= []).push(s.id));
   return (
+    <HomeFooter paper="white">
     <main className="bg-white">
       {sections.length > 0 && (nav === "rail" ? <RailSideNav sections={sections} /> : <SideNav sections={sections} />)}
       {hero && (
@@ -34,11 +35,11 @@ export default function CaseStudyPage({ data, nav = "rail" }: { data: CaseStudyD
           </Fit>
         </section>
       )}
-      <div className="mx-auto w-full max-w-[1008px] px-5 min-[1060px]:px-0" style={{ paddingTop: data.startGap }}>
+      <div className="cs-page" style={{ paddingTop: data.startGap }}>
         <Blocks blocks={data.blocks} anchors={anchors} />
       </div>
       <NextStory current={data.slug} />
-      <ContactFooter />
     </main>
+    </HomeFooter>
   );
 }

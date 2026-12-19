@@ -53,7 +53,7 @@ export default function SideNav({ sections }: { sections: NavSection[] }) {
         id="cs-nav-card"
         className={`${open ? "block" : "hidden"} rounded-[14px] border border-[#d9d9d9] bg-white px-[18px] pb-[14px] pt-[14px] shadow-[0_10px_30px_rgba(0,0,0,0.08)] min-[1380px]:block`}
       >
-        <button type="button" onClick={top} className="cursor-pointer text-[15px] underline underline-offset-2">
+        <button type="button" onClick={top} className="cursor-pointer type-body-s underline underline-offset-2">
           Take me to the top
         </button>
         <ol className="m-0 mt-[12px] flex list-none flex-col gap-[7px] p-0">
@@ -63,7 +63,7 @@ export default function SideNav({ sections }: { sections: NavSection[] }) {
                 type="button"
                 onClick={() => go(s.id)}
                 aria-current={i === active ? "true" : undefined}
-                className={`flex w-full cursor-pointer gap-[6px] text-left text-[15px] leading-[20px] transition-colors ${i === active ? "font-semibold text-brand" : "text-[#1f1f1f] hover:text-brand"}`}
+                className={`flex w-full cursor-pointer gap-[6px] text-left type-body-s transition-colors ${i === active ? "font-semibold text-brand" : "text-[#1f1f1f] hover:text-brand"}`}
               >
                 <span className="w-[18px] shrink-0 tabular-nums">{i + 1}.</span>
                 <span>{s.label}</span>
@@ -86,7 +86,7 @@ export default function SideNav({ sections }: { sections: NavSection[] }) {
             <path d="M5 15l7-7 7 7" />
           </svg>
         </button>
-        <span className="truncate text-[15px] leading-[18px]" aria-live="polite">
+        <span className="truncate type-body-s" aria-live="polite">
           {sections[active]?.label}
         </span>
       </div>

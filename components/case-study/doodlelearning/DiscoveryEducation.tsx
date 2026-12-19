@@ -1,6 +1,5 @@
 import Image from "next/image";
-import { La_Belle_Aurore } from "next/font/google";
-import ContactFooter from "@/components/layout/ContactFooter";
+import HomeFooter from "@/components/layout/HomeFooter";
 import Fit from "@/components/ui/Fit";
 import type { Block } from "@/content/case-studies/types";
 import legacy from "@/content/case-studies/doodlelearning";
@@ -13,14 +12,13 @@ import PrototypeDemo from "./PrototypeDemo";
 import HeroCursors from "./HeroCursors";
 import StepperCompare from "./StepperCompare";
 import QuoteMoment from "./QuoteMoment";
-import { TrialMain, TrialVariants } from "./TrialScreens";
+import { TrialMain } from "./TrialScreens";
 import { phase, space, surface, type } from "./tokens";
 
 // Discovery Education case study, laid out from the Figma frame "Discovery Education — Case Study" (node 261:179)
 // as a fluid 1008px column. The Before/After toggle (with the scroll-driven sign-up funnel) and the photo carousel
 // are reused from the older canvas data in content/case-studies/doodlelearning.ts.
 
-const handwriting = La_Belle_Aurore({ subsets: ["latin"], weight: "400" });
 
 const IMG = "/images/case-studies/doodlelearning";
 
@@ -106,9 +104,9 @@ function Quote({ insight, quote, who }: { insight?: string; quote: string; who: 
       <svg aria-hidden width="24" height="19" viewBox="0 0 28 22" className="mt-1 shrink-0 text-[#324cd5]/60">
         <path fill="currentColor" d="M0 22V13.2C0 9.6 .9 6.6 2.6 4.2 4.3 1.8 6.8.4 10 0l1.1 2.9C9.2 3.5 7.8 4.6 6.9 6.2 6 7.7 5.6 9.3 5.7 11H11v11H0Zm17 0V13.2c0-3.6.9-6.6 2.6-9C21.3 1.8 23.8.4 27 0l1 2.9c-1.9.6-3.3 1.7-4.2 3.3-.9 1.5-1.3 3.1-1.2 4.8H28v11H17Z" />
       </svg>
-      <div className="font-body">
-        {insight && <p className="text-[16px] font-semibold leading-[1.5] text-[#1e1e1e] md:text-[18px]">{insight}</p>}
-        <p className={`text-[15px] italic leading-[1.6] text-[#3d3d3d] md:text-[16px] ${insight ? "mt-2" : ""}`}>
+      <div>
+        {insight && <p className="type-body-m font-semibold text-[#1e1e1e]">{insight}</p>}
+        <p className={`type-body-s italic text-[#3d3d3d] ${insight ? "mt-2" : ""}`}>
           “{quote}” <span className="not-italic text-[#6a6a6a]">— {who}</span>
         </p>
       </div>
@@ -130,11 +128,11 @@ function Media({ children, caption, className = space.media }: { children: React
 // Results row: label, optional big number, what it measures. Same look for every experiment.
 function Metrics({ items }: { items: { label: string; value?: string; note: string }[] }) {
   return (
-    <div className={`grid gap-6 ${items.length === 3 ? "md:grid-cols-3" : "md:grid-cols-2"}`}>
+    <div className={`grid gap-4 ${items.length === 3 ? "md:grid-cols-3" : "md:grid-cols-2"}`}>
       {items.map((m) => (
-        <div key={m.label} className="rounded-[16px] bg-[#f6f6f6] px-6 py-6 md:px-8 md:py-7">
+        <div key={m.label} className="surface-gray px-6 py-6 md:px-8 md:py-7">
           <p className={type.eyebrow}>{m.label}</p>
-          {m.value && <p className={`${type.stat} mt-4 text-[48px] md:text-[64px]`}>{m.value}</p>}
+          {m.value && <p className={`${type.metric} mt-4`}>{m.value}</p>}
           <p className={`${type.subheading} ${m.value ? "mt-3" : "mt-4"}`}>{m.note}</p>
         </div>
       ))}
@@ -155,7 +153,7 @@ function FunnelCharts() {
   const { card } = FUNNEL;
   return (
     <>
-      <div className={`${space.media} relative left-1/2 hidden w-[min(1240px,calc(100vw-48px))] -translate-x-1/2 md:block`}>
+      <div className={`${space.media} relative hidden w-full md:block`}>
         <Fit w={FUNNEL.w} h={FUNNEL.h}>
           <div className="relative" style={{ width: FUNNEL.w, height: FUNNEL.h }}>
             <div className={frame} style={{ left: 500, top: 0, width: card.w, height: card.h }}>
@@ -210,20 +208,21 @@ function Bridge({ children }: { children: React.ReactNode }) {
 function Flow({ after, steps, accountAt, caption }: { after: boolean; steps: { title: string; sub: string }[]; accountAt: number; caption: string }) {
   return (
     <figure>
-      <p className={`${phase.label} ${after ? phase.after : phase.before} text-center`}>{after ? "After" : "Before"}</p>
-      <div className="mx-auto mt-6 max-w-[658px]">
-        <FlowDiagram accountAt={accountAt} steps={steps} />
+      {/* On the page's grey panel, like the other figures. */}
+      <div className={`${surface.panel} px-6 py-8 md:px-12 md:py-10`}>
+        <p className={`${phase.label} ${after ? phase.after : phase.before} text-center`}>{after ? "After" : "Before"}</p>
+        <div className="mx-auto mt-6 max-w-[658px]">
+          <FlowDiagram accountAt={accountAt} steps={steps} />
+        </div>
       </div>
       <figcaption className={`${type.caption} ${space.caption} text-center`}>{caption}</figcaption>
     </figure>
   );
 }
 
-// The overview intro is a notch smaller than running text, so it reads as a summary rather than a wall.
-const OVERVIEW = "md:!text-[16px]";
-
 export default function DiscoveryEducation() {
   return (
+    <HomeFooter paper="white">
     <main className="bg-white">
       <RailSideNav sections={nav} />
 
@@ -236,22 +235,22 @@ export default function DiscoveryEducation() {
         </Fit>
       </section>
 
-      <div className="mx-auto w-full max-w-[1048px] px-5">
+      <div className="cs-page">
         {/* Overview */}
-        <Section id="overview" className="grid gap-10 pt-12 md:grid-cols-[minmax(0,635px)_minmax(0,250px)] md:justify-between md:gap-16 md:pt-16">
-          <div>
+        <Section id="overview" className="grid gap-10 pt-12 md:grid-cols-6 md:gap-x-4 md:pt-16">
+          <div className="md:col-span-4">
             <h1 className={type.title}>Discovery Education</h1>
-            <P className={`mt-5 ${OVERVIEW}`}>
+            <p className={`${type.lead} mt-5`}>
               <b>DoodleLearning</b> is a personalized Math and English learning platform for children aged 4–14. With 127K+ monthly visitors to its family-facing website, the business wanted to <b>drive direct-to-consumer subscription growth</b>
-            </P>
-            <P className={`mt-4 ${OVERVIEW}`}>
+            </p>
+            <p className={`${type.lead} mt-4`}>
               I drove the redesign of the parent signup experience, from identifying opportunities through <b>behavioral data and user research to designing, validating and iterating</b> on solutions. I <b>collaborated</b> with product, engineering, UX research, marketing and legal to prioritize and <b>deliver a 4-phased experimentation plan.</b>
-            </P>
-            <a href="#cs-solution-ideation" className="mt-8 inline-flex h-10 items-center rounded-full bg-[#3a60fe] px-5 font-body text-[15px] font-semibold text-white transition-colors hover:bg-[#2d4fe0]">
+            </p>
+            <a href="#cs-solution-ideation" className="mt-8 inline-flex h-10 items-center rounded-full bg-[#3a60fe] px-5 type-body-s font-semibold text-white transition-colors hover:bg-[#2d4fe0]">
               Jump to solution
             </a>
           </div>
-          <dl className="space-y-6 font-body text-[15px] leading-[1.5] text-[#3d3d3d]">
+          <dl className="type-body-s space-y-6 text-[#3d3d3d] md:col-span-2">
             {[
               ["Status", ["Shipped"]],
               ["Role", ["Product Design Intern, Growth"]],
@@ -271,14 +270,14 @@ export default function DiscoveryEducation() {
         {/* At a glance */}
         <Section id="at-a-glance" className={space.block}>
           <Head eyebrow="At a glance" />
-          <div className={`${space.media} !mt-5 grid gap-4 md:grid-cols-3 md:gap-6`}>
+          <div className={`${space.media} !mt-5 grid gap-4 md:grid-cols-3`}>
             {[
               ["25.6%", "Account creation"],
               ["+6.5%", "Trial conversion lift"],
               ["4", "Growth experiments"],
             ].map(([n, l]) => (
-              <div key={l} className="flex flex-col items-center rounded-[16px] bg-[#f6f6f6] px-6 py-8 text-center md:py-10">
-                <p className={`${type.stat} text-[56px] md:text-[72px]`}>{n}</p>
+              <div key={l} className="surface-gray flex flex-col items-center px-6 py-8 text-center md:py-10">
+                <p className={`${type.metric}`}>{n}</p>
                 <p className={`${type.subheading} mt-4 font-medium text-[#393f5e]`}>{l}</p>
               </div>
             ))}
@@ -311,7 +310,7 @@ export default function DiscoveryEducation() {
         </Section>
 
         <div className={`mx-[calc(50%-50vw)] ${space.section}`}>
-          <QuoteMoment scriptClass={handwriting.className} />
+          <QuoteMoment />
         </div>
 
         {/* Hypothesis */}
@@ -357,7 +356,7 @@ export default function DiscoveryEducation() {
 
           <div className={space.block}>
             <Verdict ok={false}>Restructuring the signup journey</Verdict>
-            <div className={`${space.media} mx-auto max-w-[764px] space-y-12 md:space-y-16`}>
+            <div className={`${space.media} space-y-12 md:space-y-16`}>
               <Flow
                 after={false}
                 accountAt={2}
@@ -414,14 +413,7 @@ export default function DiscoveryEducation() {
             <TrialMain />
           </Media>
 
-          <P id="cs-developer-handoff" className={`scroll-mt-[72px] ${space.block}`}>I finalized the designs in collaboration with product and content, documented component behaviors and edge cases, and prepared the developer handoff for the upcoming sprint.</P>
-          <Media>
-            <TrialVariants />
-          </Media>
           <div className={space.block}>
-            <h3 className={type.subheading}>Designing beyond the happy path</h3>
-          </div>
-          <div className={space.media}>
             <Metrics
               items={[
                 { label: "Success metric", note: "Payment completion rate" },
@@ -473,13 +465,13 @@ export default function DiscoveryEducation() {
         {/* Reflections */}
         <Section id="reflections">
           <Head eyebrow="Reflections" />
-          <div className="mt-5 grid gap-4 md:grid-cols-3 md:gap-6">
+          <div className="mt-5 grid gap-4 md:grid-cols-3">
             {[
               ["Treat experimentation as an ongoing practice.", "I learned that research and testing don't have to be confined to specific stages of the design process. Combining behavioral data, parent interviews, and A/B testing helped me challenge assumptions, navigate conflicting perspectives, and make more informed product decisions."],
               ["Don’t be attached to your designs.", "Not every design will make it to production in its original form. Working through technical constraints, business priorities, and competing stakeholder expectations taught me to recognize which design decisions to advocate for and where to find creative compromises without losing sight of user needs."],
               ["Be proactive and take ownership.", "I learned that ownership means more than delivering designs. It means identifying gaps, asking the right questions, bringing the right people into conversations, and proactively finding ways to move the project forward rather than waiting for direction."],
             ].map(([t, d]) => (
-              <div key={t} className="rounded-[16px] bg-[#f6f6f6] p-6 md:p-7">
+              <div key={t} className="surface-gray p-6 md:p-7">
                 <h3 className={type.subheading}>{t}</h3>
                 <p className={`${type.small} mt-3 text-[#3d3d3d]`}>{d}</p>
               </div>
@@ -493,7 +485,7 @@ export default function DiscoveryEducation() {
       </div>
 
       <NextStory current="doodlelearning" />
-      <ContactFooter />
     </main>
+    </HomeFooter>
   );
 }

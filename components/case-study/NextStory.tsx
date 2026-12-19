@@ -12,7 +12,7 @@ export default function NextStory({ current, fallback = "soakmaster" }: { curren
   const next = i >= 0 ? ready.slice(i + 1).concat(ready.slice(0, i)).find((p) => !comingSoon.includes(p.slug))! : pool.find((p) => p.slug === fallback) ?? pool[0];
   return (
     <section aria-labelledby="cs-next-title" className="mx-auto mt-20 flex flex-col items-center px-5 md:mt-28">
-      <h2 id="cs-next-title" className="text-center font-body text-[20px] font-semibold leading-[1.4] text-black md:text-[24px]">
+      <h2 id="cs-next-title" className="type-h2 text-center text-black">
         Psst, you&apos;ve reached the end…how about another story?
       </h2>
       <div className="mt-8 w-full max-w-[456px] md:mt-9">

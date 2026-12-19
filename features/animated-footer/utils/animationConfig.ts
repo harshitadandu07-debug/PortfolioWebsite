@@ -3,7 +3,7 @@ import { GIRL_CANVAS, PUP_CANVAS, type GirlFrame, type PupFrame } from "./sprite
 // Everything tunable about the footer scene lives here: sprite sequences and the layout.
 // Coordinates are in "design pixels"; the scene is scaled to fit its container (see AnimatedFooter).
 
-export const ASSET_BASE = "/animations/footer";
+export const ASSET_BASE = "/animations/footer-v2"; // renamed so browsers drop the old cached frames
 export const CONTACT_EMAIL = "hdandu07@gmail.com";
 
 // ---------------------------------------------------------------------------------------------------------
@@ -49,25 +49,12 @@ export const PUP_ANIMATIONS: Record<PupAnimation, SpriteSequence> = {
   ]),
 };
 
-/**
- * Now and then, once the puppy is up, it scoots closer and she leans forward to pat it. The pat frames are whole
- * scenes built from the same drawings ("look" and "pup-7"): her upper body tilted toward the puppy, the puppy moved a
- * little nearer, and her arm added (`pat-1` hand on its head, `pat-2` lifted). They are 708x510 image pixels with the
- * puppy's canvas origin at (0, 200) and hers at (276, 0), so they line up with the sprites they replace.
- */
-export const PAT = {
-  frames: [`${ASSET_BASE}/pat-1.png`, `${ASSET_BASE}/pat-2.png`],
-  size: { w: 708, h: 510 },
-};
-export const PAT_TIMING = { firstAfter: 4000, hold: 3600, every: 15000, stroke: 380 };
-
 /** Total playing time of a sequence in seconds. */
 export const sequenceSeconds = (s: SpriteSequence) => s.frames.reduce((t, f) => t + f.ms, 0) / 1000;
 
 /** Every image the scene uses, for preloading. */
 export const ALL_SPRITE_SRCS: string[] = [
   ...new Set([...Object.values(GIRL_ANIMATIONS), ...Object.values(PUP_ANIMATIONS)].flatMap((s) => s.frames.map((f) => f.src))),
-  ...PAT.frames,
 ];
 
 // ---------------------------------------------------------------------------------------------------------
@@ -76,8 +63,10 @@ export const ALL_SPRITE_SRCS: string[] = [
 
 const SCALE = 1.12; // design px per canvas unit, for both the girl and the puppy
 const GAP = -62; // design px between the puppy's canvas and hers (negative: its canvas has room to the right of the sitting pup)
-const CARD_SCALE = 0.74; // the contact note is laid out at 480x400 and shown at this size
-const CARD = { w: 480 * CARD_SCALE, h: 400 * CARD_SCALE, scale: CARD_SCALE };
+// Figma › Footer / Contact (node 671:159), 1440 wide: the note sits on the left page margin, 490 wide, 26 below the
+// top of her canvas; the puppy and the girl stand on the right page margin. The wide scene is the homepage content width.
+const CARD = { w: 490, h: 120, scale: 1 };
+const WIDE_W = 1280; // homepage content width (UI Kit › Responsive layout)
 
 export type SceneLayout = {
   name: "wide" | "stacked";
@@ -87,7 +76,6 @@ export type SceneLayout = {
   card: { left: number; top: number; w: number; h: number; scale: number };
   pup: { left: number; top: number };
   girl: { left: number; top: number };
-  pat: { left: number; top: number; px: number };
 };
 
 function build(name: SceneLayout["name"]): SceneLayout {
@@ -99,21 +87,18 @@ function build(name: SceneLayout["name"]): SceneLayout {
   const pair = (left: number, top: number) => ({
     pup: { left, top: top + girlH - 4 * SCALE - PUP_CANVAS.h * SCALE },
     girl: { left: left + pupW + GAP, top },
-    // The pat frames: design px per image pixel is 0.6 canvas units x SCALE, origin at the puppy's left and her top.
-    pat: { left, top, px: 0.6 * SCALE },
   });
   if (name === "wide") {
-    // The contact note on the left, the puppy and the girl to its right, their feet level with the card's bottom.
-    const pairLeft = CARD.w + 56;
-    const h = Math.max(CARD.h + 20, girlH);
-    return { name, w: pairLeft + pairW, h, scale: SCALE, card: { left: 10, top: (h - CARD.h) / 2, ...CARD }, ...pair(pairLeft, h - girlH) };
+    // The contact note on the left margin, the puppy and the girl against the right margin.
+    const h = girlH;
+    return { name, w: WIDE_W, h, scale: SCALE, card: { left: 0, top: 26, ...CARD }, ...pair(WIDE_W - pairW, 0) };
   }
-  // Narrow screens: the contact note on top, the pair centred below it.
-  const w = Math.max(CARD.w + 20, pairW);
-  const top = CARD.h + 40;
-  return { name, w, h: top + girlH, scale: SCALE, card: { left: (w - CARD.w) / 2, top: 6, ...CARD }, ...pair((w - pairW) / 2, top) };
+  // Narrow screens: the contact note on top, the pair below it, both on the left page margin like the links.
+  const w = Math.max(CARD.w, pairW);
+  const top = CARD.h + 32;
+  return { name, w, h: top + girlH, scale: SCALE, card: { left: 0, top: 6, ...CARD }, ...pair(0, top) };
 }
 
 export const LAYOUTS = { wide: build("wide"), stacked: build("stacked") } as const;
 /** Container width in px below which the stacked layout is used. */
-export const STACK_BELOW = 640;
+export const STACK_BELOW = 768;

@@ -83,7 +83,12 @@ function Reflow({ items: raw, width }: { items: CanvasChild[]; width: number }) 
                   <Tag
                     {...(c.href ? { href: c.href } : {})}
                     className="flex flex-col items-center gap-2 px-4 py-6 text-center"
-                    style={{ background: c.gradient ?? c.bg ?? undefined, borderRadius: c.radius, border: c.border ?? undefined }}
+                    style={
+                      c.bg === "rgb(248, 248, 248)" && !c.gradient
+                        ? // Grey cards match the case studies' one grey surface (#f8f8f8, 1px black/10 border, 8px corners).
+                          { background: "#f8f8f8", borderRadius: 8, border: "1px solid rgb(0 0 0 / 0.1)" }
+                        : { background: c.gradient ?? c.bg ?? undefined, borderRadius: c.radius, border: c.border ?? undefined }
+                    }
                   >
                     {body(owned.get(c) ?? [])}
                   </Tag>

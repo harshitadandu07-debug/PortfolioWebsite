@@ -84,8 +84,8 @@ function Stage({ reduced }: { reduced: boolean }) {
         ))}
       </div>
       <div className="absolute inset-x-0 top-1/2 z-10 -translate-y-1/2 text-center">
-        <h1 className="font-display text-[36px] font-normal leading-[1.1]">{garden.title}</h1>
-        <motion.p className="mt-[2px] font-body text-[10px] text-muted" style={{ opacity: hint }}>
+        <h1 className="type-display-m">{garden.title}</h1>
+        <motion.p className="type-body-xs mt-[2px] text-muted" style={{ opacity: hint }}>
           {garden.hint}
         </motion.p>
       </div>
@@ -97,7 +97,7 @@ function Card({ item, index, reduced, className = "" }: { item: GalleryItem; ind
   const body = (
     <>
       <Picture media={item.media} className="block h-auto w-full transition-transform duration-500 group-hover:scale-[1.03]" />
-      {item.caption && <figcaption className="absolute bottom-[10px] left-[10px] max-w-[calc(100%-20px)] rounded-full bg-white/90 px-[10px] py-[5px] font-body text-[11px] leading-[1.25] text-[#222] shadow-[0_2px_8px_rgba(0,0,0,0.12)] backdrop-blur">{item.caption}{item.href && <span aria-hidden> ↗</span>}</figcaption>}
+      {item.caption && <figcaption className="absolute bottom-[10px] left-[10px] max-w-[calc(100%-20px)] rounded-full bg-white/90 px-[10px] py-[5px] type-body-xs text-[#222] shadow-[0_2px_8px_rgba(0,0,0,0.12)] backdrop-blur">{item.caption}{item.href && <span aria-hidden> ↗</span>}</figcaption>}
     </>
   );
   return (
@@ -126,7 +126,7 @@ export default function Garden() {
     <>
       <Stage reduced={reduced} />
       <section className="mx-auto w-full max-w-[1328px] px-4 pb-[40px] md:px-[56px]">
-        <p className="max-w-[760px] font-display text-[32px] font-normal leading-[1.3] md:text-[34px]">{garden.intro}</p>
+        <p className="type-display-l max-w-[760px]">{garden.intro}</p>
         <div className="mt-[56px] grid grid-cols-1 gap-[16px] sm:grid-cols-2">
           {featured.map((g, i) => (
             <Card key={g.media.src} item={g} index={i} reduced={reduced} />

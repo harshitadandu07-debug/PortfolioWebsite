@@ -1,24 +1,28 @@
 // One set of text, spacing and surface styles for the Discovery Education case study, so every section reads the
 // same way. Type sizes follow the Bloom case study's tokens (components/case-study/bloom/tokens.ts) so the two pages
-// match; spacing is an 8px scale.
+// match; spacing is an 8px scale. Sizes come from the site type scale in app/globals.css (Figma UI Kit › Typography).
 
 export const type = {
   /** Page title (h1). */
-  title: "font-body text-[32px] font-bold leading-[1.15] tracking-[-0.02em] text-[#1e1e1e] md:text-[40px]",
+  title: "type-h1 text-[#1e1e1e]",
   /** Small all-caps label above a section. */
-  eyebrow: "font-body text-[13px] font-semibold uppercase leading-none tracking-[0.12em] text-[#7a7a7a]",
+  eyebrow: `type-h3 text-[#6e6e6e]`,
   /** Section statement (h2). */
-  heading: "font-body text-[22px] font-semibold leading-[1.4] tracking-[-0.011em] text-[#1e1e1e] md:text-[26px]",
+  heading: `type-h2 text-[#1e1e1e]`,
   /** Smaller headings inside a section (h3). */
-  subheading: "font-body text-[18px] font-semibold leading-[1.4] text-[#1e1e1e] md:text-[20px]",
+  subheading: `type-body-l font-semibold text-[#1e1e1e]`,
   /** Running text; spans the full column like the headings. */
-  body: "font-body text-[16px] leading-[1.6] text-[#3d3d3d] md:text-[18px] [&_b]:font-semibold [&_b]:text-[#1e1e1e]",
+  body: `type-body-m measure text-[#3d3d3d] [&_b]:font-semibold [&_b]:text-[#1e1e1e]`,
+  /** Overview intro: a notch smaller than running text so it reads as a summary (Body/s, as before). */
+  lead: "type-body-s text-[#3d3d3d] [&_b]:font-semibold [&_b]:text-[#1e1e1e]",
   /** Text inside cards and notes. */
-  small: "font-body text-[15px] leading-[1.5] md:text-[16px]",
+  small: "type-body-s",
   /** Under every image, video and diagram. */
-  caption: "font-body text-[14px] leading-[1.5] text-[#6a6a6a] md:text-[16px]",
+  caption: "type-caption",
   /** Big numbers. */
-  stat: "font-body font-semibold leading-none tracking-[-0.03em] text-[#324cd5]",
+  stat: "font-body font-medium leading-none tracking-[-0.02em] text-[#324cd5]",
+  /** Figma Metric: Medium 64 / 72 (48 / 56 on phones). */
+  metric: "type-metric text-[#324cd5]",
 } as const;
 
 export const space = {
@@ -38,7 +42,7 @@ export const space = {
 
 export const surface = {
   /** Every image panel, demo and placeholder: same corner, same grey. */
-  panel: "overflow-hidden rounded-[16px] bg-[#f6f6f6]",
+  panel: "surface-gray overflow-hidden",
   /** Pale red card for a problem (Before). */
   red: "rounded-[12px] bg-[#f8ddd8] px-4 py-3 text-[#6e211b]",
   /** A change (After): plain dark text, no card. Its key words get the green highlighter (`note.mark`). */
