@@ -31,7 +31,7 @@ function Anchored({ id, children, className = "" }: { id?: string; children: Rea
 function Video({ src, w, h }: { src?: string; w: number; h: number }) {
   if (src) return <video src={src} autoPlay loop muted playsInline className="block h-full w-full object-cover" />;
   return (
-    <div role="img" aria-label="Video placeholder" className="flex h-full w-full items-center justify-center bg-[#ececec] px-3 text-center type-body-xs text-[#8a8a8a]" style={{ aspectRatio: `${w}/${h}` }}>
+    <div role="img" aria-label="Video placeholder" className="surface-gray flex h-full w-full items-center justify-center px-3 text-center type-body-xs text-[#8a8a8a]" style={{ aspectRatio: `${w}/${h}` }}>
       Video placeholder
     </div>
   );
@@ -68,7 +68,7 @@ function Block({ b }: { b: StoryBlock }) {
         <figure className="mt-8 md:mt-10">
           <div className={b.card ? "grid gap-4 md:grid-cols-2" : "flex flex-col gap-6 md:gap-10"}>
             {b.items.map((i) => (
-              <div key={i.src} className={`mx-auto w-full overflow-hidden rounded-[8px] ${b.card ? "bg-[#f8f8f8]" : ""}`} style={{ maxWidth: b.card ? undefined : (b.max ?? 1008) }}>
+              <div key={i.src} className={`mx-auto w-full overflow-hidden rounded-[8px] ${b.card ? "surface-gray" : ""}`} style={{ maxWidth: b.card ? undefined : (b.max ?? 1008) }}>
                 <Pic i={i} />
               </div>
             ))}
@@ -86,7 +86,7 @@ function Block({ b }: { b: StoryBlock }) {
     case "cluster":
       return (
         <figure className="mt-8 md:mt-10">
-          <div className={`flex justify-center ${b.card ? "rounded-[8px] bg-[#f8f8f8] px-4 py-10 md:py-16" : ""}`}>
+          <div className={`flex justify-center ${b.card ? "surface-gray px-4 py-10 md:py-16" : ""}`}>
             <div className="relative w-full" style={{ maxWidth: b.w, aspectRatio: `${b.w}/${b.h}` }}>
               {b.items.map((i) => (
                 <div key={i.src} className="absolute" style={{ left: `${(i.x / b.w) * 100}%`, top: `${(i.y / b.h) * 100}%`, width: `${(i.w / b.w) * 100}%` }}>
@@ -108,7 +108,7 @@ function Block({ b }: { b: StoryBlock }) {
               {c.body && <Html html={c.body} className={`${body} mt-4`} />}
               {(c.image || c.video) && (
                 <figure className="mt-6">
-                  <div className="overflow-hidden rounded-[8px] bg-[#f8f8f8]">
+                  <div className="surface-gray overflow-hidden">
                     {c.image ? <Pic i={c.image} sizes="(min-width: 768px) 500px, 100vw" /> : <div className="flex justify-center py-6"><div className="w-[min(358px,90%)] overflow-hidden rounded-[8px]" style={{ aspectRatio: `${c.video!.w}/${c.video!.h}` }}><Video src={c.video!.src} w={c.video!.w} h={c.video!.h} /></div></div>}
                   </div>
                   {c.caption && <Html html={c.caption} className="type-caption mt-3 text-center [&_b]:font-bold" />}
@@ -135,14 +135,14 @@ function Block({ b }: { b: StoryBlock }) {
     case "research":
       return (
         <div className="mt-8 grid gap-4 md:mt-10 md:grid-cols-2">
-          <div className="rounded-[8px] bg-[#f8f8f8] p-5">
+          <div className="surface-gray p-5">
             <div className="flex items-start gap-3">
               <div className="w-[34%] overflow-hidden rounded-[8px]"><Pic i={b.people[0]} sizes="200px" /></div>
               <div className="flex-1 overflow-hidden rounded-[8px]"><Pic i={b.people[1]} sizes="400px" /></div>
             </div>
             <Html html={b.peopleCaption} className="type-caption mt-4 [&_b]:font-semibold [&_b]:text-[#7a4ab0]" />
           </div>
-          <div className="overflow-hidden rounded-[8px] bg-[#f8f8f8]"><Pic i={b.card} sizes="(min-width: 768px) 500px, 100vw" /></div>
+          <div className="surface-gray overflow-hidden"><Pic i={b.card} sizes="(min-width: 768px) 500px, 100vw" /></div>
         </div>
       );
     case "northstar":
@@ -178,7 +178,7 @@ function Block({ b }: { b: StoryBlock }) {
       return (
         <div className="mt-12 grid gap-4 md:grid-cols-3">
           {b.items.map((s) => (
-            <div key={s.n} className="flex flex-col items-center justify-center rounded-[8px] bg-[#f8f8f8] px-6 py-8 text-center">
+            <div key={s.n} className="surface-gray flex flex-col items-center justify-center px-6 py-8 text-center">
               <p className="type-metric text-[#324cd5]">{s.n}</p>
               <p className="type-body-m mt-4 font-medium text-[#393f5e]">{s.label}</p>
             </div>
@@ -196,7 +196,7 @@ function Block({ b }: { b: StoryBlock }) {
                 key={i.label}
                 role="img"
                 aria-label={`Image placeholder: ${i.label}`}
-                className="flex w-full items-center justify-center rounded-[8px] border border-dashed border-[#c9c9c9] bg-[#f4f4f4] px-6 text-center type-body-xs text-[#8a8a8a]"
+                className="surface-gray flex w-full items-center justify-center px-6 text-center type-body-xs text-[#8a8a8a]"
                 style={{ aspectRatio: `${i.w}/${i.h}` }}
               >
                 <span>
@@ -213,7 +213,7 @@ function Block({ b }: { b: StoryBlock }) {
       return (
         <div className="-mx-5 mt-8 flex snap-x snap-mandatory gap-4 overflow-x-auto px-5 pb-2 md:mx-0 md:px-0">
           {b.slides.map((s) => (
-            <div key={s.src} className="relative w-[88%] shrink-0 snap-center overflow-hidden rounded-[8px] bg-[#f8f8f8] md:w-full" style={{ aspectRatio: b.aspect ?? 1008 / 520 }}>
+            <div key={s.src} className="surface-gray relative w-[88%] shrink-0 snap-center overflow-hidden md:w-full" style={{ aspectRatio: b.aspect ?? 1008 / 520 }}>
               <Image src={s.src} alt={s.alt ?? ""} fill sizes="(min-width: 1056px) 1008px, 88vw" className="object-cover" draggable={false} />
             </div>
           ))}

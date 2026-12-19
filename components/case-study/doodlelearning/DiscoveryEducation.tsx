@@ -130,7 +130,7 @@ function Metrics({ items }: { items: { label: string; value?: string; note: stri
   return (
     <div className={`grid gap-4 ${items.length === 3 ? "md:grid-cols-3" : "md:grid-cols-2"}`}>
       {items.map((m) => (
-        <div key={m.label} className="rounded-[16px] bg-[#f6f6f6] px-6 py-6 md:px-8 md:py-7">
+        <div key={m.label} className="surface-gray px-6 py-6 md:px-8 md:py-7">
           <p className={type.eyebrow}>{m.label}</p>
           {m.value && <p className={`${type.metric} mt-4`}>{m.value}</p>}
           <p className={`${type.subheading} ${m.value ? "mt-3" : "mt-4"}`}>{m.note}</p>
@@ -276,7 +276,7 @@ export default function DiscoveryEducation() {
               ["+6.5%", "Trial conversion lift"],
               ["4", "Growth experiments"],
             ].map(([n, l]) => (
-              <div key={l} className="flex flex-col items-center rounded-[16px] bg-[#f6f6f6] px-6 py-8 text-center md:py-10">
+              <div key={l} className="surface-gray flex flex-col items-center px-6 py-8 text-center md:py-10">
                 <p className={`${type.metric}`}>{n}</p>
                 <p className={`${type.subheading} mt-4 font-medium text-[#393f5e]`}>{l}</p>
               </div>
@@ -471,7 +471,7 @@ export default function DiscoveryEducation() {
               ["Don’t be attached to your designs.", "Not every design will make it to production in its original form. Working through technical constraints, business priorities, and competing stakeholder expectations taught me to recognize which design decisions to advocate for and where to find creative compromises without losing sight of user needs."],
               ["Be proactive and take ownership.", "I learned that ownership means more than delivering designs. It means identifying gaps, asking the right questions, bringing the right people into conversations, and proactively finding ways to move the project forward rather than waiting for direction."],
             ].map(([t, d]) => (
-              <div key={t} className="rounded-[16px] bg-[#f6f6f6] p-6 md:p-7">
+              <div key={t} className="surface-gray p-6 md:p-7">
                 <h3 className={type.subheading}>{t}</h3>
                 <p className={`${type.small} mt-3 text-[#3d3d3d]`}>{d}</p>
               </div>

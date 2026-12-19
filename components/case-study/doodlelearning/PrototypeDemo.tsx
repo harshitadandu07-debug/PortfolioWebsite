@@ -305,7 +305,7 @@ export default function PrototypeDemo({ name }: { name: keyof typeof demos }) {
   const reduce = useReducedMotion();
   const t = useClock(demo, inView, reduce);
   return (
-    <figure ref={ref} aria-label={demo.label} className="w-full overflow-hidden rounded-[16px] bg-[#f6f6f6]">
+    <figure ref={ref} aria-label={demo.label} className="surface-gray w-full overflow-hidden">
       {/* Desktop and tablet: both phones side by side, notes on their outer sides, scaled as one piece. */}
       <div className="hidden md:block">
         <Fit w={CANVAS.w} h={CANVAS.h}>

@@ -93,7 +93,7 @@ export default function SignupFunnel() {
   const battery = useTransform(p, [0.9, 0.93, 0.95, 0.97, 1], [0, 1, 0.25, 1, 1]);
 
   return (
-    <figure ref={ref} className="relative m-0 h-full w-full overflow-hidden rounded-[8px] border border-black/10 bg-[#f8f8f8]">
+    <figure ref={ref} className="surface-gray relative m-0 h-full w-full overflow-hidden">
       <figcaption className="sr-only">
         The original four-step free-trial sign-up: choose a plan, create an account, review the order summary, then add payment details. A parent and
         child start out happy at plan selection. 94.5% of parents dropped off at sign-in and 88.9% at payment, where the same parent and child look

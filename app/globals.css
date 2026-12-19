@@ -176,6 +176,13 @@
   line-height: 20px;
 }
 
+/* Grey panels and cards in the case studies (figures, metric cards, placeholders): one fill, border and corner. */
+@utility surface-gray {
+  background-color: #f8f8f8;
+  border: 1px solid rgb(0 0 0 / 0.1);
+  border-radius: 8px;
+}
+
 /* Image captions, the same everywhere (Figma Raleway/Caption: Medium 14/20), in navy. */
 @utility type-caption {
   font-family: var(--font-raleway), sans-serif;

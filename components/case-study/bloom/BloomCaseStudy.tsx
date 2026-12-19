@@ -84,13 +84,13 @@ function Caption({ children, className = "" }: { children: ReactNode; className?
 function BeforeAfterNotes({ problem, change }: { problem: string; change: string }) {
   return (
     <div className="mx-auto mt-8 flex max-w-[560px] flex-col items-center gap-3 sm:flex-row sm:items-stretch sm:gap-4">
-      <div className="w-full rounded-[9px] border border-[#ddd] bg-[#fafafa] px-5 py-4 sm:w-[242px]">
+      <div className="surface-gray w-full px-5 py-4 sm:w-[242px]">
         <p className={`${type.eyebrow}`}>What I saw</p>
         <p className={`${type.note} mt-2 text-black`}>{problem}</p>
       </div>
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img src={`${F}/right-arrow.svg`} alt="" width={14} height={14} className="rotate-90 self-center sm:rotate-0" />
-      <div className="w-full rounded-[9px] border border-[#00ba25] bg-[#fafafa] px-5 py-4 sm:w-[242px]">
+      <div className="surface-gray w-full !border-[#00ba25] px-5 py-4 sm:w-[242px]">
         <p className={`${type.eyebrow} !text-[#327a27]`}>What I changed</p>
         <p className={`${type.note} mt-2 text-[#327a27]`}>{change}</p>
       </div>
@@ -200,7 +200,7 @@ export default function BloomCaseStudy() {
           <Part id="difference" title="What difference did we make?">
             <ul className={`${space.headingToMedia} grid md:grid-cols-3 ${space.gutter}`}>
               {difference.map((d) => (
-                <li key={d.title} className="flex items-end justify-center gap-4 rounded-[8px] border border-[rgba(0,0,0,0.12)] bg-[#f8f8f8] px-4 py-10">
+                <li key={d.title} className="surface-gray flex items-end justify-center gap-4 px-4 py-10">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
                     src={`${F}/arrow-down-1.svg`}
@@ -230,7 +230,7 @@ export default function BloomCaseStudy() {
 
           {/* Ways to wear or carry Bloom: the three mockups from the deck, in a grey panel, under one caption. */}
           <figure className={space.headingToMedia}>
-            <ul className="grid grid-cols-1 gap-6 rounded-[8px] border border-[rgba(0,0,0,0.12)] bg-[#f8f8f8] px-6 py-10 sm:grid-cols-3 md:px-16">
+            <ul className="surface-gray grid grid-cols-1 gap-6 px-6 py-10 sm:grid-cols-3 md:px-16">
               {wear.items.map((w) => (
                 <li key={w.src} className="overflow-hidden rounded-[16px]">
                   <Image src={w.src} alt={w.alt} width={w.w} height={w.h} sizes="(min-width: 640px) 33vw, 100vw" className="aspect-[3/4] h-auto w-full object-cover" />
@@ -272,7 +272,7 @@ export default function BloomCaseStudy() {
           <Part id="missing" title="What was missing in the current solutions?">
             <ul className={`${space.headingToMedia} grid sm:grid-cols-2 md:grid-cols-3 ${space.gutter}`}>
               {missing.map((m) => (
-                <li key={m.title} className="flex flex-col rounded-[8px] border border-[rgba(0,0,0,0.12)] bg-[#f8f8f8] p-5 md:p-6">
+                <li key={m.title} className="surface-gray flex flex-col p-5 md:p-6">
                   <div className="relative aspect-[239/198] w-full overflow-hidden">
                     {m.visual === "apps" ? (
                       <RecoveryApps />
@@ -318,7 +318,7 @@ export default function BloomCaseStudy() {
                 </Thought>
               </div>
             )}
-            <div className="mt-6 grid gap-10 rounded-[8px] border border-[rgba(0,0,0,0.12)] bg-[#f8f8f8] px-6 py-10 sm:grid-cols-2 md:px-16">
+            <div className="surface-gray mt-6 grid gap-10 px-6 py-10 sm:grid-cols-2 md:px-16">
               {[
                 { key: "before", label: "Before", screen: it.before, video: it.video?.before, quote: it.quotes?.[0] },
                 { key: "after", label: "After", screen: it.after, video: it.video?.after, quote: it.quotes?.[1] },
