@@ -11,11 +11,11 @@ export default function Projects() {
   const [active, setActive] = useState(filters[0].label);
   const { slugs, wide = [] } = filters.find((f) => f.label === active)!;
   return (
-    <section id="work" className="home-page mt-[24px] md:mt-[46px]">
+    <section id="work" className="cs-page mt-[24px] md:mt-[46px]">
       <div className="relative flex flex-col gap-5 md:flex-row md:items-center md:justify-between">
         <div className="flex items-center gap-[12px]">
           <Image src="/icons/icon-arrow-down.svg" alt="" width={30} height={30} />
-          <h2 className="type-display-m">Selected Projects</h2>
+          <h2 className="type-display-m">Select Work</h2>
         </div>
         <ul className="flex flex-wrap gap-2 md:gap-[12px] lg:gap-[16px]" aria-label="Filter projects">
           {filters.map((f) => {
@@ -38,7 +38,7 @@ export default function Projects() {
           })}
         </ul>
       </div>
-      <div className="mt-10 grid w-full grid-cols-1 gap-y-12 md:mt-[56px] md:grid-cols-2 md:gap-x-[var(--home-gutter)] md:gap-y-[48px]">
+      <div className="mt-10 grid w-full grid-cols-1 gap-y-12 md:mt-[20px] md:grid-cols-2 md:gap-x-[var(--gutter)] md:gap-y-[141px]">
         {slugs.map((slug) => {
           const p = projects.find((x) => x.slug === slug);
           const isWide = wide.includes(slug);
