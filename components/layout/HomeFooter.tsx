@@ -127,7 +127,8 @@ function usePageLift(enabled: boolean, openPx: number, onOpenChange: (open: bool
   return lift;
 }
 
-export default function HomeFooter({ children }: { children: ReactNode }) {
+// `paper` is the page colour above the curved edge: cream on the homepage/About, white on the case studies.
+export default function HomeFooter({ children, paper = "cream" }: { children: ReactNode; paper?: "cream" | "white" }) {
   const reduce = useReducedMotion();
   const [sceneH, setSceneH] = useState(640); // the animated footer reports its real height once it has measured itself
   const [viewportH, setViewportH] = useState(900);
@@ -159,11 +160,11 @@ export default function HomeFooter({ children }: { children: ReactNode }) {
     <>
       {/* Everything above the fixed blue. Opaque, so the blue only shows once the curved edge lifts. */}
       <motion.div className="relative z-10" style={{ y: pageY }}>
-        <div className="bg-cream pb-[36px]">{children}</div>
+        <div className={`${paper === "white" ? "bg-white" : "bg-cream"} pb-[36px]`}>{children}</div>
         {/* The page's curved edge. Its lower half is transparent, so the fixed blue shows through it. The shadow
             falls only below the paper (the clip drops anything above the edge); -1px hides a seam. */}
         <div className="hf-curve pointer-events-none -mt-px" style={{ filter: "drop-shadow(0 10px 12px rgba(0, 0, 0, 0.28))", clipPath: "inset(0 0 -80px 0)" }}>
-          <Image src="/images/shared/footer-curve.png" alt="" width={4096} height={368} sizes="100vw" className="block h-auto w-full" />
+          <Image src={paper === "white" ? "/images/shared/footer-curve-white.png" : "/images/shared/footer-curve.png"} alt="" width={4096} height={368} sizes="100vw" className="block h-auto w-full" />
         </div>
         {/* The blue strip the page ends on. */}
         <div className="hf-curve pointer-events-none" aria-hidden style={{ height: BASE }} />

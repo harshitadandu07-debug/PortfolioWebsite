@@ -1,5 +1,5 @@
 import Image from "next/image";
-import ContactFooter from "@/components/layout/ContactFooter";
+import HomeFooter from "@/components/layout/HomeFooter";
 import Fit from "@/components/ui/Fit";
 import type { Block } from "@/content/case-studies/types";
 import legacy from "@/content/case-studies/doodlelearning";
@@ -222,6 +222,7 @@ function Flow({ after, steps, accountAt, caption }: { after: boolean; steps: { t
 
 export default function DiscoveryEducation() {
   return (
+    <HomeFooter paper="white">
     <main className="bg-white">
       <RailSideNav sections={nav} />
 
@@ -484,7 +485,7 @@ export default function DiscoveryEducation() {
       </div>
 
       <NextStory current="doodlelearning" />
-      <ContactFooter />
     </main>
+    </HomeFooter>
   );
 }

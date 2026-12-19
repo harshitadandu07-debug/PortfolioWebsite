@@ -1,6 +1,6 @@
 import Image from "next/image";
 import type { Img, StoryBlock, StoryData } from "@/content/case-studies/story-types";
-import ContactFooter from "@/components/layout/ContactFooter";
+import HomeFooter from "@/components/layout/HomeFooter";
 import NextStory from "./NextStory";
 import RailSideNav from "./RailSideNav";
 import HeroVideo from "./bloom/HeroVideo";
@@ -226,6 +226,7 @@ export default function Story({ data }: { data: StoryData }) {
   const { hero } = data;
   const [left, center, right] = hero.phones ?? [];
   return (
+    <HomeFooter paper="white">
     <main className="bg-white">
       <RailSideNav sections={data.nav} />
 
@@ -289,7 +290,7 @@ export default function Story({ data }: { data: StoryData }) {
       </div>
 
       <NextStory current={data.slug} />
-      <ContactFooter />
     </main>
+    </HomeFooter>
   );
 }

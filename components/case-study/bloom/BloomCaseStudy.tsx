@@ -1,7 +1,7 @@
 import Image from "next/image";
 import type { ReactNode } from "react";
 import BloomIcon, { type BloomIconName } from "@/components/icons/BloomIcons";
-import ContactFooter from "@/components/layout/ContactFooter";
+import HomeFooter from "@/components/layout/HomeFooter";
 import TypeLine from "./TypeLine";
 import {
   D,
@@ -133,6 +133,7 @@ function RecoveryApps() {
 
 export default function BloomCaseStudy() {
   return (
+    <HomeFooter paper="white">
     <main className="bg-white">
       <RailSideNav sections={nav} />
 
@@ -347,7 +348,7 @@ export default function BloomCaseStudy() {
       </div>
 
       <NextStory current="bloom" />
-      <ContactFooter />
     </main>
+    </HomeFooter>
   );
 }
