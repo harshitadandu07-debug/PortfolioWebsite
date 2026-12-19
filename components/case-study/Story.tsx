@@ -73,7 +73,7 @@ function Block({ b }: { b: StoryBlock }) {
               </div>
             ))}
           </div>
-          {b.caption && <figcaption className="type-body-xs mt-3 text-center text-[#6e6e6e]">{b.caption}</figcaption>}
+          {b.caption && <figcaption className="type-caption mt-3 text-center">{b.caption}</figcaption>}
           {b.callouts && (
             <ul className="mx-auto mt-5 grid max-w-[760px] gap-x-8 gap-y-2 type-body-xs text-[#6e6e6e] sm:grid-cols-2">
               {b.callouts.map((c) => (
@@ -95,7 +95,7 @@ function Block({ b }: { b: StoryBlock }) {
               ))}
             </div>
           </div>
-          {b.caption && <figcaption className="type-body-xs mt-3 text-center font-medium text-[#6e6e6e]">{b.caption}</figcaption>}
+          {b.caption && <figcaption className="type-caption mt-3 text-center">{b.caption}</figcaption>}
         </figure>
       );
     case "columns":
@@ -111,7 +111,7 @@ function Block({ b }: { b: StoryBlock }) {
                   <div className="overflow-hidden rounded-[8px] bg-[#f8f8f8]">
                     {c.image ? <Pic i={c.image} sizes="(min-width: 768px) 500px, 100vw" /> : <div className="flex justify-center py-6"><div className="w-[min(358px,90%)] overflow-hidden rounded-[8px]" style={{ aspectRatio: `${c.video!.w}/${c.video!.h}` }}><Video src={c.video!.src} w={c.video!.w} h={c.video!.h} /></div></div>}
                   </div>
-                  {c.caption && <Html html={c.caption} className="type-body-xs mt-3 text-center font-medium text-[#6e6e6e] [&_b]:text-black" />}
+                  {c.caption && <Html html={c.caption} className="type-caption mt-3 text-center [&_b]:font-bold" />}
                 </figure>
               )}
             </Anchored>
@@ -171,7 +171,7 @@ function Block({ b }: { b: StoryBlock }) {
           <div className="w-full overflow-hidden rounded-[16px]" style={{ maxWidth: b.wide ? b.w : Math.min(b.w, 183), aspectRatio: `${b.w}/${b.h}` }}>
             <Video src={b.src} w={b.w} h={b.h} />
           </div>
-          {b.caption && <figcaption className={`mt-4 text-center ${eyebrow}`}>{b.caption}</figcaption>}
+          {b.caption && <figcaption className="type-caption mt-4 text-center">{b.caption}</figcaption>}
         </figure>
       );
     case "stats":
@@ -206,7 +206,7 @@ function Block({ b }: { b: StoryBlock }) {
               </div>
             ))}
           </div>
-          {b.caption && <figcaption className="type-body-xs mt-3 text-center text-[#6e6e6e]">{b.caption}</figcaption>}
+          {b.caption && <figcaption className="type-caption mt-3 text-center">{b.caption}</figcaption>}
         </figure>
       );
     case "gallery":

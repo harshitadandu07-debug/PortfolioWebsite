@@ -175,6 +175,16 @@
   font-size: 14px;
   line-height: 20px;
 }
+
+/* Image captions, the same everywhere (Figma Raleway/Caption: Medium 14/20), in navy. */
+@utility type-caption {
+  font-family: var(--font-raleway), sans-serif;
+  font-weight: 500;
+  letter-spacing: 0;
+  font-size: 14px;
+  line-height: 20px;
+  color: #393f5e;
+}
 @utility type-metric {
   font-family: var(--font-raleway), sans-serif;
   font-weight: 500;

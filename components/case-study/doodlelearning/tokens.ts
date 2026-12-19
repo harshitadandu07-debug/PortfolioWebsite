@@ -18,7 +18,7 @@ export const type = {
   /** Text inside cards and notes. */
   small: "type-body-s",
   /** Under every image, video and diagram. */
-  caption: "type-body-xs text-[#6a6a6a]",
+  caption: "type-caption",
   /** Big numbers. */
   stat: "font-body font-medium leading-none tracking-[-0.02em] text-[#324cd5]",
   /** Figma Metric: Medium 64 / 72 (48 / 56 on phones). */
