@@ -171,8 +171,8 @@ export default function MysteryScience() {
                 ["36%", "Fewer variants to navigate and maintain"],
               ].map(([n, l]) => (
                 <div key={n} className="surface-gray flex flex-col items-center px-6 py-8 text-center md:py-10">
-                  <p className="type-metric text-[#0071bc]">{n}</p>
-                  <p className={`${type.subheading} mx-auto mt-4 max-w-[240px] font-medium text-[#1e1e1e]`}>{l}</p>
+                  <p className={type.metric}>{n}</p>
+                  <p className={`${type.subheading} mx-auto mt-4 max-w-[240px] font-medium text-[#393f5e]`}>{l}</p>
                 </div>
               ))}
             </div>
