@@ -151,11 +151,11 @@ function Art({ slug }: { slug: string }) {
 
 // Cards whose case study isn't ready yet: not clickable, and a "Coming soon" tag follows the pointer over them
 // (touch screens, which can't hover, see the tag pinned in the corner instead).
-// Title and tag lines under a card (Figma: 24 below the cover, Raleway/Subheader Medium 12/16 -1% title, Regular 10/14 #6a6a6a tags, 4 apart).
+// Title and tag lines under a card (Figma: 24 below the cover, Medium 16/22 -1% title (bumped from Figma 12/16 at Harshita's request), Regular 10/14 #6a6a6a tags, 4 apart).
 export function CardText({ title, tags, children }: { title: string; tags: string[]; children?: ReactNode }) {
   return (
     <div className="mt-6 flex flex-col gap-1">
-      <p className="font-body text-[12px] font-medium leading-[16px] tracking-[-0.01em] text-black">
+      <p className="font-body text-[16px] font-medium leading-[22px] tracking-[-0.01em] text-black">
         {title}
         {children}
       </p>
