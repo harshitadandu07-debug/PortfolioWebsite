@@ -37,7 +37,7 @@ export const type = {
   body: `type-body-m measure text-[#3d3d3d]`,
   /** Text inside cards. Figma: Regular 16, 1.5. */
   small: "type-body-s text-[#1e1e1e]",
-  /** Captions under every image, video and diagram. Figma: Medium 18 / 24, #393f5e. */
+  /** Captions under every image, video and diagram: the site-wide caption style (Medium 14/20, navy #393f5e). */
   caption: "type-caption",
   /** Italic quotes and callouts. Figma: Italic 18, 1.5. */
   quote: "type-body-m italic text-[rgba(0,0,0,0.8)]",

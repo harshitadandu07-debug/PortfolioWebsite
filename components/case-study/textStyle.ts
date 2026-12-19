@@ -11,6 +11,8 @@ const FAMILY: Record<TextStyle["font"], string> = {
  *  [size, line height, letter spacing]. Weight, colour and italics stay as authored. */
 function kit(s: TextStyle): [number, number | "normal", string] {
   const f = s.fontSize;
+  // Image captions (navy Medium raleway): the site-wide caption style, Raleway/Caption 14/20.
+  if (s.font === "raleway" && s.fontWeight === 500 && s.color === "rgb(57, 63, 94)" && f < 19) return [14, 20, "0"];
   if (s.font === "display") {
     if (f >= 80) return [120, 80, "-0.02em"]; //   Display/xl
     if (f >= 40) return [44, 48, "-0.01em"]; //    Display/l

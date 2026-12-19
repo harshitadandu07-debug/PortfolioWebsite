@@ -140,7 +140,7 @@ function Block({ b }: { b: StoryBlock }) {
               <div className="w-[34%] overflow-hidden rounded-[8px]"><Pic i={b.people[0]} sizes="200px" /></div>
               <div className="flex-1 overflow-hidden rounded-[8px]"><Pic i={b.people[1]} sizes="400px" /></div>
             </div>
-            <Html html={b.peopleCaption} className="type-body-xs mt-4 text-[#6e6e6e] [&_b]:font-semibold [&_b]:text-[#7a4ab0]" />
+            <Html html={b.peopleCaption} className="type-caption mt-4 [&_b]:font-semibold [&_b]:text-[#7a4ab0]" />
           </div>
           <div className="overflow-hidden rounded-[8px] bg-[#f8f8f8]"><Pic i={b.card} sizes="(min-width: 768px) 500px, 100vw" /></div>
         </div>
