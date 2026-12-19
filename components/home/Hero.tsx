@@ -10,9 +10,8 @@ const pressMe =
 
 const infoRow = "flex items-center gap-[4px] font-body text-[color:var(--gray)] md:gap-[calc(4_*_var(--u))]";
 
-// From md up the hero is the Figma frame (1536 wide): every number below is a pixel from that frame, and `--u` is one
-// frame pixel. The frame stops growing at 1440px so it doesn't balloon on big monitors, and shrinks with the viewport
-// below that. On phones the same pieces stack in a single column and the desk objects sit under the text.
+// From md up the hero is laid out in Figma-frame pixels (`--u`), fitted to the case-study column (`cs-page`, 928 max):
+// the text starts on the column's left edge and the desk objects end on its right edge (993 frame px across). On phones the same pieces stack in a single column and the desk objects sit under the text.
 const u = (px: number) => `calc(${px} * var(--u))`;
 
 // The desk (brushes, camera, mixtape) is its own box so it can be dropped into the flow on mobile.
@@ -21,8 +20,8 @@ const at = (left: number, top: number, extra: CSSProperties = {}): CSSProperties
 
 export default function Hero() {
   return (
-    <section className="relative mx-auto w-full max-w-[1440px] px-5 pb-12 pt-[112px] [--u:calc(min(100vw,1440px)/1536)] md:h-[calc(957_*_var(--u))] md:p-0">
-      <div className="md:absolute md:left-[calc(270_*_var(--u))] md:top-[calc(250_*_var(--u))] md:w-[calc(900_*_var(--u))]">
+    <section className="cs-page relative pb-12 pt-[112px] md:h-[calc(957_*_var(--u))] md:p-0 md:[--u:calc(min(928px,100vw_-_2*var(--page-margin))/993)]">
+      <div className="md:absolute md:left-0 md:top-[calc(250_*_var(--u))] md:w-[calc(900_*_var(--u))]">
         <h1 className="whitespace-nowrap font-display text-[min(calc((100vw_-_40px)_/_6),72px)] font-medium leading-none tracking-[-0.02em] text-brand md:pt-[calc(20_*_var(--u))] md:text-[calc(128_*_var(--u))] md:leading-[calc(85.33_*_var(--u))]">
           {hero.title}
         </h1>
@@ -35,7 +34,7 @@ export default function Hero() {
         </p>
       </div>
 
-      <div className="mt-9 md:absolute md:left-[calc(270_*_var(--u))] md:top-[calc(689_*_var(--u))] md:mt-0">
+      <div className="mt-9 md:absolute md:left-0 md:top-[calc(689_*_var(--u))] md:mt-0">
         <HeroTestimonials>
           <div className="flex flex-col gap-[10px] text-[16px] leading-[22px] tracking-[-0.01em] md:gap-[calc(13_*_var(--u))] md:text-[calc(17.07_*_var(--u))] md:leading-[calc(23.47_*_var(--u))]">
             <div className={infoRow}>
@@ -56,7 +55,7 @@ export default function Hero() {
 
       {/* Desk objects: brushes, camera, mixtape */}
       <div
-        className="relative mx-auto mt-10 max-md:!h-[var(--desk-h)] [--u:calc(min(100vw_-_40px,360px)/360)] md:absolute md:left-[calc(913_*_var(--u))] md:top-[calc(555_*_var(--u))] md:mx-0 md:mt-0 md:[--u:calc(min(100vw,1440px)/1536)]"
+        className="relative mx-auto mt-10 max-md:!h-[var(--desk-h)] [--u:calc(min(100vw_-_40px,360px)/360)] md:absolute md:left-[calc(628_*_var(--u))] md:top-[calc(555_*_var(--u))] md:mx-0 md:mt-0 md:[--u:calc(min(928px,100vw_-_2*var(--page-margin))/993)]"
         style={{ width: u(DESK.w), height: u(DESK.h), ["--desk-h" as string]: u(DESK.h + 230) }}
       >
         {/* Hover: each object tilts a little; the pressable ones say so. */}
