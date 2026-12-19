@@ -12,8 +12,8 @@ const links = [
   { label: "Contact", href: "/#v2contact" },
 ];
 
-const CASE_STUDIES = ["/saciva", "/soldesignsystem", "/soakmaster", "/doodlelearning", "/bloom"];
-const WORK_PAGES = ["/", ...CASE_STUDIES, "/targetgauge", "/mysteryscience"];
+const CASE_STUDIES = ["/saciva", "/soldesignsystem", "/soakmaster", "/doodlelearning", "/bloom", "/mysteryscience"];
+const WORK_PAGES = ["/", ...CASE_STUDIES, "/targetgauge"];
 
 // Figma › Top nav (node 662:1115): links are #1e1e1e, hover #3f92c9, the current page #0071bc; the logo tilts on hover.
 const isCurrent = (href: string, pathname: string) =>
