@@ -254,20 +254,15 @@ export default function BloomCaseStudy() {
         <Divider>Before we got here</Divider>
 
         <Chapter id="research" eyebrow="Research" heading="Research findings" headingHidden rule={false}>
-          <ul className="mt-8 flex flex-col gap-4 md:relative md:mt-[38px] md:block md:h-[423px]">
-            {research.notes.map((n, i) => (
-              <li
-                key={n.title}
-                className={`rounded-[8px] border border-[rgba(0,0,0,0.12)] bg-[#ffeb9c] px-6 py-3 text-[#1e1e1e] md:absolute ${
-                  ["md:left-[214px] md:top-[32px] md:w-[342px]", "md:left-[582px] md:top-[123px] md:w-[348px]", "md:left-[116px] md:top-[228px] md:w-[430px]"][i]
-                }`}
-              >
+          <ul className={`mt-8 grid sm:grid-cols-2 md:mt-[38px] md:grid-cols-3 ${space.gutter}`}>
+            {research.notes.map((n) => (
+              <li key={n.title} className="rounded-[8px] border border-[rgba(0,0,0,0.12)] bg-[#ffeb9c] p-5 text-[#1e1e1e] md:p-6">
                 <h3 className="type-h2 !font-bold">{n.title}</h3>
-                <p className="type-body-s mt-1 text-[#292a27]">{n.body}</p>
+                <p className="type-body-s mt-2 text-[#292a27]">{n.body}</p>
               </li>
             ))}
           </ul>
-          <p className={`${type.caption} mt-6 text-center`}>{research.methods}</p>
+          <p className={`${type.caption} mt-4`}>{research.methods}</p>
 
           <Part id="missing" title="What was missing in the current solutions?">
             <ul className={`${space.headingToMedia} grid sm:grid-cols-2 md:grid-cols-3 ${space.gutter}`}>
