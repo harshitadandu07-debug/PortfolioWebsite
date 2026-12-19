@@ -43,7 +43,7 @@ function Head({ eyebrow, children }: { eyebrow: string; children?: React.ReactNo
 }
 
 /** The 20px intro line under a decision heading (Figma: Regular 20). */
-const Lead = ({ children }: { children: React.ReactNode }) => <p className={`type-body-l text-[#3d3d3d] ${space.text}`}>{children}</p>;
+const Lead = ({ children }: { children: React.ReactNode }) => <p className={`${type.body} ${space.text}`}>{children}</p>;
 
 function Figure({ src, w, h, alt, caption, className = space.media }: { src: string; w: number; h: number; alt: string; caption: string; className?: string }) {
   return (
@@ -181,7 +181,7 @@ export default function MysteryScience() {
           {/* The problem */}
           <Section id="problem">
             <Head eyebrow="The problem">Accessibility gaps in MysteryEd&apos;s design system limited access to learning resources for users with disabilities and posed a risk to subscription renewals.</Head>
-            <p className={`type-body-l text-[#3d3d3d] ${space.text}`}>Elements do not comply with WCAG principles in many cases, and documentation is lacking accessibility guidelines.</p>
+            <p className={`${type.body} ${space.text}`}>Elements do not comply with WCAG principles in many cases, and documentation is lacking accessibility guidelines.</p>
             <ImpactCards />
           </Section>
 
@@ -231,7 +231,7 @@ export default function MysteryScience() {
             />
             <div className={space.block}>
               <p className={type.eyebrow}>Iterations</p>
-              <p className={`type-body-l text-[#3d3d3d] ${space.eyebrow}`}>Could changing the button styles alone improve the action hierarchy?</p>
+              <p className={`${type.body} ${space.eyebrow}`}>Could changing the button styles alone improve the action hierarchy?</p>
               <Figure
                 src={`${IMG}/assessment-iterations.png`}
                 w={2016}
