@@ -355,7 +355,7 @@ export default function DiscoveryEducation() {
 
           <div className={space.block}>
             <Verdict ok={false}>Restructuring the signup journey</Verdict>
-            <div className={`${space.media} mx-auto max-w-[764px] space-y-12 md:space-y-16`}>
+            <div className={`${space.media} space-y-12 md:space-y-16`}>
               <Flow
                 after={false}
                 accountAt={2}
