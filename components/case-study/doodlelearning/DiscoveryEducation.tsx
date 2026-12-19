@@ -208,9 +208,12 @@ function Bridge({ children }: { children: React.ReactNode }) {
 function Flow({ after, steps, accountAt, caption }: { after: boolean; steps: { title: string; sub: string }[]; accountAt: number; caption: string }) {
   return (
     <figure>
-      <p className={`${phase.label} ${after ? phase.after : phase.before} text-center`}>{after ? "After" : "Before"}</p>
-      <div className="mx-auto mt-6 max-w-[658px]">
-        <FlowDiagram accountAt={accountAt} steps={steps} />
+      {/* On the page's grey panel, like the other figures. */}
+      <div className={`${surface.panel} px-6 py-8 md:px-12 md:py-10`}>
+        <p className={`${phase.label} ${after ? phase.after : phase.before} text-center`}>{after ? "After" : "Before"}</p>
+        <div className="mx-auto mt-6 max-w-[658px]">
+          <FlowDiagram accountAt={accountAt} steps={steps} />
+        </div>
       </div>
       <figcaption className={`${type.caption} ${space.caption} text-center`}>{caption}</figcaption>
     </figure>
