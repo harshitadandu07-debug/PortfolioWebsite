@@ -101,7 +101,7 @@ export default function CardCompare() {
   const afterNoteX = newRim + GAP;
   return (
     <figure aria-label="The Doodle Bundle subscription card before and after the redesign" className={surface.panel}>
-      <div className="hidden md:block">
+      <div className="hidden lg:block">
         <Fit w={CANVAS.w} h={CANVAS.h}>
           <div className="relative" style={{ width: CANVAS.w, height: CANVAS.h }}>
             <p className={`${phase.label} ${phase.before} absolute text-center`} style={{ left: OLD_X, top: 32, width: oldW }}>
@@ -131,7 +131,7 @@ export default function CardCompare() {
           </div>
         </Fit>
       </div>
-      <div className="space-y-10 px-5 py-8 md:hidden">
+      <div className="grid gap-10 px-5 py-8 md:grid-cols-2 md:gap-4 md:px-8 md:py-10 lg:hidden">
         {(["before", "after"] as const).map((side) => (
           <div key={side} className="flex flex-col items-center gap-4">
             <p className={`${phase.label} ${phase[side]}`}>{side === "before" ? "Before" : "After"}</p>

@@ -1,6 +1,7 @@
 import Image from "next/image";
 import type { Img, StoryBlock, StoryData } from "@/content/case-studies/story-types";
 import HomeFooter from "@/components/layout/HomeFooter";
+import Swipe from "@/components/ui/Swipe";
 import NextStory from "./NextStory";
 import RailSideNav from "./RailSideNav";
 import HeroVideo from "./bloom/HeroVideo";
@@ -95,7 +96,8 @@ function Block({ b, hpe = false }: { b: StoryBlock; hpe?: boolean }) {
           <div className={b.card ? "grid gap-4 md:grid-cols-2" : "flex flex-col gap-6 md:gap-10"}>
             {b.items.map((i) => (
               <div key={i.src} className={`mx-auto w-full overflow-hidden rounded-[8px] ${b.card ? "surface-gray" : ""}`} style={{ maxWidth: b.card ? undefined : (b.max ?? 1008) }}>
-                <Pic i={i} />
+                {/* Screens with labels drawn beside them (the capped-width exports) keep a readable size on phones. */}
+                {!b.card && b.max && i.h < i.w ? <Swipe label={i.alt || "Annotated screens"} min={Math.min(680, b.max)} start="center"><Pic i={i} /></Swipe> : <Pic i={i} />}
               </div>
             ))}
           </div>

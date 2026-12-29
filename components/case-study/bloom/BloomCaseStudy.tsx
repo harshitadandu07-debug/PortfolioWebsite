@@ -200,7 +200,7 @@ export default function BloomCaseStudy() {
           <Part id="difference" title="What difference did we make?">
             <ul className={`${space.headingToMedia} grid md:grid-cols-3 ${space.gutter}`}>
               {difference.map((d) => (
-                <li key={d.title} className="surface-gray flex items-end justify-center gap-4 px-4 py-10">
+                <li key={d.title} className="surface-gray flex items-end justify-center gap-4 px-4 py-10 md:max-lg:flex-col md:max-lg:items-start md:max-lg:justify-end md:max-lg:px-6 md:max-lg:py-8">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
                     src={`${F}/arrow-down-1.svg`}
@@ -210,7 +210,7 @@ export default function BloomCaseStudy() {
                     className="h-[88px] w-[27px] shrink-0"
                     style={{ transform: `rotate(${d.tilt}deg)${d.arrow === "up" ? " scaleY(-1)" : ""}` }}
                   />
-                  <div className="font-medium">
+                  <div className="font-medium max-lg:min-w-0 md:max-lg:w-full">
                     <h4 className="type-h2 !font-medium text-[#393f5e]">
                       {d.title === "Productivity loss" ? <>Productivity<br />loss</> : d.title}
                     </h4>

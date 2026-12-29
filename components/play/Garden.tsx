@@ -126,7 +126,7 @@ export default function Garden() {
   return (
     <>
       <Stage reduced={reduced} />
-      <section className="mx-auto w-full max-w-[1328px] px-4 pb-[40px] md:px-[56px]">
+      <section className="mx-auto w-full max-w-[1328px] px-[var(--page-margin)] pb-[40px] lg:px-[56px]">
         <p className="type-display-m !font-normal max-w-[840px] tracking-[-0.01em]">{garden.intro}</p>
         <div className="mt-[56px] grid grid-cols-1 gap-[16px] sm:grid-cols-2">
           {featured.map((g, i) => (

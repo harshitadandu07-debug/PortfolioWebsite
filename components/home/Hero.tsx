@@ -46,8 +46,8 @@ export default function Hero() {
 
       {/* Desk objects: brushes, camera, mixtape */}
       <div
-        className="relative mx-auto mt-10 max-md:!h-[var(--desk-h)] [--u:calc(min(100vw_-_40px,360px)/360)] md:absolute md:left-auto md:right-[calc(-5_*_var(--u))] md:top-[calc(515_*_var(--u))] md:mx-0 md:mt-0 md:[--u:min(calc(min(928px,100vw_-_2*var(--page-margin))/993),calc((100svh_-_170px)/917))]"
-        style={{ width: u(DESK.w), height: u(DESK.h), ["--desk-h" as string]: u(DESK.h + 230) }}
+        className="relative mx-auto mt-10 max-md:!h-[var(--desk-h)] [--u:calc(min(100vw_-_2*var(--page-margin),360px)/360)] md:absolute md:left-auto md:right-[calc(-5_*_var(--u))] md:top-[calc(515_*_var(--u))] md:mx-0 md:mt-0 md:[--u:min(calc(min(928px,100vw_-_2*var(--page-margin))/993),calc((100svh_-_170px)/917))]"
+        style={{ width: u(DESK.w), height: u(DESK.h), ["--desk-h" as string]: u(DESK.h + 70) }}
       >
         {/* Hover: each object tilts a little; the pressable ones say so. */}
         <PaintBrushes

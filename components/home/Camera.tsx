@@ -106,7 +106,7 @@ export default function Camera({ className = "", style }: { className?: string; 
             if (landing) return;
             const width = window.innerWidth;
             setPrintScrollY(window.scrollY);
-            setLanding(width < 768 ? { x: -155, y: 148, rotate: -3 } : width < 1250 ? { x: -158, y: 66, rotate: -8 } : { x: 135, y: -5, rotate: 6 });
+            setLanding(width < 1250 ? { x: -158, y: 66, rotate: -8 } : { x: 135, y: -5, rotate: 6 });
             setStage(reduce ? "settled" : "printing");
             playCameraSound();
           }}

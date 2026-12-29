@@ -1,5 +1,6 @@
 import HomeFooter from "@/components/layout/HomeFooter";
 import Fit from "@/components/ui/Fit";
+import Swipe from "@/components/ui/Swipe";
 import NextStory from "../NextStory";
 import RailSideNav from "../RailSideNav";
 import MysteryAnnotations from "./MysteryAnnotations";
@@ -48,7 +49,9 @@ const Lead = ({ children }: { children: React.ReactNode }) => <p className={`${t
 function Figure({ src, w, h, alt, caption, className = space.media }: { src: string; w: number; h: number; alt: string; caption: string; className?: string }) {
   return (
     <figure className={className}>
-      <MysteryAnnotations src={src} alt={alt} w={w} h={h} />
+      <Swipe label={caption}>
+        <MysteryAnnotations src={src} alt={alt} w={w} h={h} />
+      </Swipe>
       <figcaption className={`${type.caption} ${space.caption} text-center`}>{caption}</figcaption>
     </figure>
   );

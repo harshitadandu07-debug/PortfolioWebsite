@@ -18,6 +18,16 @@ html[data-home-theme="dark"] body {
   color: #ececf0;
 }
 
+/* The cord is for desktops with a mouse only (same query as DESKTOP in ThemeCord.tsx). */
+.ht-cord {
+  display: none;
+}
+@media (min-width: 1024px) and (hover: hover) and (pointer: fine) {
+  .ht-cord {
+    display: block;
+  }
+}
+
 /* Colours ease over for the moment of a switch only. */
 html.ht-fade,
 html.ht-fade body,

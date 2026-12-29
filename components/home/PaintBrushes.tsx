@@ -231,13 +231,13 @@ function DrawingLayer({ onDone }: { onDone: () => void }) {
       <PlusCursor pos={pos} />
 
       <p
-        className="pointer-events-none absolute left-1/2 top-[88px] -translate-x-1/2 rounded-full bg-[#1f1f1f] px-[18px] py-[9px] font-body text-[15px] text-white transition-opacity duration-500"
+        className="pointer-events-none absolute left-1/2 top-[88px] w-max max-w-[calc(100vw-48px)] -translate-x-1/2 rounded-full bg-[#1f1f1f] text-center px-[18px] py-[9px] font-body text-[15px] text-white transition-opacity duration-500"
         style={{ opacity: hint ? 0.92 : 0 }}
       >
-        Go on, draw something. Esc when you&rsquo;re done.
+        Go on, draw something. <span className="pointer-coarse:hidden">Esc when you&rsquo;re done.</span><span className="hidden pointer-coarse:inline">Tap Done when you&rsquo;re done.</span>
       </p>
 
-      <div style={{ top: toolbarY, bottom: toolbarY === undefined ? 28 : "auto" }} className="ht-drawing-toolbar absolute left-1/2 flex max-w-[calc(100vw-24px)] -translate-x-1/2 items-center gap-[14px] overflow-x-auto rounded-full bg-cream px-[16px] py-[10px] shadow-[0_10px_40px_rgba(0,0,0,0.18)]">
+      <div style={{ top: toolbarY, bottom: toolbarY === undefined ? 28 : "auto" }} className="ht-drawing-toolbar absolute left-1/2 flex max-w-[calc(100vw-24px)] -translate-x-1/2 items-center gap-[14px] overflow-x-auto rounded-full max-sm:w-max max-sm:flex-wrap max-sm:justify-center max-sm:gap-y-[10px] max-sm:rounded-[28px] bg-cream px-[16px] py-[10px] shadow-[0_10px_40px_rgba(0,0,0,0.18)]">
         <div className="flex items-center gap-[8px]" role="radiogroup" aria-label="Paint color">
           <button
             type="button"
@@ -290,7 +290,7 @@ function DrawingLayer({ onDone }: { onDone: () => void }) {
             <path d="M7.5 8v4.5M10.5 8v4.5" />
           </svg>
         </button>
-        <Link href="/play" className="ht-drawing-action shrink-0 whitespace-nowrap rounded-full border border-[#1f1f1f] px-[16px] py-[6px] font-body text-[15px] font-medium text-[#1f1f1f] transition-colors hover:bg-black/5">
+        <Link href="/play" className="ht-drawing-action shrink-0 max-sm:order-last max-sm:w-full max-sm:text-center whitespace-nowrap rounded-full border border-[#1f1f1f] px-[16px] py-[6px] font-body text-[15px] font-medium text-[#1f1f1f] transition-colors hover:bg-black/5">
           Explore my garden
         </Link>
         <button type="button" onClick={finish} className="ht-on-brand shrink-0 rounded-full bg-brand px-[16px] py-[7px] font-body text-[15px] font-medium text-white">
