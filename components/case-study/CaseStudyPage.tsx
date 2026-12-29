@@ -7,6 +7,7 @@ import Blocks from "./Blocks";
 import NextStory from "./NextStory";
 import SideNav from "./SideNav";
 import RailSideNav from "./RailSideNav";
+import { type } from "./doodlelearning/tokens";
 
 // Every case study uses the slim section rail first built for Bloom (`nav="card"` keeps the old floating card) and
 // ends with the shared NextStory card.
@@ -14,7 +15,7 @@ export default function CaseStudyPage({ data, nav = "rail" }: { data: CaseStudyD
   const { hero } = data;
   const sections = caseStudySections[data.slug] ?? [];
   const anchors: Record<number, string[]> = {};
-  sections.forEach((s) => (anchors[s.block] ??= []).push(s.id));
+  sections.forEach((s) => { if (s.block >= 0) (anchors[s.block] ??= []).push(s.id); });
   return (
     <HomeFooter paper="white">
     <main className="bg-white">
@@ -36,6 +37,25 @@ export default function CaseStudyPage({ data, nav = "rail" }: { data: CaseStudyD
         </section>
       )}
       <div className="cs-page" style={{ paddingTop: data.startGap }}>
+        {data.overview && (
+          <section id="cs-overview" className="cs-overview scroll-mt-[72px] pt-12 md:pt-16">
+            <div className="min-w-0">
+              <h1 className={type.title}>{data.overview.title}</h1>
+              {data.overview.description.map((html, index) => (
+                <p key={index} className={`${type.lead} ${index === 0 ? "mt-5" : "mt-4"}`} dangerouslySetInnerHTML={{ __html: html }} />
+              ))}
+              <a href={data.overview.jump} className="mt-8 inline-flex h-10 items-center rounded-full bg-[#3a60fe] px-5 type-body-s font-semibold text-white transition-colors hover:bg-[#2d4fe0]">Jump to solution</a>
+            </div>
+            <dl className="type-body-s space-y-6 text-[#3d3d3d] min-w-0">
+              {data.overview.meta.map((m) => (
+                <div key={m.label}>
+                  <dt className={`${type.eyebrow} mb-2`}>{m.label}</dt>
+                  {m.lines.map((line) => <dd key={line}>{line}</dd>)}
+                </div>
+              ))}
+            </dl>
+          </section>
+        )}
         <Blocks blocks={data.blocks} anchors={anchors} />
       </div>
       <NextStory current={data.slug} />

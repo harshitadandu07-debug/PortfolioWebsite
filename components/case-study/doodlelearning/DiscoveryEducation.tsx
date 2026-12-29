@@ -146,8 +146,8 @@ function Metrics({ items }: { items: { label: string; value?: string; note: stri
 const FUNNEL = { w: 1240, h: 460, card: { w: 740, h: 247 } };
 function FunnelCharts() {
   const charts = {
-    activation: { src: `${IMG}/funnel-data/trial-activation.png`, w: 2172, h: 724, alt: "Chart: abandonment at each step of the sign-up funnel, ending at 62.5% at checkout" },
-    conversion: { src: `${IMG}/funnel-data/trial-conversion.png`, w: 2170, h: 725, alt: "Chart: of everyone who started a trial, only 14.3% cancelled" },
+    activation: { src: `${IMG}/funnel-data/trial-activation.png`, w: 2172, h: 724, alt: "Chart: abandonment at each step of the signup funnel, ending at 62.5% at checkout" },
+    conversion: { src: `${IMG}/funnel-data/trial-conversion.png`, w: 2170, h: 725, alt: "Chart: of everyone who started a trial, only 14.3% canceled" },
   };
   const frame = "absolute overflow-hidden rounded-[16px] border border-black/10 bg-white shadow-[0_12px_32px_-16px_rgba(0,0,0,0.18)]";
   const { card } = FUNNEL;
@@ -175,7 +175,7 @@ function FunnelCharts() {
               <p className={`${type.small} font-medium text-[#393f5e]`}>
                 Only <span className={`${type.stat} text-[36px]`}>14.3%</span>
               </p>
-              <p className={`${type.small} mt-2 font-medium text-[#393f5e]`}>cancelled their subscription after starting a trial</p>
+              <p className={`${type.small} mt-2 font-medium text-[#393f5e]`}>canceled their subscription after starting a trial</p>
             </div>
           </div>
         </Fit>
@@ -183,7 +183,7 @@ function FunnelCharts() {
       <div className={`${space.media} space-y-10 md:hidden`}>
         {[
           { c: charts.activation, n: "86.3%", t: "of interested visitors never started a free trial" },
-          { c: charts.conversion, n: "Only 14.3%", t: "cancelled their subscription after starting a trial" },
+          { c: charts.conversion, n: "Only 14.3%", t: "canceled their subscription after starting a trial" },
         ].map(({ c, n, t }) => (
           <figure key={n}>
             <figcaption className="flex flex-wrap items-baseline gap-x-2">
@@ -229,7 +229,7 @@ export default function DiscoveryEducation() {
       <section className="relative w-full overflow-hidden bg-gradient-to-b from-[#9cccff] to-[#0075f2]">
         <Fit w={1440} h={641} minScale={0.55}>
           <div className="absolute overflow-hidden" style={{ left: 291, top: 217.1, width: 858, height: 475.9 }}>
-            <Image src={`${IMG}/hero/hero-ui-02.png`} alt="Three phones showing the redesigned DoodleLearning sign-up: create account, select plan and order summary" fill priority sizes="(min-width: 1440px) 858px, 60vw" className="object-cover" />
+            <Image src={`${IMG}/hero/hero-ui-02.png`} alt="Three phones showing the redesigned DoodleLearning signup: create account, select plan and order summary" fill priority sizes="(min-width: 1440px) 858px, 60vw" className="object-cover" />
           </div>
           <HeroCursors />
         </Fit>
@@ -237,11 +237,11 @@ export default function DiscoveryEducation() {
 
       <div className="cs-page">
         {/* Overview */}
-        <Section id="overview" className="grid gap-10 pt-12 md:grid-cols-6 md:gap-x-4 md:pt-16">
-          <div className="md:col-span-4">
+        <Section id="overview" className="cs-overview pt-12 md:pt-16">
+          <div className="min-w-0">
             <h1 className={type.title}>Discovery Education</h1>
             <p className={`${type.lead} mt-5`}>
-              <b>DoodleLearning</b> is a personalized Math and English learning platform for children aged 4–14. With 127K+ monthly visitors to its family-facing website, the business wanted to <b>drive direct-to-consumer subscription growth</b>
+              <b>DoodleLearning</b> is a personalized math and English learning platform for children aged 4–14. With 127K+ monthly visitors to its family-facing website, the business wanted to <b>drive direct-to-consumer subscription growth</b>.
             </p>
             <p className={`${type.lead} mt-4`}>
               I drove the redesign of the parent signup experience, from identifying opportunities through <b>behavioral data and user research to designing, validating and iterating</b> on solutions. I <b>collaborated</b> with product, engineering, UX research, marketing and legal to prioritize and <b>deliver a 4-phased experimentation plan.</b>
@@ -250,7 +250,7 @@ export default function DiscoveryEducation() {
               Jump to solution
             </a>
           </div>
-          <dl className="type-body-s space-y-6 text-[#3d3d3d] md:col-span-2">
+          <dl className="type-body-s space-y-6 text-[#3d3d3d] min-w-0">
             {[
               ["Status", ["Shipped"]],
               ["Role", ["Product Design Intern, Growth"]],
@@ -340,7 +340,7 @@ export default function DiscoveryEducation() {
           <P>I facilitated brainstorming sessions with designers and collaborated with cross-functional stakeholders to evaluate ideas against user needs, business impact and technical feasibility.</P>
           <Media>
             <div className={`${surface.panel} pb-[6%] pr-[17%]`}>
-              <Image src={`${IMG}/sections/sections-08.png`} alt="Brainstorm board: the sign-up flow annotated with sticky notes, drop-off numbers and alternative flows" width={7348} height={5042} sizes="(min-width: 1048px) 837px, 83vw" className="h-auto w-full" />
+              <Image src={`${IMG}/sections/sections-08.png`} alt="Brainstorm board: the signup flow annotated with sticky notes, drop-off numbers and alternative flows" width={7348} height={5042} sizes="(min-width: 1048px) 837px, 83vw" className="h-auto w-full" />
             </div>
           </Media>
           <h3 className={`${type.heading} ${space.media}`}>This led to a four-phase experimentation plan, allowing us to test and learn incrementally.</h3>
@@ -364,16 +364,16 @@ export default function DiscoveryEducation() {
                 steps={[
                   { title: "Get started", sub: "Entry point" },
                   { title: "Select plan", sub: "Add child profile" },
-                  { title: "Create account", sub: "Parent sign-up" },
+                  { title: "Create account", sub: "Parent signup" },
                 ]}
               />
               <Flow
                 after
                 accountAt={1}
-                caption="Capture an account earlier, creating opportunities to re-engage parents who don't complete signup."
+                caption="Encourage parents to create an account earlier, creating opportunities to re-engage parents who don't complete signup."
                 steps={[
                   { title: "Get started", sub: "Entry point" },
-                  { title: "Create account", sub: "Parent sign-up" },
+                  { title: "Create account", sub: "Parent signup" },
                   { title: "Select plan", sub: "Add child profile" },
                 ]}
               />

@@ -11,6 +11,9 @@ import ContactNote from "./ContactNote";
 
 export type AnimatedFooterProps = {
   className?: string;
+  caseStudy?: boolean;
+  alignToWork?: boolean;
+  contactHeading?: readonly [string, string];
   /** Kept for callers; the contact note is always white, for the blue footer. */
   tone?: "dark" | "light";
   /** Scale the scene down so it is never taller than this many px (e.g. to fit a short screen). */
@@ -27,7 +30,7 @@ const WAKE_AFTER = 2.2; // seconds after the scene is opened before the puppy ge
  * A short contact note with my email, and beside it me on my beanbag with a coffee and my puppy. The puppy is asleep when
  * the footer opens and gets up a couple of seconds later. The scene is drawn in a fixed design space and scaled to fit its container.
  */
-export default function AnimatedFooter({ className, tone = "dark", maxHeight, onHeightChange, visible = true }: AnimatedFooterProps) {
+export default function AnimatedFooter({ className, tone = "dark", maxHeight, onHeightChange, visible = true, caseStudy = false, contactHeading, alignToWork = false }: AnimatedFooterProps) {
   const box = useRef<HTMLDivElement>(null);
   const [width, setWidth] = useState(0);
   const [loaded, setLoaded] = useState(false);
@@ -61,7 +64,7 @@ export default function AnimatedFooter({ className, tone = "dark", maxHeight, on
   }, []);
 
   const ready = loaded && width > 0;
-  const SCENE = width > 0 && width < STACK_BELOW ? LAYOUTS.stacked : LAYOUTS.wide;
+  const SCENE = width > 0 && width < STACK_BELOW ? LAYOUTS.stacked : alignToWork ? LAYOUTS.content : LAYOUTS.wide;
   const k = width > 0 ? Math.min(width / SCENE.w, maxHeight ? maxHeight / SCENE.h : Infinity, 1) : 1;
   const sceneHeight = SCENE.h * k;
 
@@ -90,7 +93,7 @@ export default function AnimatedFooter({ className, tone = "dark", maxHeight, on
       <div ref={box} className={styles.sceneBox} style={{ height: ready ? sceneHeight : 0, maxWidth: SCENE.w, opacity: ready ? 1 : 0, transition: "opacity 0.5s ease" }}>
         <div className={styles.stage} style={{ width: SCENE.w, height: SCENE.h, transform: `scale(${k})`, left: 0 }}>
           <div className={styles.abs} style={{ left: SCENE.card.left, top: SCENE.card.top, transform: `scale(${SCENE.card.scale})`, transformOrigin: "0 0" }}>
-            <ContactNote width={SCENE.card.w / SCENE.card.scale} height={SCENE.card.h / SCENE.card.scale} />
+            <ContactNote width={SCENE.card.w / SCENE.card.scale} height={SCENE.card.h / SCENE.card.scale} caseStudy={caseStudy} contactHeading={contactHeading} />
           </div>
           <div className={`${styles.abs} ${styles.noPointer}`} style={{ left: SCENE.girl.left, top: SCENE.girl.top }}>
             <PortfolioCharacter animation="idle" scale={SCENE.scale} />

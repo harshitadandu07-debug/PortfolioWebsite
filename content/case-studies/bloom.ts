@@ -37,15 +37,15 @@ export const problem = {
 
 // `arrow` matches the hand-drawn arrows in Figma: down for less, up for more.
 export const difference = [
-  { title: "Mental Health Stigma", body: "Fewer work and school days disrupted by emotional distress.", arrow: "down" as const, tilt: -3.55 },
-  { title: "Social Participation", body: "Engagement in social activities and meaningful connections.", arrow: "up" as const, tilt: 5.12 },
-  { title: "Productivity Loss", body: "Fewer work and school days disrupted by emotional distress.", arrow: "down" as const, tilt: -4.27 },
+  { title: "Mental health stigma", body: "Less fear of judgment when seeking emotional support.", arrow: "down" as const, tilt: -3.55 },
+  { title: "Social participation", body: "Engagement in social activities and meaningful connections.", arrow: "up" as const, tilt: 5.12 },
+  { title: "Productivity loss", body: "Fewer work and school days disrupted by emotional distress.", arrow: "down" as const, tilt: -4.27 },
 ];
 
 export const opportunity = "So, how might we help people navigating heartbreak feel less overwhelmed and more confident in their own decisions?";
 
 export const tldr = {
-  thought: "It's late at night, you're scrolling through old messages, and you find yourself wondering if leaving them was the right decision.",
+  thought: "It's late at night. You're scrolling through old messages and find yourself wondering if leaving them was the right decision.",
   intro: "Introducing Bloom",
   grounding: "A companion that helps you make sense of your feelings and decide what to do next, without pressure or judgment.",
 };
@@ -59,7 +59,7 @@ export const wear = {
   caption: "Wear or carry Bloom your way, keeping support within reach.",
   items: [
     { src: `${D}/wear/bag-charm.png`, w: 347, h: 464, alt: "Bloom as a round charm clipped to a brown leather handbag, its screen showing the blue Bloom character saying Hi, I'm Bloom." },
-    { src: `${D}/wear/necklace.png`, w: 348, h: 466, alt: "Bloom as a round pendant on a silver chain, worn over a grey V-neck top." },
+    { src: `${D}/wear/necklace.png`, w: 348, h: 466, alt: "Bloom as a round pendant on a silver chain, worn over a gray V-neck top." },
     { src: `${D}/wear/watch.png`, w: 350, h: 468, alt: "Bloom as a round watch face on a cream leather strap, the character waving hello." },
   ],
 };
@@ -147,7 +147,7 @@ export const reflections = [
 
 export const next = {
   href: "/soakmaster",
-  heading: "Psst, you've reached the end…how about another story?",
+  heading: "Psst, you've reached the end… how about another story?",
   image: { src: "/images/case-studies/saciva/next-story.png", w: 1600, h: 821 },
   title: "Driving team productivity with a dashboard that cut soak test time by 81%",
   tags: "Product Strategy/Enterprise Product",

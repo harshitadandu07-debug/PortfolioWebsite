@@ -33,20 +33,20 @@ export const featured: GalleryItem[] = [
   { media: { kind: "video", src: "/videos/play/upform.mp4", poster: "/videos/play/upform.jpg", alt: "Upform AR coach tracking a lateral raise and showing the range of each rep", width: 960, height: 540 }, caption: "Upform: AR gym coach" },
   {
     media: { kind: "video", src: "/videos/play/penny.mp4", poster: "/videos/play/penny.jpg", alt: "Penny design system type scale and components for NerdWallet", width: 1280, height: 720 },
-    caption: "Penny Design system for NerdWallet",
+    caption: "Penny: A design system for NerdWallet",
     href: "https://medium.com/@harshitadandu07/designing-for-scale-building-for-trust-creating-a-design-system-for-nerdwallet-2aacd68a63ee?sharedUserId=harshitadandu07",
   },
 ];
 
 /** The grid under the ring. Only the pieces that have a caption on the current site show one. */
 export const gallery: GalleryItem[] = [
-  { media: ring[7], caption: "AR city exploration concept - UXA-Thon Winning Project" },
-  { media: ring[2] },
+  { media: ring[7], caption: "AR city exploration concept: UXaThon winning project" },
+  { media: ring[2], caption: "Editorial narrative" },
   { media: ring[1] },
-  { media: ring[5], caption: "AR Fashion Tryon" },
+  { media: ring[5], caption: "AR fashion try-on" },
   { media: ring[0] },
   { media: ring[3] },
-  { media: { kind: "image", src: "/images/play/askmta.webp", alt: "AskMta service alert screens on two tablets", width: 1200, height: 1312 }, caption: "AskMta: An Ethnographic Study for Toyota Group", href: "https://medium.com/@harshitadandu07/designing-for-subway-disruptions-an-ethnographic-study-on-aging-and-urban-mobility-for-toyota-4f7c37788f6c?sharedUserId=harshitadandu07" },
+  { media: { kind: "image", src: "/images/play/askmta.webp", alt: "AskMta service alert screens on two tablets", width: 1200, height: 1312 }, caption: "AskMta: An ethnographic study for Toyota Group", href: "https://medium.com/@harshitadandu07/designing-for-subway-disruptions-an-ethnographic-study-on-aging-and-urban-mobility-for-toyota-4f7c37788f6c?sharedUserId=harshitadandu07" },
   { media: ring[4] },
   { media: ring[6] },
 ];

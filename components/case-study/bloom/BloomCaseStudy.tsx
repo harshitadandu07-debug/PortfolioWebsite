@@ -142,20 +142,20 @@ export default function BloomCaseStudy() {
 
       <div className={layout.page}>
         {/* Overview */}
-        <section id="cs-overview" aria-labelledby="cs-overview-title" className="scroll-mt-[80px] grid gap-10 pt-16 md:grid-cols-6 md:gap-x-4 md:pt-[72px]">
-          <div className="md:col-span-4">
+        <section id="cs-overview" aria-labelledby="cs-overview-title" className="scroll-mt-[80px] cs-overview pt-16 md:pt-[72px]">
+          <div className="min-w-0">
             <h1 id="cs-overview-title" className={type.title}>
               {overview.title}
             </h1>
-            <p className={`${type.body} mt-4 max-w-[463px]`}>{overview.description}</p>
+            <p className={`${type.body} mt-4`}>{overview.description}</p>
             <a
               href="#cs-tldr"
               className="mt-8 inline-flex min-h-[28px] items-center rounded-[14px] bg-[#3a60fe] px-[17.5px] py-1 type-body-s font-medium text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#3a60fe]"
             >
-              Jump to Solution
+              Jump to solution
             </a>
           </div>
-          <div className="type-body-m text-black md:col-span-2 md:pt-[7px]">
+          <div className="type-body-m text-black min-w-0 md:pt-[7px]">
             <p className="font-bold">{overview.status}</p>
             <dl className="mt-[14px] space-y-[14px]">
               {overview.meta.map((m) => (
@@ -211,7 +211,9 @@ export default function BloomCaseStudy() {
                     style={{ transform: `rotate(${d.tilt}deg)${d.arrow === "up" ? " scaleY(-1)" : ""}` }}
                   />
                   <div className="font-medium">
-                    <h4 className="type-h2 !font-medium text-[#393f5e]">{d.title}</h4>
+                    <h4 className="type-h2 !font-medium text-[#393f5e]">
+                      {d.title === "Productivity loss" ? <>Productivity<br />loss</> : d.title}
+                    </h4>
                     <p className="type-body-s mt-1 w-[234px] max-w-full text-[#1e1e1e]">{d.body}</p>
                   </div>
                 </li>
@@ -244,7 +246,7 @@ export default function BloomCaseStudy() {
           <div className={space.part}>
             <h3 className={type.heading}>{solutionCaptions.demo}</h3>
             <div className={`relative ${space.headingToMedia} aspect-video w-full overflow-hidden rounded-[24px] border border-black bg-black`}>
-              <HeroVideo src="/videos/case-studies/bloom/bloom-film-v2.mp4" poster={`${D}/film-poster.jpg`} />
+              <HeroVideo allowAudio src="/videos/case-studies/bloom/bloom-film-v2.mp4" poster={`${D}/film-poster.jpg`} />
             </div>
           </div>
         </Chapter>

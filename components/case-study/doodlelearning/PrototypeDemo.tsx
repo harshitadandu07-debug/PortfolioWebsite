@@ -63,7 +63,7 @@ const ACCOUNT_LOOP = 7;
 const accountDemo: Demo = {
   duration: ACCOUNT_LOOP,
   still: 5,
-  label: "Prototype: the account step before and after moving the sign-up options above the form",
+  label: "Prototype: the account step before and after moving the signup options above the form",
   before: {
     screens: [{ src: `${IMG}/signin-before.png`, w: 804, h: 3443, scroll: { at: [0.7, 3], v: [0, BEFORE_SCROLL] }, show: loop(ACCOUNT_LOOP) }],
     highlights: [{ x: 6, y: 2031 * K - BEFORE_SCROLL - 6, w: W - 12, h: (2606 - 2031) * K + 12, show: fade(3.4, 6.2, 0.3) }],
@@ -75,7 +75,7 @@ const accountDemo: Demo = {
     highlights: [{ x: 6, y: 968 * K - 6, w: W - 12, h: (1376 - 968) * K + 12, show: fade(1.4, 6.2, 0.3) }],
     taps: [{ x: W / 2, y: 1060 * K, at: 3.2 }],
     notes: [
-      { text: "Make faster, familiar signup options prominent to reduce manual effort through familiar signup methods.", y: S(((968 + 1376) / 2) * K) },
+      { text: "Highlight familiar, faster signup options to reduce manual effort.", y: S(((968 + 1376) / 2) * K) },
     ],
   },
 };

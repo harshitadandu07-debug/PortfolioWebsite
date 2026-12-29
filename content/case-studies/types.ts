@@ -45,6 +45,7 @@ export type CaseStudyData = {
   slug: string;
   hero: { h: number; gradient?: string | null; layers: { src: string; x: number; y: number; w: number; h: number; fit: string; transform: string | null }[] } | null;
   startGap: number;
+  overview?: { title: string; description: string[]; meta: { label: string; lines: string[] }[]; jump: string };
   blocks: Block[];
   next: {
     heading: string;

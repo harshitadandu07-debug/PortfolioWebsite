@@ -1,8 +1,8 @@
-import Image from "next/image";
 import HomeFooter from "@/components/layout/HomeFooter";
 import Fit from "@/components/ui/Fit";
 import NextStory from "../NextStory";
 import RailSideNav from "../RailSideNav";
+import MysteryAnnotations from "./MysteryAnnotations";
 import { space, type } from "../doodlelearning/tokens";
 
 // Mystery Science case study, laid out from the Figma frame "Mystery Science" (node 690:3613, page "Case
@@ -48,7 +48,7 @@ const Lead = ({ children }: { children: React.ReactNode }) => <p className={`${t
 function Figure({ src, w, h, alt, caption, className = space.media }: { src: string; w: number; h: number; alt: string; caption: string; className?: string }) {
   return (
     <figure className={className}>
-      <Image src={src} alt={alt} width={w} height={h} sizes="(min-width: 1048px) 1008px, 100vw" className="h-auto w-full rounded-[8px]" />
+      <MysteryAnnotations src={src} alt={alt} w={w} h={h} />
       <figcaption className={`${type.caption} ${space.caption} text-center`}>{caption}</figcaption>
     </figure>
   );
@@ -77,11 +77,11 @@ function ImpactCards() {
       <div className="hidden md:block">
         <Fit w={1008} h={433}>
           <div className="relative" style={{ width: 1008, height: 433 }}>
-            <p className={`${label} absolute`} style={{ left: 136, top: 30 }}>User Impact</p>
+            <p className={`${label} absolute`} style={{ left: 136, top: 30 }}>User impact</p>
             <div className={`${card} absolute flex items-center bg-[#cbaff6] px-11`} style={{ left: 136, top: 62, width: 386, height: 236 }}>
               <p className="font-body text-[20px] leading-[28px] text-[#111]">{userText}</p>
             </div>
-            <p className={`${label} absolute`} style={{ left: 552, top: 105 }}>Business Impact</p>
+            <p className={`${label} absolute`} style={{ left: 552, top: 105 }}>Business impact</p>
             <div className={`${card} absolute bg-[#ffdf41] pl-[18px] pt-[30px]`} style={{ left: 472, top: 137, width: 353, height: 216 }}>
               <p className="font-body text-[64px] font-semibold leading-none tracking-[-0.01em] text-[#111]">$4.78M</p>
               <p className="mt-[30px] w-[311px] font-body text-[20px] leading-[28px] text-[#111]">in potential subscription renewals associated with this initiative</p>
@@ -92,13 +92,13 @@ function ImpactCards() {
       {/* Phones: the two cards stacked. */}
       <div className="space-y-8 p-6 pr-8 md:hidden">
         <div>
-          <p className={label}>User Impact</p>
+          <p className={label}>User impact</p>
           <div className={`${card} mt-2 bg-[#cbaff6] px-6 py-7`}>
             <p className="font-body text-[18px] leading-[26px] text-[#111]">{userText}</p>
           </div>
         </div>
         <div>
-          <p className={label}>Business Impact</p>
+          <p className={label}>Business impact</p>
           <div className={`${card} mt-2 bg-[#ffdf41] px-6 py-7`}>
             <p className="font-body text-[48px] font-semibold leading-none text-[#111]">$4.78M</p>
             <p className="mt-4 font-body text-[18px] leading-[26px] text-[#111]">in potential subscription renewals associated with this initiative</p>
@@ -124,15 +124,15 @@ export default function MysteryScience() {
             loop
             muted
             playsInline
-            aria-label="Mystery Science accessible design system film"
+            aria-label="MysteryEd accessible design system film"
             className="absolute inset-0 h-full w-full object-cover"
           />
         </section>
 
         <div className="cs-page">
           {/* Overview */}
-          <Section id="overview" className="grid gap-10 pt-12 md:grid-cols-6 md:gap-x-4 md:pt-16">
-            <div className="md:col-span-4">
+          <Section id="overview" className="cs-overview pt-12 md:pt-16">
+            <div className="min-w-0">
               <h1 className={type.title}>Discovery Education</h1>
               <p className={`${type.lead} mt-5`}>
                 <b>MysteryEd</b> is an educational platform by Discovery Education that provides science and writing learning resources for teachers and students. To meet evolving accessibility requirements and protect <b>$4.78M in subscription renewals</b>, the business needed to bring its existing product closer to WCAG 2.2 AA compliance.
@@ -144,7 +144,7 @@ export default function MysteryScience() {
                 Jump to solution
               </a>
             </div>
-            <dl className="type-body-s space-y-6 text-[#3d3d3d] md:col-span-2">
+            <dl className="type-body-s space-y-6 text-[#3d3d3d] min-w-0">
               {[
                 ["Status", ["Ongoing rollout"]],
                 ["Role", ["Product Design Intern,", "Design Systems"]],
@@ -167,7 +167,7 @@ export default function MysteryScience() {
             <div className={`${space.media} !mt-5 grid gap-4 md:grid-cols-3`}>
               {[
                 ["AA", "WCAG 2.2 accessibility standards addressed"],
-                ["17+", "UI components redesigned for accessibility"],
+                ["17+", "UI components redesigned"],
                 ["36%", "Fewer variants to navigate and maintain"],
               ].map(([n, l]) => (
                 <div key={n} className="surface-gray flex flex-col items-center px-6 py-8 text-center md:py-10">
@@ -181,7 +181,7 @@ export default function MysteryScience() {
           {/* The problem */}
           <Section id="problem">
             <Head eyebrow="The problem">Accessibility gaps in MysteryEd&apos;s design system limited access to learning resources for users with disabilities and posed a risk to subscription renewals.</Head>
-            <p className={`${type.body} ${space.text}`}>Elements do not comply with WCAG principles in many cases, and documentation is lacking accessibility guidelines.</p>
+            <p className={`${type.body} ${space.text}`}>Many UI elements did not meet WCAG requirements, and documentation lacked accessibility guidelines.</p>
             <ImpactCards />
           </Section>
 
@@ -193,18 +193,18 @@ export default function MysteryScience() {
           {/* Divider into the decisions */}
           <div className={`${space.section} flex items-center gap-6`} role="separator" aria-label="Key design decisions">
             <span className="h-px flex-1 bg-black/15" />
-            <span className="type-h3 text-[#1e1e1e]">Key Design Decisions</span>
+            <span className="type-h3 text-[#1e1e1e]">Key design decisions</span>
             <span className="h-px flex-1 bg-black/15" />
           </div>
 
           {/* Decision 1 */}
           <Section id="decision-1" className="mt-20 md:mt-[100px]">
-            <Head eyebrow="Key design decision 1">Embedding WCAG 2.2 Principles into Components &amp; Foundations</Head>
+            <Head eyebrow="Key design decision 1">Embedding WCAG 2.2 principles into components &amp; foundations</Head>
             <Figure
               src={`${IMG}/hyperlinks.png`}
               w={2016}
               h={850}
-              alt="Before: eight hyperlink styles, some with no underline and some told apart only by colour. After: three rows of underlined regular and bold links inside a component border."
+              alt="Before: eight hyperlink styles, some with no underline and some told apart only by color. After: three rows of underlined regular and bold links inside a component border."
               caption="Standardizing hyperlinks and tertiary buttons"
             />
             <Figure
@@ -251,7 +251,7 @@ export default function MysteryScience() {
               src={`${IMG}/login-modal.png`}
               w={2016}
               h={1104}
-              alt="Before: a login modal where sign-up and password recovery are small links beside a small login button. After: sign-up above the form, a full-width login button and password recovery directly below it."
+              alt="Before: a login modal where signup and password recovery are small links beside a small login button. After: signup above the form, a full-width login button and password recovery directly below it."
               caption="Improving the discoverability of login, signup, and password recovery actions."
             />
             <Outcome>Reduces friction in account access and improves signup discoverability, supporting user acquisition and engagement.</Outcome>
@@ -281,7 +281,7 @@ export default function MysteryScience() {
               />
               <figcaption className={`${type.caption} ${space.caption} text-center`}>Fixing responsive behavior by refining component sizing and layout properties</figcaption>
             </figure>
-            <Outcome label="Impact">Reduced component maintenance by 36% and page-specific engineering fixes.</Outcome>
+            <Outcome label="Impact">Reduced component variants by 36%, simplifying maintenance and reducing the need for page-specific engineering fixes.</Outcome>
           </Section>
 
           {/* Documentation */}
@@ -297,7 +297,7 @@ export default function MysteryScience() {
             <Head eyebrow="Reflections" />
             <div className="mt-10 grid gap-10 md:grid-cols-3 md:gap-8">
               {[
-                ["01", "Accessibility is not an “add on”", "It's a fundamental part of good, inclusive design, and now also a legal requirement in many regions."],
+                ["01", "Accessibility is not an “add-on”", "It's a fundamental part of good, inclusive design, and now also a legal requirement in many regions."],
                 ["02", "Documentation drives consistency", "Even well-designed components can be used inconsistently without clear guidelines on when, where, and how to use them."],
                 ["03", "Test components in context", "Applying components across page templates exposed responsive issues that weren't apparent within the component library."],
               ].map(([n, t, d]) => (

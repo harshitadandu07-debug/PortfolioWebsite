@@ -13,7 +13,7 @@ export default function NextStory({ current, fallback = "soakmaster" }: { curren
   return (
     <section aria-labelledby="cs-next-title" className="mx-auto mt-20 flex flex-col items-center px-5 md:mt-28">
       <h2 id="cs-next-title" className="type-h2 text-center text-black">
-        Psst, you&apos;ve reached the end…how about another story?
+        Psst, you&apos;ve reached the end… how about another story?
       </h2>
       <div className="mt-8 w-full max-w-[456px] md:mt-9">
         <ProjectCard project={next} />

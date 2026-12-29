@@ -95,9 +95,9 @@ export default function SignupFunnel() {
   return (
     <figure ref={ref} className="surface-gray relative m-0 h-full w-full overflow-hidden">
       <figcaption className="sr-only">
-        The original four-step free-trial sign-up: choose a plan, create an account, review the order summary, then add payment details. A parent and
+        The original four-step free-trial signup: choose a plan, create an account, review the order summary, then add payment details. A parent and
         child start out happy at plan selection. 94.5% of parents dropped off at sign-in and 88.9% at payment, where the same parent and child look
-        let down. A dashed arc labelled Commitment spans the flow from the first step to the payment step.
+        let down. A dashed arc labeled Commitment spans the flow from the first step to the payment step.
       </figcaption>
 
       {screens.map((s, i) => (

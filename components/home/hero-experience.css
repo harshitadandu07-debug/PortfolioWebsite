@@ -1,0 +1,104 @@
+.hero-experience {
+  --experience-ease: cubic-bezier(.22, 1, .36, 1);
+  position: relative;
+  width: fit-content;
+  outline-offset: 5px;
+}
+.hero-experience-cards { display: none; }
+@media (min-width: 768px) {
+  .hero-experience-cards {
+    display: block;
+    position: absolute;
+    pointer-events: none;
+    left: calc(-83 * var(--u));
+    top: calc(-3 * var(--u));
+    width: calc(106 * var(--u));
+    height: calc(90 * var(--u));
+  }
+  .hero-experience-note {
+    position: absolute;
+    top: calc(-33 * var(--u));
+    left: calc(-34 * var(--u));
+    font-size: calc(16 * var(--u));
+    white-space: nowrap;
+    color: var(--gray);
+    opacity: 0;
+    transform: translateY(5px) rotate(-6.32deg);
+    transition: opacity 240ms ease, transform 500ms var(--experience-ease);
+  }
+  .hero-experience-card {
+    position: absolute;
+    display: grid;
+    place-content: center;
+    text-align: center;
+    width: calc(50.255 * var(--u));
+    height: calc(42.118 * var(--u));
+    border-radius: calc(5.743 * var(--u));
+    font: 700 calc(9 * var(--u))/1.05 var(--font-raleway), sans-serif;
+    padding: calc(4 * var(--u));
+    opacity: 0;
+    transform: translate(calc(38 * var(--u)), calc(5 * var(--u))) rotate(0deg) scale(.32);
+    transition: opacity 220ms ease, transform 500ms var(--experience-ease);
+  }
+  .hero-experience-card--woven { left: calc(47 * var(--u)); top: calc(36 * var(--u)); background: #080808; color: white; --angle: 23.23deg; }
+  .hero-experience-card--pratt { left: calc(8 * var(--u)); top: calc(35 * var(--u)); background: #ffbf14; color: white; --angle: 11.93deg; font-size: calc(13 * var(--u)); }
+  .hero-experience-card--hpe { left: calc(46 * var(--u)); top: calc(3 * var(--u)); background: white; color: black; border: 1px solid #ddd; --angle: 13deg; }
+  .hero-experience-card--discovery { left: calc(2 * var(--u)); top: 0; background: linear-gradient(135deg,#0089e8,#034c7b); color: white; --angle: -7.29deg; }
+  .hero-experience-card img { display: block; width: 100%; height: auto; }
+  .hero-experience-art {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    border-radius: inherit;
+  }
+  .hero-experience-art img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    max-width: none;
+  }
+  .hero-experience-card--woven .hero-experience-art img {
+    width: 169.61%;
+    height: 136.54%;
+    left: -34.33%;
+    object-fit: fill;
+  }
+  .hero-experience-card--hpe .hero-experience-art {
+    inset: auto calc(3.829 * var(--u));
+    top: 50%;
+    transform: translateY(-50%);
+    aspect-ratio: 87 / 30;
+    border-radius: 0;
+  }
+  .hero-experience-card--hpe .hero-experience-art img {
+    width: 154.41%;
+    height: 277.21%;
+    left: -28.38%;
+    top: -87.85%;
+    object-fit: fill;
+  }
+  .hero-experience-icon { transition: opacity 200ms ease, transform 400ms var(--experience-ease); }
+  .hero-experience-text { transition: transform 500ms var(--experience-ease); }
+  .hero-experience:focus-visible .hero-experience-card,
+  .hero-experience:hover .hero-experience-card {
+    opacity: 1;
+    transform: translate(0,0) rotate(var(--angle)) scale(1);
+  }
+  .hero-experience:focus-visible .hero-experience-note,
+  .hero-experience:hover .hero-experience-note { opacity: 1; transform: translateY(0) rotate(-6.32deg); }
+  .hero-experience:focus-visible .hero-experience-icon,
+  .hero-experience:hover .hero-experience-icon { opacity: 0; transform: scale(.55); }
+  .hero-experience:focus-visible .hero-experience-text,
+  .hero-experience:hover .hero-experience-text { transform: translateX(calc(5 * var(--u))); }
+  .hero-experience:focus-visible .hero-experience-card--pratt,
+  .hero-experience:hover .hero-experience-card--pratt { transition-delay: 35ms; }
+  .hero-experience:focus-visible .hero-experience-card--hpe,
+  .hero-experience:hover .hero-experience-card--hpe { transition-delay: 70ms; }
+  .hero-experience:focus-visible .hero-experience-card--discovery,
+  .hero-experience:hover .hero-experience-card--discovery { transition-delay: 105ms; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-experience * { transition: none !important; }
+}

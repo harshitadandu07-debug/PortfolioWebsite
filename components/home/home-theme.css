@@ -29,11 +29,6 @@ html.ht-fade body * {
     filter 0.55s ease !important;
 }
 
-/* The logo in the nav is dark ink. */
-html[data-home-theme="dark"] header img {
-  filter: invert(1);
-}
-
 /* The page's curled paper edge is a cream picture: darken it to the page colour. */
 html[data-home-theme="dark"] .hf-curve img {
   filter: brightness(0.1);
@@ -63,3 +58,80 @@ html[data-home-theme="dark"] .ht-card-inner {
 html[data-home-theme="dark"] .ht-invert {
   filter: invert(1) hue-rotate(180deg);
 }
+
+/* Dark-mode contrast: foregrounds and interactive states are explicit, rather
+   than inheriting light-mode ink or reducing essential text with opacity. */
+html[data-home-theme="dark"] {
+  --home-ink: #ececf0;
+  --home-secondary: #a0a0a8;
+  --home-outline: #8b8b94;
+  --home-on-brand: #191918;
+}
+html[data-home-theme="dark"] .ht-nav {
+  /* Solid backing keeps the navigation readable even over light project art. */
+  background: var(--cream);
+}
+html[data-home-theme="dark"] .ht-nav > div[aria-hidden] {
+  display: none;
+}
+html[data-home-theme="dark"] .ht-nav img,
+html[data-home-theme="dark"] .ht-page-icon {
+  filter: brightness(1.5);
+}
+html[data-home-theme="dark"] .ht-nav-link,
+html[data-home-theme="dark"] .ht-project-title,
+html[data-home-theme="dark"] .ht-testimonial-name {
+  color: var(--home-ink);
+}
+html[data-home-theme="dark"] .ht-nav-link[aria-current="page"],
+html[data-home-theme="dark"] .ht-nav-link:hover,
+html[data-home-theme="dark"] .ht-nav-link:focus-visible {
+  color: var(--blue);
+}
+html[data-home-theme="dark"] .ht-project-tags {
+  color: var(--home-secondary);
+}
+html[data-home-theme="dark"] .ht-filter,
+html[data-home-theme="dark"] .ht-garden-chip {
+  border-color: var(--home-outline);
+  color: var(--home-secondary);
+}
+html[data-home-theme="dark"] .ht-filter:hover {
+  color: var(--blue);
+  border-color: var(--blue);
+}
+html[data-home-theme="dark"] .ht-filter[aria-pressed="true"] {
+  background-color: var(--blue);
+  border-color: var(--blue);
+  color: var(--home-on-brand);
+}
+html[data-home-theme="dark"] .ht-filter-count { opacity: 1; }
+html[data-home-theme="dark"] .ht-on-brand { color: var(--home-on-brand); }
+html[data-home-theme="dark"] .ht-project-arrow {
+  background: var(--home-on-brand);
+  border-radius: 50%;
+  padding: 5px;
+}
+html[data-home-theme="dark"] .ht-target-title { color: #172e49; }
+html[data-home-theme="dark"] .ht-drawing-action {
+  color: var(--home-ink);
+  border-color: var(--home-outline);
+}
+html[data-home-theme="dark"] .ht-drawing-action:hover:not(:disabled) {
+  background: #34343a;
+}
+html[data-home-theme="dark"] .ht-drawing-divider { background: var(--home-outline); }
+html[data-home-theme="dark"] .ht-drawing-toolbar {
+  box-shadow: 0 0 0 1px var(--home-outline), 0 10px 40px rgb(0 0 0 / .4);
+}
+html[data-home-theme="dark"] :is(main, header, .ht-drawing) :is(a, button, [tabindex]):focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 3px;
+}
+/* The temporary text labels are not part of the original Figma logotypes.
+   Give them sufficient contrast without altering the artwork when installed. */
+html[data-home-theme="dark"] .hero-experience-card--pratt { color: #191918; }
+html[data-home-theme="dark"] .hero-experience-card--discovery { background: #075da6; }
+
+/* Keep the real navigation clickable above the paint overlay. */
+body:has(.ht-drawing) .ht-nav { z-index: 80; }

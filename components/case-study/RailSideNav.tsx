@@ -15,7 +15,7 @@ const ROW = 28; // px per section
 
 export default function RailSideNav({ sections }: { sections: Item[] }) {
   const [active, setActive] = useState(0);
-  const [shown, setShown] = useState(false); // hidden over the hero so it never covers the hero labels
+  const [shown, setShown] = useState(false);
 
   useEffect(() => {
     let raf = 0;
@@ -28,7 +28,10 @@ export default function RailSideNav({ sections }: { sections: Item[] }) {
         if (el && el.getBoundingClientRect().top <= line) current = i;
       });
       setActive(current);
-      setShown(window.scrollY > window.innerHeight * 0.6);
+      // Reveal the section navigation only after the hero has scrolled
+      // above the fixed header. Deep links into the story show it immediately.
+      const overview = document.getElementById("cs-overview");
+      setShown(overview ? overview.getBoundingClientRect().top <= 80 : window.scrollY > window.innerHeight * 0.6);
     };
     const onScroll = () => {
       if (!raf) raf = requestAnimationFrame(update);
@@ -53,7 +56,7 @@ export default function RailSideNav({ sections }: { sections: Item[] }) {
 
   return (
     <>
-      <div className="xl:hidden">
+      <div className={`transition-opacity duration-300 motion-reduce:transition-none xl:hidden ${shown ? "opacity-100" : "invisible opacity-0"}`}>
         <SideNav sections={sections.map((s) => ({ ...s, block: 0 }))} />
       </div>
 

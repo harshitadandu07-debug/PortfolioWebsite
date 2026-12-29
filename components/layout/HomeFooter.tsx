@@ -37,6 +37,7 @@ function usePageLift(enabled: boolean, openPx: number, onOpenChange: (open: bool
     let pull = 0; // how hard the user is pushing, before resistance
     let touchY: number | null = null;
     let release: number | undefined;
+    let contactFrame = 0;
     const root = document.documentElement;
     const atEnd = () => window.scrollY + window.innerHeight >= root.scrollHeight - 1;
     const setOpen = (value: boolean) => {
@@ -83,6 +84,17 @@ function usePageLift(enabled: boolean, openPx: number, onOpenChange: (open: bool
       window.history.replaceState(null, "", window.location.pathname + window.location.search); // so scrolling back down later does not re-open it
       open();
     };
+    const openFromNav = (event: Event) => {
+      event.preventDefault();
+      cancelAnimationFrame(contactFrame);
+      window.scrollTo({ top: document.documentElement.scrollHeight, behavior: "smooth" });
+      const deadline = performance.now() + 2000;
+      const waitForBottom = () => {
+        if (atEnd()) { open(); return; }
+        if (performance.now() < deadline) contactFrame = requestAnimationFrame(waitForBottom);
+      };
+      contactFrame = requestAnimationFrame(waitForBottom);
+    };
     const onScroll = () => {
       if (isOpen.current && !atEnd()) return close(); // any way of leaving the end (keys, scrollbar) closes it too
       openFromHash();
@@ -109,6 +121,8 @@ function usePageLift(enabled: boolean, openPx: number, onOpenChange: (open: bool
     root.style.overscrollBehaviorY = "none";
     window.addEventListener("wheel", onWheel, { passive: true });
     window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("hashchange", openFromHash);
+    window.addEventListener("portfolio:open-contact", openFromNav);
     window.addEventListener("touchstart", onTouchStart, { passive: true });
     window.addEventListener("touchmove", onTouchMove, { passive: true });
     window.addEventListener("touchend", onTouchEnd, { passive: true });
@@ -119,6 +133,9 @@ function usePageLift(enabled: boolean, openPx: number, onOpenChange: (open: bool
       root.style.overscrollBehaviorY = previous;
       window.removeEventListener("wheel", onWheel);
       window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("hashchange", openFromHash);
+      window.removeEventListener("portfolio:open-contact", openFromNav);
+      cancelAnimationFrame(contactFrame);
       window.removeEventListener("touchstart", onTouchStart);
       window.removeEventListener("touchmove", onTouchMove);
       window.removeEventListener("touchend", onTouchEnd);
@@ -128,7 +145,7 @@ function usePageLift(enabled: boolean, openPx: number, onOpenChange: (open: bool
 }
 
 // `paper` is the page colour above the curved edge: cream on the homepage/About, white on the case studies.
-export default function HomeFooter({ children, paper = "cream" }: { children: ReactNode; paper?: "cream" | "white" }) {
+export default function HomeFooter({ children, paper = "cream", contactHeading, alignToWork = true }: { children: ReactNode; paper?: "cream" | "white"; contactHeading?: readonly [string, string]; alignToWork?: boolean }) {
   const reduce = useReducedMotion();
   const [sceneH, setSceneH] = useState(640); // the animated footer reports its real height once it has measured itself
   const [viewportH, setViewportH] = useState(900);
@@ -147,7 +164,7 @@ export default function HomeFooter({ children, paper = "cream" }: { children: Re
   const lift = usePageLift(!reduce, openPx, setIsOpen);
   const pageY = useTransform(lift, (v) => -v);
   const footer = (
-    <AnimatedFooter tone="light" maxHeight={Math.max(320, viewportH - FOOTER_PAD.bottom - FOOTER_PAD.top - 40)} onHeightChange={setSceneH} visible={isOpen} />
+    <AnimatedFooter tone="light" caseStudy={paper === "white"} contactHeading={contactHeading} alignToWork={alignToWork} maxHeight={Math.max(320, viewportH - FOOTER_PAD.bottom - FOOTER_PAD.top - 40)} onHeightChange={setSceneH} visible={isOpen} />
   );
 
   // Reduced motion: the page never lifts, so the footer counts as open and stays reachable. (The markup is the same
@@ -174,11 +191,11 @@ export default function HomeFooter({ children, paper = "cream" }: { children: Re
       <div className="hf-blue fixed inset-x-0 bottom-0 z-0 overflow-hidden bg-brand" style={{ height: `calc(${BASE + openPx}px + ${CURVE_VW}vw)` }}>
         {/* The animated footer. Hidden behind the page until it opens, so it must not be reachable by keyboard until then. */}
         <div className="hf-scene absolute inset-x-0" style={{ bottom: FOOTER_PAD.bottom }} inert={!isOpen} aria-hidden={!isOpen}>
-          <div className="home-page">{footer}</div>
+          <div className={alignToWork ? "cs-page" : "home-page"}>{footer}</div>
         </div>
         {/* "Made with <3" in Mynerve 16 / 24 on the right page margin, mirroring LinkedIn / Email on the left. */}
-        <p className="hf-made absolute bottom-[20px] right-[max(var(--page-margin),calc((100%-1280px)/2))] font-hand text-[16px] leading-[24px] text-white">Made with &lt;3</p>
-        <div className="hf-links absolute bottom-[22px] left-[max(var(--page-margin),calc((100%-1280px)/2))] flex w-[173px] justify-between text-[16px] leading-[22px] text-white">
+        <p className="hf-made absolute bottom-[20px] font-hand text-[16px] leading-[24px] text-white" style={{ right: `max(var(--page-margin), calc((100% - ${alignToWork ? "var(--cs-max)" : "var(--home-max)"}) / 2))` }}>Made with &lt;3</p>
+        <div className="hf-links absolute bottom-[22px] flex w-[173px] justify-between text-[16px] leading-[22px] text-white" style={{ left: `max(var(--page-margin), calc((100% - ${alignToWork ? "var(--cs-max)" : "var(--home-max)"}) / 2))` }}>
           <a href={hero.linkedin} className="font-bold underline-offset-4 hover:underline">
             LinkedIn
           </a>

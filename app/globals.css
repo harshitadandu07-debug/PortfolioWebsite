@@ -56,6 +56,51 @@
   width: min(var(--cs-max), 100% - 2 * var(--page-margin));
   margin-inline: auto;
 }
+/* Case-study overview: full shared content width and a wider gap between summary and metadata. */
+/* Plain global CSS so the production build cannot omit this shared layout. */
+.cs-overview {
+  display: grid;
+  width: 100%;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 40px;
+  align-items: start;
+}
+@media (min-width: 768px) {
+  .cs-overview {
+    grid-template-columns: minmax(0, 1fr) minmax(160px, 17%);
+    column-gap: clamp(48px, 14%, 132px);
+    align-items: stretch;
+  }
+  /* Both columns share the same height; the CTA sits at the bottom of the left. */
+  .cs-overview > :first-child {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .cs-overview > :first-child > :nth-last-child(2) {
+    margin-bottom: 32px;
+  }
+  .cs-overview > :first-child > a:last-child {
+    margin-top: auto;
+    flex-shrink: 0;
+  }
+  .cs-overview > :nth-child(2) {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  /* Bloom nests its project details in a definition list. */
+  .cs-overview > :nth-child(2) > dl {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    flex: 1;
+  }
+}
+/* Keep overview paragraphs comfortably readable without moving the metadata column. */
+.cs-overview > :first-child p {
+  max-width: 560px;
+}
 /* The six-column grid (four on mobile). */
 @utility page-grid {
   display: grid;

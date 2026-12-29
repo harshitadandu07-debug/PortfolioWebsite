@@ -31,7 +31,7 @@ export default function GardenCard({ card, wide = false, disabled = false }: { c
       {card.chipOnly ? (
         <ul className="mt-4 flex flex-wrap gap-2">
           {card.tags.map((t) => (
-            <li key={t} className="rounded-[14px] border border-muted/60 px-4 py-[5px] font-body text-[14px] leading-[16.8px] tracking-[0.28px] text-muted">
+            <li key={t} className="ht-garden-chip rounded-[14px] border border-muted/60 px-4 py-[5px] font-body text-[14px] leading-[16.8px] tracking-[0.28px] text-muted">
               {t}
             </li>
           ))}

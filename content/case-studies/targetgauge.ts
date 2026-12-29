@@ -15,7 +15,7 @@ const data: StoryData = {
     video: { src: `${V}/target-gauge-promo.mp4`, poster: `${D}/video-poster.jpg`, label: "Target Gauge redesign promo film" },
   },
   description: [
-    "DoodleLearning is a personalised Math and English platform for children aged 4–14 by Discovery Education. <b>~45% of reported free-trial cancellations were attributed to children not using Doodle enough,</b> so the business needed students to come back consistently.",
+    "DoodleLearning is a personalized math and English platform for children aged 4–14 by Discovery Education. <b>~45% of reported free-trial cancellations were attributed to children not using Doodle enough,</b> so the business needed students to come back consistently.",
     "I discovered the opportunity through a technical audit of the student experience, built the case that the <b>Target Gauge was discouraging engagement</b>, and redesigned it around three key design decisions.",
   ],
   // TODO(Harshita): add the timeline length and the team.
@@ -24,7 +24,7 @@ const data: StoryData = {
     { label: "Timeline", lines: ["Fall ’26"] },
     { label: "Constraints", lines: ["Limited engineering resources", "Unity → Flutter migration"] },
   ],
-  jump: { label: "Jump to Solution", target: "decision-1" },
+  jump: { label: "Jump to solution", target: "decision-1" },
   nav: [
     { id: "overview", label: "Overview" },
     { id: "background", label: "Background" },
@@ -57,7 +57,7 @@ const data: StoryData = {
     {
       t: "columns",
       cols: [
-        { eyebrow: "Business opportunities", heading: "", body: "Increase repeat visits and consistent engagement, support long-term subscription retention, reduce customer support enquiries, and reinforce Doodle’s “little and often” approach." },
+        { eyebrow: "Business opportunities", heading: "", body: "Increase repeat visits and consistent engagement, support long-term subscription retention, reduce customer support inquiries, and reinforce Doodle’s “little and often” approach." },
         { eyebrow: "Technical constraints", heading: "", body: "Limited engineering resources, an ongoing migration from Unity to Flutter, and cross-functional alignment required for changes to a core student experience." },
       ],
     },
@@ -79,17 +79,17 @@ const data: StoryData = {
       t: "columns",
       cols: [
         { eyebrow: "Option A", heading: "Neutral starting point and adjusted thresholds", body: "Starting at 0 frames the beginning as an opportunity to make progress rather than a state of failure, and the personal target of 50 stars becomes the endpoint rather than the beginning of the green zone. <b>Pro:</b> minimal development effort. <b>Con:</b> limited recognition of achievement and motivation to reach the goal." },
-        { eyebrow: "Option B", heading: "Upward trajectory and a neutral palette", body: "An upward curve creates a sense of moving forward, and a single colour replaces the red and amber zones. <b>Con:</b> moving backwards contradicts the sense of forward progression, and removing colour zones loses familiar cues for each stage." },
+        { eyebrow: "Option B", heading: "Upward trajectory and a neutral palette", body: "An upward curve creates a sense of moving forward, and a single color replaces the red and amber zones. <b>Con:</b> moving backward contradicts the sense of forward progression, and removing color zones loses familiar cues for each stage." },
       ],
     },
     { t: "slots", items: [{ label: "Option A (slide 36)", w: 4, h: 3 }, { label: "Option B (slide 37)", w: 4, h: 3 }] },
     {
-      t: "section", eyebrow: "Before / After", heading: "A linear progression with a clear end point",
+      t: "section", eyebrow: "Before / after", heading: "A linear progression with a clear end point",
       bullets: [
-        "Linear progression with a clear end point makes progress easier to visualise and the target feel more achievable",
+        "Linear progression with a clear end point makes progress easier to visualize and the target feel more achievable",
         "Actionable subtitles communicate the stars needed and upcoming rewards",
-        "Subtler colour zones reduce the negative emphasis on incomplete progress",
-        "Intermediate checkpoints recognise smaller achievements along the way",
+        "Subtler color zones reduce the negative emphasis on incomplete progress",
+        "Intermediate checkpoints recognize smaller achievements along the way",
       ],
     },
     { t: "slots", items: [{ label: "Before: gauge with unclear endpoint (slide 34)", w: 4, h: 3 }, { label: "After: linear progression (slide 35)", w: 4, h: 3 }] },
@@ -99,10 +99,10 @@ const data: StoryData = {
       t: "section", id: "decision-2", eyebrow: "Key design decision 02", accent: true, heading: "Clarifying the 7-day rolling target",
       body: [
         "Children perceived the red over-usage zone as another milestone to achieve, and struggled to understand why target progress decreased despite consistent learning.",
-        "Through conversations with internal teams, I learnt that even they sometimes found it challenging to explain how the Target Gauge works. <b>If even we need time to understand the underlying mechanics, how intuitive is it for a child?</b>",
+        "Through conversations with internal teams, I learned that even they sometimes found it challenging to explain how the Target Gauge works. <b>If even we need time to understand the underlying mechanics, how intuitive is it for a child?</b>",
       ],
     },
-    { t: "northstar", eyebrow: "Educational Consultant", text: "“I don't really know how to describe the green zone… I don't really know the language to use or why or how it's been chosen.”" },
+    { t: "northstar", eyebrow: "Educational consultant", text: "“I don't really know how to describe the green zone… I don't really know the language to use or why or how it's been chosen.”" },
     { t: "northstar", eyebrow: "How might we", text: "How might we simplify how we communicate the underlying mechanic and reassure children that their earned stars are never lost?" },
     {
       t: "section", eyebrow: "Iteration", heading: "A day indicator and percentage, which still hid which stars would stop counting",
@@ -114,7 +114,7 @@ const data: StoryData = {
       bullets: [
         "Remove the over-usage zone, but retain the underlying over-usage mechanics",
         "A 7-day activity strip shows the days in the rolling window and the stars earned each day",
-        "An animated rolling window visualises days entering and leaving the seven-day window",
+        "An animated rolling window visualizes days entering and leaving the seven-day window",
         "A lifetime stars badge reassures children that earned stars are never lost",
       ],
     },
@@ -152,7 +152,7 @@ const data: StoryData = {
   ],
   next: {
     href: "/mysteryscience",
-    heading: "Psst, you've reached the end…how about another story?",
+    heading: "Psst, you've reached the end… how about another story?",
     image: { src: `${D}/video-poster.jpg`, w: 1600, h: 900 },
     title: "",
     tags: "",

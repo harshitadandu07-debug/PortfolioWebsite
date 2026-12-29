@@ -10,7 +10,7 @@ import Reveal from "./Reveal";
 function Arrow() {
   return (
     <svg
-      className="absolute left-[392px] top-[44px] size-[30px] p-[3px] transition-transform duration-300 ease-out group-hover:rotate-45 group-focus-visible:rotate-45 motion-reduce:transition-none"
+      className="ht-project-arrow absolute left-[392px] top-[44px] size-[30px] p-[3px] transition-transform duration-300 ease-out group-hover:rotate-45 group-focus-visible:rotate-45 motion-reduce:transition-none"
       viewBox="0 0 24 24"
       fill="#FEFCF2"
       aria-hidden="true"
@@ -124,7 +124,7 @@ function Art({ slug }: { slug: string }) {
       return (
         <>
           <div className="absolute inset-0 bg-[linear-gradient(rgb(156,204,255)_0%,rgb(0,117,242)_100%)]" />
-          <p className="absolute inset-x-0 top-[36px] text-center font-display text-[30px] font-medium leading-none text-white">Target Gauge</p>
+          <p className="ht-target-title absolute inset-x-0 top-[36px] text-center font-display text-[30px] font-medium leading-none text-white">Target Gauge</p>
           <Reveal className="absolute left-[28px] top-[150px] w-[400px]">
             <div className="relative w-full" style={{ aspectRatio: "1600 / 900" }}>
               <Piece src="/images/case-studies/targetgauge/video-poster.jpg" w={1600} h={900} rest={110} d={0} className="rounded-[10px] shadow-[0_8px_40px_rgba(18,20,41,0.25)]" />
@@ -151,15 +151,15 @@ function Art({ slug }: { slug: string }) {
 
 // Cards whose case study isn't ready yet: not clickable, and a "Coming soon" tag follows the pointer over them
 // (touch screens, which can't hover, see the tag pinned in the corner instead).
-// Title and tag lines under a card (Figma: 24 below the cover, Medium 16/22 -1% title (bumped from Figma 12/16 at Harshita's request), Regular 10/14 #6a6a6a tags, 4 apart).
+// Title and tag lines under a card (Figma: 24 below the cover, Medium 16/22 -1% title (bumped from Figma 12/16 at Harshita's request), Regular 14/20 #6a6a6a tags, 4 apart).
 export function CardText({ title, tags, children }: { title: string; tags: string[]; children?: ReactNode }) {
   return (
     <div className="mt-6 flex flex-col gap-1">
-      <p className="font-body text-[16px] font-medium leading-[22px] tracking-[-0.01em] text-black">
+      <p className="ht-project-title font-body text-[16px] font-medium leading-[22px] tracking-[-0.01em] text-black">
         {title}
         {children}
       </p>
-      <p className="font-body text-[10px] leading-[14px] text-[#6a6a6a]">{tags.join(" • ")}</p>
+      <p className="ht-project-tags type-body-xs text-[#6a6a6a]">{tags.join(" • ")}</p>
     </div>
   );
 }

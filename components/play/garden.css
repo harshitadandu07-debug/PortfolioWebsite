@@ -1,0 +1,17 @@
+/* The same frosted glass as DoodleLearning's hero callouts,
+   using a smoked tint so the white label stays legible over light media. */
+.play-project-chip {
+  border-radius: 999px;
+  border: 1px solid rgb(255 255 255 / .13);
+  background:
+    radial-gradient(ellipse at 16% 0%, rgb(255 255 255 / .25), transparent 65%),
+    linear-gradient(135deg, rgb(29 29 36 / .74), rgb(20 20 26 / .59));
+  padding: 7px 14px;
+  color: #fff;
+  font-weight: 500;
+  line-height: 1.35;
+  backdrop-filter: blur(14px) saturate(1.6);
+  -webkit-backdrop-filter: blur(14px) saturate(1.6);
+  text-shadow: 0 1px 2px rgb(0 0 0 / .24);
+  overflow-wrap: anywhere;
+}

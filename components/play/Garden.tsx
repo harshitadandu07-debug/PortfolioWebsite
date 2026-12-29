@@ -4,6 +4,7 @@ import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import { animate, motion, useAnimationFrame, useMotionValue, useReducedMotion, useScroll, useTransform, type MotionValue } from "motion/react";
 import { featured, gallery, garden, ring, type GalleryItem, type Media } from "@/content/play";
+import "./garden.css";
 
 const TURN = 70; // degrees the ring turns while it scrolls out of view
 const DRIFT = 13; // degrees per second the ring keeps turning on its own, clockwise
@@ -97,7 +98,7 @@ function Card({ item, index, reduced, className = "" }: { item: GalleryItem; ind
   const body = (
     <>
       <Picture media={item.media} className="block h-auto w-full transition-transform duration-500 group-hover:scale-[1.03]" />
-      {item.caption && <figcaption className="absolute bottom-[10px] left-[10px] max-w-[calc(100%-20px)] rounded-full bg-white/90 px-[10px] py-[5px] type-body-xs text-[#222] shadow-[0_2px_8px_rgba(0,0,0,0.12)] backdrop-blur">{item.caption}{item.href && <span aria-hidden> ↗</span>}</figcaption>}
+      {item.caption && <figcaption className="play-project-chip absolute bottom-3 left-3 max-w-[calc(100%-24px)] type-body-xs">{item.caption}{item.href && <span aria-hidden> ↗</span>}</figcaption>}
     </>
   );
   return (
@@ -126,7 +127,7 @@ export default function Garden() {
     <>
       <Stage reduced={reduced} />
       <section className="mx-auto w-full max-w-[1328px] px-4 pb-[40px] md:px-[56px]">
-        <p className="type-display-l max-w-[760px]">{garden.intro}</p>
+        <p className="type-display-m !font-normal max-w-[840px] tracking-[-0.01em]">{garden.intro}</p>
         <div className="mt-[56px] grid grid-cols-1 gap-[16px] sm:grid-cols-2">
           {featured.map((g, i) => (
             <Card key={g.media.src} item={g} index={i} reduced={reduced} />

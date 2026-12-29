@@ -73,7 +73,7 @@ function Cropped({ c, alt }: { c: Crop; alt: string }) {
 
 const notes = {
   before: { text: "App names and pricing gave parents new to Doodle little context to understand what was included or whether the plan suited their child." },
-  after: { text: "Listing the included subjects and key features so parents could understand what they would get before choosing a plan." },
+  after: { text: "We listed the included subjects and key features so parents could understand what they would get before choosing a plan." },
 };
 
 const NOTE_W = 220;

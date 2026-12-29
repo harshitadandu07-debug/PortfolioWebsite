@@ -4,8 +4,8 @@ import { useEffect, useRef, useState } from "react";
 
 // The Bloom concept film, shown under the TL;DR (also the hero film of the Story case studies). It starts muted when at least half of it scrolls into view and
 // pauses when it scrolls away. People who prefer reduced motion get no autoplay, and once someone pauses it by hand
-// it stays paused. Visible sound, pause/play (WCAG 2.2.2) and full-screen controls sit in the corner.
-export default function HeroVideo({ src, poster, label = "Bloom concept film" }: { src: string; poster?: string; label?: string }) {
+// it stays paused. Pause/play and full-screen controls sit in the corner; sound is enabled only for Bloom.
+export default function HeroVideo({ src, poster, label = "Bloom concept film", allowAudio = false }: { src: string; poster?: string; label?: string; allowAudio?: boolean }) {
   const ref = useRef<HTMLVideoElement>(null);
   const userPaused = useRef(false);
   const [playing, setPlaying] = useState(false);
@@ -38,6 +38,7 @@ export default function HeroVideo({ src, poster, label = "Bloom concept film" }:
   };
 
   const toggleSound = () => {
+    if (!allowAudio) return;
     const v = ref.current;
     if (!v) return;
     v.muted = !v.muted;
@@ -68,7 +69,8 @@ export default function HeroVideo({ src, poster, label = "Bloom concept film" }:
         ref={ref}
         src={src}
         poster={poster}
-        muted={muted}
+        muted={!allowAudio || muted}
+        onVolumeChange={(event) => { if (!allowAudio && !event.currentTarget.muted) event.currentTarget.muted = true; }}
         loop
         playsInline
         preload="metadata"
@@ -78,7 +80,7 @@ export default function HeroVideo({ src, poster, label = "Bloom concept film" }:
         className="absolute inset-0 h-full w-full object-cover"
       />
       <div className="absolute bottom-4 right-4 z-10 flex gap-2 md:bottom-5 md:right-5">
-        <button type="button" onClick={toggleSound} aria-label={muted ? "Turn sound on" : "Turn sound off"} aria-pressed={!muted} className={btn}>
+        {allowAudio && <button type="button" onClick={toggleSound} aria-label={muted ? "Turn sound on" : "Turn sound off"} aria-pressed={!muted} className={btn}>
           {muted ? (
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
               <path d="M11 5 6 9H3v6h3l5 4V5z" fill="currentColor" />
@@ -90,7 +92,7 @@ export default function HeroVideo({ src, poster, label = "Bloom concept film" }:
               <path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13" />
             </svg>
           )}
-        </button>
+        </button>}
         <button type="button" onClick={togglePlay} aria-label={playing ? "Pause video" : "Play video"} className={btn}>
           {playing ? (
             <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden>

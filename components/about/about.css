@@ -1,0 +1,251 @@
+.about-revamp {
+  --about-accent: #0071bc;
+  --about-text: #3d3d3d;
+  color: var(--about-text);
+}
+.about-intro {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 540px) 262px;
+  gap: 36px;
+  width: min(838px, 100%);
+  margin-inline: auto;
+  align-items: start;
+  align-content: center;
+  min-height: calc(100svh - 108px);
+  padding-block: 96px 78px;
+}
+.about-intro h1 {
+  color: #1e1e1e;
+}
+.about-intro h1 span, .about-gallery-caption span { color: var(--about-accent); }
+.about-intro-body {
+  max-width: 444px;
+  display: grid;
+  gap: 12px;
+  margin-top: 16px;
+}
+.about-revamp a { text-decoration: underline; text-underline-offset: 2px; }
+.about-revamp a:hover, .about-revamp a:focus-visible { color: var(--about-accent); }
+.about-portrait { position: relative; }
+.about-portrait-print {
+  perspective: 900px;
+  aspect-ratio: 262 / 286;
+}
+.about-portrait-image {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 262 / 286;
+  isolation: isolate;
+  background: transparent;
+  border-radius: 1px;
+  box-shadow: 0 1px 2px rgb(35 29 21 / .12), 0 5px 14px rgb(35 29 21 / .12);
+  transform: rotateX(var(--print-rx, 0deg)) rotateY(var(--print-ry, 0deg));
+  transition: transform 550ms cubic-bezier(.2,.75,.25,1), box-shadow 550ms ease;
+}
+.about-portrait-image img {
+  width: 150.58% !important;
+  height: 172.73% !important;
+  top: -72.73% !important;
+  left: -29.77% !important;
+  max-width: none;
+  filter: none;
+}
+.about-portrait-image[data-developed="true"] img {
+  animation: about-print-develop 650ms ease-out both;
+}
+@keyframes about-print-develop {
+  from { filter: saturate(.87); }
+  to { filter: none; }
+}
+/* A fine polished surface, without obscuring the actual photograph. */
+.about-portrait-gloss {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(132deg, rgb(255 255 255 / .065), rgb(255 255 255 / .014) 32%, transparent 55%, rgb(255 255 255 / .018) 100%);
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / .17), inset 0 1px 0 rgb(255 255 255 / .25);
+}
+.about-portrait-gloss::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at var(--print-light-x, 50%) var(--print-light-y, 50%), rgb(255 255 255 / .10), rgb(255 255 255 / .026) 38%, transparent 68%);
+  opacity: 0;
+  transition: opacity 350ms ease;
+}
+@media (hover: hover) and (pointer: fine) {
+  .about-portrait-image[data-reflecting="true"] {
+    transition: transform 160ms ease-out, box-shadow 350ms ease;
+    box-shadow: 0 3px 4px rgb(35 29 21 / .1), 0 10px 22px rgb(35 29 21 / .16);
+  }
+  .about-portrait-image[data-reflecting="true"] .about-portrait-gloss::after { opacity: 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .about-portrait-image { transform: none; transition: none; }
+  .about-portrait-image img,
+  .about-portrait-image[data-developed="true"] img { filter: none; animation: none; }
+  .about-portrait-gloss::after { display: none; }
+}
+.about-gallery {
+  margin-top: 32px;
+  position: relative;
+  container-type: inline-size;
+}
+.about-gallery-grid { position: relative; overflow-anchor: none; height: calc(100cqw * 998 / 1280); }
+.about-gallery-photo {
+  position: absolute;
+  top: var(--photo-y);
+  left: var(--photo-x);
+  width: var(--photo-w);
+  display: grid;
+  gap: clamp(5px, .9375cqw, 12px);
+  margin: 0;
+}
+.about-gallery-photo figcaption {
+  font-weight: 500;
+  color: var(--about-text);
+}
+.about-gallery-right figcaption { text-align: right; }
+.about-gallery-image {
+  aspect-ratio: var(--photo-ratio);
+  position: relative;
+  overflow: hidden;
+}
+.about-gallery-caption {
+  position: absolute;
+  z-index: 1;
+  left: 50%;
+  top: calc(100cqw * 454 / 1280);
+  transform: translateX(-50%);
+  color: var(--about-text);
+  white-space: nowrap;
+}
+.about-resume {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--home-gutter);
+  margin-top: 184px;
+}
+.about-resume-secondary { display: grid; gap: 24px; }
+.about-resume-section h2 {
+  color: #6e6e6e;
+  margin-bottom: 12px;
+}
+.about-resume-section ul { display: grid; gap: 8px; list-style: none; padding: 0; margin: 0; }
+.about-resume-section li { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+.about-resume-description { display: block; min-width: 0; }
+.about-resume-dot { padding-inline: 8px; white-space: nowrap; }
+.about-resume-company { font-weight: 500; color: #1e1e1e; }
+.about-resume-company a { text-decoration: none; }
+.about-resume-date { flex: none; font-variant-numeric: tabular-nums; color: #6a6a6a; }
+@media (max-width: 1023px) {
+  .about-intro { gap: 24px; grid-template-columns: minmax(0, 1fr) 235px; }
+  .about-resume { margin-top: 112px; grid-template-columns: 1fr; gap: 36px; }
+}
+@media (max-width: 767px) {
+  .about-intro { grid-template-columns: 1fr; gap: 38px; max-width: 540px; padding-block: 100px 56px; }
+  .about-portrait { width: min(262px, 85%); margin: 0 auto; }
+  .about-gallery { margin-top: 32px; }
+  .about-resume { margin-top: 80px; gap: 32px; }
+  .about-resume-description { display: grid; gap: 2px; }
+  .about-resume-dot { display: none; }
+  .about-resume-section li { align-items: flex-start; }
+  .about-resume-section ul { gap: 16px; }
+  .about-resume-secondary { gap: 32px; }
+}
+.about-photo-crop { position: absolute; top: 0; left: 0; width: 100%; height: 100%; }
+
+/* Story reveals keep the text anchored to the same center, not the active photo. */
+/* Hover collages may extend into the page margins without clipping. */
+.about-gallery { overflow: visible; }
+.about-gallery-caption {
+  overflow-anchor: none;
+  width: 300px;
+  max-width: 100%;
+  top: calc(100cqw * 464 / 1280);
+  transform: translate(-50%, -50%);
+  text-align: center;
+  white-space: normal;
+  pointer-events: none;
+  z-index: 4;
+}
+.about-gallery-caption[data-story="true"] { text-align: left; }
+.about-gallery-story-copy { margin: 0; white-space: pre-line; font-weight: 500; animation: about-story-in 320ms ease-out both; }
+.about-gallery-caption .about-story-neutral { color: inherit; }
+.about-gallery-caption .about-story-accent { color: var(--about-accent); font-weight: inherit; }
+@keyframes about-story-in { from { opacity: 0; } to { opacity: 1; } }
+.about-gallery-photo {
+  transition: opacity 360ms ease;
+}
+.about-gallery-grid[data-active="true"] .about-gallery-photo:not(.is-active) { opacity: 0.25; }
+.about-gallery-photo.is-active { opacity: 1; z-index: 3; }
+.about-gallery-artwork { position: relative; min-width: 0; }
+.about-gallery-image {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  overflow: hidden;
+  z-index: 2;
+}
+.about-gallery-image:focus-visible { outline: 2px solid var(--about-accent); outline-offset: 5px; }
+.about-gallery-extra {
+  position: absolute;
+  pointer-events: none;
+  opacity: 0;
+  transform: rotate(var(--extra-rotation));
+  overflow: hidden;
+  transition: opacity 320ms ease-out;
+  z-index: 1;
+}
+.about-gallery-photo.is-active .about-gallery-extra { opacity: 1; }
+.about-gallery-photo:first-child .about-gallery-extra { z-index: 3; }
+.about-gallery-hover-primary {
+  position: absolute;
+  pointer-events: none;
+  opacity: 0;
+  z-index: 2;
+  overflow: hidden;
+  transition: opacity 320ms ease-out;
+}
+.about-gallery-image .about-photo-crop { transition: opacity 320ms ease-out; }
+@media (min-width: 600px) {
+  .about-gallery-photo[data-hover-frame="true"].is-active .about-gallery-image .about-photo-crop { opacity: 0; }
+  .about-gallery-photo.is-active .about-gallery-hover-primary { opacity: 1; }
+}
+/* Figma's scattered composition stays intact even in a narrow desktop preview. */
+@media (min-width: 600px) and (max-width: 1023px) {
+  .about-gallery-caption[data-story="true"] {
+    background: var(--cream);
+    padding: 8px 10px;
+  }
+}
+@media (max-width: 599px) {
+  .about-gallery-caption {
+    position: sticky;
+    top: 68px;
+    left: auto;
+    transform: none;
+    height: 220px;
+    min-height: 220px;
+    margin: 0 auto 28px;
+    padding: 12px 0;
+    display: grid;
+    place-items: center;
+    background: var(--cream, #fefcf3);
+    pointer-events: auto;
+  }
+  .about-gallery-grid { height: auto; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 16px; align-items: start; }
+  .about-gallery-photo { position: relative; top: auto; left: auto; width: 100%; gap: 8px; }
+  .about-gallery-photo:nth-child(even) { margin-top: 30px; }
+  .about-gallery-artwork { overflow: clip; }
+  .about-gallery-extra, .about-gallery-hover-primary { display: none; }
+  .about-gallery-story-copy { max-height: 196px; overflow: auto; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .about-gallery-photo, .about-gallery-image, .about-gallery-extra, .about-gallery-hover-primary, .about-gallery-image .about-photo-crop { transition: none; }
+  .about-gallery-story-copy { animation: none; }
+}

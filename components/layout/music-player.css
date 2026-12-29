@@ -1,0 +1,49 @@
+.music-mini-player {
+  position: fixed;
+  z-index: 45;
+  top: 8px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  width: 158px;
+  padding: 4px;
+  background: linear-gradient(135deg, rgb(50 47 63 / .94), rgb(22 23 28 / .84) 52%, rgb(45 36 25 / .89));
+  color: #fff;
+  border: 1px solid rgb(255 255 255 / .19);
+  border-radius: 999px;
+  backdrop-filter: blur(18px) saturate(1.3);
+  -webkit-backdrop-filter: blur(18px) saturate(1.3);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / .1), 0 2px 7px rgb(0 0 0 / .10);
+  font-family: var(--font-body), sans-serif;
+  line-height: 1.15;
+  animation: music-mini-in 250ms ease-out both;
+}
+.music-mini-track { display: grid; flex: 1; min-width: 0; gap: 2px; white-space: nowrap; }
+.music-mini-title { font-size: 11px; font-weight: 600; }
+.music-mini-artist { overflow: hidden; text-overflow: ellipsis; font-size: 9px; color: #e5e1e8; }
+.music-mini-toggle {
+  display: grid; place-items: center; flex: none;
+  width: 23px; height: 23px; border-radius: 50%;
+  color: #fff; background: rgb(255 255 255 / .12); cursor: pointer;
+}
+.music-mini-toggle:hover { background: rgb(255 255 255 / .22); }
+.music-mini-toggle svg { width: 16px; height: 16px; }
+.music-mini-toggle:focus-visible { outline: 2px solid #f7d873; outline-offset: 2px; }
+.music-mini-wave {
+  display: flex; gap: 2px; align-items: center; justify-content: center;
+  flex: none; width: 23px; height: 23px; border-radius: 50%;
+  background: linear-gradient(135deg, #9576db 10%, #d9a9b4 45%, #f7d66c 100%);
+  box-shadow: inset 0 1px 1px rgb(255 255 255 / .22);
+}
+.music-mini-wave i { width: 2px; height: 7px; border-radius: 3px; background: #fff9e0; }
+.music-mini-wave i:nth-child(2) { height: 12px; animation-delay: -180ms; }
+.music-mini-wave i:nth-child(3) { height: 9px; animation-delay: -320ms; }
+.music-mini-wave i:nth-child(4) { height: 5px; animation-delay: -100ms; }
+.music-mini-player[data-playing="true"] .music-mini-wave i { animation-name: music-wave; animation-duration: 650ms; animation-timing-function: ease-in-out; animation-iteration-count: infinite; animation-direction: alternate; }
+@keyframes music-wave { from { transform: scaleY(.48); } to { transform: scaleY(1.3); } }
+@keyframes music-mini-in { from { opacity: 0; transform: translate(-50%,-7px) scale(.96); } to { opacity: 1; transform: translate(-50%,0) scale(1); } }
+/* Preserve all navigation links when horizontal room is limited. */
+@media (max-width: 1050px) { .music-mini-player { top: 60px; } }
+@media (prefers-reduced-motion: reduce) { .music-mini-player, .music-mini-player[data-playing="true"] .music-mini-wave i { animation: none; } }

@@ -7,7 +7,7 @@ export default function Home() {
   return (
     <main>
       <ThemeCord />
-      <HomeFooter>
+      <HomeFooter alignToWork>
         <Hero />
         <Projects />
       </HomeFooter>

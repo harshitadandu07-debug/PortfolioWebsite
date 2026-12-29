@@ -14,8 +14,8 @@ export default function Projects() {
     <section id="work" className="cs-page mt-[24px] md:mt-[46px]">
       <div className="relative flex flex-col gap-5 md:flex-row md:items-center md:justify-between">
         <div className="flex items-center gap-[12px]">
-          <Image src="/icons/icon-arrow-down.svg" alt="" width={30} height={30} />
-          <h2 className="type-display-m">Select Work</h2>
+          <Image className="ht-page-icon" src="/icons/icon-arrow-down.svg" alt="" width={30} height={30} />
+          <h2 className="type-display-m">Select work</h2>
         </div>
         <ul className="flex flex-wrap gap-2 md:gap-[12px] lg:gap-[16px]" aria-label="Filter projects">
           {filters.map((f) => {
@@ -26,12 +26,12 @@ export default function Projects() {
                   type="button"
                   aria-pressed={on}
                   onClick={() => setActive(f.label)}
-                  className={`flex h-[28px] cursor-pointer items-center justify-center gap-[6px] rounded-[14px] border px-4 type-body-xs transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand ${
+                  className={`ht-filter flex h-[28px] cursor-pointer items-center justify-center gap-[6px] rounded-[14px] border px-4 type-body-xs transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand ${
                     on ? "border-brand text-brand" : "border-muted/60 text-muted hover:border-brand/60 hover:text-brand"
                   }`}
                 >
                   {f.label}
-                  <span className="type-body-xs tabular-nums opacity-70">{f.slugs.length}</span>
+                  <span className="ht-filter-count type-body-xs tabular-nums opacity-70">{f.slugs.length}</span>
                 </button>
               </li>
             );
