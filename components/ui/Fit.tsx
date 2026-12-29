@@ -22,7 +22,7 @@ export default function Fit({ w, h, minScale = 0, grow = false, className = "", 
   const shift = Math.max(0, (w * k - width) / 2);
   return (
     <div ref={ref} className={`relative mx-auto w-full overflow-hidden ${className}`} style={{ maxWidth: grow ? undefined : w, height: h * k }}>
-      <div style={{ width: w, height: h, transform: `translateX(${-shift}px) scale(${k})`, transformOrigin: "0 0" }}>{children}</div>
+      <div className="fit-canvas" style={{ width: w, height: h, transform: `translateX(${-shift}px) scale(${k})`, transformOrigin: "0 0" }}>{children}</div>
     </div>
   );
 }

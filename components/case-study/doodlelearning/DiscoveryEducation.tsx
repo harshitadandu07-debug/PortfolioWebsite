@@ -187,7 +187,7 @@ function FunnelCharts() {
         ].map(({ c, n, t }) => (
           <figure key={n}>
             <figcaption className="flex flex-wrap items-baseline gap-x-2">
-              <span className={`${type.stat} text-[32px]`}>{n}</span>
+              <span className={`${type.stat} text-[length:var(--fs-h1)]`}>{n}</span>
               <span className={`${type.small} font-medium text-[#393f5e]`}>{t}</span>
             </figcaption>
             <div className="mt-4 overflow-hidden rounded-[16px] border border-black/10 bg-white">

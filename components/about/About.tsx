@@ -66,7 +66,7 @@ export default function About() {
       <section className="about-intro" aria-label="About Harshita">
         <div className="about-intro-content">
           <h1 className="type-display-m !font-normal">Behind every <span>thoughtful interface &amp; effortless experience</span> is (a human)</h1>
-          <div className="about-intro-body type-body-xs">
+          <div className="about-intro-body type-body-s md:type-body-xs">
             <p>Hi, I’m Harshita, a product designer based in New York City. I’m endlessly curious, a self-proclaimed jack of all trades, and always a work in progress.</p>
             <p>Previously, I worked on the growth team at <ExternalLink href={discovery}>Discovery Education</ExternalLink>, designing consumer experiences across web and mobile and scaling design systems. Before that, I worked at <ExternalLink href={hpe}>HPE</ExternalLink> and a startup, designing enterprise tools and building products from 0 to 1.</p>
           </div>
