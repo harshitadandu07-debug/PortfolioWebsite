@@ -73,7 +73,7 @@ export default function Blocks({ blocks, anchors = {} }: { blocks: Block[]; anch
             return (
               <Tag
                 key={i}
-                className={`relative m-0 p-0 xl:w-[var(--w)] xl:ml-[var(--ml)] ${b.ordered ? "list-decimal" : "list-disc"}`}
+                className={`relative m-0 p-0 max-lg:space-y-3 xl:w-[var(--w)] xl:ml-[var(--ml)] ${b.ordered ? "list-decimal" : "list-disc"}`}
                 style={{ ...mt, ...toCss(b.style), ["--ml" as string]: `${b.x}px`, ["--w" as string]: `min(${b.w}px, 100%)`, paddingLeft: Math.max(b.indent ?? 0, 20), listStylePosition: "outside" }}
               >
                 {ids && a}

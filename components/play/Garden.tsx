@@ -78,7 +78,7 @@ function Stage({ reduced }: { reduced: boolean }) {
     return () => window.removeEventListener("resize", fit);
   }, []);
   return (
-    <div ref={ref} className="relative h-screen min-h-[560px] overflow-x-clip">
+    <div ref={ref} className="relative overflow-x-clip max-lg:h-[calc(min(500px,60vw,60vh)+240px)] lg:h-screen lg:min-h-[560px]">
       <div className="absolute left-1/2 top-1/2 h-0 w-0">
         {ring.map((m, i) => (
           <Orbiter key={m.src} media={m} index={i} progress={scrollYProgress} drift={drift} radius={radius} reduced={reduced} />

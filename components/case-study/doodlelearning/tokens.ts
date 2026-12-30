@@ -27,7 +27,7 @@ export const type = {
 
 export const space = {
   /** Between top-level sections. */
-  section: "mt-24 md:mt-32",
+  section: "mt-20 md:mt-24 lg:mt-32",
   /** Between blocks inside a section (a diagram, a demo, a result). */
   block: "mt-14 md:mt-20",
   /** Eyebrow to its heading. */

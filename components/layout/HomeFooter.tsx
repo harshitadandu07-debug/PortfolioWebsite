@@ -7,7 +7,7 @@ import { hero } from "@/content/home";
 import AnimatedFooter from "@/features/animated-footer/components/AnimatedFooter";
 import "./home-footer.css";
 
-// The footer. Scrolling down ends the page on "Made with <3": the cream page with its curved,
+// The footer. Scrolling down ends the page on the credit line: the cream page with its curved,
 // curled-corner edge over a short blue strip. The blue footer is fixed under the page.
 // Scrolling on at the very end (wheel or touch, no pause needed) stretches the page up against resistance; pull
 // far enough and it stays lifted, and the animated contact footer is there in the blue beneath it. Let go early
@@ -16,7 +16,9 @@ const BASE = 27; // px of blue under the curved edge at the end of the page (the
 const SOFT = 200; // px the page can be pulled up before it commits, with resistance
 const COMMIT = 140; // how hard the pull has to be (before resistance) to stay open
 const CURVE_VW = 9; // height of the curve artwork (4096x368) as a share of the viewport width, rounded up
-const FOOTER_PAD = { bottom: 67, top: 0 }; // room under the scene for "Made with <3", and between the paper edge and the scene
+const FOOTER_PAD = { bottom: 67, top: 0 }; // room under the scene for the credit and links, and between the paper edge and the scene
+const PHONE_ROW = 24; // extra room below 640px, where the credit gets its own row
+const CREDIT = "Harshita x Figma × Claude Code <3";
 const CONTACT_HASH = "#v2contact"; // the nav's "Contact" link: jumps to the end and opens the footer
 
 // Returns how far (px) the page is currently lifted by the pull. `openPx` is how far it lifts when opened.
@@ -149,9 +151,13 @@ export default function HomeFooter({ children, paper = "cream", contactHeading, 
   const reduce = useReducedMotion();
   const [sceneH, setSceneH] = useState(640); // the animated footer reports its real height once it has measured itself
   const [viewportH, setViewportH] = useState(900);
+  const [phone, setPhone] = useState(false);
   const [isOpen, setIsOpen] = useState(false);
   useEffect(() => {
-    const update = () => setViewportH(window.innerHeight);
+    const update = () => {
+      setViewportH(window.innerHeight);
+      setPhone(window.innerWidth < 640);
+    };
     const raf = requestAnimationFrame(update);
     window.addEventListener("resize", update);
     return () => {
@@ -160,11 +166,12 @@ export default function HomeFooter({ children, paper = "cream", contactHeading, 
     };
   }, []);
 
-  const openPx = sceneH + FOOTER_PAD.bottom + FOOTER_PAD.top;
+  const padBottom = FOOTER_PAD.bottom + (phone ? PHONE_ROW : 0);
+  const openPx = sceneH + padBottom + FOOTER_PAD.top;
   const lift = usePageLift(!reduce, openPx, setIsOpen);
   const pageY = useTransform(lift, (v) => -v);
   const footer = (
-    <AnimatedFooter tone="light" caseStudy={paper === "white"} contactHeading={contactHeading} alignToWork={alignToWork} maxHeight={Math.max(320, viewportH - FOOTER_PAD.bottom - FOOTER_PAD.top - 40)} onHeightChange={setSceneH} visible={isOpen} />
+    <AnimatedFooter tone="light" caseStudy={paper === "white"} contactHeading={contactHeading} alignToWork={alignToWork} maxHeight={Math.max(320, viewportH - padBottom - FOOTER_PAD.top - 40)} onHeightChange={setSceneH} visible={isOpen} />
   );
 
   // Reduced motion: the page never lifts, so the footer counts as open and stays reachable. (The markup is the same
@@ -190,12 +197,13 @@ export default function HomeFooter({ children, paper = "cream", contactHeading, 
 
       <div className="hf-blue fixed inset-x-0 bottom-0 z-0 overflow-hidden bg-brand" style={{ height: `calc(${BASE + openPx}px + ${CURVE_VW}vw)` }}>
         {/* The animated footer. Hidden behind the page until it opens, so it must not be reachable by keyboard until then. */}
-        <div className="hf-scene absolute inset-x-0" style={{ bottom: FOOTER_PAD.bottom }} inert={!isOpen} aria-hidden={!isOpen}>
+        <div className="hf-scene absolute inset-x-0" style={{ bottom: padBottom }} inert={!isOpen} aria-hidden={!isOpen}>
           <div className={alignToWork ? "cs-page" : "home-page"}>{footer}</div>
         </div>
-        {/* "Made with <3" in Mynerve 16 / 24 on the right page margin, mirroring LinkedIn / Email on the left. */}
-        <p className="hf-made absolute bottom-[20px] font-hand text-[16px] leading-[24px] text-white" style={{ right: `max(var(--page-margin), calc((100% - ${alignToWork ? "var(--cs-max)" : "var(--home-max)"}) / 2))` }}>Made with &lt;3</p>
-        <div className="hf-links absolute bottom-[22px] flex w-[173px] justify-between text-[16px] leading-[22px] text-white" style={{ left: `max(var(--page-margin), calc((100% - ${alignToWork ? "var(--cs-max)" : "var(--home-max)"}) / 2))` }}>
+        {/* The credit in Mynerve 16 / 24 on the right page margin, mirroring LinkedIn / Email on the left. On phones it is
+            too long to share their row, so it sits under them on the left margin. */}
+        <p className="hf-made absolute bottom-[12px] sm:bottom-[20px] whitespace-nowrap font-hand text-[16px] leading-[24px] text-white max-sm:!right-auto max-sm:left-[var(--page-margin)]" style={{ right: `max(var(--page-margin), calc((100% - ${alignToWork ? "var(--cs-max)" : "var(--home-max)"}) / 2))` }}>{CREDIT}</p>
+        <div className="hf-links absolute bottom-[46px] sm:bottom-[22px] flex w-[173px] justify-between text-[16px] leading-[22px] text-white" style={{ left: `max(var(--page-margin), calc((100% - ${alignToWork ? "var(--cs-max)" : "var(--home-max)"}) / 2))` }}>
           <a href={hero.linkedin} className="font-bold underline-offset-4 hover:underline">
             LinkedIn
           </a>

@@ -269,7 +269,7 @@ function Block({ b, hpe = false }: { b: StoryBlock; hpe?: boolean }) {
       );
     case "gallery":
       return (
-        <div className={`-mx-5 ${hpe ? space.section : "mt-8"} flex snap-x snap-mandatory gap-4 overflow-x-auto px-5 pb-2 md:mx-0 md:px-0`}>
+        <div className={`-mx-[var(--page-margin)] scroll-px-[var(--page-margin)] ${hpe ? space.section : "mt-8"} flex snap-x snap-mandatory gap-4 overflow-x-auto px-[var(--page-margin)] pb-2 md:mx-0 md:px-0`}>
           {b.slides.map((s) => (
             <div key={s.src} className="surface-gray relative w-[88%] shrink-0 snap-center overflow-hidden md:w-full" style={{ aspectRatio: b.aspect ?? 1008 / 520 }}>
               <Image src={s.src} alt={s.alt ?? ""} fill sizes="(min-width: 1056px) 1008px, 88vw" className="object-cover" draggable={false} />
