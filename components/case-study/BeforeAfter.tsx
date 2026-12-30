@@ -107,7 +107,7 @@ export default function BeforeAfter({ block }: { block: ToggleBlock }) {
           {figure}
         </Fit>
       ) : (
-        <Swipe label="The original sign-up flow">
+        <Swipe label="The original sign-up flow" min={816}>
           <Fit w={1008} h={figureH}>
             {figure}
           </Fit>

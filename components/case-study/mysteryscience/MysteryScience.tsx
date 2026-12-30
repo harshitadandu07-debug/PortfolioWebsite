@@ -49,7 +49,7 @@ const Lead = ({ children }: { children: React.ReactNode }) => <p className={`${t
 function Figure({ src, w, h, alt, caption, className = space.media }: { src: string; w: number; h: number; alt: string; caption: string; className?: string }) {
   return (
     <figure className={className}>
-      <Swipe label={caption}>
+      <Swipe label={caption} min={864}>
         <MysteryAnnotations src={src} alt={alt} w={w} h={h} />
       </Swipe>
       <figcaption className={`${type.caption} ${space.caption} text-center`}>{caption}</figcaption>

@@ -12,7 +12,6 @@
   --color-muted: var(--gray);
   --font-display: var(--font-reckless);
   --font-body: var(--font-raleway);
-  --font-script: var(--font-grape-nuts);
   --font-hand: var(--font-mynerve);
 }
 
@@ -216,7 +215,10 @@
   font-weight: 400;
   letter-spacing: -0.01em;
   font-size: var(--fs-body-l);
-  line-height: normal; /* Figma Body/l: 20 / Auto */
+  line-height: 1.35;
+  @media (min-width: 768px) {
+    line-height: normal; /* Figma Body/l: 20 / Auto */
+  }
 }
 @utility type-body-m {
   font-family: var(--font-raleway), sans-serif;
@@ -233,7 +235,10 @@
   font-weight: 400;
   letter-spacing: -0.01em;
   font-size: 16px;
-  line-height: 22px;
+  line-height: 24px;
+  @media (min-width: 768px) {
+    line-height: 22px;
+  }
 }
 @utility type-body-xs {
   font-family: var(--font-raleway), sans-serif;
@@ -279,6 +284,12 @@
 
 html {
   scroll-behavior: smooth;
+}
+
+/* Phones: even out heading lines and avoid a single word left on the last line of a paragraph. */
+@media (max-width: 767px) {
+  h1, h2, h3 { text-wrap: balance; }
+  p, li, figcaption { text-wrap: pretty; }
 }
 
 body {

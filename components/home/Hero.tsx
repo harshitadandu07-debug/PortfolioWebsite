@@ -21,7 +21,7 @@ const at = (left: number, top: number, extra: CSSProperties = {}): CSSProperties
 
 export default function Hero() {
   return (
-    <section className="cs-page relative pb-12 pt-[112px] md:h-[calc(917_*_var(--u))] md:p-0 md:[--u:min(calc(min(928px,100vw_-_2*var(--page-margin))/993),calc((100svh_-_170px)/917))]">
+    <section className="cs-page relative pt-[112px] md:h-[calc(917_*_var(--u))] md:p-0 md:[--u:min(calc(min(928px,100vw_-_2*var(--page-margin))/993),calc((100svh_-_170px)/917))]">
       <div className="relative md:absolute md:left-0 md:top-[calc(210_*_var(--u))] md:w-[calc(900_*_var(--u))]">
         <div className="relative w-fit">
           <HeroRoleAnnotation />
@@ -38,7 +38,7 @@ export default function Hero() {
         </p>
       </div>
 
-      <div className="mt-9 md:absolute md:left-0 md:top-[calc(649_*_var(--u))] md:mt-0">
+      <div className="mt-3 md:absolute md:left-0 md:top-[calc(649_*_var(--u))] md:mt-0">
         <HeroTestimonials>
           <HeroExperience />
         </HeroTestimonials>
@@ -47,7 +47,7 @@ export default function Hero() {
       {/* Desk objects: brushes, camera, mixtape */}
       <div
         className="relative mx-auto mt-10 max-md:!h-[var(--desk-h)] [--u:calc(min(100vw_-_2*var(--page-margin),360px)/360)] md:absolute md:left-auto md:right-[calc(-5_*_var(--u))] md:top-[calc(515_*_var(--u))] md:mx-0 md:mt-0 md:[--u:min(calc(min(928px,100vw_-_2*var(--page-margin))/993),calc((100svh_-_170px)/917))]"
-        style={{ width: u(DESK.w), height: u(DESK.h), ["--desk-h" as string]: u(DESK.h + 70) }}
+        style={{ width: u(DESK.w), height: u(DESK.h), ["--desk-h" as string]: u(DESK.h + 45) }}
       >
         {/* Hover: each object tilts a little; the pressable ones say so. */}
         <PaintBrushes

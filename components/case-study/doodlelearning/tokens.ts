@@ -49,9 +49,9 @@ export const surface = {
   green: "text-[#2b2b2b]",
 } as const;
 
-/** Notes beside the phones: 2px smaller than running card text, per Harshita's Figma annotations. */
+/** Notes beside the phones: 14px everywhere, 2px smaller than running card text, per Harshita's Figma annotations. */
 export const note = {
-  text: "font-body text-[13px] leading-[1.5] md:text-[14px]",
+  text: "font-body text-[14px] leading-[1.5]",
   /** Bold words on a thick green highlighter stroke. */
   mark: "font-semibold text-[#1e1e1e] [background:linear-gradient(transparent_58%,#c9efb2_58%,#c9efb2_92%,transparent_92%)] [box-decoration-break:clone]",
 } as const;
