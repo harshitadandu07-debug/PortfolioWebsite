@@ -12,7 +12,6 @@
   --color-muted: var(--gray);
   --font-display: var(--font-reckless);
   --font-body: var(--font-raleway);
-  --font-script: var(--font-grape-nuts);
   --font-hand: var(--font-mynerve);
 }
 
@@ -30,6 +29,27 @@
   --home-gutter: 16px;
   --cols: 4;
   --read-max: none; /* paragraphs use the full content width, like headings and images */
+
+  /* Type sizes on phones: each grows steadily with the screen, from its smallest at 360 to Figma's size at 768. */
+  --fs-display-l: clamp(26px, 17.18px + 2.451vw, 34px);
+  --fs-display-m: clamp(26px, 17.18px + 2.451vw, 36px);
+  --fs-h1: clamp(26px, 17.18px + 2.451vw, 36px);
+  --fs-h2: clamp(22px, 16.71px + 1.471vw, 28px);
+  --fs-body-l: clamp(17px, 14.35px + 0.735vw, 20px);
+  --fs-body-m: clamp(16px, 14.24px + 0.49vw, 18px);
+  --fs-metric: clamp(40px, 18.82px + 5.882vw, 64px);
+  --fs-hand: clamp(28px, 20.94px + 1.961vw, 36px);
+}
+/* A fixed canvas is scaled as a whole (components/ui/Fit.tsx), so text on it keeps the full sizes. */
+.fit-canvas {
+  --fs-display-l: 44px;
+  --fs-display-m: 36px;
+  --fs-h1: 36px;
+  --fs-h2: 28px;
+  --fs-body-l: 20px;
+  --fs-body-m: 18px;
+  --fs-metric: 64px;
+  --fs-hand: 36px;
 }
 @media (max-width: 360px) {
   :root { --page-margin: 24px; }
@@ -38,6 +58,14 @@
   :root {
     --page-margin: 48px;
     --cols: 6;
+    --fs-display-l: clamp(34px, 3.056vw, 44px);
+    --fs-display-m: 36px;
+    --fs-h1: 36px;
+    --fs-h2: 28px;
+    --fs-body-l: 20px;
+    --fs-body-m: 18px;
+    --fs-metric: 64px;
+    --fs-hand: 36px;
   }
 }
 @media (min-width: 1024px) {
@@ -113,7 +141,7 @@
 }
 
 /* ── Type scale (Figma: UI Kit › Typography, node 634:122) ──────────────────────────────────────────────────────
-   Desktop sizes are Figma's. Below 768px the larger styles step down so they fit a phone. Two Figma line heights were
+   Desktop sizes are Figma's. Below 768px they scale with the screen (the --fs-* values above). Two Figma line heights were
    tighter than the size (Display/xl 120/80, Heading/H1 36/24); a single-line greeting can take 80, but a case-study
    title wraps, so H1 uses 44 so its lines don't overlap. Letter spacing is Figma's, in em (-2% = -0.02em). */
 @utility type-display-xl {
@@ -131,10 +159,9 @@
   font-family: var(--font-reckless), serif;
   font-weight: 400;
   letter-spacing: -0.01em;
-  font-size: 28px;
-  line-height: 32px;
+  font-size: var(--fs-display-l);
+  line-height: 1.15;
   @media (min-width: 768px) {
-    font-size: clamp(34px, 3.056vw, 44px);
     line-height: 1.0909;
   }
 }
@@ -142,10 +169,9 @@
   font-family: var(--font-reckless), serif;
   font-weight: 500;
   letter-spacing: -0.02em;
-  font-size: 28px;
-  line-height: 36px;
+  font-size: var(--fs-display-m);
+  line-height: 1.25;
   @media (min-width: 768px) {
-    font-size: 36px;
     line-height: 44px;
   }
 }
@@ -160,10 +186,9 @@
   font-family: var(--font-raleway), sans-serif;
   font-weight: 700;
   letter-spacing: -0.01em;
-  font-size: 28px;
-  line-height: 36px;
+  font-size: var(--fs-h1);
+  line-height: 1.25;
   @media (min-width: 768px) {
-    font-size: 36px;
     line-height: 44px;
   }
 }
@@ -171,10 +196,9 @@
   font-family: var(--font-raleway), sans-serif;
   font-weight: 600; /* Figma H2: SemiBold 28 / 36, -1% */
   letter-spacing: -0.01em;
-  font-size: 24px;
-  line-height: 32px;
+  font-size: var(--fs-h2);
+  line-height: 1.3;
   @media (min-width: 768px) {
-    font-size: 28px;
     line-height: 36px;
   }
 }
@@ -190,20 +214,20 @@
   font-family: var(--font-raleway), sans-serif;
   font-weight: 400;
   letter-spacing: -0.01em;
-  font-size: 18px;
-  line-height: normal; /* Figma Body/l: 20 / Auto */
+  font-size: var(--fs-body-l);
+  line-height: 1.35;
   @media (min-width: 768px) {
-    font-size: 20px;
+    line-height: normal; /* Figma Body/l: 20 / Auto */
   }
 }
 @utility type-body-m {
   font-family: var(--font-raleway), sans-serif;
   font-weight: 400;
   letter-spacing: -0.01em;
-  font-size: 16px;
-  line-height: 24px;
+  font-size: var(--fs-body-m);
+  line-height: 1.5;
   @media (min-width: 768px) {
-    font-size: 18px;
+    line-height: 24px;
   }
 }
 @utility type-body-s {
@@ -211,7 +235,10 @@
   font-weight: 400;
   letter-spacing: -0.01em;
   font-size: 16px;
-  line-height: 22px;
+  line-height: 24px;
+  @media (min-width: 768px) {
+    line-height: 22px;
+  }
 }
 @utility type-body-xs {
   font-family: var(--font-raleway), sans-serif;
@@ -240,11 +267,10 @@
 @utility type-metric {
   font-family: var(--font-raleway), sans-serif;
   font-weight: 500;
-  font-size: 48px;
-  line-height: 56px;
+  font-size: var(--fs-metric);
+  line-height: 1.15;
   letter-spacing: -0.02em;
   @media (min-width: 768px) {
-    font-size: 64px;
     line-height: 72px;
   }
 }
@@ -252,12 +278,18 @@
   font-family: var(--font-mynerve), cursive;
   font-weight: 400;
   letter-spacing: 0;
-  font-size: 36px; /* Figma Accent/Handwritten: 36 / Auto */
+  font-size: var(--fs-hand); /* Figma Accent/Handwritten: 36 / Auto */
   line-height: normal;
 }
 
 html {
   scroll-behavior: smooth;
+}
+
+/* Phones: even out heading lines and avoid a single word left on the last line of a paragraph. */
+@media (max-width: 767px) {
+  h1, h2, h3 { text-wrap: balance; }
+  p, li, figcaption { text-wrap: pretty; }
 }
 
 body {

@@ -78,7 +78,7 @@ function Stage({ reduced }: { reduced: boolean }) {
     return () => window.removeEventListener("resize", fit);
   }, []);
   return (
-    <div ref={ref} className="relative h-screen min-h-[560px] overflow-x-clip">
+    <div ref={ref} className="relative overflow-x-clip max-lg:h-[calc(min(500px,60vw,60vh)+240px)] lg:h-screen lg:min-h-[560px]">
       <div className="absolute left-1/2 top-1/2 h-0 w-0">
         {ring.map((m, i) => (
           <Orbiter key={m.src} media={m} index={i} progress={scrollYProgress} drift={drift} radius={radius} reduced={reduced} />
@@ -126,7 +126,7 @@ export default function Garden() {
   return (
     <>
       <Stage reduced={reduced} />
-      <section className="mx-auto w-full max-w-[1328px] px-4 pb-[40px] md:px-[56px]">
+      <section className="mx-auto w-full max-w-[1328px] px-[var(--page-margin)] pb-[40px] lg:px-[56px]">
         <p className="type-display-m !font-normal max-w-[840px] tracking-[-0.01em]">{garden.intro}</p>
         <div className="mt-[56px] grid grid-cols-1 gap-[16px] sm:grid-cols-2">
           {featured.map((g, i) => (

@@ -1,6 +1,6 @@
 .hero-role-annotation {
   position: absolute;
-  right: 0;
+  right: 24px; /* room for the arrow, so it never widens a phone screen */
   top: -37px;
   color: var(--gray);
   line-height: 1.5;

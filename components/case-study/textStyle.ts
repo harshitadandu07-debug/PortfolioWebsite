@@ -28,15 +28,26 @@ function kit(s: TextStyle): [number, number | "normal", string] {
   return [14, 20, "-0.01em"]; //                   Body/xs
 }
 
+/** The larger styles follow the site's responsive sizes (--fs-* in app/globals.css): [size, line height on phones]. */
+const FLUID: Record<string, [string, number]> = {
+  "36/-0.02em": ["var(--fs-display-m)", 1.25],
+  "36/-0.01em": ["var(--fs-h1)", 1.25],
+  "28/-0.01em": ["var(--fs-h2)", 1.3],
+  "20/-0.01em": ["var(--fs-body-l)", 1.3],
+  "18/-0.01em": ["var(--fs-body-m)", 1.5],
+};
+
 export function toCss(s: TextStyle): CSSProperties {
   const [size, lh, ls] = kit(s);
+  const fluid = FLUID[`${size}/${ls}`];
+  const px = typeof lh === "number" ? `${lh}px` : lh;
   return {
     fontFamily: FAMILY[s.font],
-    fontSize: size,
+    fontSize: fluid ? fluid[0] : size,
     fontWeight: s.fontWeight,
     color: s.color,
     // Big numbers sit at fixed positions inside cards, so they keep their authored line box.
-    lineHeight: size === 64 && s.lineHeight ? `${s.lineHeight}px` : lh === "normal" ? lh : `${lh}px`,
+    lineHeight: size === 64 && s.lineHeight ? `${s.lineHeight}px` : fluid && lh !== "normal" ? `min(${px}, ${fluid[1]}em)` : px,
     textAlign: s.textAlign,
     letterSpacing: ls,
     textTransform: s.textTransform as CSSProperties["textTransform"],

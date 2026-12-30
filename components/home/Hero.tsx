@@ -21,24 +21,24 @@ const at = (left: number, top: number, extra: CSSProperties = {}): CSSProperties
 
 export default function Hero() {
   return (
-    <section className="cs-page relative pb-12 pt-[112px] md:h-[calc(917_*_var(--u))] md:p-0 md:[--u:min(calc(min(928px,100vw_-_2*var(--page-margin))/993),calc((100svh_-_170px)/917))]">
+    <section className="cs-page relative pt-[112px] md:h-[calc(917_*_var(--u))] md:p-0 md:[--u:min(calc(min(928px,100vw_-_2*var(--page-margin))/993),calc((100svh_-_170px)/917))]">
       <div className="relative md:absolute md:left-0 md:top-[calc(210_*_var(--u))] md:w-[calc(900_*_var(--u))]">
         <div className="relative w-fit">
           <HeroRoleAnnotation />
-          <h1 className="whitespace-nowrap font-display text-[min(calc((100vw_-_40px)_/_6),72px)] font-medium leading-none tracking-[-0.02em] text-brand md:pt-[calc(20_*_var(--u))] md:text-[calc(128_*_var(--u))] md:leading-[calc(85.33_*_var(--u))]">
+          <h1 className="whitespace-nowrap font-display text-[min(calc((100vw_-_40px)_/_6),86px)] font-medium leading-none tracking-[-0.02em] text-brand md:pt-[calc(20_*_var(--u))] md:text-[calc(128_*_var(--u))] md:leading-[calc(85.33_*_var(--u))]">
             {hero.title}
           </h1>
         </div>
         <p className="mt-2 max-w-[560px] font-display text-[clamp(24px,7vw,30px)] font-normal leading-[1.1] tracking-[-0.01em] md:mt-[calc(41_*_var(--u))] md:w-[calc(791.5_*_var(--u))] md:max-w-none md:text-[calc(46.93_*_var(--u))] md:leading-[calc(51.2_*_var(--u))]">
           {hero.tagline}
         </p>
-        <p className="mt-5 font-body text-[18px] leading-[1.4] tracking-[-0.01em] md:mt-[calc(25_*_var(--u))] md:text-[calc(21.33_*_var(--u))] md:leading-[1.4]">
+        <p className="mt-5 font-body text-[length:var(--fs-body-l)] leading-[1.4] tracking-[-0.01em] md:mt-[calc(25_*_var(--u))] md:text-[calc(21.33_*_var(--u))] md:leading-[1.4]">
           <a href={hero.linkedin} className="text-[color:var(--gray)] underline">{hero.talkLink} </a>
           {hero.talkRest.trimStart()}
         </p>
       </div>
 
-      <div className="mt-9 md:absolute md:left-0 md:top-[calc(649_*_var(--u))] md:mt-0">
+      <div className="mt-3 md:absolute md:left-0 md:top-[calc(649_*_var(--u))] md:mt-0">
         <HeroTestimonials>
           <HeroExperience />
         </HeroTestimonials>
@@ -46,8 +46,8 @@ export default function Hero() {
 
       {/* Desk objects: brushes, camera, mixtape */}
       <div
-        className="relative mx-auto mt-10 max-md:!h-[var(--desk-h)] [--u:calc(min(100vw_-_40px,360px)/360)] md:absolute md:left-auto md:right-[calc(-5_*_var(--u))] md:top-[calc(515_*_var(--u))] md:mx-0 md:mt-0 md:[--u:min(calc(min(928px,100vw_-_2*var(--page-margin))/993),calc((100svh_-_170px)/917))]"
-        style={{ width: u(DESK.w), height: u(DESK.h), ["--desk-h" as string]: u(DESK.h + 230) }}
+        className="relative mx-auto mt-10 max-md:!h-[var(--desk-h)] [--u:calc(min(100vw_-_2*var(--page-margin),360px)/360)] md:absolute md:left-auto md:right-[calc(-5_*_var(--u))] md:top-[calc(515_*_var(--u))] md:mx-0 md:mt-0 md:[--u:min(calc(min(928px,100vw_-_2*var(--page-margin))/993),calc((100svh_-_170px)/917))]"
+        style={{ width: u(DESK.w), height: u(DESK.h), ["--desk-h" as string]: u(DESK.h + 45) }}
       >
         {/* Hover: each object tilts a little; the pressable ones say so. */}
         <PaintBrushes

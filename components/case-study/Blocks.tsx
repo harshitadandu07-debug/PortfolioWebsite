@@ -5,7 +5,6 @@ import Carousel from "./Carousel";
 import Fit from "@/components/ui/Fit";
 import ResponsiveCanvas from "./ResponsiveCanvas";
 import BeforeAfter from "./BeforeAfter";
-import { Child } from "./CanvasChildView";
 import { toCss } from "./textStyle";
 
 // Zero-size marks at the top of a block: where the side navigation scrolls to and measures from.
@@ -58,8 +57,8 @@ export default function Blocks({ blocks, anchors = {} }: { blocks: Block[]; anch
               <RichText
                 html={b.html}
                 style={b.style}
-                extra={{ ["--ml" as string]: `${b.x}px`, width: `min(${b.w}px, 100%)` }}
-                className={`m-0 md:ml-[var(--ml)] ${oneLine ? "md:whitespace-nowrap" : ""}`}
+                extra={{ ["--ml" as string]: `${b.x}px`, ["--w" as string]: `min(${b.w}px, 100%)` }}
+                className={`m-0 xl:w-[var(--w)] xl:ml-[var(--ml)] ${b.x > 40 ? "max-xl:text-center" : ""} ${oneLine ? "xl:whitespace-nowrap" : ""}`}
               />
             );
             return (
@@ -74,8 +73,8 @@ export default function Blocks({ blocks, anchors = {} }: { blocks: Block[]; anch
             return (
               <Tag
                 key={i}
-                className={`relative m-0 p-0 md:ml-[var(--ml)] ${b.ordered ? "list-decimal" : "list-disc"}`}
-                style={{ ...mt, ...toCss(b.style), ["--ml" as string]: `${b.x}px`, width: `min(${b.w}px, 100%)`, paddingLeft: Math.max(b.indent ?? 0, 20), listStylePosition: "outside" }}
+                className={`relative m-0 p-0 max-lg:space-y-3 xl:w-[var(--w)] xl:ml-[var(--ml)] ${b.ordered ? "list-decimal" : "list-disc"}`}
+                style={{ ...mt, ...toCss(b.style), ["--ml" as string]: `${b.x}px`, ["--w" as string]: `min(${b.w}px, 100%)`, paddingLeft: Math.max(b.indent ?? 0, 20), listStylePosition: "outside" }}
               >
                 {ids && a}
                 {b.items.map((h, j) => (
@@ -97,9 +96,7 @@ export default function Blocks({ blocks, anchors = {} }: { blocks: Block[]; anch
             return (
               <div key={i} className="relative" style={mt}>
                 {a}
-                <Fit w={1008} h={b.h}>
-                  <BeforeAfter block={b} />
-                </Fit>
+                <BeforeAfter block={b} />
               </div>
             );
           case "carousel":

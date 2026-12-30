@@ -50,10 +50,10 @@ export const type = {
 /* ── Spacing (4 px base, 8 px rhythm) ───────────────────────────────────────────────────────────────────────────
      The page is a few chapters (Problem, TL;DR, Research, Iterations, Reflections). Each chapter opens with a hairline
      rule, an eyebrow and a heading, so the switch between chapters is obvious; parts inside a chapter sit closer.
-     chapter → chapter 128 (96 on mobile) + rule + 80 (64) · part → part 80 (64) · eyebrow → heading 16
+     chapter → chapter 160 (96 on tablet, 80 on phones) + rule + 80 (64) · part → part 80 (64) · eyebrow → heading 16
      heading → media 24 · media → caption 12 · card padding 24 · grid gutter 24 · callout padding 24 × 32 */
 export const space = {
-  chapter: "mt-32 md:mt-40",
+  chapter: "mt-20 md:mt-24 lg:mt-40",
   part: "mt-16 md:mt-20",
   section: "mt-16 md:mt-20",
   eyebrowToHeading: "mt-4",

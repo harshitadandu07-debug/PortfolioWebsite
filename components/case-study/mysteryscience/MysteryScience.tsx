@@ -1,5 +1,6 @@
 import HomeFooter from "@/components/layout/HomeFooter";
 import Fit from "@/components/ui/Fit";
+import Swipe from "@/components/ui/Swipe";
 import NextStory from "../NextStory";
 import RailSideNav from "../RailSideNav";
 import MysteryAnnotations from "./MysteryAnnotations";
@@ -48,7 +49,9 @@ const Lead = ({ children }: { children: React.ReactNode }) => <p className={`${t
 function Figure({ src, w, h, alt, caption, className = space.media }: { src: string; w: number; h: number; alt: string; caption: string; className?: string }) {
   return (
     <figure className={className}>
-      <MysteryAnnotations src={src} alt={alt} w={w} h={h} />
+      <Swipe label={caption} min={864}>
+        <MysteryAnnotations src={src} alt={alt} w={w} h={h} />
+      </Swipe>
       <figcaption className={`${type.caption} ${space.caption} text-center`}>{caption}</figcaption>
     </figure>
   );
@@ -94,14 +97,14 @@ function ImpactCards() {
         <div>
           <p className={label}>User impact</p>
           <div className={`${card} mt-2 bg-[#cbaff6] px-6 py-7`}>
-            <p className="font-body text-[18px] leading-[26px] text-[#111]">{userText}</p>
+            <p className="font-body text-[length:var(--fs-body-l)] leading-[1.45] text-[#111]">{userText}</p>
           </div>
         </div>
         <div>
           <p className={label}>Business impact</p>
           <div className={`${card} mt-2 bg-[#ffdf41] px-6 py-7`}>
-            <p className="font-body text-[48px] font-semibold leading-none text-[#111]">$4.78M</p>
-            <p className="mt-4 font-body text-[18px] leading-[26px] text-[#111]">in potential subscription renewals associated with this initiative</p>
+            <p className="font-body text-[length:var(--fs-metric)] font-semibold leading-none text-[#111]">$4.78M</p>
+            <p className="mt-4 font-body text-[length:var(--fs-body-l)] leading-[1.45] text-[#111]">in potential subscription renewals associated with this initiative</p>
           </div>
         </div>
       </div>

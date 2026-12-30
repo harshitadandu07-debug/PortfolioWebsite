@@ -306,8 +306,8 @@ export default function PrototypeDemo({ name }: { name: keyof typeof demos }) {
   const t = useClock(demo, inView, reduce);
   return (
     <figure ref={ref} aria-label={demo.label} className="surface-gray w-full overflow-hidden">
-      {/* Desktop and tablet: both phones side by side, notes on their outer sides, scaled as one piece. */}
-      <div className="hidden md:block">
+      {/* Desktop: both phones side by side, notes on their outer sides, scaled as one piece. */}
+      <div className="hidden lg:block">
         <Fit w={CANVAS.w} h={CANVAS.h}>
           <div className="relative" style={{ width: CANVAS.w, height: CANVAS.h }}>
             {SIDES.map((side) => (
@@ -326,8 +326,8 @@ export default function PrototypeDemo({ name }: { name: keyof typeof demos }) {
           </div>
         </Fit>
       </div>
-      {/* Phones: before, then after, each with its notes underneath lighting up as their part plays. */}
-      <div className="flex flex-col items-center gap-10 px-5 py-8 md:hidden">
+      {/* Tablets: side by side with the notes underneath. Phones: before, then after, each with its notes underneath lighting up as their part plays. */}
+      <div className="grid gap-10 px-5 py-8 md:grid-cols-2 md:gap-4 md:px-8 md:py-10 lg:hidden">
         {SIDES.map((side) => (
           <div key={side} className="flex w-full flex-col items-center gap-4">
             <Caption side={side} />

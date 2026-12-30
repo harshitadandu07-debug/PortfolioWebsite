@@ -1,6 +1,8 @@
 "use client";
 
 import { useRef, useState } from "react";
+import Fit from "@/components/ui/Fit";
+import Swipe from "@/components/ui/Swipe";
 import { motion, useReducedMotion } from "motion/react";
 import type { Block } from "@/content/case-studies/types";
 import RichText from "./RichText";
@@ -45,8 +47,8 @@ export default function BeforeAfter({ block }: { block: ToggleBlock }) {
   const t = after ? TIMING.on : TIMING.off;
   const dur = (n: number) => (reduce ? 0 : n);
   const delay = (n: number) => (reduce ? 0 : n);
-  return (
-    <div className="relative" style={{ height: block.h }}>
+  const controls = (
+    <>
       <motion.button
         type="button"
         role="switch"
@@ -77,9 +79,40 @@ export default function BeforeAfter({ block }: { block: ToggleBlock }) {
           <RichText html={l.html} style={s.labelStyles[i]} className="m-0 whitespace-nowrap" />
         </button>
       ))}
+    </>
+  );
+  // The switch sits in the middle of the 1008px canvas, above the figure. It keeps its real size at every width, so it
+  // stays tappable; only the figure under it scales.
+  const left = labels[0].x;
+  const right = labels[1].x + labels[1].w;
+  const figureTop = Math.min(...s.children.map((c) => c.y));
+  const figureH = block.h - figureTop;
+  const figure = (
+    <div className="relative" style={{ height: figureH }}>
       {s.children.map((c, j) => (
-        <Child key={`${after}-${j}`} c={c} />
+        <Child key={`${after}-${j}`} c={{ ...c, y: c.y - figureTop }} />
       ))}
+    </div>
+  );
+  return (
+    <div className="relative">
+      <div className="relative mx-auto" style={{ width: right - left, height: figureTop }}>
+        <div className="absolute top-0" style={{ left: -left }}>
+          {controls}
+        </div>
+      </div>
+      {after ? (
+        // The redesigned screens sit in the middle of the figure: on phones it crops to them rather than shrinking.
+        <Fit w={1008} h={figureH} minScale={0.6}>
+          {figure}
+        </Fit>
+      ) : (
+        <Swipe label="The original sign-up flow" min={816}>
+          <Fit w={1008} h={figureH}>
+            {figure}
+          </Fit>
+        </Swipe>
+      )}
     </div>
   );
 }

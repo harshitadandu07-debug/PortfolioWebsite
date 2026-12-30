@@ -5,7 +5,8 @@
   outline-offset: 5px;
 }
 .hero-experience-cards { display: none; }
-@media (min-width: 768px) {
+/* The cards fan out into the left margin, so they need a desktop-sized one. */
+@media (min-width: 1024px) {
   .hero-experience-cards {
     display: block;
     position: absolute;

@@ -1,6 +1,7 @@
 import Image from "next/image";
 import type { Img, StoryBlock, StoryData } from "@/content/case-studies/story-types";
 import HomeFooter from "@/components/layout/HomeFooter";
+import Swipe from "@/components/ui/Swipe";
 import NextStory from "./NextStory";
 import RailSideNav from "./RailSideNav";
 import HeroVideo from "./bloom/HeroVideo";
@@ -95,7 +96,8 @@ function Block({ b, hpe = false }: { b: StoryBlock; hpe?: boolean }) {
           <div className={b.card ? "grid gap-4 md:grid-cols-2" : "flex flex-col gap-6 md:gap-10"}>
             {b.items.map((i) => (
               <div key={i.src} className={`mx-auto w-full overflow-hidden rounded-[8px] ${b.card ? "surface-gray" : ""}`} style={{ maxWidth: b.card ? undefined : (b.max ?? 1008) }}>
-                <Pic i={i} />
+                {/* Screens with labels drawn beside them (the capped-width exports) keep a readable size on phones. */}
+                {!b.card && b.max && i.h < i.w ? <Swipe label={i.alt || "Annotated screens"} min={Math.min(680, b.max)} start="center"><Pic i={i} /></Swipe> : <Pic i={i} />}
               </div>
             ))}
           </div>
@@ -267,7 +269,7 @@ function Block({ b, hpe = false }: { b: StoryBlock; hpe?: boolean }) {
       );
     case "gallery":
       return (
-        <div className={`-mx-5 ${hpe ? space.section : "mt-8"} flex snap-x snap-mandatory gap-4 overflow-x-auto px-5 pb-2 md:mx-0 md:px-0`}>
+        <div className={`-mx-[var(--page-margin)] scroll-px-[var(--page-margin)] ${hpe ? space.section : "mt-8"} flex snap-x snap-mandatory gap-4 overflow-x-auto px-[var(--page-margin)] pb-2 md:mx-0 md:px-0`}>
           {b.slides.map((s) => (
             <div key={s.src} className="surface-gray relative w-[88%] shrink-0 snap-center overflow-hidden md:w-full" style={{ aspectRatio: b.aspect ?? 1008 / 520 }}>
               <Image src={s.src} alt={s.alt ?? ""} fill sizes="(min-width: 1056px) 1008px, 88vw" className="object-cover" draggable={false} />

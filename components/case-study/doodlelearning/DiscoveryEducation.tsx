@@ -153,7 +153,7 @@ function FunnelCharts() {
   const { card } = FUNNEL;
   return (
     <>
-      <div className={`${space.media} relative hidden w-full md:block`}>
+      <div className={`${space.media} relative hidden w-full lg:block`}>
         <Fit w={FUNNEL.w} h={FUNNEL.h}>
           <div className="relative" style={{ width: FUNNEL.w, height: FUNNEL.h }}>
             <div className={frame} style={{ left: 500, top: 0, width: card.w, height: card.h }}>
@@ -180,14 +180,14 @@ function FunnelCharts() {
           </div>
         </Fit>
       </div>
-      <div className={`${space.media} space-y-10 md:hidden`}>
+      <div className={`${space.media} space-y-10 lg:hidden`}>
         {[
           { c: charts.activation, n: "86.3%", t: "of interested visitors never started a free trial" },
           { c: charts.conversion, n: "Only 14.3%", t: "canceled their subscription after starting a trial" },
         ].map(({ c, n, t }) => (
           <figure key={n}>
             <figcaption className="flex flex-wrap items-baseline gap-x-2">
-              <span className={`${type.stat} text-[32px]`}>{n}</span>
+              <span className={`${type.stat} text-[length:var(--fs-h1)]`}>{n}</span>
               <span className={`${type.small} font-medium text-[#393f5e]`}>{t}</span>
             </figcaption>
             <div className="mt-4 overflow-hidden rounded-[16px] border border-black/10 bg-white">

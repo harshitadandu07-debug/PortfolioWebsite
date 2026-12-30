@@ -48,7 +48,7 @@ function Chapter({ id, eyebrow, heading, headingHidden = false, rule = true, chi
 /** Centered label between two hairlines, marking a turn in the story (e.g. from the solution back to the process). */
 function Divider({ children }: { children: ReactNode }) {
   return (
-    <div role="separator" aria-label={typeof children === "string" ? children : undefined} className="mt-24 flex items-center gap-6 md:mt-32">
+    <div role="separator" aria-label={typeof children === "string" ? children : undefined} className="mt-20 flex items-center gap-6 md:mt-24 lg:mt-32">
       <span aria-hidden className="h-px flex-1 bg-[rgba(0,0,0,0.1)]" />
       <span className="type-body-l text-[#6e6e6e]">{children}</span>
       <span aria-hidden className="h-px flex-1 bg-[rgba(0,0,0,0.1)]" />
@@ -200,7 +200,7 @@ export default function BloomCaseStudy() {
           <Part id="difference" title="What difference did we make?">
             <ul className={`${space.headingToMedia} grid md:grid-cols-3 ${space.gutter}`}>
               {difference.map((d) => (
-                <li key={d.title} className="surface-gray flex items-end justify-center gap-4 px-4 py-10">
+                <li key={d.title} className="surface-gray flex items-end justify-center gap-4 px-4 py-10 md:max-lg:flex-col md:max-lg:items-start md:max-lg:justify-end md:max-lg:px-6 md:max-lg:py-8">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
                     src={`${F}/arrow-down-1.svg`}
@@ -210,7 +210,7 @@ export default function BloomCaseStudy() {
                     className="h-[88px] w-[27px] shrink-0"
                     style={{ transform: `rotate(${d.tilt}deg)${d.arrow === "up" ? " scaleY(-1)" : ""}` }}
                   />
-                  <div className="font-medium">
+                  <div className="font-medium max-lg:min-w-0 md:max-lg:w-full">
                     <h4 className="type-h2 !font-medium text-[#393f5e]">
                       {d.title === "Productivity loss" ? <>Productivity<br />loss</> : d.title}
                     </h4>
@@ -259,7 +259,7 @@ export default function BloomCaseStudy() {
           <ul className={`mt-8 grid sm:grid-cols-2 md:mt-[38px] md:grid-cols-3 ${space.gutter}`}>
             {research.notes.map((n) => (
               <li key={n.title} className="rounded-[8px] border border-[rgba(0,0,0,0.12)] bg-[#ffeb9c] p-5 text-[#1e1e1e] md:p-6">
-                <h3 className="type-h2 !font-bold">{n.title}</h3>
+                <h3 className="type-h2 !font-bold md:max-lg:!text-[20px] md:max-lg:!leading-[26px]">{n.title}</h3>
                 <p className="type-body-s mt-2 text-[#292a27]">{n.body}</p>
               </li>
             ))}
@@ -283,7 +283,7 @@ export default function BloomCaseStudy() {
                       />
                     )}
                   </div>
-                  <h4 className={`${type.subheading} mt-4`}>{m.title}</h4>
+                  <h4 className={`${type.subheading} mt-4 md:max-lg:!text-[20px] md:max-lg:!leading-[26px]`}>{m.title}</h4>
                   <p className="type-body-xs mt-1 text-[#d61f1f]">{m.gap}</p>
                 </li>
               ))}

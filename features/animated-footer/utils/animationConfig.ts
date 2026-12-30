@@ -103,4 +103,4 @@ function build(name: SceneLayout["name"]): SceneLayout {
 
 export const LAYOUTS = { wide: build("wide"), content: build("content"), stacked: build("stacked") } as const;
 /** Container width in px below which the stacked layout is used. */
-export const STACK_BELOW = 768;
+export const STACK_BELOW = 640;

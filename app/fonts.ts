@@ -1,8 +1,9 @@
 import localFont from "next/font/local";
-import { Raleway, Grape_Nuts, Mynerve } from "next/font/google";
+import { Raleway, Mynerve } from "next/font/google";
 
 export const reckless = localFont({
   variable: "--font-reckless",
+  adjustFontFallback: "Times New Roman", // a serif stand-in of the same size, so headings don't jump while it loads
   src: [
     { path: "./fonts/reckless-condensed-regular.woff2", weight: "400" },
     { path: "./fonts/reckless-condensed-medium.woff2", weight: "500" },
@@ -10,10 +11,10 @@ export const reckless = localFont({
 });
 
 export const raleway = Raleway({ variable: "--font-raleway", subsets: ["latin"] });
-export const grapeNuts = Grape_Nuts({ variable: "--font-grape-nuts", subsets: ["latin"], weight: "400" });
 
-export const mynerve = Mynerve({ variable: "--font-mynerve", subsets: ["latin"], weight: "400" });
+// Only used for small handwritten notes, so it waits until the main text is in.
+export const mynerve = Mynerve({ variable: "--font-mynerve", subsets: ["latin"], weight: "400", preload: false });
 
-export const fontVars = [reckless, raleway, grapeNuts, mynerve]
+export const fontVars = [reckless, raleway, mynerve]
   .map((f) => f.variable)
   .join(" ");
