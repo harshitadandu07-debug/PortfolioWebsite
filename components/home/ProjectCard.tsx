@@ -119,17 +119,15 @@ function Art({ slug }: { slug: string }) {
         </>
       );
     case "targetgauge":
-      // Placeholder card until its artwork exists: the case study's gradient, its name, and a still from its hero
-      // film that rises on hover like the other cards' screens.
+      // Harshita's Figma card (852:13675): the DoodleLearning gradient and logo, with the tablet, stars and characters
+      // resting low and rising together on hover.
       return (
         <>
           <div className="absolute inset-0 bg-[linear-gradient(rgb(156,204,255)_0%,rgb(0,117,242)_100%)]" />
-          <p className="ht-target-title absolute inset-x-0 top-[36px] text-center font-display text-[30px] font-medium leading-none text-white">Target Gauge</p>
-          <Reveal className="absolute left-[28px] top-[150px] w-[400px]">
-            <div className="relative w-full" style={{ aspectRatio: "1600 / 900" }}>
-              <Piece src="/images/case-studies/targetgauge/video-poster.jpg" w={1600} h={900} rest={110} d={0} className="rounded-[10px] shadow-[0_8px_40px_rgba(18,20,41,0.25)]" />
-            </div>
-          </Reveal>
+          <Image src="/images/home/projects/v2/doodlelearning-logo.png" alt="DoodleLearning by Discovery Education" width={256} height={46} className="absolute left-[144px] top-[43px] h-[30px] w-[168px]" />
+          <div className="absolute left-[16.33px] top-[121.33px] h-[255px] w-[494.33px]">
+            <Piece src="/images/home/projects/v2/targetgauge-art.png" w={1483} h={765} rest={62} d={0} />
+          </div>
         </>
       );
     case "mysteryscience":
@@ -164,7 +162,7 @@ export function CardText({ title, tags, children }: { title: string; tags: strin
   );
 }
 
-export const comingSoon = ["targetgauge"];
+export const comingSoon: string[] = [];
 
 export default function ProjectCard({ project }: { project: Project }) {
   const body = (

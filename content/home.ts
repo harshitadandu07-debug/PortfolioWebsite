@@ -15,8 +15,8 @@ export const hero = {
 // length. Slugs are homepage projects (below) or Garden pieces (`gardenCards`). Slugs in `wide` span the whole row
 // and play their film (projects with a `video`) or clip (Garden pieces).
 export const filters: { label: string; slugs: string[]; wide?: string[] }[] = [
-  { label: "All", slugs: ["doodlelearning", "mysteryscience", "targetgauge", "bloom", "soakmaster"], wide: ["targetgauge"] },
-  { label: "Product Strategy", slugs: ["doodlelearning", "soakmaster", "targetgauge"], wide: ["targetgauge"] },
+  { label: "All", slugs: ["doodlelearning", "mysteryscience", "targetgauge", "soakmaster", "bloom", "soldesignsystem"] },
+  { label: "Product Strategy", slugs: ["doodlelearning", "targetgauge", "soakmaster"] },
   { label: "Design Systems", slugs: ["mysteryscience", "soldesignsystem", "penny"], wide: ["penny"] },
   { label: "Creative Technology", slugs: ["bloom", "upform", "ar-city", "ar-tryon"], wide: ["bloom", "upform"] },
 ];
@@ -41,14 +41,6 @@ export const projects: Project[] = [
     tagFont: "apfel",
   },
   {
-    slug: "targetgauge",
-    href: "/targetgauge",
-    title: "Helping children build lasting learning habits with DoodleLearning’s Target Gauge",
-    tags: ["Retention", "Micro-Interactions", "Developer Handoff"],
-    tagFont: "apfel",
-    video: { src: "/videos/case-studies/targetgauge/target-gauge-promo.mp4", poster: "/images/case-studies/targetgauge/video-poster.jpg", w: 1920, h: 1080, alt: "Target Gauge redesign promo film" },
-  },
-  {
     slug: "mysteryscience",
     href: "/mysteryscience",
     title: "Addressing accessibility barriers at scale with MysteryEd’s design system",
@@ -56,11 +48,18 @@ export const projects: Project[] = [
     tagFont: "apfel",
   },
   {
-    slug: "soldesignsystem",
-    href: "/soldesignsystem",
-    title: "Helping teams scale faster by building SoL’s 0 → 1 design system",
-    tags: ["Design System", "Dev Handoff", "EdTech"],
+    slug: "targetgauge",
+    href: "/targetgauge",
+    title: "Helping children build lasting learning habits with DoodleLearning’s Target Gauge",
+    tags: ["Retention", "Micro-Interactions", "Developer Handoff"],
     tagFont: "apfel",
+  },
+  {
+    slug: "soakmaster",
+    href: "/soakmaster",
+    title: "Boosting team productivity with a dashboard that reduced manual effort by 96%",
+    tags: ["B2B Enterprise Dashboard", "Shipped"],
+    tagFont: "raleway",
   },
   {
     slug: "bloom",
@@ -71,11 +70,11 @@ export const projects: Project[] = [
     video: { src: "/videos/case-studies/bloom/bloom-film-v2.mp4", poster: "/images/case-studies/bloom/film-poster.jpg", w: 1920, h: 1080, alt: "Bloom concept film" },
   },
   {
-    slug: "soakmaster",
-    href: "/soakmaster",
-    title: "Boosting team productivity with a dashboard that reduced manual effort by 96%",
-    tags: ["B2B Enterprise Dashboard", "Shipped"],
-    tagFont: "raleway",
+    slug: "soldesignsystem",
+    href: "/soldesignsystem",
+    title: "Helping teams scale faster by building SoL’s 0 → 1 design system",
+    tags: ["Design System", "Dev Handoff", "EdTech"],
+    tagFont: "apfel",
   },
 ];
 

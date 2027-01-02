@@ -122,7 +122,6 @@ html[data-home-theme="dark"] .ht-project-arrow {
   border-radius: 50%;
   padding: 5px;
 }
-html[data-home-theme="dark"] .ht-target-title { color: #172e49; }
 html[data-home-theme="dark"] .ht-drawing-action {
   color: var(--home-ink);
   border-color: var(--home-outline);
