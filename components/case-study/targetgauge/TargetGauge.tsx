@@ -182,7 +182,7 @@ export default function TargetGauge() {
           </Section>
 
           <Section id="goal">
-            <Head eyebrow="The goal">Make the gauge easier to understand and help students feel motivated to reach their learning targets.</Head>
+            <Head eyebrow="The goal">Make the gauge easier to understand and help students feel motivated to reach their learning targets</Head>
           </Section>
 
           <Section id="explorations">
@@ -246,7 +246,7 @@ export default function TargetGauge() {
           </Section>
 
           <Section id="wrap">
-            <Head eyebrow="That’s a wrap">The V1 redesign was handed off with an interactive prototype built using Claude Code, design specifications and a user testing plan.</Head>
+            <Head eyebrow="That’s a wrap">The V1 redesign was handed off with an interactive prototype built using Claude Code, design specifications and a user testing plan</Head>
             <P>Implementation was deferred due to the ongoing platform migration, with an expected launch in Q2 2027.</P>
             <figure className={space.media}>
               <BeforeAfter
