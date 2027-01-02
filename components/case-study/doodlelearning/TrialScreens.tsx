@@ -175,7 +175,7 @@ export function TrialMain() {
   const problemY = yBefore(PROBLEM_ROW);
   return (
     <figure aria-label="The checkout before and after adding a free trial timeline, annotated" className={surface.panel}>
-      <div className="hidden md:block">
+      <div className="hidden lg:block">
         <Fit w={C.w} h={C.h}>
           <div className="relative" style={{ width: C.w, height: C.h }}>
             {(["before", "after"] as const).map((side) => (
@@ -210,7 +210,7 @@ export function TrialMain() {
           </div>
         </Fit>
       </div>
-      <div className="space-y-12 px-5 py-8 md:hidden">
+      <div className="grid gap-12 px-5 py-8 md:grid-cols-2 md:gap-4 md:px-8 md:py-10 lg:hidden">
         <div className="flex flex-col items-center gap-4">
           <Label side="before" />
           <Phone s={BEFORE} width={248} />

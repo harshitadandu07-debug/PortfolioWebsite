@@ -48,7 +48,7 @@ function Chapter({ id, eyebrow, heading, headingHidden = false, rule = true, chi
 /** Centered label between two hairlines, marking a turn in the story (e.g. from the solution back to the process). */
 function Divider({ children }: { children: ReactNode }) {
   return (
-    <div role="separator" aria-label={typeof children === "string" ? children : undefined} className="mt-24 flex items-center gap-6 md:mt-32">
+    <div role="separator" aria-label={typeof children === "string" ? children : undefined} className="mt-20 flex items-center gap-6 md:mt-24 lg:mt-32">
       <span aria-hidden className="h-px flex-1 bg-[rgba(0,0,0,0.1)]" />
       <span className="type-body-l text-[#6e6e6e]">{children}</span>
       <span aria-hidden className="h-px flex-1 bg-[rgba(0,0,0,0.1)]" />
@@ -142,20 +142,20 @@ export default function BloomCaseStudy() {
 
       <div className={layout.page}>
         {/* Overview */}
-        <section id="cs-overview" aria-labelledby="cs-overview-title" className="scroll-mt-[80px] grid gap-10 pt-16 md:grid-cols-6 md:gap-x-4 md:pt-[72px]">
-          <div className="md:col-span-4">
+        <section id="cs-overview" aria-labelledby="cs-overview-title" className="scroll-mt-[80px] cs-overview pt-16 md:pt-[72px]">
+          <div className="min-w-0">
             <h1 id="cs-overview-title" className={type.title}>
               {overview.title}
             </h1>
-            <p className={`${type.body} mt-4 max-w-[463px]`}>{overview.description}</p>
+            <p className={`${type.body} mt-4`}>{overview.description}</p>
             <a
               href="#cs-tldr"
               className="mt-8 inline-flex min-h-[28px] items-center rounded-[14px] bg-[#3a60fe] px-[17.5px] py-1 type-body-s font-medium text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#3a60fe]"
             >
-              Jump to Solution
+              Jump to solution
             </a>
           </div>
-          <div className="type-body-m text-black md:col-span-2 md:pt-[7px]">
+          <div className="type-body-m text-black min-w-0 md:pt-[7px]">
             <p className="font-bold">{overview.status}</p>
             <dl className="mt-[14px] space-y-[14px]">
               {overview.meta.map((m) => (
@@ -200,7 +200,7 @@ export default function BloomCaseStudy() {
           <Part id="difference" title="What difference did we make?">
             <ul className={`${space.headingToMedia} grid md:grid-cols-3 ${space.gutter}`}>
               {difference.map((d) => (
-                <li key={d.title} className="surface-gray flex items-end justify-center gap-4 px-4 py-10">
+                <li key={d.title} className="surface-gray flex items-end justify-center gap-4 px-4 py-10 md:max-lg:flex-col md:max-lg:items-start md:max-lg:justify-end md:max-lg:px-6 md:max-lg:py-8">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
                     src={`${F}/arrow-down-1.svg`}
@@ -210,8 +210,10 @@ export default function BloomCaseStudy() {
                     className="h-[88px] w-[27px] shrink-0"
                     style={{ transform: `rotate(${d.tilt}deg)${d.arrow === "up" ? " scaleY(-1)" : ""}` }}
                   />
-                  <div className="font-medium">
-                    <h4 className="type-h2 !font-medium text-[#393f5e]">{d.title}</h4>
+                  <div className="font-medium max-lg:min-w-0 md:max-lg:w-full">
+                    <h4 className="type-h2 !font-medium text-[#393f5e]">
+                      {d.title === "Productivity loss" ? <>Productivity<br />loss</> : d.title}
+                    </h4>
                     <p className="type-body-s mt-1 w-[234px] max-w-full text-[#1e1e1e]">{d.body}</p>
                   </div>
                 </li>
@@ -244,7 +246,7 @@ export default function BloomCaseStudy() {
           <div className={space.part}>
             <h3 className={type.heading}>{solutionCaptions.demo}</h3>
             <div className={`relative ${space.headingToMedia} aspect-video w-full overflow-hidden rounded-[24px] border border-black bg-black`}>
-              <HeroVideo src="/videos/case-studies/bloom/bloom-film-v2.mp4" poster={`${D}/film-poster.jpg`} />
+              <HeroVideo allowAudio src="/videos/case-studies/bloom/bloom-film-v2.mp4" poster={`${D}/film-poster.jpg`} />
             </div>
           </div>
         </Chapter>
@@ -257,7 +259,7 @@ export default function BloomCaseStudy() {
           <ul className={`mt-8 grid sm:grid-cols-2 md:mt-[38px] md:grid-cols-3 ${space.gutter}`}>
             {research.notes.map((n) => (
               <li key={n.title} className="rounded-[8px] border border-[rgba(0,0,0,0.12)] bg-[#ffeb9c] p-5 text-[#1e1e1e] md:p-6">
-                <h3 className="type-h2 !font-bold">{n.title}</h3>
+                <h3 className="type-h2 !font-bold md:max-lg:!text-[20px] md:max-lg:!leading-[26px]">{n.title}</h3>
                 <p className="type-body-s mt-2 text-[#292a27]">{n.body}</p>
               </li>
             ))}
@@ -281,7 +283,7 @@ export default function BloomCaseStudy() {
                       />
                     )}
                   </div>
-                  <h4 className={`${type.subheading} mt-4`}>{m.title}</h4>
+                  <h4 className={`${type.subheading} mt-4 md:max-lg:!text-[20px] md:max-lg:!leading-[26px]`}>{m.title}</h4>
                   <p className="type-body-xs mt-1 text-[#d61f1f]">{m.gap}</p>
                 </li>
               ))}

@@ -10,7 +10,7 @@ const SIZE = 6; // one fine brush, no size options
 const MIXED = "conic-gradient(#FB5233, #ffb800, #2fae6b, #2f7bff, #b04bff, #FB5233)";
 
 const iconButton =
-  "flex h-[30px] w-[30px] shrink-0 items-center justify-center rounded-full text-[#1f1f1f] transition-colors hover:bg-black/5 disabled:pointer-events-none disabled:opacity-30";
+  "ht-drawing-action flex h-[30px] w-[30px] shrink-0 items-center justify-center rounded-full text-[#1f1f1f] transition-colors hover:bg-black/5 disabled:pointer-events-none disabled:opacity-30";
 
 type Pt = { x: number; y: number; w: number };
 type Stroke = { color: string; pts: Pt[] };
@@ -59,13 +59,21 @@ function PlusCursor({ pos }: { pos: { x: number; y: number } | null }) {
   );
 }
 
+function toolbarTop() {
+  const workTop = document.getElementById("work")?.getBoundingClientRect().top;
+  if (window.innerWidth < 768 || workTop === undefined || workTop < 160) return undefined;
+  // Keep the floating controls in the clear space immediately before Select Work.
+  return Math.min(workTop - 82, window.innerHeight - 84);
+}
+
 function DrawingLayer({ onDone }: { onDone: () => void }) {
   const root = useRef<HTMLDivElement>(null);
   const canvas = useRef<HTMLCanvasElement>(null);
   const strokes = useRef<Stroke[]>([]);
   const current = useRef<Stroke | null>(null);
   const last = useRef<{ x: number; y: number; t: number; w: number } | null>(null);
-  const [color, setColor] = useState<string>(BLACK);
+  const [ink] = useState(() => document.documentElement.getAttribute("data-home-theme") === "dark" ? "#ececf0" : BLACK);
+  const [color, setColor] = useState<string>(ink);
   const [mixed, setMixed] = useState("#2f7bff"); // the last colour picked from the mixed swatch
   const [usingMixed, setUsingMixed] = useState(false);
   const size = SIZE;
@@ -73,6 +81,26 @@ function DrawingLayer({ onDone }: { onDone: () => void }) {
   const [hint, setHint] = useState(true);
   const [count, setCount] = useState(0); // number of strokes, so Undo/Clear know when they are available
   const [leaving, setLeaving] = useState(false);
+  const [toolbarY, setToolbarY] = useState(toolbarTop);
+  useEffect(() => {
+    const position = () => setToolbarY(toolbarTop());
+    position();
+    window.addEventListener("resize", position);
+    window.addEventListener("scroll", position, { passive: true });
+    return () => {
+      window.removeEventListener("resize", position);
+      window.removeEventListener("scroll", position);
+    };
+  }, []);
+
+  // The nav remains interactive while the drawing canvas is open. Let its own links handle navigation.
+  useEffect(() => {
+    const closeForNav = (event: MouseEvent) => {
+      if (event.target instanceof Element && event.target.closest(".ht-nav a") && !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey) onDone();
+    };
+    document.addEventListener("click", closeForNav, true);
+    return () => document.removeEventListener("click", closeForNav, true);
+  }, [onDone]);
 
   const redraw = useCallback(() => {
     const c = canvas.current;
@@ -100,7 +128,7 @@ function DrawingLayer({ onDone }: { onDone: () => void }) {
 
   // Touch gestures draw instead of scrolling the page behind. A wheel scroll leaves drawing mode (see below).
   useEffect(() => {
-    const el = root.current;
+    const el = canvas.current;
     if (!el) return;
     const stop = (e: Event) => {
       e.stopPropagation();
@@ -185,7 +213,7 @@ function DrawingLayer({ onDone }: { onDone: () => void }) {
   return (
     <div
       ref={root}
-      className="fixed inset-0 z-[70] transition-opacity duration-[380ms]"
+      className="ht-drawing fixed inset-0 z-[70] transition-opacity duration-[380ms]"
       style={{ opacity: leaving ? 0 : 1 }}
       role="dialog"
       aria-label="Drawing mode"
@@ -203,31 +231,31 @@ function DrawingLayer({ onDone }: { onDone: () => void }) {
       <PlusCursor pos={pos} />
 
       <p
-        className="pointer-events-none absolute left-1/2 top-[88px] -translate-x-1/2 rounded-full bg-[#1f1f1f] px-[18px] py-[9px] font-body text-[15px] text-white transition-opacity duration-500"
+        className="pointer-events-none absolute left-1/2 top-[88px] w-max max-w-[calc(100vw-48px)] -translate-x-1/2 rounded-full bg-[#1f1f1f] text-center px-[18px] py-[9px] font-body text-[15px] text-white transition-opacity duration-500"
         style={{ opacity: hint ? 0.92 : 0 }}
       >
-        Go on, draw something. Esc when you&rsquo;re done.
+        Go on, draw something. <span className="pointer-coarse:hidden">Esc when you&rsquo;re done.</span><span className="hidden pointer-coarse:inline">Tap Done when you&rsquo;re done.</span>
       </p>
 
-      <div className="absolute bottom-[28px] left-1/2 flex max-w-[calc(100vw-24px)] -translate-x-1/2 items-center gap-[14px] overflow-x-auto rounded-full bg-cream px-[16px] py-[10px] shadow-[0_10px_40px_rgba(0,0,0,0.18)]">
-        <div className="flex items-center gap-[8px]" role="radiogroup" aria-label="Paint colour">
+      <div style={{ top: toolbarY, bottom: toolbarY === undefined ? 28 : "auto" }} className="ht-drawing-toolbar absolute left-1/2 flex max-w-[calc(100vw-24px)] -translate-x-1/2 items-center gap-[14px] overflow-x-auto rounded-full max-sm:w-max max-sm:flex-wrap max-sm:justify-center max-sm:gap-y-[10px] max-sm:rounded-[28px] bg-cream px-[16px] py-[10px] shadow-[0_10px_40px_rgba(0,0,0,0.18)]">
+        <div className="flex items-center gap-[8px]" role="radiogroup" aria-label="Paint color">
           <button
             type="button"
             role="radio"
             aria-checked={!usingMixed}
-            aria-label="Black"
+            aria-label={ink === BLACK ? "Black" : "Light ink"}
             onClick={() => {
               setUsingMixed(false);
-              setColor(BLACK);
+              setColor(ink);
             }}
             className="h-[26px] w-[26px] shrink-0 rounded-full transition-transform hover:scale-110"
-            style={{ background: BLACK, boxShadow: !usingMixed ? `0 0 0 3px var(--cream), 0 0 0 5px ${BLACK}` : "none" }}
+            style={{ background: ink, boxShadow: !usingMixed ? `0 0 0 3px var(--cream), 0 0 0 5px ${ink}` : "none" }}
           />
           <label
             role="radio"
             aria-checked={usingMixed}
-            aria-label="Pick a colour"
-            title="Pick a colour"
+            aria-label="Pick a color"
+            title="Pick a color"
             className="relative h-[26px] w-[26px] shrink-0 cursor-pointer rounded-full transition-transform hover:scale-110"
             style={{ background: MIXED, boxShadow: usingMixed ? `0 0 0 3px var(--cream), 0 0 0 5px ${mixed}` : "inset 0 0 0 1px rgba(0,0,0,0.08)" }}
           >
@@ -247,7 +275,7 @@ function DrawingLayer({ onDone }: { onDone: () => void }) {
             />
           </label>
         </div>
-        <span className="h-[22px] w-px shrink-0 bg-black/10" />
+        <span className="ht-drawing-divider h-[22px] w-px shrink-0 bg-black/10" />
         <button type="button" onClick={undo} disabled={!count} aria-label="Undo" title="Undo" className={iconButton}>
           <svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
             <path d="M6.5 3.5 3 7l3.5 3.5" />
@@ -262,10 +290,10 @@ function DrawingLayer({ onDone }: { onDone: () => void }) {
             <path d="M7.5 8v4.5M10.5 8v4.5" />
           </svg>
         </button>
-        <Link href="/play" className="shrink-0 whitespace-nowrap rounded-full border border-[#1f1f1f] px-[16px] py-[6px] font-body text-[15px] font-medium text-[#1f1f1f] transition-colors hover:bg-black/5">
+        <Link href="/play" className="ht-drawing-action shrink-0 max-sm:order-last max-sm:w-full max-sm:text-center whitespace-nowrap rounded-full border border-[#1f1f1f] px-[16px] py-[6px] font-body text-[15px] font-medium text-[#1f1f1f] transition-colors hover:bg-black/5">
           Explore my garden
         </Link>
-        <button type="button" onClick={finish} className="shrink-0 rounded-full bg-brand px-[16px] py-[7px] font-body text-[15px] font-medium text-white">
+        <button type="button" onClick={finish} className="ht-on-brand shrink-0 rounded-full bg-brand px-[16px] py-[7px] font-body text-[15px] font-medium text-white">
           Done
         </button>
       </div>

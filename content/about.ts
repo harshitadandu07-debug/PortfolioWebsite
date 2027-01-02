@@ -15,7 +15,7 @@ export const about = {
     [
       { t: "My name, " }, { t: "Harshita", i: true }, { t: " means " }, { t: "“one who brings happiness.”", i: true },
       { t: " I try to bring that into my work by creating personalized experiences that " },
-      { t: "feel intuitive, accessible and  effortlessly useful.", b: true },
+      { t: "feel intuitive, accessible and effortlessly useful.", b: true },
     ],
     [
       { t: "With a background in computer science", b: true },
@@ -45,16 +45,16 @@ export const about = {
     { n: "10", src: "/images/about/gallery/10.png", x: 399, y: 1542, w: 163, h: 212 },
   ],
   work: [
-    { place: "Woven By Toyota", role: "Product Design Consultant" },
-    { place: "School Of Leadership", role: "Product Design Consultant" },
+    { place: "Woven by Toyota", role: "Product Design Consultant" },
+    { place: "School of Leadership", role: "Product Design Consultant" },
     { place: "Saciva", role: "Product Design Consultant", href: "/saciva" },
     { place: "Homezen Innovations", role: "Product Designer" },
     { place: "Invisible Technologies", role: "Conversation AI Engineer - Google's Gemini", href: "https://invisibletech.ai/" },
-    { place: "Hpe", role: "Product Development Intern" },
+    { place: "HPE", role: "Product Development Intern" },
   ] as { place: string; role: string; href?: string }[],
   education: [
     { place: "Pratt Institute", role: "M. S. Information Experience Design" },
-    { place: "Manipal Institute Of Technology", role: "BTech. Computer & Communication Engineering" },
+    { place: "Manipal Institute of Technology", role: "BTech. Computer & Communication Engineering" },
   ],
   hello: "Say hello <3",
   helloSub: "Would love to talk projects, collaborations, or anything design!",

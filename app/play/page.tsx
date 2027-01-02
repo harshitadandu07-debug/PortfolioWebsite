@@ -7,7 +7,7 @@ export const metadata: Metadata = { title: "Garden | Harshita's Portfolio" };
 export default function PlayPage() {
   return (
     <main>
-      <HomeFooter>
+      <HomeFooter alignToWork={false} contactHeading={["You’ve seen my experiments.", "Shall we start one together?"]}>
         <Garden />
       </HomeFooter>
     </main>

@@ -84,7 +84,7 @@ const data: CaseStudyData = {
           "border": null,
           "shadow": null,
           "href": "#cs-solution-ideation",
-          "label": "Jump to Solution"
+          "label": "Jump to solution"
         },
         {
           "type": "text",
@@ -92,7 +92,7 @@ const data: CaseStudyData = {
           "y": 382.5,
           "w": 125,
           "h": 19,
-          "html": "Jump to Solution",
+          "html": "Jump to solution",
           "style": {
             "fontSize": 16,
             "fontWeight": 500,
@@ -1407,7 +1407,7 @@ const data: CaseStudyData = {
     }
   ],
   "next": {
-    "heading": "Psst, you've reached the end…how about another story?",
+    "heading": "Psst, you've reached the end… how about another story?",
     "headingStyle": {
       "fontSize": 24,
       "fontWeight": 600,

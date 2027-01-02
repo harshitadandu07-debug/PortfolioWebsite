@@ -42,7 +42,7 @@ function Stepper({ at }: { at: number }) {
           >
             {i + 1}
           </span>
-          <span className={`mt-2 text-center font-body text-[11px] font-bold leading-[1.25] transition-colors duration-500 ${i <= at ? "text-[#2b2b2b]" : "text-[#9a9a9a]"}`}>{label}</span>
+          <span className={`mt-2 text-center font-body text-[12px] md:text-[11px] font-bold leading-[1.25] transition-colors duration-500 ${i <= at ? "text-[#2b2b2b]" : "text-[#9a9a9a]"}`}>{label}</span>
         </div>
       ))}
     </div>

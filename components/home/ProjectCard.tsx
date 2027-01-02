@@ -10,7 +10,7 @@ import Reveal from "./Reveal";
 function Arrow() {
   return (
     <svg
-      className="absolute left-[392px] top-[44px] size-[30px] p-[3px] transition-transform duration-300 ease-out group-hover:rotate-45 group-focus-visible:rotate-45 motion-reduce:transition-none"
+      className="ht-project-arrow absolute left-[392px] top-[44px] size-[30px] p-[3px] transition-transform duration-300 ease-out group-hover:rotate-45 group-focus-visible:rotate-45 motion-reduce:transition-none"
       viewBox="0 0 24 24"
       fill="#FEFCF2"
       aria-hidden="true"
@@ -77,7 +77,7 @@ function Art({ slug }: { slug: string }) {
       return (
         <>
           <div className="absolute inset-0 bg-[linear-gradient(rgb(156,204,255)_0%,rgb(0,117,242)_100%)]" />
-          <Image src="/images/home/hero/de-logo.png" alt="Discovery Education" width={330} height={77} className="absolute left-1/2 top-[40px] h-[38px] w-auto -translate-x-1/2" />
+          <Image src="/images/home/projects/v2/doodlelearning-logo.png" alt="DoodleLearning by Discovery Education" width={256} height={46} className="absolute left-[144px] top-[43px] h-[30px] w-[168px]" />
           <Reveal className="absolute left-[-46px] top-[141px] w-[548px]">
             <Trio name="de" W={2400} H={1313} cuts={[844, 1538]} rest={[110, 210]} extras={deExtras} />
           </Reveal>
@@ -124,7 +124,7 @@ function Art({ slug }: { slug: string }) {
       return (
         <>
           <div className="absolute inset-0 bg-[linear-gradient(rgb(156,204,255)_0%,rgb(0,117,242)_100%)]" />
-          <p className="absolute inset-x-0 top-[36px] text-center font-display text-[30px] font-medium leading-none text-white">Target Gauge</p>
+          <p className="ht-target-title absolute inset-x-0 top-[36px] text-center font-display text-[30px] font-medium leading-none text-white">Target Gauge</p>
           <Reveal className="absolute left-[28px] top-[150px] w-[400px]">
             <div className="relative w-full" style={{ aspectRatio: "1600 / 900" }}>
               <Piece src="/images/case-studies/targetgauge/video-poster.jpg" w={1600} h={900} rest={110} d={0} className="rounded-[10px] shadow-[0_8px_40px_rgba(18,20,41,0.25)]" />
@@ -133,12 +133,12 @@ function Art({ slug }: { slug: string }) {
         </>
       );
     case "mysteryscience":
-      // Harshita's Figma card ("Case study card / Mystery Science"): lilac-to-sand gradient, the Mystery Ed logo, and
+      // Harshita's Figma card ("Case study card / Mystery Science"): lilac-to-sand gradient, the Discovery Education x Mystery Ed logos, and
       // the design-system pieces resting 75px low, rising together on hover.
       return (
         <>
           <div className="absolute inset-0 bg-[linear-gradient(180deg,#cbaff6_0%,#f4f4ee_100%)]" />
-          <Image src="/images/home/projects/v2/mystery-logo.png" alt="Mystery Ed" width={270} height={114} className="absolute left-[183px] top-[38px] h-[38px] w-[90px]" />
+          <Image src="/images/home/projects/v2/discovery-x-mystery-logo.png" alt="Discovery Education x Mystery Ed" width={852} height={140} className="absolute left-[122px] top-[40px] h-[35px] w-[213px]" />
           <div className="absolute left-[7px] top-[111px] h-[340px] w-[419px]">
             <Piece src="/images/home/projects/v2/mystery-art.png" w={1257} h={1020} rest={75} d={0} />
           </div>
@@ -151,20 +151,20 @@ function Art({ slug }: { slug: string }) {
 
 // Cards whose case study isn't ready yet: not clickable, and a "Coming soon" tag follows the pointer over them
 // (touch screens, which can't hover, see the tag pinned in the corner instead).
-// Title and tag lines under a card (Figma: 24 below the cover, Medium 16/22 -1% title (bumped from Figma 12/16 at Harshita's request), Regular 10/14 #6a6a6a tags, 4 apart).
+// Title and tag lines under a card (Figma: 24 below the cover, Medium 16/22 -1% title (bumped from Figma 12/16 at Harshita's request), Regular 14/20 #6a6a6a tags, 4 apart).
 export function CardText({ title, tags, children }: { title: string; tags: string[]; children?: ReactNode }) {
   return (
     <div className="mt-6 flex flex-col gap-1">
-      <p className="font-body text-[16px] font-medium leading-[22px] tracking-[-0.01em] text-black">
+      <p className="ht-project-title font-body text-[16px] font-medium leading-[22px] tracking-[-0.01em] text-black">
         {title}
         {children}
       </p>
-      <p className="font-body text-[10px] leading-[14px] text-[#6a6a6a]">{tags.join(" • ")}</p>
+      <p className="ht-project-tags type-body-xs text-[#6a6a6a]">{tags.join(" • ")}</p>
     </div>
   );
 }
 
-export const comingSoon = ["targetgauge", "mysteryscience"];
+export const comingSoon = ["targetgauge"];
 
 export default function ProjectCard({ project }: { project: Project }) {
   const body = (

@@ -66,10 +66,11 @@ const GAP = -62; // design px between the puppy's canvas and hers (negative: its
 // Figma › Footer / Contact (node 671:159), 1440 wide: the note sits on the left page margin, 490 wide, 26 below the
 // top of her canvas; the puppy and the girl stand on the right page margin. The wide scene is the homepage content width.
 const CARD = { w: 490, h: 120, scale: 1 };
-const WIDE_W = 1280; // homepage content width (UI Kit › Responsive layout)
+const WIDE_W = 1280; // outer page width (UI Kit › Responsive layout)
+const CONTENT_W = 928; // homepage hero and Select Work share the inner content grid
 
 export type SceneLayout = {
-  name: "wide" | "stacked";
+  name: "wide" | "content" | "stacked";
   w: number;
   h: number;
   scale: number;
@@ -88,10 +89,11 @@ function build(name: SceneLayout["name"]): SceneLayout {
     pup: { left, top: top + girlH - 4 * SCALE - PUP_CANVAS.h * SCALE },
     girl: { left: left + pupW + GAP, top },
   });
-  if (name === "wide") {
-    // The contact note on the left margin, the puppy and the girl against the right margin.
-    const h = girlH;
-    return { name, w: WIDE_W, h, scale: SCALE, card: { left: 0, top: 26, ...CARD }, ...pair(WIDE_W - pairW, 0) };
+  if (name === "wide" || name === "content") {
+    // Keep the typography and character scale unchanged when using the homepage's narrower content grid.
+    const w = name === "content" ? CONTENT_W : WIDE_W;
+    const cardW = Math.min(CARD.w, w - pairW - 12);
+    return { name, w, h: girlH, scale: SCALE, card: { left: 0, top: 26, ...CARD, w: cardW }, ...pair(w - pairW, 0) };
   }
   // Narrow screens: the contact note on top, the pair below it, both on the left page margin like the links.
   const w = Math.max(CARD.w, pairW);
@@ -99,6 +101,6 @@ function build(name: SceneLayout["name"]): SceneLayout {
   return { name, w, h: top + girlH, scale: SCALE, card: { left: 0, top: 6, ...CARD }, ...pair(0, top) };
 }
 
-export const LAYOUTS = { wide: build("wide"), stacked: build("stacked") } as const;
+export const LAYOUTS = { wide: build("wide"), content: build("content"), stacked: build("stacked") } as const;
 /** Container width in px below which the stacked layout is used. */
-export const STACK_BELOW = 768;
+export const STACK_BELOW = 640;

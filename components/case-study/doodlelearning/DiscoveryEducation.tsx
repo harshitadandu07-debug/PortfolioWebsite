@@ -10,6 +10,7 @@ import CardCompare from "./CardCompare";
 import FlowDiagram from "./FlowDiagram";
 import PrototypeDemo from "./PrototypeDemo";
 import HeroCursors from "./HeroCursors";
+import Launch from "./Launch";
 import StepperCompare from "./StepperCompare";
 import QuoteMoment from "./QuoteMoment";
 import { TrialMain } from "./TrialScreens";
@@ -33,19 +34,27 @@ const nav = [
   { id: "speaking-to-users", label: "User research" },
   { id: "solution-ideation", label: "Solution ideation" },
   { id: "experiment-1", label: "A/B testing" },
+  { id: "launch", label: "Launch" },
   { id: "reflections", label: "Reflections" },
 ];
 
 // The toggle keeps its artwork; its old captions are gone from the Figma frame, so they're dropped here.
 const toggle = legacy.blocks.find((b) => b.kind === "toggle") as Extract<Block, { kind: "toggle" }>;
 const art = (c: { type: string }) => c.type !== "text";
+// The three phones (sections-06) are shown a little larger than in the old canvas (480 → 580 wide), still centred.
+type Child = (typeof toggle.states.after.children)[number];
+const PHONES = { w: 580, h: 580 * (382 / 480) };
+const bigger = (c: Child): Child =>
+  "src" in c && typeof c.src === "string" && c.src.endsWith("sections-06.png")
+    ? { ...c, w: PHONES.w, h: PHONES.h, x: (1008 - PHONES.w) / 2, y: 42.4 + (574 - PHONES.h) / 2 }
+    : c;
 const beforeAfter: Block = {
   ...toggle,
   gap: 0,
   h: 616.4,
   states: {
-    before: { ...toggle.states.before, children: toggle.states.before.children.filter(art) },
-    after: { ...toggle.states.after, children: toggle.states.after.children.filter(art) },
+    before: { ...toggle.states.before, children: toggle.states.before.children.filter(art).map(bigger) },
+    after: { ...toggle.states.after, children: toggle.states.after.children.filter(art).map(bigger) },
   },
 };
 const carousel = legacy.blocks.find((b) => b.kind === "carousel")!;
@@ -146,14 +155,14 @@ function Metrics({ items }: { items: { label: string; value?: string; note: stri
 const FUNNEL = { w: 1240, h: 460, card: { w: 740, h: 247 } };
 function FunnelCharts() {
   const charts = {
-    activation: { src: `${IMG}/funnel-data/trial-activation.png`, w: 2172, h: 724, alt: "Chart: abandonment at each step of the sign-up funnel, ending at 62.5% at checkout" },
-    conversion: { src: `${IMG}/funnel-data/trial-conversion.png`, w: 2170, h: 725, alt: "Chart: of everyone who started a trial, only 14.3% cancelled" },
+    activation: { src: `${IMG}/funnel-data/trial-activation.png`, w: 2172, h: 724, alt: "Chart: abandonment at each step of the signup funnel, ending at 62.5% at checkout" },
+    conversion: { src: `${IMG}/funnel-data/trial-conversion.png`, w: 2170, h: 725, alt: "Chart: of everyone who started a trial, only 14.3% canceled" },
   };
   const frame = "absolute overflow-hidden rounded-[16px] border border-black/10 bg-white shadow-[0_12px_32px_-16px_rgba(0,0,0,0.18)]";
   const { card } = FUNNEL;
   return (
     <>
-      <div className={`${space.media} relative hidden w-full md:block`}>
+      <div className={`${space.media} relative hidden w-full lg:block`}>
         <Fit w={FUNNEL.w} h={FUNNEL.h}>
           <div className="relative" style={{ width: FUNNEL.w, height: FUNNEL.h }}>
             <div className={frame} style={{ left: 500, top: 0, width: card.w, height: card.h }}>
@@ -175,19 +184,19 @@ function FunnelCharts() {
               <p className={`${type.small} font-medium text-[#393f5e]`}>
                 Only <span className={`${type.stat} text-[36px]`}>14.3%</span>
               </p>
-              <p className={`${type.small} mt-2 font-medium text-[#393f5e]`}>cancelled their subscription after starting a trial</p>
+              <p className={`${type.small} mt-2 font-medium text-[#393f5e]`}>canceled their subscription after starting a trial</p>
             </div>
           </div>
         </Fit>
       </div>
-      <div className={`${space.media} space-y-10 md:hidden`}>
+      <div className={`${space.media} space-y-10 lg:hidden`}>
         {[
           { c: charts.activation, n: "86.3%", t: "of interested visitors never started a free trial" },
-          { c: charts.conversion, n: "Only 14.3%", t: "cancelled their subscription after starting a trial" },
+          { c: charts.conversion, n: "Only 14.3%", t: "canceled their subscription after starting a trial" },
         ].map(({ c, n, t }) => (
           <figure key={n}>
             <figcaption className="flex flex-wrap items-baseline gap-x-2">
-              <span className={`${type.stat} text-[32px]`}>{n}</span>
+              <span className={`${type.stat} text-[length:var(--fs-h1)]`}>{n}</span>
               <span className={`${type.small} font-medium text-[#393f5e]`}>{t}</span>
             </figcaption>
             <div className="mt-4 overflow-hidden rounded-[16px] border border-black/10 bg-white">
@@ -200,9 +209,10 @@ function FunnelCharts() {
   );
 }
 
-// A question that carries the story from one experiment into the next.
+// A question that carries the story from one experiment into the next: dark text, with its key phrase (`<Key>`) in blue.
+const Key = ({ children }: { children: React.ReactNode }) => <span className="text-[#324cd5]">{children}</span>;
 function Bridge({ children }: { children: React.ReactNode }) {
-  return <p className={`${type.heading} ${space.section} text-[#324cd5]`}>{children}</p>;
+  return <p className={`${type.heading} ${space.section}`}>{children}</p>;
 }
 
 function Flow({ after, steps, accountAt, caption }: { after: boolean; steps: { title: string; sub: string }[]; accountAt: number; caption: string }) {
@@ -229,7 +239,7 @@ export default function DiscoveryEducation() {
       <section className="relative w-full overflow-hidden bg-gradient-to-b from-[#9cccff] to-[#0075f2]">
         <Fit w={1440} h={641} minScale={0.55}>
           <div className="absolute overflow-hidden" style={{ left: 291, top: 217.1, width: 858, height: 475.9 }}>
-            <Image src={`${IMG}/hero/hero-ui-02.png`} alt="Three phones showing the redesigned DoodleLearning sign-up: create account, select plan and order summary" fill priority sizes="(min-width: 1440px) 858px, 60vw" className="object-cover" />
+            <Image src={`${IMG}/hero/hero-ui-02.png`} alt="Three phones showing the redesigned DoodleLearning signup: create account, select plan and order summary" fill priority sizes="(min-width: 1440px) 858px, 60vw" className="object-cover" />
           </div>
           <HeroCursors />
         </Fit>
@@ -237,11 +247,11 @@ export default function DiscoveryEducation() {
 
       <div className="cs-page">
         {/* Overview */}
-        <Section id="overview" className="grid gap-10 pt-12 md:grid-cols-6 md:gap-x-4 md:pt-16">
-          <div className="md:col-span-4">
+        <Section id="overview" className="cs-overview pt-12 md:pt-16">
+          <div className="min-w-0">
             <h1 className={type.title}>Discovery Education</h1>
             <p className={`${type.lead} mt-5`}>
-              <b>DoodleLearning</b> is a personalized Math and English learning platform for children aged 4–14. With 127K+ monthly visitors to its family-facing website, the business wanted to <b>drive direct-to-consumer subscription growth</b>
+              <b>DoodleLearning</b> is a personalized math and English learning platform for children aged 4–14. With 127K+ monthly visitors to its family-facing website, the business wanted to <b>drive direct-to-consumer subscription growth</b>.
             </p>
             <p className={`${type.lead} mt-4`}>
               I drove the redesign of the parent signup experience, from identifying opportunities through <b>behavioral data and user research to designing, validating and iterating</b> on solutions. I <b>collaborated</b> with product, engineering, UX research, marketing and legal to prioritize and <b>deliver a 4-phased experimentation plan.</b>
@@ -250,7 +260,7 @@ export default function DiscoveryEducation() {
               Jump to solution
             </a>
           </div>
-          <dl className="type-body-s space-y-6 text-[#3d3d3d] md:col-span-2">
+          <dl className="type-body-s space-y-6 text-[#3d3d3d] min-w-0">
             {[
               ["Status", ["Shipped"]],
               ["Role", ["Product Design Intern, Growth"]],
@@ -340,7 +350,7 @@ export default function DiscoveryEducation() {
           <P>I facilitated brainstorming sessions with designers and collaborated with cross-functional stakeholders to evaluate ideas against user needs, business impact and technical feasibility.</P>
           <Media>
             <div className={`${surface.panel} pb-[6%] pr-[17%]`}>
-              <Image src={`${IMG}/sections/sections-08.png`} alt="Brainstorm board: the sign-up flow annotated with sticky notes, drop-off numbers and alternative flows" width={7348} height={5042} sizes="(min-width: 1048px) 837px, 83vw" className="h-auto w-full" />
+              <Image src={`${IMG}/sections/sections-08.png`} alt="Brainstorm board: the signup flow annotated with sticky notes, drop-off numbers and alternative flows" width={7348} height={5042} sizes="(min-width: 1048px) 837px, 83vw" className="h-auto w-full" />
             </div>
           </Media>
           <h3 className={`${type.heading} ${space.media}`}>This led to a four-phase experimentation plan, allowing us to test and learn incrementally.</h3>
@@ -360,20 +370,20 @@ export default function DiscoveryEducation() {
               <Flow
                 after={false}
                 accountAt={2}
-                caption="Parents complete subscription and child setup before creating an account."
+                caption="Parents complete subscription and child setup before creating an account"
                 steps={[
                   { title: "Get started", sub: "Entry point" },
                   { title: "Select plan", sub: "Add child profile" },
-                  { title: "Create account", sub: "Parent sign-up" },
+                  { title: "Create account", sub: "Parent signup" },
                 ]}
               />
               <Flow
                 after
                 accountAt={1}
-                caption="Capture an account earlier, creating opportunities to re-engage parents who don't complete signup."
+                caption="Encourage parents to create an account earlier, creating opportunities to re-engage parents who don't complete signup"
                 steps={[
                   { title: "Get started", sub: "Entry point" },
-                  { title: "Create account", sub: "Parent sign-up" },
+                  { title: "Create account", sub: "Parent signup" },
                   { title: "Select plan", sub: "Add child profile" },
                 ]}
               />
@@ -400,7 +410,7 @@ export default function DiscoveryEducation() {
           </div>
         </Section>
 
-        <Bridge>We made it easier to sign up. But had we built enough trust for them to commit?</Bridge>
+        <Bridge>We made it easier to sign up. But had we <Key>built enough trust</Key> for them to commit?</Bridge>
 
         {/* Experiment 2 */}
         <Section id="experiment-2">
@@ -409,22 +419,15 @@ export default function DiscoveryEducation() {
             <Quote insight="4/5 participants wanted to see how their child actually responded to Doodle before feeling comfortable paying for it." quote="I don't think I'd pay £12.99… but I don't know yet because he's not tested it… I wouldn't know until he's trialed it." who="P03" />
           </div>
           <P className={space.media}>By making billing dates, trial reminders and cancellation options transparent, we could reduce uncertainty around unexpected charges and help more parents feel comfortable entering their payment details.</P>
-          <Media className={space.block}>
-            <TrialMain />
-          </Media>
-
           <div className={space.block}>
-            <Metrics
-              items={[
-                { label: "Success metric", note: "Payment completion rate" },
-                { label: "North star metric", note: "Free trial conversion" },
-                { label: "Expected launch", note: "Upcoming sprint" },
-              ]}
-            />
+            <h3 className={type.subheading}>Making trial and billing details more transparent</h3>
+            <Media>
+              <TrialMain />
+            </Media>
           </div>
         </Section>
 
-        <Bridge>Beyond reducing commitment anxiety, could we make choosing a subscription less overwhelming?</Bridge>
+        <Bridge>Beyond reducing commitment anxiety, could we make <Key>choosing a subscription less overwhelming</Key>?</Bridge>
 
         {/* Experiment 3 */}
         <Section id="experiment-3">
@@ -439,14 +442,6 @@ export default function DiscoveryEducation() {
           <Media className={space.block}>
             <CardCompare />
           </Media>
-          <div className={space.block}>
-            <Metrics
-              items={[
-                { label: "Success metric", note: "Plan selection completion" },
-                { label: "Overarching goal", note: "Free trial conversion" },
-              ]}
-            />
-          </div>
         </Section>
 
         {/* Experiment 4 */}
@@ -459,24 +454,44 @@ export default function DiscoveryEducation() {
           <Media>
             <StepperCompare />
           </Media>
-          <P className={space.media}>Evaluate the impact of Experiment 3 before determining the scope and priority of Experiment 4.</P>
+        </Section>
+
+        {/* Launch */}
+        <Section id="launch">
+          <Head eyebrow="Launch">We rolled out the redesigned signup experience to 100% of users across desktop and mobile.</Head>
+          <Launch />
         </Section>
 
         {/* Reflections */}
         <Section id="reflections">
           <Head eyebrow="Reflections" />
-          <div className="mt-5 grid gap-4 md:grid-cols-3">
-            {[
-              ["Treat experimentation as an ongoing practice.", "I learned that research and testing don't have to be confined to specific stages of the design process. Combining behavioral data, parent interviews, and A/B testing helped me challenge assumptions, navigate conflicting perspectives, and make more informed product decisions."],
-              ["Don’t be attached to your designs.", "Not every design will make it to production in its original form. Working through technical constraints, business priorities, and competing stakeholder expectations taught me to recognize which design decisions to advocate for and where to find creative compromises without losing sight of user needs."],
-              ["Be proactive and take ownership.", "I learned that ownership means more than delivering designs. It means identifying gaps, asking the right questions, bringing the right people into conversations, and proactively finding ways to move the project forward rather than waiting for direction."],
-            ].map(([t, d]) => (
-              <div key={t} className="surface-gray p-6 md:p-7">
-                <h3 className={type.subheading}>{t}</h3>
-                <p className={`${type.small} mt-3 text-[#3d3d3d]`}>{d}</p>
-              </div>
-            ))}
-          </div>
+          {[
+            {
+              title: "Friction isn't always about effort.",
+              body: "A parent might be perfectly comfortable filling out a five-field form but hesitate to enter their card details. I learned that sometimes reducing friction means adding information, especially when parents need reassurance before making a commitment.",
+              img: "friction-curve.png",
+              alt: "Sketch: as signup moves from create account to payment, effort falls while perceived commitment rises; they cross at choose plan, marked fewer clicks, bigger decision",
+              caption: "Fewer clicks, bigger decision",
+            },
+            {
+              title: "Treat experimentation as an ongoing practice.",
+              body: "Not every experiment yielded the results we expected. I learned to make sense of inconclusive outcomes, revisit our assumptions and use the evidence we gathered to build stakeholder confidence in what to explore next.",
+              img: "experiment-path.png",
+              alt: "Sketch: the signup experiment led to more accounts created, but its effect on trial starts was unclear, which pointed to testing trial reminders",
+              caption: "Every experiment informs the next",
+            },
+          ].map((r, i) => (
+            <div key={r.title} className={i === 0 ? "mt-6" : space.block}>
+              <p className={`${type.caption} text-[#6e6e6e]`}>{String(i + 1).padStart(2, "0")}</p>
+              <h3 className={`${type.subheading} ${space.eyebrow}`}>{r.title}</h3>
+              <P>{r.body}</P>
+              <Media caption={r.caption}>
+                <div className={`${surface.panel} flex justify-center px-6 py-8 md:py-9`}>
+                  <Image src={`${IMG}/reflections/${r.img}`} alt={r.alt} width={1672} height={941} sizes="(min-width: 1048px) 480px, 80vw" className="h-auto w-full max-w-[480px]" />
+                </div>
+              </Media>
+            </div>
+          ))}
         </Section>
 
         <div className={space.section}>

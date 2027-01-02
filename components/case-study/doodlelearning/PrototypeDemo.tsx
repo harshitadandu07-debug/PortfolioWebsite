@@ -63,7 +63,7 @@ const ACCOUNT_LOOP = 7;
 const accountDemo: Demo = {
   duration: ACCOUNT_LOOP,
   still: 5,
-  label: "Prototype: the account step before and after moving the sign-up options above the form",
+  label: "Prototype: the account step before and after moving the signup options above the form",
   before: {
     screens: [{ src: `${IMG}/signin-before.png`, w: 804, h: 3443, scroll: { at: [0.7, 3], v: [0, BEFORE_SCROLL] }, show: loop(ACCOUNT_LOOP) }],
     highlights: [{ x: 6, y: 2031 * K - BEFORE_SCROLL - 6, w: W - 12, h: (2606 - 2031) * K + 12, show: fade(3.4, 6.2, 0.3) }],
@@ -75,7 +75,7 @@ const accountDemo: Demo = {
     highlights: [{ x: 6, y: 968 * K - 6, w: W - 12, h: (1376 - 968) * K + 12, show: fade(1.4, 6.2, 0.3) }],
     taps: [{ x: W / 2, y: 1060 * K, at: 3.2 }],
     notes: [
-      { text: "Make faster, familiar signup options prominent to reduce manual effort through familiar signup methods.", y: S(((968 + 1376) / 2) * K) },
+      { text: "Highlight familiar, faster signup options to reduce manual effort.", y: S(((968 + 1376) / 2) * K) },
     ],
   },
 };
@@ -306,8 +306,8 @@ export default function PrototypeDemo({ name }: { name: keyof typeof demos }) {
   const t = useClock(demo, inView, reduce);
   return (
     <figure ref={ref} aria-label={demo.label} className="surface-gray w-full overflow-hidden">
-      {/* Desktop and tablet: both phones side by side, notes on their outer sides, scaled as one piece. */}
-      <div className="hidden md:block">
+      {/* Desktop: both phones side by side, notes on their outer sides, scaled as one piece. */}
+      <div className="hidden lg:block">
         <Fit w={CANVAS.w} h={CANVAS.h}>
           <div className="relative" style={{ width: CANVAS.w, height: CANVAS.h }}>
             {SIDES.map((side) => (
@@ -326,8 +326,8 @@ export default function PrototypeDemo({ name }: { name: keyof typeof demos }) {
           </div>
         </Fit>
       </div>
-      {/* Phones: before, then after, each with its notes underneath lighting up as their part plays. */}
-      <div className="flex flex-col items-center gap-10 px-5 py-8 md:hidden">
+      {/* Tablets: side by side with the notes underneath. Phones: before, then after, each with its notes underneath lighting up as their part plays. */}
+      <div className="grid gap-10 px-5 py-8 md:grid-cols-2 md:gap-4 md:px-8 md:py-10 lg:hidden">
         {SIDES.map((side) => (
           <div key={side} className="flex w-full flex-col items-center gap-4">
             <Caption side={side} />

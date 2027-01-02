@@ -1,168 +1,80 @@
-"use client";
+import AboutGallery from "./AboutGallery";
+import AboutPortrait from "./AboutPortrait";
+import HeroRoleAnnotation from "../home/HeroRoleAnnotation";
+import { photos, galleryPath as dir } from "./gallery-data";
+import "./about.css";
 
-import Image from "next/image";
-import { motion, useReducedMotion } from "motion/react";
-import { about, type Run } from "@/content/about";
+type Entry = { name: string; role: string; years?: string; href?: string };
+const discovery = "https://www.discoveryeducation.com/";
+const hpe = "https://www.hpe.com/";
+const experience: Entry[] = [
+  { name: "Discovery Education", role: "Product Design Intern, Growth", years: "2026", href: discovery },
+  { name: "Woven by Toyota", role: "Product Design Consultant", years: "2025" },
+  { name: "School of Leadership", role: "Product Design Consultant", years: "2025" },
+  { name: "Saciva", role: "Product Design Consultant", years: "2025" },
+  { name: "Invisible Technologies", role: "Conversation AI Engineer", years: "2024" },
+  { name: "Hewlett Packard Enterprise (HPE)", role: "Design Engineering Intern", years: "2024", href: hpe },
+  { name: "Katlog Furnishings", role: "Product Designer", years: "2023" },
+];
+const leadership: Entry[] = [
+  { name: "Graduate Assistant", role: "SI Academic Programs Graduate Assistant", years: "2026" },
+  { name: "Base44", role: "Campus Ambassador", years: "2026" },
+  { name: "Graduate Assistant", role: "Pratt K12 Center", years: "2025" },
+  { name: "UXAThon", role: "3rd Place", years: "2025" },
+];
+const education: Entry[] = [
+  { name: "Pratt Institute", role: "M.S. Information Experience Design", years: "2025–27" },
+  { name: "Manipal Institute of Technology", role: "B.Tech. Computer Science", years: "2020–24" },
+];
 
-// The live About page is laid out on a 1440-wide page. From md up every number is one of its pixels and `--u` is one
-// pixel (capped at 1440 so it doesn't balloon); below md the same pieces stack in one column.
-const u = (px: number) => `calc(${px} * var(--u))`;
-const arrow = <span className="ml-[0.45em] text-[0.6em] align-[0.2em] text-muted">↗</span>;
-const guides = "repeating-linear-gradient(90deg, transparent 0 calc(100%/13 - 1px), rgba(0,0,0,0.035) calc(100%/13 - 1px) calc(100%/13))";
-
-function Text({ runs }: { runs: Run[] }) {
-  return (
-    <>
-      {runs.map((r, i) => (
-        <span key={i} className={`${r.b ? "font-medium" : ""} ${r.i ? "italic" : ""}`}>{r.t}</span>
-      ))}
-    </>
-  );
+function ExternalLink({ href, children }: { href: string; children: React.ReactNode }) {
+  return <a href={href} target="_blank" rel="noopener noreferrer">{children}</a>;
 }
 
-function Name({ e, className = "", style }: { e: { place: string; href?: string }; className?: string; style?: React.CSSProperties }) {
-  const inner = <>{e.place}{e.href && arrow}</>;
-  return e.href ? (
-    <a href={e.href} {...(e.href.startsWith("http") ? { target: "_blank", rel: "noreferrer" } : {})} className={className} style={style}>{inner}</a>
-  ) : (
-    <span className={className} style={style}>{inner}</span>
-  );
-}
-
-function Polaroid({ p, style, className = "" }: { p: (typeof about.polaroids)[number]; style?: React.CSSProperties; className?: string }) {
+function ResumeSection({ title, items }: { title: string; items: Entry[] }) {
   return (
-    <figure className={`bg-white p-[13px] pb-[45px] shadow-[0_6px_18px_rgba(0,0,0,0.12)] ${className}`} style={{ rotate: `${p.rotate}deg`, ...style }}>
-      <div className="relative h-full w-full">
-        <Image src={p.src} alt={p.caption || ""} fill sizes="240px" className="object-cover" draggable={false} />
-      </div>
-      {p.caption && <figcaption className="absolute inset-x-0 bottom-[12px] text-center type-hand !text-[18px] !leading-[24px] text-brand">{p.caption}</figcaption>}
-    </figure>
-  );
-}
-
-function Rise({ children, className = "", style }: { children: React.ReactNode; className?: string; style?: React.CSSProperties }) {
-  const reduced = useReducedMotion();
-  return (
-    <motion.div className={className} style={style} initial={reduced ? false : { opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, margin: "0px 0px -10% 0px" }} transition={{ duration: 0.7, ease: [0.2, 0.7, 0.2, 1] }}>
-      {children}
-    </motion.div>
-  );
-}
-
-function Desktop() {
-  return (
-    <div className="relative mx-auto hidden w-full max-w-[1440px] md:block [--u:calc(min(100vw,1440px)/1440)]" style={{ height: u(3720) }}>
-      <p className="type-display-s absolute inset-x-0 text-center" style={{ top: u(163), fontSize: u(20), lineHeight: u(28) }}>{about.kicker}</p>
-      <h1 className="type-display-l absolute inset-x-0 text-center text-brand" style={{ top: u(200), fontSize: u(44), lineHeight: u(48) }}>{about.title}</h1>
-
-      {about.polaroids.map((p) => (
-        <Rise key={p.src} className="absolute" style={{ left: u(p.x - 13), top: u(p.y - 13), width: u(p.w + 26), height: u(p.h + 58) }}>
-          <Polaroid p={p} className="relative h-full w-full" style={{ rotate: `${p.rotate}deg` }} />
-        </Rise>
-      ))}
-
-      <Rise className="absolute" style={{ left: u(335), top: u(830), width: u(755) }}>
-        <h2 className="type-display-m" style={{ fontSize: u(36), lineHeight: u(44) }}>{about.welcome}</h2>
-        <div className="type-body-m text-black" style={{ marginTop: u(26), fontSize: u(18), lineHeight: u(24) }}>
-          {about.bio.map((runs, i) => (
-            <p key={i} style={{ marginTop: i ? u(36) : 0 }}><Text runs={runs} /></p>
-          ))}
-        </div>
-      </Rise>
-
-      <h2 className="type-display-xl absolute" style={{ left: u(531), top: u(1857), fontSize: u(120), lineHeight: u(80) }}>
-        <span className="block">{about.sliceTitle[0]}</span>
-        <span className="block" style={{ paddingLeft: u(184) }}>{about.sliceTitle[1]}</span>
-      </h2>
-      {about.slices.map((s, i) => (
-        <Rise key={s.n} className="absolute" style={{ left: u(s.x), top: u(s.y), width: u(s.w), height: u(s.h) }}>
-          <span className={`type-body-xs absolute text-muted ${i % 2 ? "right-0" : "left-0"}`} style={{ bottom: "100%", marginBottom: u(6), fontSize: u(14), lineHeight: u(20) }}>{`{ ${s.n} }`}</span>
-          <Image src={s.src} alt="" fill sizes="270px" className="object-cover" draggable={false} />
-        </Rise>
-      ))}
-
-      <h3 className="type-display-m absolute" style={{ left: u(60), top: u(2512), fontSize: u(36), lineHeight: u(44) }}>+ Work</h3>
-      <div className="absolute h-px bg-black/60" style={{ left: u(60), right: u(60), top: u(2562) }} />
-      {about.work.map((e, i) => (
-        <div key={e.place} className="absolute inset-x-0 flex items-center" style={{ top: u(2641 + i * 104), height: u(104) }}>
-          <Name e={e} className="type-display-m absolute" style={{ left: u(190), fontSize: u(36), lineHeight: u(44) }} />
-          <span className="type-body-l absolute text-muted" style={{ left: u(715), fontSize: u(20) }}>{e.role}</span>
-        </div>
-      ))}
-
-      <h3 className="type-display-m absolute" style={{ left: u(80), top: u(3445), fontSize: u(36), lineHeight: u(44) }}>+ Education</h3>
-      <div className="absolute h-px bg-black/60" style={{ left: u(80), right: u(79), top: u(3490) }} />
-      {about.education.map((e, i) => (
-        <div key={e.place} className="absolute inset-x-0 flex items-center" style={{ top: u(3491 + i * 94), height: u(94) }}>
-          <span className="type-display-m absolute" style={{ left: u(196), fontSize: u(36), lineHeight: u(44) }}>{e.place}</span>
-          <span className="type-body-l absolute text-muted" style={{ left: u(702), fontSize: u(20) }}>{e.role}</span>
-        </div>
-      ))}
-
-    </div>
-  );
-}
-
-function Mobile() {
-  return (
-    <div className="px-5 pb-16 pt-[110px] md:hidden">
-      <p className="type-display-s text-center">{about.kicker}</p>
-      <h1 className="type-display-l mt-3 text-center text-brand">{about.title}</h1>
-
-      <div className="-mx-5 mt-8 flex gap-4 overflow-x-auto px-5 pb-4">
-        {about.polaroids.map((p) => (
-          <Polaroid key={p.src} p={p} className="relative h-[330px] w-[210px] shrink-0" />
-        ))}
-      </div>
-
-      <h2 className="type-display-m mt-10">{about.welcome}</h2>
-      <div className="type-body-m mt-4 space-y-6">
-        {about.bio.map((runs, i) => (
-          <p key={i}><Text runs={runs} /></p>
-        ))}
-      </div>
-
-      <h2 className="type-display-xl mt-16">
-        {about.sliceTitle[0]}<br /><span className="pl-[30%]">{about.sliceTitle[1]}</span>
-      </h2>
-      <div className="mt-8 grid grid-cols-2 items-start gap-x-4 gap-y-8">
-        {about.slices.map((s) => (
-          <div key={s.n}>
-            <p className="type-body-xs mb-1 text-muted">{`{ ${s.n} }`}</p>
-            <Image src={s.src} alt="" width={s.w * 2} height={s.h * 2} className="h-auto w-full" draggable={false} />
-          </div>
-        ))}
-      </div>
-
-      <h3 className="mt-16 border-b border-black/60 pb-3 type-display-m">+ Work</h3>
+    <section className="about-resume-section" aria-label={title}>
+      <h2 className="type-h3">{title}</h2>
       <ul>
-        {about.work.map((e) => (
-          <li key={e.place} className="py-4">
-            <Name e={e} className="type-display-m" />
-            <p className="type-body-xs mt-1 text-muted">{e.role}</p>
+        {items.map((item) => (
+          <li key={item.name + item.role}>
+            <div className="about-resume-description">
+              <span className="about-resume-company">{item.href ? <ExternalLink href={item.href}>{item.name}</ExternalLink> : item.name}</span>
+              <span className="about-resume-dot" aria-hidden="true">&nbsp;∙&nbsp;</span>
+              <span className="about-resume-role">{item.role}</span>
+            </div>
+            {item.years && <span className="about-resume-date">{item.years}</span>}
           </li>
         ))}
       </ul>
-      <h3 className="mt-10 border-b border-black/60 pb-3 type-display-m">+ Education</h3>
-      <ul>
-        {about.education.map((e) => (
-          <li key={e.place} className="py-4">
-            <p className="type-display-m">{e.place}</p>
-            <p className="type-body-xs mt-1 text-muted">{e.role}</p>
-          </li>
-        ))}
-      </ul>
-
-    </div>
+    </section>
   );
 }
 
 export default function About() {
   return (
-    <div className="relative">
-      <div aria-hidden className="pointer-events-none absolute inset-0 hidden md:block" style={{ backgroundImage: guides }} />
-      <Desktop />
-      <Mobile />
-    </div>
+    <article className="about-revamp home-page">
+      <section className="about-intro" aria-label="About Harshita">
+        <div className="about-intro-content">
+          <h1 className="type-display-m !font-normal">Behind every <span>thoughtful interface &amp; effortless experience</span> is (a human)</h1>
+          <div className="about-intro-body type-body-s md:type-body-xs">
+            <p>Hi, I’m Harshita, a product designer based in New York City. I’m endlessly curious, a self-proclaimed jack of all trades, and always a work in progress.</p>
+            <p>Previously, I worked on the growth team at <ExternalLink href={discovery}>Discovery Education</ExternalLink>, designing consumer experiences across web and mobile and scaling design systems. Before that, I worked at <ExternalLink href={hpe}>HPE</ExternalLink> and a startup, designing enterprise tools and building products from 0 to 1.</p>
+          </div>
+        </div>
+        <figure className="about-portrait">
+          <HeroRoleAnnotation text="Yes, that’s me! I’m the human." variant="about" />
+          <AboutPortrait src={`${dir}/portrait.jpg`} />
+        </figure>
+      </section>
+      <AboutGallery photos={photos} />
+      <div className="about-resume type-body-xs">
+        <ResumeSection title="Experience" items={experience} />
+        <div className="about-resume-secondary">
+          <ResumeSection title="Leadership & Recognition" items={leadership} />
+          <ResumeSection title="Education" items={education} />
+        </div>
+      </div>
+    </article>
   );
 }

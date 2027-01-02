@@ -43,7 +43,7 @@ export default function HeroTestimonials({ children }: { children: ReactNode }) 
               alt=""
               width={24}
               height={24}
-              className="mb-1 h-[22px] w-[22px] md:absolute md:-left-[calc(34_*_var(--u))] md:top-[calc(-2_*_var(--u))] md:mb-0 md:h-[calc(28_*_var(--u))] md:w-[calc(28_*_var(--u))]"
+              className="ht-page-icon mb-1 h-[22px] w-[22px] md:absolute md:-left-[calc(34_*_var(--u))] md:top-[calc(-2_*_var(--u))] md:mb-0 md:h-[calc(28_*_var(--u))] md:w-[calc(28_*_var(--u))]"
             />
             {t.quote.map((q, k) => {
               // The quote icon stands in for the opening and closing quote marks some quotes carry in the copy.
@@ -89,7 +89,7 @@ export default function HeroTestimonials({ children }: { children: ReactNode }) 
 
         <div className="relative ml-[10px] md:ml-[calc(10_*_var(--u))]" aria-hidden>
           {people.map((t, i) => (
-            <div key={t.name} className="pointer-events-none absolute left-0 top-1/2 -translate-y-1/2 whitespace-nowrap text-black">
+            <div key={t.name} className="ht-testimonial-name pointer-events-none absolute left-0 top-1/2 -translate-y-1/2 whitespace-nowrap text-black">
               <p className={fade(active === i)}>
                 <span className="block text-[14px] font-semibold leading-[20px] tracking-[-0.01em] md:text-[calc(14.93_*_var(--u))] md:leading-[calc(21.33_*_var(--u))]">{t.name}</span>
                 <span className="block text-[14px] leading-[20px] tracking-[-0.01em] md:text-[calc(14.93_*_var(--u))] md:leading-[calc(21.33_*_var(--u))]">{t.role}</span>

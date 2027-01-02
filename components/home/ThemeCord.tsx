@@ -14,6 +14,8 @@ const TRIGGER = 34; // pull at least this far past rest, then let go, to switch 
 const STEP = 1 / 60;
 const STORAGE_KEY = "home-theme";
 const ATTR = "data-home-theme";
+// Dark mode is desktop only: phones and tablets get no cord and always the light page (home-theme.css hides it to match).
+const DESKTOP = "(min-width: 1024px) and (hover: hover) and (pointer: fine)";
 
 const OX = 30; // the rope's anchor inside the svg
 
@@ -50,14 +52,24 @@ export default function ThemeCord() {
   // Apply the saved choice, and leave the other pages alone when the homepage unmounts.
   useEffect(() => {
     let saved = false;
-    try {
-      saved = localStorage.getItem(STORAGE_KEY) === "dark";
-    } catch {}
     const root = document.documentElement;
-    if (saved) root.setAttribute(ATTR, "dark");
-    else root.removeAttribute(ATTR);
-    queueMicrotask(() => setDark(saved));
-    return () => root.removeAttribute(ATTR);
+    const desktop = window.matchMedia(DESKTOP);
+    // Runs again when the window crosses the breakpoint, so a narrow window is never stuck in dark mode.
+    const sync = () => {
+      try {
+        saved = localStorage.getItem(STORAGE_KEY) === "dark";
+      } catch {}
+      const on = saved && desktop.matches;
+      if (on) root.setAttribute(ATTR, "dark");
+      else root.removeAttribute(ATTR);
+      queueMicrotask(() => setDark(on));
+    };
+    sync();
+    desktop.addEventListener("change", sync);
+    return () => {
+      desktop.removeEventListener("change", sync);
+      root.removeAttribute(ATTR);
+    };
   }, []);
 
   const draw = useCallback(() => {

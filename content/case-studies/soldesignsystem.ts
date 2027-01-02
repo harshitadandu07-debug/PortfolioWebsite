@@ -26,266 +26,52 @@ const data: CaseStudyData = {
       }
     ]
   },
-  "startGap": 31,
+  "startGap": 0,
+  "overview": {
+    "title": "SoL-School of Leadership",
+    "description": [
+      "SoL is a leadership organization cultivating young impact leaders through real-world programs. But as it scaled toward corporate partnerships and a future LMS, <span style=\"font-weight:600\">78+ UI inconsistencies made the product feel unfinished, weakening user trust and making future growth harder to support.</span>",
+      "<span style=\"font-weight:400\">To support that scale, my team and I conducted research and redesigned the information architecture, navigation, and core flows. I also built </span><b>SoL’s first design system from scratch: the architecture, UI inventory audit, 8+ reusable components, usage rules, documentation, and developer-ready handoff.</b>"
+    ],
+    "meta": [
+      {
+        "label": "Status",
+        "lines": [
+          "Shipped"
+        ]
+      },
+      {
+        "label": "Role",
+        "lines": [
+          "Design System Lead"
+        ]
+      },
+      {
+        "label": "Timeline",
+        "lines": [
+          "4 Months"
+        ]
+      },
+      {
+        "label": "Team",
+        "lines": [
+          "2 UX Researchers",
+          "2 Product Designers",
+          "1 Developer",
+          "2 Founders"
+        ]
+      }
+    ],
+    "jump": "#cs-homepage"
+  },
   "blocks": [
-    {
-      "kind": "canvas",
-      "gap": 0,
-      "h": 43,
-      "children": [
-        {
-          "type": "text",
-          "x": 0,
-          "y": 0,
-          "w": 450,
-          "h": 43,
-          "html": "SoL-School of Leadership",
-          "style": {
-            "fontSize": 36.0,
-            "fontWeight": 700,
-            "color": "rgb(0, 0, 0)",
-            "lineHeight": 43.2,
-            "textAlign": "center",
-            "font": "raleway"
-          }
-        },
-        {
-          "type": "text",
-          "x": 756,
-          "y": 2,
-          "w": 72,
-          "h": 25,
-          "html": "Shipped",
-          "style": {
-            "fontSize": 18.0,
-            "fontWeight": 700,
-            "color": "rgb(0, 0, 0)",
-            "lineHeight": 25.2,
-            "font": "raleway"
-          }
-        }
-      ]
-    },
-    {
-      "kind": "canvas",
-      "gap": 20,
-      "h": 115,
-      "children": [
-        {
-          "type": "text",
-          "x": 0,
-          "y": 16,
-          "w": 635,
-          "h": 86,
-          "html": "SoL is a leadership organization cultivating young impact leaders through real-world programs. But as it scaled toward corporate partnerships and a future LMS, <span style=\"font-weight:600\">78+ UI inconsistencies made the product feel unfinished, weakening user trust and making future growth harder to support.</span>",
-          "style": {
-            "fontSize": 18.0,
-            "fontWeight": 400,
-            "color": "rgb(61, 61, 61)",
-            "lineHeight": 21.6,
-            "font": "raleway"
-          }
-        },
-        {
-          "type": "text",
-          "x": 756,
-          "y": 0,
-          "w": 39,
-          "h": 25,
-          "html": "Role",
-          "style": {
-            "fontSize": 18.0,
-            "fontWeight": 700,
-            "color": "rgb(0, 0, 0)",
-            "lineHeight": 25.2,
-            "font": "raleway"
-          }
-        },
-        {
-          "type": "text",
-          "x": 756,
-          "y": 29,
-          "w": 252,
-          "h": 25,
-          "html": "Design System Lead",
-          "style": {
-            "fontSize": 18.0,
-            "fontWeight": 400,
-            "color": "rgb(0, 0, 0)",
-            "lineHeight": 25.2,
-            "font": "raleway"
-          }
-        },
-        {
-          "type": "text",
-          "x": 756,
-          "y": 90,
-          "w": 75,
-          "h": 25,
-          "html": "Timeline",
-          "style": {
-            "fontSize": 18.0,
-            "fontWeight": 700,
-            "color": "rgb(0, 0, 0)",
-            "lineHeight": 25.2,
-            "font": "raleway"
-          }
-        }
-      ]
-    },
-    {
-      "kind": "canvas",
-      "gap": 4,
-      "h": 141,
-      "children": [
-        {
-          "type": "text",
-          "x": 0,
-          "y": 20,
-          "w": 635,
-          "h": 108,
-          "html": "<span style=\"font-weight:400\">To support that scale, my team and I conducted research and redesigned the information architecture, navigation, and core flows. I also built </span>SoL’s first design system from scratch: the architecture, UI inventory audit, 8+ reusable components, usage rules, documentation, and developer-ready handoff.",
-          "style": {
-            "fontSize": 18.0,
-            "fontWeight": 600,
-            "color": "rgb(61, 61, 61)",
-            "lineHeight": 21.6,
-            "font": "raleway"
-          }
-        },
-        {
-          "type": "text",
-          "x": 756,
-          "y": 0,
-          "w": 202,
-          "h": 25,
-          "html": "4 Months",
-          "style": {
-            "fontSize": 18.0,
-            "fontWeight": 400,
-            "color": "rgb(0, 0, 0)",
-            "lineHeight": 25.2,
-            "font": "raleway"
-          }
-        },
-        {
-          "type": "text",
-          "x": 756,
-          "y": 62,
-          "w": 47,
-          "h": 25,
-          "html": "Team",
-          "style": {
-            "fontSize": 18.0,
-            "fontWeight": 700,
-            "color": "rgb(0, 0, 0)",
-            "lineHeight": 25.2,
-            "font": "raleway"
-          }
-        },
-        {
-          "type": "text",
-          "x": 756,
-          "y": 91,
-          "w": 202,
-          "h": 25,
-          "html": "2 UX Researchers",
-          "style": {
-            "fontSize": 18.0,
-            "fontWeight": 400,
-            "color": "rgb(0, 0, 0)",
-            "lineHeight": 25.2,
-            "font": "raleway"
-          }
-        },
-        {
-          "type": "text",
-          "x": 756,
-          "y": 116,
-          "w": 202,
-          "h": 25,
-          "html": "2 Product Designers",
-          "style": {
-            "fontSize": 18.0,
-            "fontWeight": 400,
-            "color": "rgb(0, 0, 0)",
-            "lineHeight": 25.2,
-            "font": "raleway"
-          }
-        }
-      ]
-    },
-    {
-      "kind": "canvas",
-      "gap": 0,
-      "h": 51,
-      "children": [
-        {
-          "type": "box",
-          "x": 0,
-          "y": 23,
-          "w": 160,
-          "h": 28,
-          "bg": "rgb(58, 96, 254)",
-          "gradient": null,
-          "radius": "14px",
-          "border": null,
-          "shadow": null
-        },
-        {
-          "type": "text",
-          "x": 17,
-          "y": 27,
-          "w": 125,
-          "h": 19,
-          "html": "Jump to Solution",
-          "style": {
-            "fontSize": 16.0,
-            "fontWeight": 500,
-            "color": "rgb(255, 255, 255)",
-            "lineHeight": 19.2,
-            "font": "instrument"
-          }
-        },
-        {
-          "type": "text",
-          "x": 756,
-          "y": 0,
-          "w": 202,
-          "h": 25,
-          "html": "1 Developer",
-          "style": {
-            "fontSize": 18.0,
-            "fontWeight": 400,
-            "color": "rgb(0, 0, 0)",
-            "lineHeight": 25.2,
-            "font": "raleway"
-          }
-        },
-        {
-          "type": "text",
-          "x": 756,
-          "y": 25,
-          "w": 202,
-          "h": 25,
-          "html": "2 Founders",
-          "style": {
-            "fontSize": 18.0,
-            "fontWeight": 400,
-            "color": "rgb(0, 0, 0)",
-            "lineHeight": 25.2,
-            "font": "raleway"
-          }
-        }
-      ]
-    },
     {
       "kind": "text",
       "gap": 83,
       "x": 0,
       "w": 52,
       "h": 14,
-      "html": "IMPACT",
+      "html": "Impact",
       "style": {
         "fontSize": 14.0,
         "fontWeight": 300,
@@ -436,7 +222,7 @@ const data: CaseStudyData = {
       "x": 0,
       "w": 98,
       "h": 14,
-      "html": "THE CONTEXT",
+      "html": "The context",
       "style": {
         "fontSize": 14.0,
         "fontWeight": 300,
@@ -517,7 +303,7 @@ const data: CaseStudyData = {
       "x": 0,
       "w": 99,
       "h": 14,
-      "html": "The Problem",
+      "html": "The problem",
       "style": {
         "fontSize": 14.0,
         "fontWeight": 300,
@@ -582,7 +368,7 @@ const data: CaseStudyData = {
       "x": 220,
       "w": 568,
       "h": 24,
-      "html": "UI Inventory Audit (Every page solved the same problem differently)",
+      "html": "UI inventory audit (Every page solved the same problem differently)",
       "style": {
         "fontSize": 18.0,
         "fontWeight": 500,
@@ -733,7 +519,7 @@ const data: CaseStudyData = {
       "x": 0,
       "w": 153,
       "h": 14,
-      "html": "STAKEHOLDER BUY-IN",
+      "html": "Stakeholder buy-in",
       "style": {
         "fontSize": 14.0,
         "fontWeight": 300,
@@ -843,7 +629,7 @@ const data: CaseStudyData = {
           "y": 0,
           "w": 484,
           "h": 48,
-          "html": "I proposed implementing Design Systems to streamline product development.",
+          "html": "I proposed implementing a design system to streamline product development.",
           "style": {
             "fontSize": 18.0,
             "fontWeight": 500,
@@ -875,7 +661,7 @@ const data: CaseStudyData = {
       "x": 0,
       "w": 148,
       "h": 14,
-      "html": "Defining the Scope",
+      "html": "Defining the scope",
       "style": {
         "fontSize": 14.0,
         "fontWeight": 300,
@@ -956,7 +742,7 @@ const data: CaseStudyData = {
       "x": 183,
       "w": 642,
       "h": 24,
-      "html": "Design System Pilot <span style=\"font-weight:400;font-style:italic\">inspired by Dan Mall</span> (Start small, prove value, then scale)",
+      "html": "Design system pilot <span style=\"font-weight:400;font-style:italic\">inspired by Dan Mall</span> (Start small, prove value, then scale)",
       "style": {
         "fontSize": 18.0,
         "fontWeight": 500,
@@ -990,7 +776,7 @@ const data: CaseStudyData = {
       "x": 0,
       "w": 1008,
       "h": 50,
-      "html": "I collaborated with 3 designers to synthesize user research into a clearer homepage strategy: what should stay, what to remove, &amp; what needed redesigning to better support user &amp; business goals.",
+      "html": "I collaborated with 3 designers to synthesize user research into a clearer homepage strategy: what to retain, what to remove, and what to redesign to better support user &amp; business goals.",
       "style": {
         "fontSize": 18.0,
         "fontWeight": 400,
@@ -1048,7 +834,7 @@ const data: CaseStudyData = {
       "x": 366,
       "w": 275,
       "h": 24,
-      "html": "New Homepage (Not bad, right?)",
+      "html": "New homepage (Not bad, right?)",
       "style": {
         "fontSize": 18.0,
         "fontWeight": 500,
@@ -1080,7 +866,7 @@ const data: CaseStudyData = {
       "x": 0,
       "w": 192,
       "h": 14,
-      "html": "EXTRACTING COMPONENTS",
+      "html": "Extracting components",
       "style": {
         "fontSize": 14.0,
         "fontWeight": 300,
@@ -1180,7 +966,7 @@ const data: CaseStudyData = {
       "x": 0,
       "w": 1008,
       "h": 24,
-      "html": "Component Anatomy",
+      "html": "Component anatomy",
       "style": {
         "fontSize": 18.0,
         "fontWeight": 500,
@@ -1267,7 +1053,7 @@ const data: CaseStudyData = {
       "x": 0,
       "w": 1008,
       "h": 24,
-      "html": "States, sizes, optional labels, and helper text can be configured based on form needs",
+      "html": "States, sizes, optional labels, and helper text can be configured based on form needs.",
       "style": {
         "fontSize": 18.0,
         "fontWeight": 500,
@@ -1284,7 +1070,7 @@ const data: CaseStudyData = {
       "x": 0,
       "w": 111,
       "h": 14,
-      "html": "FINAL DELIVERY",
+      "html": "Final delivery",
       "style": {
         "fontSize": 14.0,
         "fontWeight": 300,
@@ -1302,7 +1088,7 @@ const data: CaseStudyData = {
       "x": 0,
       "w": 1008,
       "h": 76,
-      "html": "Once the components were finalized, I documented the anatomy of each component, detailing its visual anatomy, behavior, and interaction states. This documentation was essential for maintaining consistency as the design system scaled",
+      "html": "Once the components were finalized, I documented the anatomy of each component, detailing its visual anatomy, behavior, and interaction states. This documentation was essential for maintaining consistency as the design system scaled.",
       "style": {
         "fontSize": 18.0,
         "fontWeight": 400,
@@ -1376,7 +1162,7 @@ const data: CaseStudyData = {
     }
   ],
   "next": {
-    "heading": "Psst, you've reached the end…how about another story?",
+    "heading": "Psst, you've reached the end… how about another story?",
     "headingStyle": {
       "fontSize": 24.0,
       "fontWeight": 600,
