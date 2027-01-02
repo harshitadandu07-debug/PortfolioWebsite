@@ -202,9 +202,10 @@ function FunnelCharts() {
   );
 }
 
-// A question that carries the story from one experiment into the next.
+// A question that carries the story from one experiment into the next: dark text, with its key phrase (`<Key>`) in blue.
+const Key = ({ children }: { children: React.ReactNode }) => <span className="text-[#324cd5]">{children}</span>;
 function Bridge({ children }: { children: React.ReactNode }) {
-  return <p className={`${type.heading} ${space.section} text-[#324cd5]`}>{children}</p>;
+  return <p className={`${type.heading} ${space.section}`}>{children}</p>;
 }
 
 function Flow({ after, steps, accountAt, caption }: { after: boolean; steps: { title: string; sub: string }[]; accountAt: number; caption: string }) {
@@ -402,7 +403,7 @@ export default function DiscoveryEducation() {
           </div>
         </Section>
 
-        <Bridge>We made it easier to sign up. But had we built enough trust for them to commit?</Bridge>
+        <Bridge>We made it easier to sign up. But had we <Key>built enough trust</Key> for them to commit?</Bridge>
 
         {/* Experiment 2 */}
         <Section id="experiment-2">
@@ -416,7 +417,7 @@ export default function DiscoveryEducation() {
           </Media>
         </Section>
 
-        <Bridge>Beyond reducing commitment anxiety, could we make choosing a subscription less overwhelming?</Bridge>
+        <Bridge>Beyond reducing commitment anxiety, could we make <Key>choosing a subscription less overwhelming</Key>?</Bridge>
 
         {/* Experiment 3 */}
         <Section id="experiment-3">
