@@ -336,7 +336,7 @@ export default function TargetGauge() {
                 <p className={`${type.caption} text-[#6e6e6e]`}>{String(i + 1).padStart(2, "0")}</p>
                 <h3 className={`${type.subheading} mt-2`}>{r.title}</h3>
                 <P className="mt-2">{r.body}</P>
-                <figure className={space.media}>
+                <figure className="mt-6">
                   <div className={`${surface.panel} flex items-center justify-center px-6 py-10 md:aspect-[1008/339] md:py-0`}>
                     <Image src={`${IMG}/reflections/${r.img.src}`} alt={r.img.alt} width={r.img.width} height={r.img.height} sizes={`${r.img.w}px`} className="h-auto w-full" style={{ maxWidth: r.img.w }} />
                   </div>
