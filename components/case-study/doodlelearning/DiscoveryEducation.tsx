@@ -412,16 +412,6 @@ export default function DiscoveryEducation() {
           <Media className={space.block}>
             <TrialMain />
           </Media>
-
-          <div className={space.block}>
-            <Metrics
-              items={[
-                { label: "Success metric", note: "Payment completion rate" },
-                { label: "North star metric", note: "Free trial conversion" },
-                { label: "Expected launch", note: "Upcoming sprint" },
-              ]}
-            />
-          </div>
         </Section>
 
         <Bridge>Beyond reducing commitment anxiety, could we make choosing a subscription less overwhelming?</Bridge>
@@ -439,14 +429,6 @@ export default function DiscoveryEducation() {
           <Media className={space.block}>
             <CardCompare />
           </Media>
-          <div className={space.block}>
-            <Metrics
-              items={[
-                { label: "Success metric", note: "Plan selection completion" },
-                { label: "Overarching goal", note: "Free trial conversion" },
-              ]}
-            />
-          </div>
         </Section>
 
         {/* Experiment 4 */}
@@ -459,7 +441,6 @@ export default function DiscoveryEducation() {
           <Media>
             <StepperCompare />
           </Media>
-          <P className={space.media}>Evaluate the impact of Experiment 3 before determining the scope and priority of Experiment 4.</P>
         </Section>
 
         {/* Reflections */}
