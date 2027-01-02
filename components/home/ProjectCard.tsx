@@ -71,6 +71,17 @@ const deExtras: Extra[] = [
   { n: "char-full", x: 1890, y: -60, w: 228, h: 304, rest: 330, d: 250 },
 ];
 
+// Target Gauge's cut-outs (x, y, w, h on a 1590x825 artwork), back to front. The girl waits below the card's edge, and
+// the plus is cut where it tucks behind the tablet's screen.
+const tgPieces: Extra[] = [
+  { n: "tablet", x: 223, y: 19, w: 992, h: 749, rest: 90, d: 0 },
+  { n: "plus", x: 1137, y: 161, w: 95, h: 123, rest: 90, d: 250 },
+  { n: "girl", x: 964, y: 468, w: 526, h: 182, rest: 150, d: 130 },
+  { n: "star", x: 80, y: 203, w: 86, h: 88, rest: 90, d: 300 },
+  { n: "tile", x: 35, y: 254, w: 405, h: 202, rest: 90, d: 70 },
+  { n: "robot", x: 89, y: 416, w: 216, h: 325, rest: 90, d: 190 },
+];
+
 function Art({ slug }: { slug: string }) {
   switch (slug) {
     case "doodlelearning":
@@ -119,14 +130,16 @@ function Art({ slug }: { slug: string }) {
         </>
       );
     case "targetgauge":
-      // Harshita's Figma card (852:13675): the DoodleLearning gradient and logo, with the tablet, stars and characters
-      // resting low and rising together on hover.
+      // Harshita's Figma card (852:13675): the DoodleLearning gradient and logo. At rest the pieces sit where the Figma
+      // card has them; on hover the tablet springs up first, then the pieces around it one after another.
       return (
         <>
           <div className="absolute inset-0 bg-[linear-gradient(rgb(156,204,255)_0%,rgb(0,117,242)_100%)]" />
           <Image src="/images/home/projects/v2/doodlelearning-logo.png" alt="DoodleLearning by Discovery Education" width={256} height={46} className="absolute left-[144px] top-[43px] h-[30px] w-[168px]" />
-          <div className="absolute left-[16.33px] top-[121.33px] h-[255px] w-[494.33px]">
-            <Piece src="/images/home/projects/v2/targetgauge-art.png" w={1483} h={765} rest={62} d={0} />
+          <div className="absolute left-[6px] top-[90px] h-[275px] w-[530px]">
+            {tgPieces.map((e) => (
+              <Piece key={e.n} src={`${HV}/tg-${e.n}.png`} w={e.w} h={e.h} left={(e.x / 1590) * 100} width={(e.w / 1590) * 100} top={(e.y / 825) * 100} height={(e.h / 825) * 100} rest={e.rest} d={e.d} />
+            ))}
           </div>
         </>
       );
