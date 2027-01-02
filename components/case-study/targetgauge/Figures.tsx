@@ -195,6 +195,7 @@ export function AchievableFinal() {
         { dot: [548, 489], d: "M548 489 H696" },
         { dot: [450, 570], d: "M450 570 H676 V551 H696" },
         { dot: [593, 609], d: "M593 609 H676 V643 H696" },
+        { dot: [400, 617], d: "M400 617 V637 H668 V707 H696" },
       ]} />
       <Note x={704} y={480} w={190} mark="Actionable subtitles" />
       <Note x={704} y={542} w={190} mark="Intermediate checkpoints:">Recognise smaller achievements along the way.</Note>
@@ -299,7 +300,7 @@ export function LearnersChart() {
   );
 }
 
-// Two crops of the finished dialog (Figma keeps only the parts the notes are about).
+// Two crops of the finished dialog placed as in Figma 829:6702: header top left, days and streaks bottom right.
 function Crop({ x, y, w, from, to, alt }: { x: number; y: number; w: number; from: number; to: number; alt: string }) {
   const full = (w * 1146) / 1376;
   const r = (w * 48) / 1376;
@@ -313,13 +314,13 @@ function Crop({ x, y, w, from, to, alt }: { x: number; y: number; w: number; fro
 }
 export function ConsistencyFinal() {
   return (
-    <Canvas h={520} label="Rewarding consistency" caption="Weekly streaks and rewards encourage consistent learning">
-      <Crop x={184} y={40} w={560} from={0} to={0.192} alt="Dialog header: You’ve done great work today! Come back tomorrow to earn more stars." />
-      <Crop x={184} y={154} w={560} from={0.414} to={1} alt="Stars earned on each of the last seven days, the collection chest, and current and longest streaks" />
-      <Note x={760} y={66} w={150} mark="Positive completion state:">Celebrates daily practice and encourages repeat visits</Note>
-      <Note align="right" x={20} y={170} w={148} mark="Daily stars earned:">Make daily efforts visible to encourage repeat practice throughout the week.</Note>
-      <Note x={760} y={310} w={150} mark="Longest streak:">Encourage healthy self-competition by motivating students to beat their personal best.</Note>
-      <Note align="center" x={364} y={444} w={260} mark="Weekly streaks:">Reward consistent practice while allowing students to take rest days.</Note>
+    <Canvas h={560} label="Rewarding consistency" caption="Weekly streaks and rewards encourage consistent learning">
+      <Crop x={40} y={40} w={560} from={0} to={0.192} alt="Dialog header: You’ve done great work today! Come back tomorrow to earn more stars." />
+      <Note x={620} y={62} w={200} mark="Positive completion state:">Celebrates daily practice and encourages repeat visits</Note>
+      <Crop x={328} y={177} w={560} from={0.414} to={1} alt="Stars earned on each of the last seven days, the collection chest, and current and longest streaks" />
+      <Note align="right" x={148} y={198} w={160} mark="Daily stars earned:">Make daily efforts visible to encourage repeat practice throughout the week.</Note>
+      <Note align="right" x={452} y={466} w={200} mark="Weekly streaks:">Reward consistent practice while allowing students to take rest days.</Note>
+      <Note x={684} y={466} w={204} mark="Longest streak:">Encourage healthy self-competition by motivating students to beat their personal best.</Note>
     </Canvas>
   );
 }

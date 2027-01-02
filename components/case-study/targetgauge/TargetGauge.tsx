@@ -63,7 +63,8 @@ function Head({ eyebrow, children }: { eyebrow: string; children?: ReactNode }) 
   );
 }
 
-const P = ({ children, className = space.text }: { children: ReactNode; className?: string }) => <p className={`${type.body} ${className}`}>{children}</p>;
+// Body text on this page is the overview's 16/22 throughout (Harshita, 2 Jan 2027).
+const P = ({ children, className = space.text }: { children: ReactNode; className?: string }) => <p className={`${type.lead} measure ${className}`}>{children}</p>;
 const Question = ({ children }: { children: ReactNode }) => <h3 className={`${heading} ${space.block}`}>{children}</h3>;
 
 // The quote panel from the Discovery Education page, in this frame's blue.
