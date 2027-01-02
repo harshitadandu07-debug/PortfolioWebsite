@@ -107,10 +107,10 @@ const toggle = legacy.blocks.find((b) => b.kind === "toggle") as Extract<Block, 
 export default function TargetGauge() {
   return (
     <HomeFooter paper="white">
-      <main className="bg-white">
+      <main className="bg-white pt-[56px]">
         <RailSideNav sections={nav} />
 
-        {/* Hero: the promo film, full width, like the Mystery Science page. */}
+        {/* Hero: the promo film, full width. It starts below the 56px site menu, because the film has its own logo bar along the top. */}
         <section className="relative aspect-video w-full overflow-hidden bg-[#0075f2]">
           <video
             src={`${VID}/target-gauge-promo.mp4`}
