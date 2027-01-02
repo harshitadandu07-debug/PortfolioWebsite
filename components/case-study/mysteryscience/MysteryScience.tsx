@@ -319,7 +319,7 @@ export default function MysteryScience() {
               <div key={r.title} className={i === 0 ? "mt-6" : space.block}>
                 <p className={`${type.caption} text-[#6e6e6e]`}>{String(i + 1).padStart(2, "0")}</p>
                 <h3 className={`${type.subheading} ${space.eyebrow}`}>{r.title}</h3>
-                <p className={`${type.body} ${space.text}`}>{r.body}</p>
+                <p className={`${type.body} ${space.text} text-pretty`}>{r.body}</p>
                 {r.img && (
                   <figure className={space.media}>
                     <Image src={`${IMG}/reflections/${r.img.src}`} alt={r.img.alt} width={2016} height={678} sizes="(min-width: 1048px) 1008px, 100vw" className="h-auto w-full rounded-[8px]" />
