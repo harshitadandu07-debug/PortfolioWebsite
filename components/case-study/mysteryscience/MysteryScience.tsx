@@ -1,3 +1,4 @@
+import Image from "next/image";
 import HomeFooter from "@/components/layout/HomeFooter";
 import Fit from "@/components/ui/Fit";
 import Swipe from "@/components/ui/Swipe";
@@ -298,19 +299,34 @@ export default function MysteryScience() {
           {/* Reflections */}
           <Section id="reflections">
             <Head eyebrow="Reflections" />
-            <div className="mt-10 grid gap-10 md:grid-cols-3 md:gap-8">
-              {[
-                ["01", "Accessibility is not an “add-on”", "It's a fundamental part of good, inclusive design, and now also a legal requirement in many regions."],
-                ["02", "Documentation drives consistency", "Even well-designed components can be used inconsistently without clear guidelines on when, where, and how to use them."],
-                ["03", "Test components in context", "Applying components across page templates exposed responsive issues that weren't apparent within the component library."],
-              ].map(([n, t, d]) => (
-                <div key={n}>
-                  <p className="font-body text-[14px] font-light leading-none text-[#6e6e6e]">{n}</p>
-                  <h3 className={`${type.subheading} mt-3`}>{t}</h3>
-                  <p className={`${type.small} mt-3 text-[#3d3d3d]`}>{d}</p>
-                </div>
-              ))}
-            </div>
+            {/* Laid out like the Discovery Education reflections: number, title, text, then the sketch if there is one. */}
+            {[
+              {
+                title: "Accessibility is not an “add-on”",
+                body: "It's a fundamental part of good, inclusive design, and now also a legal requirement in many regions and a single accessibility issue in a reusable component can create barriers across dozens of pages.",
+                img: { src: "visible-focus.png", alt: "Sketch: without a visible focus ring, a keyboard user tabbing through Back, Next and Skip asks which button they are on; with visible focus, Next is clearly outlined." },
+              },
+              {
+                title: "Documentation is part of the design process",
+                body: "Designing reusable components alone doesn't guarantee consistency. I learned that documenting usage guidelines alongside the design process helps reduce ambiguity and prevent inconsistencies as the system grows.",
+              },
+              {
+                title: "Fewer choices can make a system more flexible.",
+                body: "As the component library grew, subtle differences between variants made it harder to determine which one to use. Consolidating overlapping variants reduced the number of decisions designers had to make and gave each remaining variant a clearer purpose.",
+                img: { src: "buttons-by-purpose.png", alt: "Sketch: six overlapping Save button variants tangled together (“Do we really need another variant?”) next to three buttons by purpose: primary Save, secondary Cancel and a tertiary Learn more link." },
+              },
+            ].map((r, i) => (
+              <div key={r.title} className={i === 0 ? "mt-6" : space.block}>
+                <p className={`${type.caption} text-[#6e6e6e]`}>{String(i + 1).padStart(2, "0")}</p>
+                <h3 className={`${type.subheading} ${space.eyebrow}`}>{r.title}</h3>
+                <p className={`${type.body} ${space.text}`}>{r.body}</p>
+                {r.img && (
+                  <figure className={space.media}>
+                    <Image src={`${IMG}/reflections/${r.img.src}`} alt={r.img.alt} width={2016} height={678} sizes="(min-width: 1048px) 1008px, 100vw" className="h-auto w-full rounded-[8px]" />
+                  </figure>
+                )}
+              </div>
+            ))}
           </Section>
         </div>
 
