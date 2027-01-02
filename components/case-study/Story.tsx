@@ -5,6 +5,7 @@ import Swipe from "@/components/ui/Swipe";
 import NextStory from "./NextStory";
 import RailSideNav from "./RailSideNav";
 import HeroVideo from "./bloom/HeroVideo";
+import ClipVideo from "./VideoControls";
 import { AnnotatedDashboard, HpeHero, MissionMerge, ResearchFolder } from "./soakmaster/HpeVisuals";
 import { type, space } from "./doodlelearning/tokens";
 
@@ -31,8 +32,8 @@ function Anchored({ id, children, className = "" }: { id?: string; children: Rea
   );
 }
 
-function Video({ src, w, h }: { src?: string; w: number; h: number }) {
-  if (src) return <video src={src} autoPlay loop muted playsInline className="block h-full w-full object-cover" />;
+function Video({ src, w, h, corner }: { src?: string; w: number; h: number; corner?: string }) {
+  if (src) return <ClipVideo small={w < 700} src={src} className="h-full w-full rounded-[inherit]" corner={corner} />;
   return (
     <div role="img" aria-label="Video placeholder" className="surface-gray flex h-full w-full items-center justify-center px-3 text-center type-body-xs text-[#8a8a8a]" style={{ aspectRatio: `${w}/${h}` }}>
       Video placeholder
@@ -226,8 +227,8 @@ function Block({ b, hpe = false }: { b: StoryBlock; hpe?: boolean }) {
     case "video":
       return (
         <figure className={`${space.media} flex flex-col items-center`}>
-          <div className="w-full overflow-hidden rounded-[16px]" style={{ maxWidth: b.wide ? b.w : Math.min(b.w, 183), aspectRatio: `${b.w}/${b.h}` }}>
-            <Video src={b.src} w={b.w} h={b.h} />
+          <div className="w-full rounded-[16px]" style={{ maxWidth: b.wide ? b.w : Math.min(b.w, 183), aspectRatio: `${b.w}/${b.h}` }}>
+            <Video src={b.src} w={b.w} h={b.h} corner="bottom-2 right-2 gap-1.5 md:bottom-0 md:left-full md:right-auto md:ml-3 md:flex-col" />
           </div>
           {b.caption && <figcaption className="type-caption mt-4 text-center">{b.caption}</figcaption>}
         </figure>
