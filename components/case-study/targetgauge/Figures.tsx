@@ -8,7 +8,7 @@ import { phase, space, surface, type } from "../doodlelearning/tokens";
 import { Arrows, Leaders, Note, Verdict } from "./Notes";
 
 // The figures of the Target Gauge case study (Figma frame 554:212 and the iteration frames to its right). Annotated
-// figures are drawn on a 928px canvas, the width of the case-study column, so their 14px notes are 14px on desktop.
+// figures are drawn on a 928px canvas, the width of the case-study column, so their 12px notes are 12px on desktop.
 
 export const IMG = "/images/case-studies/targetgauge";
 export const VID = "/videos/case-studies/targetgauge";
@@ -146,25 +146,15 @@ export function ProblemVenn() {
   );
 }
 
-// ── Explorations: streak card variations from the same Figma page ───────────────────────────────────────────────
+// ── Explorations: her collage (Figma 829:7860), exported at 3x without its border, which the panel draws ──────────
 export function Explorations() {
-  const tile = (src: string, w: number, h: number, alt: string, width: number) => (
-    <Image src={`${IMG}/explorations/${src}.png`} alt={alt} width={w} height={h} sizes="280px" className="h-auto max-w-full rounded-[11px] bg-white" style={{ width }} />
-  );
   return (
     <figure className={space.media}>
-      <div className={`${surface.panel} grid items-center justify-items-center gap-8 px-6 py-10 md:grid-cols-3 md:px-10 md:py-14`}>
-        <div className="flex flex-col items-center gap-8">
-          {tile("compact-rows", 696, 432, "Streak card with current and longest streak as compact rows", 232)}
-          {tile("saver-first", 744, 432, "Streak card that leads with streak savers", 248)}
+      <Swipe label="Design explorations" min={800}>
+        <div className={surface.panel}>
+          <Image src={`${IMG}/explorations.png`} alt="Dozens of explorations along a diverge, explore and converge path: round, straight and winding gauges, weekly and monthly star charts, calendars, badges, treasure chests and streak cards" width={3012} height={1416} sizes="(min-width: 1024px) 928px, 800px" className="block h-auto w-full" />
         </div>
-        {tile("vertical-stack", 504, 684, "Streak card with everything stacked vertically", 190)}
-        <div className="flex flex-col items-center gap-8">
-          {tile("saver-sidebar", 864, 336, "Streak card with streak savers in a sidebar", 260)}
-          {tile("current-led", 660, 564, "Streak card led by the current streak", 220)}
-        </div>
-      </div>
-      <Caption>Some of the streak and reward variations I explored</Caption>
+      </Swipe>
     </figure>
   );
 }

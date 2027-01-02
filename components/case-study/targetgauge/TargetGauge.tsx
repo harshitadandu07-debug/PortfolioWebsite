@@ -61,7 +61,7 @@ function Head({ eyebrow, children }: { eyebrow: string; children?: ReactNode }) 
 }
 
 const P = ({ children, className = space.text }: { children: ReactNode; className?: string }) => <p className={`${type.body} ${className}`}>{children}</p>;
-const Question = ({ children }: { children: ReactNode }) => <h3 className={`${type.heading} ${space.media}`}>{children}</h3>;
+const Question = ({ children }: { children: ReactNode }) => <h3 className={`${type.heading} ${space.block}`}>{children}</h3>;
 
 // The quote panel from the Discovery Education page, in this frame's blue.
 function Quote({ children, who, className = "" }: { children: ReactNode; who: string; className?: string }) {
@@ -157,7 +157,7 @@ export default function TargetGauge() {
             </dl>
           </Section>
 
-          <Section id="at-a-glance">
+          <Section id="at-a-glance" className={space.block}>
             <Head eyebrow="At a glance">What difference did we make?</Head>
             <div className={`${space.media} grid gap-4 md:grid-cols-3`}>
               {voices.map((v) => (

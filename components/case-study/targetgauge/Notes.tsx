@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 
-// Annotations for the Target Gauge figures. Harshita's Figma comments: notes use the caption size (14/20), and the key
-// words of a Before note get the same highlighter stroke as the After notes, in red.
+// Annotations for the Target Gauge figures. Harshita's Figma comments: notes are small and grey (12/18) so the screens lead, and
+// the key words of a Before note get the same highlighter stroke as the After notes, in red.
 
 const MARK = {
   good: "[background:linear-gradient(transparent_58%,#c9efb2_58%,#c9efb2_92%,transparent_92%)]",
@@ -10,7 +10,7 @@ const MARK = {
 
 export function Note({ mark, children, tone = "good", align = "left", x, y, w }: { mark: string; children?: ReactNode; tone?: keyof typeof MARK; align?: "left" | "right" | "center"; x: number; y: number; w: number }) {
   return (
-    <p className="absolute font-body text-[14px] font-medium leading-[20px] text-[#2b2b2b]" style={{ left: x, top: y, width: w, textAlign: align }}>
+    <p className="absolute text-pretty font-body text-[12px] font-medium leading-[18px] text-[#5f5f5f]" style={{ left: x, top: y, width: w, textAlign: align }}>
       <b className={`font-bold text-[#1e1e1e] [box-decoration-break:clone] ${MARK[tone]}`}>{mark}</b>
       {children && <> {children}</>}
     </p>
@@ -20,7 +20,7 @@ export function Note({ mark, children, tone = "good", align = "left", x, y, w }:
 /** Why an iteration was set aside: the same pale red card as the problem notes on the other case studies. */
 export function Verdict({ children, y, w }: { children: ReactNode; y: number; w: number }) {
   return (
-    <p className="absolute left-1/2 -translate-x-1/2 rounded-[12px] bg-[#f8ddd8] px-4 py-3 text-center type-body-s text-[#6e211b]" style={{ top: y, width: w }}>
+    <p className="absolute left-1/2 -translate-x-1/2 rounded-[12px] bg-[#f8ddd8] px-4 py-3 text-center font-body text-[14px] leading-[20px] text-[#6e211b]" style={{ top: y, width: w }}>
       {children}
     </p>
   );
