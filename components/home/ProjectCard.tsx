@@ -77,7 +77,7 @@ function Art({ slug }: { slug: string }) {
       return (
         <>
           <div className="absolute inset-0 bg-[linear-gradient(rgb(156,204,255)_0%,rgb(0,117,242)_100%)]" />
-          <Image src="/images/home/hero/de-logo.png" alt="Discovery Education" width={330} height={77} className="absolute left-1/2 top-[40px] h-[38px] w-auto -translate-x-1/2" />
+          <Image src="/images/home/projects/v2/doodlelearning-logo.png" alt="DoodleLearning by Discovery Education" width={256} height={46} className="absolute left-[164px] top-[40px] h-[23px] w-[128px]" />
           <Reveal className="absolute left-[-46px] top-[141px] w-[548px]">
             <Trio name="de" W={2400} H={1313} cuts={[844, 1538]} rest={[110, 210]} extras={deExtras} />
           </Reveal>
@@ -133,12 +133,12 @@ function Art({ slug }: { slug: string }) {
         </>
       );
     case "mysteryscience":
-      // Harshita's Figma card ("Case study card / Mystery Science"): lilac-to-sand gradient, the Mystery Ed logo, and
+      // Harshita's Figma card ("Case study card / Mystery Science"): lilac-to-sand gradient, the Discovery Education x Mystery Ed logos, and
       // the design-system pieces resting 75px low, rising together on hover.
       return (
         <>
           <div className="absolute inset-0 bg-[linear-gradient(180deg,#cbaff6_0%,#f4f4ee_100%)]" />
-          <Image src="/images/home/projects/v2/mystery-logo.png" alt="Mystery Ed" width={270} height={114} className="absolute left-[183px] top-[38px] h-[38px] w-[90px]" />
+          <Image src="/images/home/projects/v2/discovery-x-mystery-logo.png" alt="Discovery Education x Mystery Ed" width={852} height={140} className="absolute left-[122px] top-[40px] h-[35px] w-[213px]" />
           <div className="absolute left-[7px] top-[111px] h-[340px] w-[419px]">
             <Piece src="/images/home/projects/v2/mystery-art.png" w={1257} h={1020} rest={75} d={0} />
           </div>
