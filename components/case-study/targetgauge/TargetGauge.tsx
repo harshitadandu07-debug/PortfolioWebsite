@@ -13,6 +13,7 @@ import {
   AchievablePath,
   AchievableThresholds,
   Caption,
+  CompetitiveAnalysis,
   ConsistencyFinal,
   Explorations,
   Glow,
@@ -37,6 +38,7 @@ const nav = [
   { id: "preview", label: "Sneak peek" },
   { id: "problem", label: "Problem" },
   { id: "goal", label: "Goal" },
+  { id: "competitive-analysis", label: "Competitive analysis" },
   { id: "explorations", label: "Explorations" },
   { id: "decision-1", label: "Design decision 1" },
   { id: "decision-2", label: "Design decision 2" },
@@ -183,6 +185,14 @@ export default function TargetGauge() {
 
           <Section id="goal">
             <Head eyebrow="The goal">Make the gauge easier to understand and help students feel motivated to reach their learning targets</Head>
+          </Section>
+
+          <Section id="competitive-analysis">
+            <Head eyebrow="Competitive analysis">How do other products encourage users to return regularly?</Head>
+            <P>I explored habit-forming apps, games and educational platforms, but not every successful pattern was appropriate for EdTech. Streak rewards tied to increased usage could create unnecessary pressure and encourage excessive practice.</P>
+            <CompetitiveAnalysis />
+            <Question>The biggest challenge was rewarding consistency without making the experience addictive</Question>
+            <P>Rather than relying solely on external rewards, I wanted to explore ways to build intrinsic motivation by helping students recognize their own progress and feel proud of their achievements.</P>
           </Section>
 
           <Section id="explorations">

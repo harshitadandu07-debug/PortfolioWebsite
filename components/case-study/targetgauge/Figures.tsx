@@ -157,6 +157,39 @@ export function ProblemVenn() {
 }
 
 // ── Explorations: her collage (Figma 829:7860), exported at 3x without its border, which the panel draws ──────────
+// Figma 846:13465. The screenshots and the scales are one picture; the questions are live text in the annotation style, at
+// their Figma positions (1008 → 928 wide).
+const questions: { x: number; y: number; w: number; text: string }[] = [
+  { x: 137, y: 46, w: 160, text: "Does missing a day need to feel like failure?" },
+  { x: 220, y: 189, w: 130, text: "Bartle’s player types" },
+  { x: 154, y: 210, w: 180, text: "Visual inspo for progression" },
+  { x: 411, y: 148, w: 170, text: "How do students know when they’ve done enough?" },
+  { x: 264, y: 300, w: 140, text: "Can we celebrate effort before students reach their target?" },
+  { x: 626, y: 83, w: 176, text: "Could rewards unintentionally encourage excessive usage?" },
+  { x: 842, y: 44, w: 70, text: "Onboarding" },
+];
+export function CompetitiveAnalysis() {
+  const H = 438;
+  return (
+    <figure className={space.media}>
+      <Swipe label="Competitive analysis" min={800}>
+        <div className={surface.panel}>
+          <Fit w={W} h={H}>
+            <div className="relative" style={{ width: W, height: H }}>
+              <Image src={`${IMG}/competitive-analysis.webp`} alt="Screenshots of streaks, rewards, progress bars and level maps from fitness apps, games and learning platforms, beside a sketch of scales weighing business needs (repeat visits, engagement) against student needs (healthy habits, confidence), captioned: reward consistency, not volume" width={3024} height={1428} sizes="(min-width: 1024px) 928px, 800px" className="absolute inset-0 h-full w-full" />
+              {questions.map((q) => (
+                <p key={q.text} className="absolute text-pretty font-body text-[12px] font-normal leading-[18px] text-[#1e1e1e]" style={{ left: q.x, top: q.y, width: q.w }}>
+                  {q.text}
+                </p>
+              ))}
+            </div>
+          </Fit>
+        </div>
+      </Swipe>
+    </figure>
+  );
+}
+
 export function Explorations() {
   return (
     <figure className={space.media}>
