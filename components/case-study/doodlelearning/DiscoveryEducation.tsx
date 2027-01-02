@@ -370,7 +370,7 @@ export default function DiscoveryEducation() {
               <Flow
                 after={false}
                 accountAt={2}
-                caption="Parents complete subscription and child setup before creating an account."
+                caption="Parents complete subscription and child setup before creating an account"
                 steps={[
                   { title: "Get started", sub: "Entry point" },
                   { title: "Select plan", sub: "Add child profile" },
@@ -380,7 +380,7 @@ export default function DiscoveryEducation() {
               <Flow
                 after
                 accountAt={1}
-                caption="Encourage parents to create an account earlier, creating opportunities to re-engage parents who don't complete signup."
+                caption="Encourage parents to create an account earlier, creating opportunities to re-engage parents who don't complete signup"
                 steps={[
                   { title: "Get started", sub: "Entry point" },
                   { title: "Create account", sub: "Parent signup" },

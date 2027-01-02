@@ -85,7 +85,7 @@ export default function Launch({ className = "" }: { className?: string }) {
     <div className={className}>
       <figure className={space.media}>
         <Devices />
-        <figcaption className={`${type.caption} ${space.caption} text-center`}>The new account-first signup flow.</figcaption>
+        <figcaption className={`${type.caption} ${space.caption} text-center`}>The new account-first signup flow</figcaption>
       </figure>
 
       <div className={space.block}>
