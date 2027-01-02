@@ -41,13 +41,20 @@ const nav = [
 // The toggle keeps its artwork; its old captions are gone from the Figma frame, so they're dropped here.
 const toggle = legacy.blocks.find((b) => b.kind === "toggle") as Extract<Block, { kind: "toggle" }>;
 const art = (c: { type: string }) => c.type !== "text";
+// The three phones (sections-06) are shown a little larger than in the old canvas (480 → 580 wide), still centred.
+type Child = (typeof toggle.states.after.children)[number];
+const PHONES = { w: 580, h: 580 * (382 / 480) };
+const bigger = (c: Child): Child =>
+  "src" in c && typeof c.src === "string" && c.src.endsWith("sections-06.png")
+    ? { ...c, w: PHONES.w, h: PHONES.h, x: (1008 - PHONES.w) / 2, y: 42.4 + (574 - PHONES.h) / 2 }
+    : c;
 const beforeAfter: Block = {
   ...toggle,
   gap: 0,
   h: 616.4,
   states: {
-    before: { ...toggle.states.before, children: toggle.states.before.children.filter(art) },
-    after: { ...toggle.states.after, children: toggle.states.after.children.filter(art) },
+    before: { ...toggle.states.before, children: toggle.states.before.children.filter(art).map(bigger) },
+    after: { ...toggle.states.after, children: toggle.states.after.children.filter(art).map(bigger) },
   },
 };
 const carousel = legacy.blocks.find((b) => b.kind === "carousel")!;
