@@ -334,13 +334,14 @@ export default function BloomCaseStudy() {
 
         {/* Reflections */}
         <Chapter id="reflections" eyebrow="Reflections" heading="Reflections" headingHidden>
-          <div className={`${space.eyebrowToHeading} space-y-4`}>
-            {reflections.map((r) => (
-              <p key={r.lead} className="type-body-m text-[#1e1e1e]">
-                <b className="font-bold">{r.lead}</b> <span className="font-medium">{r.rest}</span>
-              </p>
-            ))}
-          </div>
+          {/* Laid out like the other case studies' reflections: number, title, text. */}
+          {reflections.map((r, i) => (
+            <div key={r.title} className={i === 0 ? "mt-6" : "mt-8"}>
+              <p className={`${type.caption} text-[#6e6e6e]`}>{String(i + 1).padStart(2, "0")}</p>
+              <h3 className={`${type.blockTitle} mt-3`}>{r.title}</h3>
+              <p className={`${type.body} mt-4`}>{r.body}</p>
+            </div>
+          ))}
         </Chapter>
       </div>
 

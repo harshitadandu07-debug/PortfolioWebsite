@@ -45,6 +45,7 @@ const nav = [
   { id: "decision-3", label: "Design decision 3" },
   { id: "wrap", label: "Final redesign" },
   { id: "next-steps", label: "Next steps" },
+  { id: "reflections", label: "Reflections" },
 ];
 
 function Section({ id, children, className = space.section }: { id: string; children: ReactNode; className?: string }) {
@@ -106,6 +107,26 @@ const success: { label: string; icon: ReactNode }[] = [
   {
     label: "Reduced support enquiries",
     icon: <path d="M3 11h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zm0 0a9 9 0 1 1 18 0m0 0v5a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2zM21 16v2a4 4 0 0 1-4 4h-5" />,
+  },
+];
+
+// Figma 829:7693. `w` is the sketch's width inside its grey panel.
+const reflections = [
+  {
+    title: "Constraints shape every stage of the design process",
+    body: "We couldn’t speak to students directly within our timeline, so I turned to the people who worked closely with them. Even during ideation, I had to think about what we could realistically build and how much of the existing experience was worth keeping. I learned that bringing constraints into the conversation early made it easier to decide where to focus my efforts.",
+    img: { src: "constraints.png", width: 920, height: 674, w: 320, alt: "Sketch: three overlapping circles for time, feasibility and familiarity. An arrow points to the middle, asking “What can we build?”" },
+  },
+  {
+    title: "Evaluating each iteration helped me make better design decisions",
+    body: "With over 40 design variations, I found it helpful to document how each one addressed our user needs, business goals and technical requirements. This made it easier to spot recurring gaps across designs and gave me a clearer understanding of what to explore next.",
+    img: { src: "iterations.png", width: 1073, height: 425, w: 440, alt: "Sketch: three checklists in a row with one, two and then three boxes ticked. The empty box on the second is circled: “What’s missing?”" },
+    caption: "Identifying gaps and addressing them in subsequent designs",
+  },
+  {
+    title: "Designing for consistency also means designing for missed days",
+    body: "It’s easy to design rewards for students who consistently meet their targets. The bigger challenge was figuring out how to encourage those who struggled to keep up. This taught me to evaluate motivational features by how well they support students when they’re falling behind, just as much as when they’re succeeding.",
+    img: { src: "missed-days.png", width: 1103, height: 270, w: 440, alt: "Sketch: a week with a star on every day except Thursday. An arrow jumps from Wednesday to Friday: “Welcome back!”" },
   },
 ];
 
@@ -304,6 +325,23 @@ export default function TargetGauge() {
                 <p className={`${type.caption} text-[#6e6e6e]`}>{String(i + 1).padStart(2, "0")}</p>
                 <h3 className={`${type.subheading} ${space.eyebrow}`}>{title}</h3>
                 <P>{body}</P>
+              </div>
+            ))}
+          </Section>
+
+          <Section id="reflections" className={space.block}>
+            <Head eyebrow="Reflections" />
+            {reflections.map((r, i) => (
+              <div key={r.title} className={i === 0 ? "mt-5" : "mt-12"}>
+                <p className={`${type.caption} text-[#6e6e6e]`}>{String(i + 1).padStart(2, "0")}</p>
+                <h3 className={`${type.subheading} ${space.eyebrow}`}>{r.title}</h3>
+                <P>{r.body}</P>
+                <figure className={space.media}>
+                  <div className={`${surface.panel} flex items-center justify-center px-6 py-10 md:aspect-[1008/339] md:py-0`}>
+                    <Image src={`${IMG}/reflections/${r.img.src}`} alt={r.img.alt} width={r.img.width} height={r.img.height} sizes={`${r.img.w}px`} className="h-auto w-full" style={{ maxWidth: r.img.w }} />
+                  </div>
+                  {r.caption && <Caption>{r.caption}</Caption>}
+                </figure>
               </div>
             ))}
           </Section>

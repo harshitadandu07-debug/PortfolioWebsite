@@ -140,9 +140,9 @@ export const iterations = [
 ];
 
 export const reflections = [
-  { lead: "The 412-pixel canvas forced decisions a desktop screen lets you defer.", rest: "I had to choose what mattered in each moment and let the rest wait." },
-  { lead: "Good design doesn’t always mean making every action effortless.", rest: "Sometimes, it means encouraging someone to consider a different path while keeping the choice theirs." },
-  { lead: "Affective personas reminded me that everyone feels differently.", rest: "I learned that the same experience can feel different for everyone, so the design needed to leave room for different emotions and needs." },
+  { title: "The 412-pixel canvas forced decisions a desktop screen lets you defer", body: "I had to choose what mattered in each moment and let the rest wait." },
+  { title: "Good design doesn’t always mean making every action effortless", body: "Sometimes, it means encouraging someone to consider a different path while keeping the choice theirs." },
+  { title: "Affective personas reminded me that everyone feels differently", body: "I learned that the same experience can feel different for everyone, so the design needed to leave room for different emotions and needs." },
 ];
 
 export const next = {
