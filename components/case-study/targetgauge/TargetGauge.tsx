@@ -5,6 +5,7 @@ import type { Block } from "@/content/case-studies/types";
 import legacy from "@/content/case-studies/doodlelearning";
 import BeforeAfter from "../BeforeAfter";
 import NextStory from "../NextStory";
+import HeroVideo from "../bloom/HeroVideo";
 import RailSideNav from "../RailSideNav";
 import { space, surface, type } from "../doodlelearning/tokens";
 import {
@@ -114,21 +115,11 @@ export default function TargetGauge() {
       <main className="bg-white pt-[56px]">
         <RailSideNav sections={nav} />
 
-        {/* Hero: the whole promo film, uncropped, on the case-study column so the title and overview show below it on the first screen. */}
-        <div className="cs-page pt-4">
-          <section className="relative aspect-video w-full overflow-hidden rounded-[8px] bg-[#0075f2]">
-            <video
-              src={`${VID}/target-gauge-promo.mp4`}
-              poster={`${IMG}/video-poster.jpg`}
-              autoPlay
-              loop
-              muted
-              playsInline
-              aria-label="Target Gauge redesign promo film"
-              className="absolute inset-0 h-full w-full object-cover"
-            />
-          </section>
-        </div>
+        {/* Hero: the promo film, edge to edge below the site menu. Its height leaves room for the title on the first screen; what
+            doesn't fit is cropped from the top (the film's own logo bar). Expand shows it whole. */}
+        <section className="relative aspect-video w-full overflow-hidden md:aspect-auto md:h-[max(44vw,min(56.25vw,calc(100svh-172px)))]">
+          <HeroVideo ink src={`${VID}/target-gauge-promo.mp4`} poster={`${IMG}/video-poster.jpg`} label="Target Gauge redesign promo film" />
+        </section>
 
         <div className="cs-page">
           <Section id="overview" className="cs-overview pt-12 md:pt-16">

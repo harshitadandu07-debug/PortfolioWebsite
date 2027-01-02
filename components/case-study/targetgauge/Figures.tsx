@@ -92,9 +92,9 @@ const circles = [
 export function ProblemVenn() {
   const R = 116;
   const at = [
-    { cx: 464, cy: 156, tx: 464, ty: 126, note: { left: 604, top: 70, width: 264 } },
-    { cx: 372, cy: 302, tx: 352, ty: 322, note: { left: 40, top: 272, width: 196, textAlign: "right" as const } },
-    { cx: 556, cy: 302, tx: 576, ty: 322, note: { left: 692, top: 272, width: 196 } },
+    { cx: 464, cy: 156, tx: 464, ty: 126, note: { left: 604, top: 74, width: 240 } },
+    { cx: 372, cy: 302, tx: 352, ty: 322, note: { left: 52, top: 276, width: 184, textAlign: "right" as const } },
+    { cx: 556, cy: 302, tx: 576, ty: 322, note: { left: 692, top: 276, width: 184 } },
   ];
   return (
     <figure className={space.media}>
@@ -119,10 +119,10 @@ export function ProblemVenn() {
               </svg>
               {at.map((c, i) => (
                 <div key={i}>
-                  <p className="absolute -translate-x-1/2 -translate-y-1/2 whitespace-nowrap text-center font-body text-[14px] font-bold uppercase leading-[18px] tracking-[0.03em] text-black" style={{ left: c.tx, top: c.ty }}>
+                  <p className="absolute -translate-x-1/2 -translate-y-1/2 whitespace-nowrap text-center font-body text-[12px] font-bold uppercase leading-[18px] tracking-[0.03em] text-black" style={{ left: c.tx, top: c.ty }}>
                     {circles[i].name.map((l) => <span key={l} className="block">{l}</span>)}
                   </p>
-                  <p className="absolute font-body text-[14px] leading-[20px] text-[#5f5f5f]" style={c.note}>{circles[i].text}</p>
+                  <p className="absolute text-pretty font-body text-[12px] font-medium leading-[18px] text-[#5f5f5f]" style={c.note}>{circles[i].text}</p>
                 </div>
               ))}
             </div>
@@ -171,36 +171,36 @@ function DialogText({ x, y, w, title, sub, size }: { x: number; y: number; w: nu
 }
 
 export function AchievableFinal() {
-  const H = 824;
+  const H = 612;
   return (
     <Canvas h={H} label="The gauge before and after" caption="Linear progression with a clear endpoint and intermediate checkpoints to create a sense of moving towards a goal and rewarding progress">
-      <p className={`${phase.label} ${phase.before} absolute inset-x-0 text-center`} style={{ top: 36 }}>Before</p>
-      <DialogText x={314} y={68} w={300} size={22} title="My 7-day target" sub="Earn some more stars to reach the green zone." />
-      <Image src={`${IMG}/gauge-before.png`} alt="The old round gauge: red, yellow and green zones with 25 and 50 marked part-way, and a red zone past the green" width={406} height={385} className="absolute" style={{ left: 374, top: 138, width: 180, height: "auto" }} />
-      <Note tone="bad" align="right" x={100} y={64} w={170} mark="Vague guidance:">what students unlock is not surfaced</Note>
-      <Note tone="bad" align="right" x={110} y={184} w={190} mark="Unclear progression:">Multiple visual indicators make progress difficult to interpret.</Note>
-      <Note tone="bad" x={644} y={252} w={190} mark="Unclear endpoint:">The green zone extends beyond the target, making completion unclear.</Note>
+      {/* Before and After sit side by side; the notes go above and below so both screens stay large. */}
+      <p className={`${phase.label} ${phase.before} absolute text-center`} style={{ left: 32, top: 32, width: 278 }}>Before</p>
+      <DialogText x={36} y={164} w={270} size={20} title="My 7-day target" sub="Earn some more stars to reach the green zone." />
+      <Image src={`${IMG}/gauge-before.png`} alt="The old round gauge: red, yellow and green zones with 25 and 50 marked part-way, and a red zone past the green" width={406} height={385} className="absolute" style={{ left: 69, top: 236, width: 204, height: "auto" }} />
+      <Note tone="bad" x={32} y={72} w={240} mark="Vague guidance:">what students unlock is not surfaced</Note>
+      <Note tone="bad" x={32} y={504} w={134} mark="Unclear progression:">Multiple visual indicators make progress difficult to interpret.</Note>
+      <Note tone="bad" x={182} y={504} w={134} mark="Unclear endpoint:">The green zone extends beyond the target, making completion unclear.</Note>
       <Arrows w={W} h={H} paths={[
-        "M280 73 C302 73 318 80 320 98", "M313 92 L320 99 L327 92",
-        "M310 193 C332 176 368 174 398 190", "M391 181 L399 191 L387 193",
-        "M634 262 C602 258 560 270 528 294", "M540 295 L527 295 L533 283",
+        "M52 114 C38 136 36 164 50 188", "M41 183 L50 189 L52 178",
+        "M70 496 C56 462 64 426 100 400", "M88 401 L101 399 L98 411",
+        "M244 496 C258 474 252 448 230 430", "M232 442 L229 429 L242 432",
       ]} />
-      <div aria-hidden className="absolute h-px bg-black/10" style={{ left: 40, right: 40, top: 348 }} />
 
-      <p className={`${phase.label} ${phase.after} absolute text-center`} style={{ left: 40, top: 380, width: 620 }}>After</p>
-      <div className="absolute rounded-[28px] bg-white" style={{ left: 40, top: 408, width: 620 }}>
-        <Image src={`${IMG}/linear-modal.png`} alt="The new target: a straight bar with the star at 26 of 50, two locks as checkpoints and a strip of the last seven days" width={918} height={561} sizes="(min-width: 1024px) 620px, 540px" className="h-auto w-full" />
+      <p className={`${phase.label} ${phase.after} absolute text-center`} style={{ left: 344, top: 32, width: 552 }}>After</p>
+      <div className="absolute rounded-[25px] bg-white" style={{ left: 344, top: 144, width: 552 }}>
+        <Image src={`${IMG}/linear-modal.png`} alt="The new target: a straight bar with the star at 26 of 50, two locks as checkpoints and a strip of the last seven days" width={918} height={561} sizes="(min-width: 1024px) 552px, 480px" className="h-auto w-full" />
       </div>
       <Leaders w={W} h={H} lines={[
-        { dot: [548, 489], d: "M548 489 H696" },
-        { dot: [450, 570], d: "M450 570 H676 V551 H696" },
-        { dot: [593, 609], d: "M593 609 H676 V643 H696" },
-        { dot: [400, 617], d: "M400 617 V637 H668 V707 H696" },
+        { dot: [548, 288], d: "M548 288 H440 V130" },
+        { dot: [792, 216], d: "M792 216 V130" },
+        { dot: [643, 331], d: "M643 331 V496" },
+        { dot: [811, 342], d: "M811 342 V496" },
       ]} />
-      <Note x={704} y={480} w={190} mark="Actionable subtitles" />
-      <Note x={704} y={542} w={190} mark="Intermediate checkpoints:">Recognise smaller achievements along the way.</Note>
-      <Note x={704} y={634} w={190} mark="Linear progression with a clear end point" />
-      <Note x={704} y={698} w={190} mark="Subtler colour zones:">Reduce the negative emphasis on incomplete progress.</Note>
+      <Note align="center" x={340} y={72} w={200} mark="Intermediate checkpoints:">Recognise smaller achievements along the way.</Note>
+      <Note align="center" x={712} y={108} w={160} mark="Actionable subtitles" />
+      <Note align="center" x={567} y={504} w={152} mark="Subtler colour zones:">Reduce the negative emphasis on incomplete progress.</Note>
+      <Note align="center" x={741} y={504} w={140} mark="Linear progression with a clear end point" />
     </Canvas>
   );
 }
