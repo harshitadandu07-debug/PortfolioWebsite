@@ -10,6 +10,7 @@ import CardCompare from "./CardCompare";
 import FlowDiagram from "./FlowDiagram";
 import PrototypeDemo from "./PrototypeDemo";
 import HeroCursors from "./HeroCursors";
+import Launch from "./Launch";
 import StepperCompare from "./StepperCompare";
 import QuoteMoment from "./QuoteMoment";
 import { TrialMain } from "./TrialScreens";
@@ -33,6 +34,7 @@ const nav = [
   { id: "speaking-to-users", label: "User research" },
   { id: "solution-ideation", label: "Solution ideation" },
   { id: "experiment-1", label: "A/B testing" },
+  { id: "launch", label: "Launch" },
   { id: "reflections", label: "Reflections" },
 ];
 
@@ -441,6 +443,12 @@ export default function DiscoveryEducation() {
           <Media>
             <StepperCompare />
           </Media>
+        </Section>
+
+        {/* Launch */}
+        <Section id="launch">
+          <Head eyebrow="Launch">We rolled out the redesigned signup experience to 100% of users across desktop and mobile.</Head>
+          <Launch />
         </Section>
 
         {/* Reflections */}
