@@ -119,7 +119,7 @@ export function ProblemVenn() {
               </svg>
               {at.map((c, i) => (
                 <div key={i}>
-                  <p className="absolute -translate-x-1/2 -translate-y-1/2 whitespace-nowrap text-center font-body text-[13px] font-bold uppercase leading-[18px] tracking-[0.03em] text-black" style={{ left: c.tx, top: c.ty }}>
+                  <p className="absolute -translate-x-1/2 -translate-y-1/2 whitespace-nowrap text-center font-body text-[14px] font-bold uppercase leading-[18px] tracking-[0.03em] text-black" style={{ left: c.tx, top: c.ty }}>
                     {circles[i].name.map((l) => <span key={l} className="block">{l}</span>)}
                   </p>
                   <p className="absolute font-body text-[14px] leading-[20px] text-[#5f5f5f]" style={c.note}>{circles[i].text}</p>
@@ -289,10 +289,10 @@ export function LearnersChart() {
                   <div key={i} className="absolute flex flex-col items-center justify-end" style={{ left: 8 + i * COL, top: 8, width: COL, height: 176 }}>
                     <span className={`font-body text-[16px] font-semibold leading-[20px] ${n ? "text-black" : "text-[#6f7887]"}`}>{n}</span>
                     <span className={n ? "mt-1 w-[31px] rounded-[5px] bg-[#0088ff]" : "mt-1 w-[31px] rounded-full bg-[#d9dde3]"} style={{ height: n ? n * 2.3 : 3 }} />
-                    <span className="mt-3 font-body text-[15px] font-semibold leading-[18px] text-black">D{i + 1}</span>
+                    <span className="mt-3 font-body text-[14px] font-semibold leading-[18px] text-black">D{i + 1}</span>
                   </div>
                 ))}
-                <p className="absolute text-center font-body text-[15px] font-semibold leading-[18px] text-[#0072d6]" style={{ left: 4, top: 206, width: COL * 7 + 8 }}>Initial 7-day window</p>
+                <p className="absolute text-center font-body text-[14px] font-semibold leading-[18px] text-[#0072d6]" style={{ left: 4, top: 206, width: COL * 7 + 8 }}>Initial 7-day window</p>
                 <svg aria-hidden className="absolute inset-0" width={400} height={292} fill="none" stroke={l.color} strokeWidth={2} strokeDasharray="4 4">
                   <path d={`M${8 + COL / 2} 206 V242 H${8 + COL * 7.5} V206`} />
                 </svg>

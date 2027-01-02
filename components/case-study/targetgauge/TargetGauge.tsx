@@ -110,19 +110,21 @@ export default function TargetGauge() {
       <main className="bg-white pt-[56px]">
         <RailSideNav sections={nav} />
 
-        {/* Hero: the promo film, full width. It starts below the 56px site menu, because the film has its own logo bar along the top. */}
-        <section className="relative aspect-video w-full overflow-hidden bg-[#0075f2]">
-          <video
-            src={`${VID}/target-gauge-promo.mp4`}
-            poster={`${IMG}/video-poster.jpg`}
-            autoPlay
-            loop
-            muted
-            playsInline
-            aria-label="Target Gauge redesign promo film"
-            className="absolute inset-0 h-full w-full object-cover"
-          />
-        </section>
+        {/* Hero: the whole promo film, uncropped, on the case-study column so the title and overview show below it on the first screen. */}
+        <div className="cs-page pt-4">
+          <section className="relative aspect-video w-full overflow-hidden rounded-[8px] bg-[#0075f2]">
+            <video
+              src={`${VID}/target-gauge-promo.mp4`}
+              poster={`${IMG}/video-poster.jpg`}
+              autoPlay
+              loop
+              muted
+              playsInline
+              aria-label="Target Gauge redesign promo film"
+              className="absolute inset-0 h-full w-full object-cover"
+            />
+          </section>
+        </div>
 
         <div className="cs-page">
           <Section id="overview" className="cs-overview pt-12 md:pt-16">
@@ -132,7 +134,7 @@ export default function TargetGauge() {
                 DoodleLearning’s Target Gauge helps students track progress towards personalized learning targets. However, complex visual indicators made progress difficult to understand and discouraged consistent learning, a key retention concern given that <b>~45% of reported free-trial cancellations were attributed to insufficient usage.</b>
               </p>
               <p className={`${type.lead} mt-4`}>
-                I identified the business opportunity, led discovery and owned the redesign of the progress tracking and rewards experience through iterative design and prototyping, collaborating with cross-functional teams to assess feasibility and align on a design direction.
+                I identified the business opportunity, <b>led discovery and owned the redesign</b> of the progress tracking and rewards experience through <b>iterative design and prototyping</b>, collaborating with cross-functional teams to assess feasibility and align on a design direction.
               </p>
               <a href="#cs-decision-1" className="mt-8 inline-flex h-10 items-center rounded-full bg-[#0071bc] px-5 type-body-s font-semibold text-white transition-colors hover:bg-[#005f9e]">
                 Jump to solution
@@ -141,7 +143,7 @@ export default function TargetGauge() {
             <dl className="type-body-s min-w-0 space-y-6 text-[#3d3d3d]">
               {[
                 ["Status", ["Ongoing rollout"]],
-                ["Role", ["Product Design Intern,", "Growth"]],
+                ["Role", ["Product Design Intern, Growth"]],
                 ["Timeline", ["3 months"]],
                 ["Team", ["1 Product Manager", "2 Product Designers", "1 Engineer", "1 Data Analyst", "Customer Support"]],
               ].map(([k, v]) => (
