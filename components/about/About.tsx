@@ -1,17 +1,8 @@
-import { existsSync } from "node:fs";
-import path from "node:path";
 import AboutGallery from "./AboutGallery";
 import AboutPortrait from "./AboutPortrait";
 import HeroRoleAnnotation from "../home/HeroRoleAnnotation";
 import { photos, galleryPath as dir } from "./gallery-data";
 import "./about.css";
-
-// Don't render broken images while exact Figma exports are being supplied.
-const available = (src: string) => existsSync(path.join(process.cwd(), "public", src));
-const visiblePhotos = photos.map((photo) => ({
-  ...photo,
-  decorations: photo.decorations?.filter((item) => available(item.src)),
-}));
 
 type Entry = { name: string; role: string; years?: string; href?: string };
 const discovery = "https://www.discoveryeducation.com/";
@@ -76,7 +67,7 @@ export default function About() {
           <AboutPortrait src={`${dir}/portrait.jpg`} />
         </figure>
       </section>
-      <AboutGallery photos={visiblePhotos} />
+      <AboutGallery photos={photos} />
       <div className="about-resume type-body-xs">
         <ResumeSection title="Experience" items={experience} />
         <div className="about-resume-secondary">
