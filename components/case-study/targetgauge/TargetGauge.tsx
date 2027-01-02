@@ -321,10 +321,10 @@ export default function TargetGauge() {
               ["Validate the redesign with students", "Evaluate whether students, including pupils with SEND, can better understand their progress & find the experience more encouraging."],
               ["Simplify Doodle’s motivation system", "The Target Gauge was only the first step in improving the student experience. I would explore how targets, rewards and streaks could be simplified to encourage engagement without overwhelming students, and rethink streak savers to protect their sense of progress."],
             ].map(([title, body], i) => (
-              <div key={title} className={i === 0 ? "mt-5" : "mt-12"}>
+              <div key={title} className={i === 0 ? "mt-5" : "mt-8"}>
                 <p className={`${type.caption} text-[#6e6e6e]`}>{String(i + 1).padStart(2, "0")}</p>
-                <h3 className={`${type.subheading} ${space.eyebrow}`}>{title}</h3>
-                <P>{body}</P>
+                <h3 className={`${type.subheading} mt-2`}>{title}</h3>
+                <P className="mt-2">{body}</P>
               </div>
             ))}
           </Section>
@@ -332,10 +332,10 @@ export default function TargetGauge() {
           <Section id="reflections" className={space.block}>
             <Head eyebrow="Reflections" />
             {reflections.map((r, i) => (
-              <div key={r.title} className={i === 0 ? "mt-5" : "mt-12"}>
+              <div key={r.title} className={i === 0 ? "mt-5" : "mt-8"}>
                 <p className={`${type.caption} text-[#6e6e6e]`}>{String(i + 1).padStart(2, "0")}</p>
-                <h3 className={`${type.subheading} ${space.eyebrow}`}>{r.title}</h3>
-                <P>{r.body}</P>
+                <h3 className={`${type.subheading} mt-2`}>{r.title}</h3>
+                <P className="mt-2">{r.body}</P>
                 <figure className={space.media}>
                   <div className={`${surface.panel} flex items-center justify-center px-6 py-10 md:aspect-[1008/339] md:py-0`}>
                     <Image src={`${IMG}/reflections/${r.img.src}`} alt={r.img.alt} width={r.img.width} height={r.img.height} sizes={`${r.img.w}px`} className="h-auto w-full" style={{ maxWidth: r.img.w }} />

@@ -195,7 +195,7 @@ export function Explorations() {
     <figure className={space.media}>
       <Swipe label="Design explorations" min={800}>
         <div className={surface.panel}>
-          <Image src={`${IMG}/explorations.png`} alt="Dozens of explorations along a diverge, explore and converge path: round, straight and winding gauges, weekly and monthly star charts, calendars, badges, treasure chests and streak cards" width={3012} height={1416} sizes="(min-width: 1024px) 928px, 800px" className="block h-auto w-full" />
+          <Image src={`${IMG}/explorations-v2.webp`} alt="Dozens of explorations along a diverge, explore and converge path: round, straight and winding gauges, weekly and monthly star charts, calendars, badges, treasure chests and streak cards" width={3024} height={1428} sizes="(min-width: 1024px) 928px, 800px" className="block h-auto w-full" />
         </div>
       </Swipe>
     </figure>
