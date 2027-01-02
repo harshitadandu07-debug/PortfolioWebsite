@@ -107,10 +107,10 @@ function Verdict({ ok, children }: { ok: boolean; children: React.ReactNode }) {
 }
 
 function Quote({ insight, quote, who }: { insight?: string; quote: string; who: string }) {
-  // No border: a soft frosted panel with a quote mark leading the text.
+  // No border: the same pale blue panel as the callouts in the Bloom case study, with a blue quote mark leading the text.
   return (
-    <blockquote className="flex gap-4 rounded-[16px] bg-[#324cd5]/[0.05] px-5 py-6 backdrop-blur-md md:gap-5 md:px-8 md:py-7">
-      <svg aria-hidden width="24" height="19" viewBox="0 0 28 22" className="mt-1 shrink-0 text-[#324cd5]/60">
+    <blockquote className="flex gap-4 rounded-[16px] bg-[#e8f0ff] px-5 py-6 md:gap-5 md:px-8 md:py-7">
+      <svg aria-hidden width="24" height="19" viewBox="0 0 28 22" className="mt-1 shrink-0 text-[#3a60fe]">
         <path fill="currentColor" d="M0 22V13.2C0 9.6 .9 6.6 2.6 4.2 4.3 1.8 6.8.4 10 0l1.1 2.9C9.2 3.5 7.8 4.6 6.9 6.2 6 7.7 5.6 9.3 5.7 11H11v11H0Zm17 0V13.2c0-3.6.9-6.6 2.6-9C21.3 1.8 23.8.4 27 0l1 2.9c-1.9.6-3.3 1.7-4.2 3.3-.9 1.5-1.3 3.1-1.2 4.8H28v11H17Z" />
       </svg>
       <div>
