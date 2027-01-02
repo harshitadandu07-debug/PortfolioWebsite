@@ -44,7 +44,7 @@ export const projects: Project[] = [
     slug: "targetgauge",
     href: "/targetgauge",
     title: "Helping children build lasting learning habits with DoodleLearning’s Target Gauge",
-    tags: ["Visual Design", "Micro-Interactions", "Developer Handoff"],
+    tags: ["Retention", "Micro-Interactions", "Developer Handoff"],
     tagFont: "apfel",
     video: { src: "/videos/case-studies/targetgauge/target-gauge-promo.mp4", poster: "/images/case-studies/targetgauge/video-poster.jpg", w: 1920, h: 1080, alt: "Target Gauge redesign promo film" },
   },
