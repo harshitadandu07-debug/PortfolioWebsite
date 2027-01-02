@@ -132,7 +132,7 @@ export function ProblemVenn() {
                   <p className="absolute -translate-x-1/2 -translate-y-1/2 whitespace-nowrap text-center font-body text-[12px] font-bold uppercase leading-[18px] tracking-[0.03em] text-black" style={{ left: c.tx, top: c.ty }}>
                     {circles[i].name.map((l) => <span key={l} className="block">{l}</span>)}
                   </p>
-                  <p className="absolute text-pretty font-body text-[12px] font-medium leading-[18px] text-[#5f5f5f]" style={c.note}>{circles[i].text}</p>
+                  <p className="absolute text-pretty font-body text-[12px] font-normal leading-[18px] text-[#5f5f5f]" style={c.note}>{circles[i].text}</p>
                 </div>
               ))}
             </div>
