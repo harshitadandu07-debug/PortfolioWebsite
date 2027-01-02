@@ -316,7 +316,7 @@ export default function MysteryScience() {
                 img: { src: "buttons-by-purpose.png", alt: "Sketch: six overlapping Save button variants tangled together (“Do we really need another variant?”) next to three buttons by purpose: primary Save, secondary Cancel and a tertiary Learn more link." },
               },
             ].map((r, i) => (
-              <div key={r.title} className={i === 0 ? "mt-6" : space.block}>
+              <div key={r.title} className={i === 0 ? "mt-6" : "mt-8"}>
                 <p className={`${type.caption} text-[#6e6e6e]`}>{String(i + 1).padStart(2, "0")}</p>
                 <h3 className={`${type.subheading} ${space.eyebrow}`}>{r.title}</h3>
                 <p className={`${type.body.replace("measure", "")} ${space.text} text-pretty`}>{r.body}</p>
