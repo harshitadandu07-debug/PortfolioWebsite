@@ -67,7 +67,7 @@ export function Preview() {
       </figure>
       <figure>
         <div className={`${sky} relative aspect-[500/215]`}>
-          <Image src={`${IMG}/linear-gauge.png`} alt="A straight progress bar from red to yellow to green, with the star at 26 of 50 and a lock at each checkpoint" width={1246} height={424} sizes="(min-width: 768px) 380px, 75vw" className="absolute left-0 top-[18%] h-auto w-[83%] max-w-none" />
+          <Image src={`${IMG}/linear-gauge-v2.png`} alt="A straight progress bar from red to yellow to green, with the star at 26 of 50, an open lock at the first checkpoint and a closed one at the second" width={1500} height={645} sizes="(min-width: 768px) 456px, 100vw" className="absolute inset-0 h-full w-full object-cover" />
         </div>
         <Caption>Linear progress with checkpoints makes targets feel achievable</Caption>
       </figure>
