@@ -465,18 +465,33 @@ export default function DiscoveryEducation() {
         {/* Reflections */}
         <Section id="reflections">
           <Head eyebrow="Reflections" />
-          <div className="mt-5 grid gap-4 md:grid-cols-3">
-            {[
-              ["Treat experimentation as an ongoing practice.", "I learned that research and testing don't have to be confined to specific stages of the design process. Combining behavioral data, parent interviews, and A/B testing helped me challenge assumptions, navigate conflicting perspectives, and make more informed product decisions."],
-              ["Don’t be attached to your designs.", "Not every design will make it to production in its original form. Working through technical constraints, business priorities, and competing stakeholder expectations taught me to recognize which design decisions to advocate for and where to find creative compromises without losing sight of user needs."],
-              ["Be proactive and take ownership.", "I learned that ownership means more than delivering designs. It means identifying gaps, asking the right questions, bringing the right people into conversations, and proactively finding ways to move the project forward rather than waiting for direction."],
-            ].map(([t, d]) => (
-              <div key={t} className="surface-gray p-6 md:p-7">
-                <h3 className={type.subheading}>{t}</h3>
-                <p className={`${type.small} mt-3 text-[#3d3d3d]`}>{d}</p>
-              </div>
-            ))}
-          </div>
+          {[
+            {
+              title: "Friction isn't always about effort.",
+              body: "A parent might be perfectly comfortable filling out a five-field form but hesitate to enter their card details. I learned that sometimes reducing friction means adding information, especially when parents need reassurance before making a commitment.",
+              img: "friction-curve.png",
+              alt: "Sketch: as signup moves from create account to payment, effort falls while perceived commitment rises; they cross at choose plan, marked fewer clicks, bigger decision",
+              caption: "Fewer clicks, bigger decision",
+            },
+            {
+              title: "Treat experimentation as an ongoing practice.",
+              body: "Not every experiment yielded the results we expected. I learned to make sense of inconclusive outcomes, revisit our assumptions and use the evidence we gathered to build stakeholder confidence in what to explore next.",
+              img: "experiment-path.png",
+              alt: "Sketch: the signup experiment led to more accounts created, but its effect on trial starts was unclear, which pointed to testing trial reminders",
+              caption: "Every experiment informs the next",
+            },
+          ].map((r, i) => (
+            <div key={r.title} className={i === 0 ? "mt-6" : space.block}>
+              <p className={`${type.caption} text-[#6e6e6e]`}>{String(i + 1).padStart(2, "0")}</p>
+              <h3 className={`${type.subheading} ${space.eyebrow}`}>{r.title}</h3>
+              <P>{r.body}</P>
+              <Media caption={r.caption}>
+                <div className={`${surface.panel} flex justify-center px-6 py-8 md:py-9`}>
+                  <Image src={`${IMG}/reflections/${r.img}`} alt={r.alt} width={1672} height={941} sizes="(min-width: 1048px) 480px, 80vw" className="h-auto w-full max-w-[480px]" />
+                </div>
+              </Media>
+            </div>
+          ))}
         </Section>
 
         <div className={space.section}>
