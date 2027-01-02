@@ -419,9 +419,12 @@ export default function DiscoveryEducation() {
             <Quote insight="4/5 participants wanted to see how their child actually responded to Doodle before feeling comfortable paying for it." quote="I don't think I'd pay £12.99… but I don't know yet because he's not tested it… I wouldn't know until he's trialed it." who="P03" />
           </div>
           <P className={space.media}>By making billing dates, trial reminders and cancellation options transparent, we could reduce uncertainty around unexpected charges and help more parents feel comfortable entering their payment details.</P>
-          <Media className={space.block}>
-            <TrialMain />
-          </Media>
+          <div className={space.block}>
+            <h3 className={type.subheading}>Making trial and billing details more transparent</h3>
+            <Media>
+              <TrialMain />
+            </Media>
+          </div>
         </Section>
 
         <Bridge>Beyond reducing commitment anxiety, could we make <Key>choosing a subscription less overwhelming</Key>?</Bridge>
