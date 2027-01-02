@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useRef, useState, type ReactNode } from "react";
 import Fit from "@/components/ui/Fit";
 import Swipe from "@/components/ui/Swipe";
 import { motion, useReducedMotion } from "motion/react";
@@ -24,8 +24,10 @@ const TIMING = {
   off: { slide: 0.482, ease: [0.67, 0, 0.77, 1] as const, track: { delay: 0.007, duration: 0.474 }, thumb: { delay: 0.17, duration: 0.273 } },
 };
 
-export default function BeforeAfter({ block }: { block: ToggleBlock }) {
-  const [after, setAfter] = useState(false);
+// `startAfter` opens on the After state. `figures` replaces the block's pixel-positioned artwork with its own two figures
+// (Target Gauge), keeping the switch and its animation.
+export default function BeforeAfter({ block, startAfter = false, figures }: { block: ToggleBlock; startAfter?: boolean; figures?: { before: ReactNode; after: ReactNode } }) {
+  const [after, setAfter] = useState(startAfter);
   const busy = useRef(false);
   const reduce = useReducedMotion();
   const hands = useToggleHands();
@@ -101,7 +103,9 @@ export default function BeforeAfter({ block }: { block: ToggleBlock }) {
           {controls}
         </div>
       </div>
-      {after ? (
+      {figures ? (
+        after ? figures.after : figures.before
+      ) : after ? (
         // The redesigned screens sit in the middle of the figure: on phones it crops to them rather than shrinking.
         <Fit w={1008} h={figureH} minScale={0.6}>
           {figure}
