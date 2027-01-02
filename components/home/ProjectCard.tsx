@@ -77,7 +77,7 @@ function Art({ slug }: { slug: string }) {
       return (
         <>
           <div className="absolute inset-0 bg-[linear-gradient(rgb(156,204,255)_0%,rgb(0,117,242)_100%)]" />
-          <Image src="/images/home/projects/v2/doodlelearning-logo.png" alt="DoodleLearning by Discovery Education" width={256} height={46} className="absolute left-[164px] top-[40px] h-[23px] w-[128px]" />
+          <Image src="/images/home/projects/v2/doodlelearning-logo.png" alt="DoodleLearning by Discovery Education" width={256} height={46} className="absolute left-[144px] top-[43px] h-[30px] w-[168px]" />
           <Reveal className="absolute left-[-46px] top-[141px] w-[548px]">
             <Trio name="de" W={2400} H={1313} cuts={[844, 1538]} rest={[110, 210]} extras={deExtras} />
           </Reveal>
