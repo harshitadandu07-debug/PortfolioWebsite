@@ -51,26 +51,29 @@ function Section({ id, children, className = space.section }: { id: string; chil
   );
 }
 
+// Headings on this page are 24/32 on desktop, one step down from the 28px H2 (Harshita, 2 Jan 2027).
+const heading = `${type.heading} md:!text-[24px] md:!leading-[32px]`;
+
 function Head({ eyebrow, children }: { eyebrow: string; children?: ReactNode }) {
   return (
     <>
       <p className={type.eyebrow}>{eyebrow}</p>
-      {children && <h2 className={`${type.heading} ${space.eyebrow}`}>{children}</h2>}
+      {children && <h2 className={`${heading} ${space.eyebrow}`}>{children}</h2>}
     </>
   );
 }
 
 const P = ({ children, className = space.text }: { children: ReactNode; className?: string }) => <p className={`${type.body} ${className}`}>{children}</p>;
-const Question = ({ children }: { children: ReactNode }) => <h3 className={`${type.heading} ${space.block}`}>{children}</h3>;
+const Question = ({ children }: { children: ReactNode }) => <h3 className={`${heading} ${space.block}`}>{children}</h3>;
 
 // The quote panel from the Discovery Education page, in this frame's blue.
 function Quote({ children, who, className = "" }: { children: ReactNode; who: string; className?: string }) {
   return (
-    <blockquote className={`flex gap-4 rounded-[8px] bg-[#0071bc]/10 px-5 py-6 md:gap-5 md:px-8 md:py-7 ${className}`}>
-      <svg aria-hidden width="24" height="19" viewBox="0 0 28 22" className="mt-1 shrink-0 text-[#0071bc]">
+    <blockquote className={`flex gap-4 rounded-[8px] bg-[#0071bc]/10 px-5 py-5 md:px-6 md:py-6 ${className}`}>
+      <svg aria-hidden width="20" height="16" viewBox="0 0 28 22" className="mt-0.5 shrink-0 text-[#0071bc]">
         <path fill="currentColor" d="M0 22V13.2C0 9.6 .9 6.6 2.6 4.2 4.3 1.8 6.8.4 10 0l1.1 2.9C9.2 3.5 7.8 4.6 6.9 6.2 6 7.7 5.6 9.3 5.7 11H11v11H0Zm17 0V13.2c0-3.6.9-6.6 2.6-9C21.3 1.8 23.8.4 27 0l1 2.9c-1.9.6-3.3 1.7-4.2 3.3-.9 1.5-1.3 3.1-1.2 4.8H28v11H17Z" />
       </svg>
-      <p className="type-body-s text-[#3d3d3d]">
+      <p className="type-body-xs text-[#3d3d3d]">
         “{children}” <span className="inline-block text-[#5f5f5f]">— {who}</span>
       </p>
     </blockquote>
@@ -164,7 +167,7 @@ export default function TargetGauge() {
                 <figure key={v.who} className="surface-gray flex flex-col p-6">
                   <Image src={`${IMG}/${v.img}`} alt="" width={v.w} height={v.h} className="h-20 w-auto self-start" />
                   <div aria-hidden className="mt-5 h-px bg-black/15" />
-                  <blockquote className="mt-5 type-body-m text-[#1e1e1e]">{v.quote}</blockquote>
+                  <blockquote className="mt-5 type-body-xs text-[#1e1e1e]">{v.quote}</blockquote>
                   <figcaption className="mt-auto pt-5 type-body-xs text-[#3d3d3d]">— {v.who}</figcaption>
                 </figure>
               ))}
@@ -279,22 +282,22 @@ export default function TargetGauge() {
               <p className={type.eyebrow}>What would success look like?</p>
               <div className="mt-5 grid gap-4 md:grid-cols-3">
                 {success.map((s) => (
-                  <div key={s.label} className="surface-gray flex flex-col items-center px-6 py-8 text-center md:py-10">
+                  <div key={s.label} className="surface-gray flex flex-col items-center px-4 py-8 text-center md:py-10">
                     <svg aria-hidden width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#006fc9" strokeWidth={1.5} strokeLinecap="round" strokeLinejoin="round">{s.icon}</svg>
-                    <p className={`${type.subheading} mt-5`}>{s.label}</p>
+                    <p className={`${type.subheading} mt-5 text-balance`}>{s.label}</p>
                   </div>
                 ))}
               </div>
             </div>
           </Section>
 
-          <Section id="next-steps">
+          <Section id="next-steps" className={space.block}>
             <Head eyebrow="If I had more time, I’d" />
             {[
               ["Validate the redesign with students", "Evaluate whether students, including pupils with SEND, can better understand their progress & find the experience more encouraging."],
               ["Simplify Doodle’s motivation system", "The Target Gauge was only the first step in improving the student experience. I would explore how targets, rewards and streaks could be simplified to encourage engagement without overwhelming students, and rethink streak savers to protect their sense of progress."],
             ].map(([title, body], i) => (
-              <div key={title} className={i === 0 ? "mt-6" : "mt-8"}>
+              <div key={title} className={i === 0 ? "mt-5" : "mt-12"}>
                 <p className={`${type.caption} text-[#6e6e6e]`}>{String(i + 1).padStart(2, "0")}</p>
                 <h3 className={`${type.subheading} ${space.eyebrow}`}>{title}</h3>
                 <P>{body}</P>
