@@ -5,6 +5,7 @@ import { useLayoutEffect, useRef, useState } from "react";
 import type { CanvasChild } from "@/content/case-studies/types";
 import Fit from "@/components/ui/Fit";
 import RichText from "./RichText";
+import ClipVideo from "./VideoControls";
 import { Child } from "./CanvasChildView";
 
 type Box = Extract<CanvasChild, { type: "box" }>;
@@ -121,6 +122,14 @@ function Piece({ c, width }: { c: CanvasChild; width: number }) {
       );
     }
     case "video":
+      // Not scaled with the canvas, so its pause and expand buttons stay full size under a thumb.
+      if (c.ready)
+        return (
+          <div className="w-full" style={{ aspectRatio: `${c.w}/${c.h}` }}>
+            <ClipVideo small src={c.src} className="h-full w-full overflow-hidden" />
+          </div>
+        );
+    // falls through
     case "group":
     case "component":
       return (

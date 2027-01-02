@@ -1,7 +1,7 @@
 import Image from "next/image";
 import { Noto_Sans } from "next/font/google";
 import type { ReactNode } from "react";
-import AutoVideo from "@/components/home/AutoVideo";
+import ClipVideo from "../VideoControls";
 import Fit from "@/components/ui/Fit";
 import Swipe from "@/components/ui/Swipe";
 import { phase, space, surface, type } from "../doodlelearning/tokens";
@@ -35,45 +35,55 @@ function Canvas({ h, label, caption, children }: { h: number; label: string; cap
 }
 
 /** Her prototype playing through a week and a half, cropped to the dialog's own rounded edge. */
-export function PrototypeVideo({ className = "" }: { className?: string }) {
+export function PrototypeVideo({ className = "", ...controls }: { className?: string; inCard?: boolean; corner?: string }) {
   return (
-    <AutoVideo
+    <ClipVideo
+      {...controls}
       src={`${VID}/prototype-story.mp4`}
       poster={`${IMG}/prototype-poster.jpg`}
-      aria-label="The redesigned target gauge: stars are earned day by day, rewards unlock along the bar, and the oldest day leaves as a new one starts"
-      className={`block aspect-[1168/806] w-full rounded-[5.14%/7.44%] object-cover ${className}`}
+      label="The redesigned target gauge: stars are earned day by day, rewards unlock along the bar, and the oldest day leaves as a new one starts"
+      className={`aspect-[1168/806] w-full rounded-[5.14%/7.44%] ${className}`}
     />
   );
 }
 
 // ── Preview ─────────────────────────────────────────────────────────────────────────────────────────────────────
-const sky = "overflow-hidden rounded-[8px] bg-gradient-to-b from-[#9cccff] to-[#0075f2]";
+const sky = "relative overflow-hidden rounded-[8px]";
+/** The blue light behind the redesigned screens, here and in the wrap-up. Fills its (relative) card. */
+export function Glow() {
+  return <Image src={`${IMG}/after-bg.jpg`} alt="" fill sizes="(min-width: 1024px) 928px, 100vw" className="object-cover" />;
+}
 
 export function Preview() {
   return (
     <div className="grid gap-x-4 gap-y-8 md:grid-cols-2">
       <figure className="md:col-span-2">
-        <div className={`${sky} flex aspect-[1008/433] items-center justify-center`}>
-          <div className="w-[85%] overflow-hidden rounded-[8px] bg-white">
-            <AutoVideo
+        <div className={`${sky} flex aspect-[326/200] items-center justify-center md:aspect-[1008/433]`}>
+          <Glow />
+          <div className="z-[1] w-[85%] overflow-hidden rounded-[8px] bg-white">
+            <ClipVideo
+              inCard
+              small
               src={`${VID}/rolling-window.mp4`}
               poster={`${IMG}/rolling-window-poster.jpg`}
-              aria-label="The seven-day strip rolling forward: the oldest day slides out, a new day slides in and the star moves along the bar"
-              className="block aspect-[1104/412] w-full object-cover"
+              label="The seven-day strip rolling forward: the oldest day slides out, a new day slides in and the star moves along the bar"
+              className="aspect-[1104/412] w-full"
             />
           </div>
         </div>
         <Caption>Micro-animations clarify how rolling seven-day targets work</Caption>
       </figure>
       <figure>
-        <div className={`${sky} relative aspect-[500/215]`}>
-          <Image src={`${IMG}/linear-gauge-v2.png`} alt="A straight progress bar from red to yellow to green, with the star at 26 of 50, an open lock at the first checkpoint and a closed one at the second" width={1500} height={645} sizes="(min-width: 768px) 456px, 100vw" className="absolute inset-0 h-full w-full object-cover" />
+        <div className={`${sky} aspect-[500/215]`}>
+          <Glow />
+          <Image src={`${IMG}/linear-gauge-v3.png`} alt="A straight progress bar from red to yellow to green, with the star at 26 of 50, an open lock at the first checkpoint and a closed one at the second" width={1500} height={645} sizes="(min-width: 768px) 456px, 100vw" className="absolute inset-0 h-full w-full object-cover" />
         </div>
         <Caption>Linear progress with checkpoints makes targets feel achievable</Caption>
       </figure>
       <figure>
         <div className={`${sky} flex aspect-[500/215] items-center justify-center`}>
-          <div className="w-[88%] overflow-hidden rounded-[8px] bg-white">
+          <Glow />
+          <div className="relative w-[88%] overflow-hidden rounded-[8px] bg-white">
             <Image src={`${IMG}/streaks-and-rewards.png`} alt="My collection with a treasure chest, a current streak of 4 weeks, a longest streak of 10 weeks and streak savers" width={882} height={296} sizes="(min-width: 768px) 400px, 80vw" className="h-auto w-full" />
           </div>
         </div>
@@ -176,15 +186,13 @@ export function AchievableFinal() {
     <Canvas h={H} label="The gauge before and after" caption="Linear progression with a clear endpoint and intermediate checkpoints to create a sense of moving towards a goal and rewarding progress">
       {/* Before and After sit side by side; the notes go above and below so both screens stay large. */}
       <p className={`${phase.label} ${phase.before} absolute text-center`} style={{ left: 32, top: 32, width: 278 }}>Before</p>
-      <DialogText x={36} y={164} w={270} size={20} title="My 7-day target" sub="Earn some more stars to reach the green zone." />
-      <Image src={`${IMG}/gauge-before.png`} alt="The old round gauge: red, yellow and green zones with 25 and 50 marked part-way, and a red zone past the green" width={406} height={385} className="absolute" style={{ left: 69, top: 236, width: 204, height: "auto" }} />
-      <Note tone="bad" x={32} y={72} w={240} mark="Vague guidance:">what students unlock is not surfaced</Note>
-      <Note tone="bad" x={32} y={504} w={134} mark="Unclear progression:">Multiple visual indicators make progress difficult to interpret.</Note>
-      <Note tone="bad" x={182} y={504} w={134} mark="Unclear endpoint:">The green zone extends beyond the target, making completion unclear.</Note>
+      <DialogText x={36} y={166} w={270} size={20} title="My 7-day target" sub="Earn some more stars to reach the green zone." />
+      <Image src={`${IMG}/gauge-before.png`} alt="The old round gauge: red, yellow and green zones with 25 and 50 marked part-way, and a red zone past the green" width={406} height={385} className="absolute" style={{ left: 55, top: 238, width: 232, height: "auto" }} />
+      <Note tone="bad" align="center" x={26} y={504} w={138} mark="Unclear progression:">Multiple visual indicators make progress difficult to interpret.</Note>
+      <Note tone="bad" align="center" x={178} y={504} w={138} mark="Unclear endpoint:">The green zone extends beyond the target, making completion unclear.</Note>
       <Arrows w={W} h={H} paths={[
-        "M52 114 C38 136 36 164 50 188", "M41 183 L50 189 L52 178",
-        "M70 496 C56 462 64 426 100 400", "M88 401 L101 399 L98 411",
-        "M244 496 C258 474 252 448 230 430", "M232 442 L229 429 L242 432",
+        "M92 496 C78 474 76 448 92 426", "M79 429 L93 425 L92 440",
+        "M250 496 C260 482 256 468 241 458", "M243 471 L240 457 L254 461",
       ]} />
 
       <p className={`${phase.label} ${phase.after} absolute text-center`} style={{ left: 344, top: 32, width: 552 }}>After</p>
@@ -239,7 +247,7 @@ export function RollingFinal() {
   return (
     <Canvas h={D2} label="The rolling target" caption="7-day activity strip and micro-animation to explain how the rolling weekly targets work">
       <div className="absolute shadow-[0_12px_32px_-16px_rgba(0,0,0,0.25)]" style={{ left: 194, top: 36, width: 540, borderRadius: 28 }}>
-        <PrototypeVideo />
+        <PrototypeVideo corner="-bottom-[60px] right-0 gap-2" />
       </div>
       <Note align="right" x={24} y={246} w={154} mark="Animated rolling window:">Visualise days entering and leaving the seven-day window.</Note>
       <Note x={750} y={150} w={154} mark="Remove the overusage zone:">But retain the underlying overusage mechanics.</Note>

@@ -256,7 +256,7 @@ export default function DiscoveryEducation() {
             <p className={`${type.lead} mt-4`}>
               I drove the redesign of the parent signup experience, from identifying opportunities through <b>behavioral data and user research to designing, validating and iterating</b> on solutions. I <b>collaborated</b> with product, engineering, UX research, marketing and legal to prioritize and <b>deliver a 4-phased experimentation plan.</b>
             </p>
-            <a href="#cs-solution-ideation" className="mt-8 inline-flex h-10 items-center rounded-full bg-[#3a60fe] px-5 type-body-s font-semibold text-white transition-colors hover:bg-[#2d4fe0]">
+            <a href="#cs-solution-ideation" className="mt-8 inline-flex h-10 items-center rounded-full bg-[#0071bc] px-5 type-body-s font-semibold text-white transition-colors hover:bg-[#005f9e]">
               Jump to solution
             </a>
           </div>

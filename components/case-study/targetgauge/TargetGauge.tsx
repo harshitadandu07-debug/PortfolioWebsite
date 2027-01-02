@@ -15,6 +15,7 @@ import {
   Caption,
   ConsistencyFinal,
   Explorations,
+  Glow,
   IMG,
   LearnersChart,
   Preview,
@@ -33,14 +34,14 @@ import Tabs from "./Tabs";
 const nav = [
   { id: "overview", label: "Overview" },
   { id: "at-a-glance", label: "Impact" },
-  { id: "preview", label: "Preview" },
+  { id: "preview", label: "Sneak peek" },
   { id: "problem", label: "Problem" },
   { id: "goal", label: "Goal" },
   { id: "explorations", label: "Explorations" },
-  { id: "decision-1", label: "Achievable target" },
-  { id: "decision-2", label: "Rolling target" },
-  { id: "decision-3", label: "Consistent learning" },
-  { id: "wrap", label: "Handoff" },
+  { id: "decision-1", label: "Design decision 1" },
+  { id: "decision-2", label: "Design decision 2" },
+  { id: "decision-3", label: "Design decision 3" },
+  { id: "wrap", label: "Final redesign" },
   { id: "next-steps", label: "Next steps" },
 ];
 
@@ -118,7 +119,7 @@ export default function TargetGauge() {
         {/* Hero: the promo film, edge to edge below the site menu. Its height leaves room for the title on the first screen; what
             doesn't fit is cropped from the top (the film's own logo bar). Expand shows it whole. */}
         <section className="relative aspect-video w-full overflow-hidden md:aspect-auto md:h-[max(44vw,min(56.25vw,calc(100svh-172px)))]">
-          <HeroVideo ink src={`${VID}/target-gauge-promo.mp4`} poster={`${IMG}/video-poster.jpg`} label="Target Gauge redesign promo film" />
+          <HeroVideo bleed videoClassName="object-bottom" src={`${VID}/target-gauge-promo.mp4`} poster={`${IMG}/video-poster.jpg`} label="Target Gauge redesign promo film" />
         </section>
 
         <div className="cs-page">
@@ -167,7 +168,7 @@ export default function TargetGauge() {
           </Section>
 
           <Section id="preview">
-            <Head eyebrow="Preview" />
+            <Head eyebrow="Sneak peek" />
             <div className="mt-5">
               <Preview />
             </div>
@@ -253,15 +254,15 @@ export default function TargetGauge() {
                 startAfter
                 figures={{
                   before: (
-                    <div className={`${surface.panel} flex aspect-[1008/560] items-center justify-center md:aspect-[1008/473]`}>
+                    <div className={`${surface.panel} flex aspect-[326/250] items-center justify-center md:aspect-[1008/473]`}>
                       <Image src={`${IMG}/before-screen.png`} alt="Before: the old target dialog with a round gauge, star stats and a streak card" width={1100} height={798} sizes="(min-width: 768px) 500px, 70vw" className="h-[84%] w-auto" />
                     </div>
                   ),
                   after: (
-                    <div className="relative flex aspect-[1008/560] items-center justify-center overflow-hidden rounded-[8px] md:aspect-[1008/473]">
-                      <Image src={`${IMG}/after-bg.jpg`} alt="" fill sizes="(min-width: 1024px) 928px, 100vw" className="object-cover" />
-                      <div className="relative aspect-[1168/806] h-[80%]">
-                        <PrototypeVideo className="h-full" />
+                    <div className="relative flex aspect-[326/250] items-center justify-center overflow-hidden rounded-[8px] md:aspect-[1008/473]">
+                      <Glow />
+                      <div className="z-[1] aspect-[1168/806] h-[58%] md:h-[80%]">
+                        <PrototypeVideo inCard className="h-full" />
                       </div>
                     </div>
                   ),

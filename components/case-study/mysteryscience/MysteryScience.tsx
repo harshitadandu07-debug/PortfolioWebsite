@@ -1,3 +1,5 @@
+import HeroVideo from "../bloom/HeroVideo";
+import ClipVideo from "../VideoControls";
 import Image from "next/image";
 import HomeFooter from "@/components/layout/HomeFooter";
 import Fit from "@/components/ui/Fit";
@@ -121,16 +123,7 @@ export default function MysteryScience() {
 
         {/* Hero: Harshita's film, full width. */}
         <section className="relative w-full overflow-hidden bg-[#f3f2ee]" style={{ aspectRatio: "1440 / 779" }}>
-          <video
-            src={`${VID}/hero.mp4`}
-            poster={`${IMG}/hero-poster.jpg`}
-            autoPlay
-            loop
-            muted
-            playsInline
-            aria-label="MysteryEd accessible design system film"
-            className="absolute inset-0 h-full w-full object-cover"
-          />
+          <HeroVideo bleed src={`${VID}/hero.mp4`} poster={`${IMG}/hero-poster.jpg`} label="MysteryEd accessible design system film" />
         </section>
 
         <div className="cs-page">
@@ -273,15 +266,11 @@ export default function MysteryScience() {
               caption="Reducing component complexity with configurable properties"
             />
             <figure className={space.block}>
-              <video
+              <ClipVideo
                 src={`${VID}/responsive-behavior.mp4`}
                 poster={`${IMG}/responsive-poster.jpg`}
-                autoPlay
-                loop
-                muted
-                playsInline
-                aria-label="A page template resizing from desktop to narrow widths while its components keep their layout"
-                className="block aspect-video h-auto w-full rounded-[8px] border border-black/10 bg-[#f8f8f8] object-cover"
+                label="A page template resizing from desktop to narrow widths while its components keep their layout"
+                className="aspect-video w-full overflow-hidden rounded-[8px] border border-black/10 bg-[#f8f8f8]"
               />
               <figcaption className={`${type.caption} ${space.caption} text-center`}>Fixing responsive behavior by refining component sizing and layout properties</figcaption>
             </figure>

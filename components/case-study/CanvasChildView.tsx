@@ -1,6 +1,7 @@
 import Image from "next/image";
 import type { CanvasChild } from "@/content/case-studies/types";
 import RichText from "./RichText";
+import ClipVideo from "./VideoControls";
 import SignupFunnel from "./doodlelearning/SignupFunnel";
 
 const components = { "signup-funnel": SignupFunnel } as const;
@@ -33,15 +34,9 @@ export function Child({ c }: { c: CanvasChild }) {
     case "video":
       if (c.ready)
         return (
-          <video
-            src={c.src}
-            autoPlay
-            loop
-            muted
-            playsInline
-            className="absolute max-w-none"
-            style={{ ...pos, objectFit: c.fit as "cover", borderRadius: c.radius }}
-          />
+          <div className="absolute" style={pos}>
+            <ClipVideo src={c.src} className="h-full w-full overflow-hidden" videoClassName={c.fit === "contain" ? "object-contain" : "object-cover"} />
+          </div>
         );
       // TODO(Harshita): videos are placeholders for now. When you send the files, drop them in
       // public/videos/case-studies/<slug>/ and swap this block for the <video> below (c.src already

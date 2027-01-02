@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { useInView, useReducedMotion } from "motion/react";
+import ClipVideo from "../VideoControls";
 import { note, surface } from "./tokens";
 
 // Experiment 4, as in Harshita's Figma frame: After only. One progress bar (her Figma "Step Indicator") that steps
@@ -58,15 +59,13 @@ export default function StepperCompare() {
     <figure ref={ref} aria-label="A three-step progress bar on every signup page, shown with the product education screen" className={`${surface.panel} px-6 py-10 md:px-14 md:py-14`}>
       <div className="mx-auto grid max-w-[760px] items-center gap-10 md:grid-cols-[240px_minmax(0,1fr)] md:gap-16">
         <div className="mx-auto w-[220px] md:w-[240px]">
-          <video
+          <ClipVideo
+            small
             src="/videos/case-studies/doodlelearning/product-education.mp4"
             poster="/images/case-studies/doodlelearning/prototype/product-education.png"
-            autoPlay
-            muted
-            loop
-            playsInline
-            className="h-auto w-full rounded-[16px]"
-            aria-label="Product education screen recording"
+            label="Product education screen recording"
+            className="w-full rounded-[16px]"
+            corner="bottom-2 right-2 gap-1.5 md:bottom-0 md:left-full md:right-auto md:ml-3 md:flex-col"
           />
         </div>
         <div>
